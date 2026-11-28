@@ -470,6 +470,7 @@
     "linkContest": "Concurso Link",
     "event": "Evento",
     "idolRoad": "Idol Road",
+    "idolRoadNone": "Todavía no hay etapas en el camino de esta idol.",
     "custom": "Personalizada"
   },
   "StageSummary": {
@@ -662,6 +663,8 @@
     "hint": "Simulaciones que los jugadores muestran en sus etapas, de la más reciente a la más antigua. Elige una etapa para ver sus simulaciones en un mismo eje de puntuación; abre una para ejecutarla junto a las tuyas. Las puntuaciones son la propia simulación del sitio de cada una.",
     "stage": "Etapa",
     "allStages": "Todas las etapas",
+    "pIdol": "P-idol",
+    "allPIdols": "Todos los P-idols",
     "stageOption": "{name} ({count})",
     "sort": {
       "new": "Más recientes",
@@ -693,7 +696,9 @@
     "cancel": "Cancelar",
     "listFailed": "No se ha podido mostrar. Inténtalo de nuevo.",
     "signInToList": "Para mostrar una simulación hay que iniciar sesión. ¿Continuar a Discord?",
-    "listedNote": "Mostrada. Está guardada en Comparar, donde puedes quitarla de esta página."
+    "listedNote": "Mostrada. Está guardada en Comparar, donde puedes quitarla de esta página.",
+    "titlePIdol": "Simulaciones compartidas de esta etapa con {pIdol}",
+    "pickPIdol": "Idol Road se clasifica por P-idol. Elige un P-idol para ver sus simulaciones."
   },
   "SimulatorStats": {
     "total": "Total",
@@ -976,7 +981,16 @@
     "sharedRuns": "Partidas compartidas de esta etapa",
     "metaDescription": "{name} ({type}): criterios Vo {vocal}% Da {dance}% Vi {visual}%, {turns} turnos. Ábrela en el simulador o compara las partidas compartidas de otros jugadores.",
     "topRuns": "Mejores partidas compartidas",
+    "topRunsPerPIdol": "Mejores simulaciones compartidas por P-idol",
+    "perPIdolNote": "Idol Road se clasifica por P-idol, así que cada P-idol tiene su propia tabla.",
+    "seeBoard": "Ver la tabla de este P-idol",
     "noRuns": "Nadie ha compartido aún una partida de esta etapa. Ábrela en el simulador y comparte la tuya.",
-    "rehearsalGap": "{count} ensayos compartidos por {sources} jugadores en los últimos {days} días. Diferencia mediana entre la media del simulador y la del juego: {gap}."
+    "rehearsalGap": "{count} ensayos compartidos por {sources} jugadores en los últimos {days} días. Diferencia mediana entre la media del simulador y la del juego: {gap}.",
+    "stageTexts": "Efectos de apoyo y problemas",
+    "stageTextsNote": "Los efectos de cada efecto recomendado, tal como los escribe el juego.",
+    "recommendedEffect": "Efecto recomendado: {effect}",
+    "turnN": "Turno {n}",
+    "support": "Apoyo",
+    "trouble": "Problema"
   }
 }

@@ -14,7 +14,7 @@ import SimulationRunsContext from "@/contexts/SimulationRunsContext";
 import { MAX_NAME_LENGTH } from "@/utils/apiValidation";
 import { Link } from "@/i18n/routing";
 import c from "@/utils/classNames";
-import { getIdolName } from "@/utils/simulationRun";
+import { getIdolName, pIdolLabel } from "@/utils/simulationRun";
 import { isListableStageId, placeAmongRuns } from "@/utils/stageListing";
 import styles from "./StageSharedRuns.module.scss";
 
@@ -31,7 +31,10 @@ function openedByText(tRun, run) {
     : tRun("openedBy", { count: run.openedBy });
 }
 
-function StageSharedRuns({ stageId, yourRun }) {
+// An Idol Road stage is ranked per P-idol, as in the game: one board per
+// STAGE for each P-idol, so perPIdol shows only pIdolId's runs (and asks for
+// a P-idol when the loadout has none).
+function StageSharedRuns({ stageId, perPIdol = false, pIdolId = null, yourRun }) {
   const t = useTranslations("StageSharedRuns");
   const tDex = useTranslations("Dex");
   const tRun = useTranslations("SharedRun");
@@ -47,19 +50,22 @@ function StageSharedRuns({ stageId, yourRun }) {
   const yourMedian = yourRun?.stats?.median;
   const yourListing = listing?.runId === yourRun?.id ? listing : null;
 
-  const runs = byStage[stageId];
+  const board = perPIdol ? pIdolId : null;
+  const needsPIdol = perPIdol && !board;
+  const key = board ? `${stageId}:${board}` : String(stageId);
+  const runs = byStage[key];
 
   useEffect(() => {
-    if (!open || !isListableStageId(stageId) || runs) return;
+    if (!open || !isListableStageId(stageId) || needsPIdol || runs) return;
     let cancelled = false;
     setFailed(false);
-    fetch(`/api/share?stage=${stageId}`)
+    fetch(`/api/share?stage=${stageId}${board ? `&pIdol=${board}` : ""}`)
       .then((res) => {
         if (!res.ok) throw new Error(`GET /api/share failed with ${res.status}`);
         return res.json();
       })
       .then((list) => {
-        if (!cancelled) setByStage((cur) => ({ ...cur, [stageId]: list }));
+        if (!cancelled) setByStage((cur) => ({ ...cur, [key]: list }));
       })
       .catch((err) => {
         console.error(err);
@@ -68,7 +74,7 @@ function StageSharedRuns({ stageId, yourRun }) {
     return () => {
       cancelled = true;
     };
-  }, [open, stageId, runs]);
+  }, [open, stageId, board, needsPIdol, key, runs]);
 
   if (!isListableStageId(stageId)) return null;
 
@@ -94,7 +100,7 @@ function StageSharedRuns({ stageId, yourRun }) {
       await listRun(run, name);
       setListing({ runId: run.id, step: "done" });
       // Fetch again, so the run shows with the stats the server simulated.
-      setByStage(({ [stageId]: _, ...rest }) => rest);
+      setByStage(({ [key]: _, ...rest }) => rest);
     } catch (err) {
       console.error(err);
       setListing({ ...yourListing, step: "error" });
@@ -191,7 +197,8 @@ function StageSharedRuns({ stageId, yourRun }) {
   );
 
   let body;
-  if (failed) body = <div className={styles.note}>{t("failed")}</div>;
+  if (needsPIdol) body = <div className={styles.note}>{t("pickPIdol")}</div>;
+  else if (failed) body = <div className={styles.note}>{t("failed")}</div>;
   else if (!runs) body = <div className={styles.note}>{t("loading")}</div>;
   else if (!runs.length) {
     body = (
@@ -265,7 +272,11 @@ function StageSharedRuns({ stageId, yourRun }) {
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
       >
-        <span>{t("title")}</span>
+        <span>
+          {board
+            ? t("titlePIdol", { pIdol: pIdolLabel(board) || "" })
+            : t("title")}
+        </span>
         <FaChevronDown className={c(styles.chevron, open && styles.open)} />
       </button>
       {open && (
@@ -275,7 +286,11 @@ function StageSharedRuns({ stageId, yourRun }) {
             <Link
               href={{
                 pathname: "/shared",
-                query: { stage: String(stageId), sort: "top" },
+                query: {
+                  stage: String(stageId),
+                  sort: "top",
+                  ...(board ? { pIdol: String(board) } : {}),
+                },
               }}
               className={styles.seeAll}
             >
@@ -286,7 +301,8 @@ function StageSharedRuns({ stageId, yourRun }) {
             <div className={styles.hint}>{t("listedNote")}</div>
           ) : (
             // With your result's row on screen, its own button lists it.
-            !yourRow && <div className={styles.hint}>{t("howToList")}</div>
+            !yourRow &&
+            !needsPIdol && <div className={styles.hint}>{t("howToList")}</div>
           )}
         </div>
       )}

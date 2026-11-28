@@ -594,6 +594,8 @@ export default function Simulator() {
         <div className={styles.stageSharedRuns} data-export-hide="true">
           <StageSharedRuns
             stageId={stage.id}
+            perPIdol={stage.type == "idolRoad"}
+            pIdolId={config.idol.pIdolId || null}
             yourRun={
               strategy === "HeuristicStrategy" &&
               !running &&

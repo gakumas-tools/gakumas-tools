@@ -479,6 +479,7 @@
     "event": "イベント",
     "idolRoad": "アイドルへの道",
     "produceExam": "プロデュース試験",
+    "idolRoadNone": "このアイドルの道のステージはまだありません。",
     "custom": "カスタム"
   },
   "StageSummary": {
@@ -694,6 +695,8 @@
     "hint": "プレイヤーがステージのページに載せたシミュレーターのラン（新しい順）。ステージを選ぶと同じスコア軸で並びます。開くと自分のランと並べて試せます。スコアはサイトが各ランをシミュレートした結果です。",
     "stage": "ステージ",
     "allStages": "すべてのステージ",
+    "pIdol": "Pアイドル",
+    "allPIdols": "すべてのPアイドル",
     "stageOption": "{name}（{count}）",
     "sort": {
       "new": "新しい順",
@@ -725,7 +728,9 @@
     "cancel": "キャンセル",
     "listFailed": "載せられませんでした。もう一度お試しください。",
     "signInToList": "ランを載せるにはサインインが必要です。Discordに進みますか？",
-    "listedNote": "載せました。比較タブに保存されていて、そこからこのページから外せます。"
+    "listedNote": "載せました。比較タブに保存されていて、そこからこのページから外せます。",
+    "titlePIdol": "{pIdol}のこのステージの共有ラン",
+    "pickPIdol": "アイドルへの道はPアイドルごとのランキングです。Pアイドルを選ぶと、そのランが表示されます。"
   },
   "SimulatorStats": {
     "total": "合計",
@@ -1010,7 +1015,16 @@
     "sharedRuns": "このステージの共有ラン",
     "metaDescription": "{name}（{type}）：審査基準 Vo {vocal}% Da {dance}% Vi {visual}%、{turns}ターン。シミュレーターで開いたり、みんなの共有ランと比べたりできます。",
     "topRuns": "上位の共有ラン",
+    "topRunsPerPIdol": "Pアイドルごとの上位の共有ラン",
+    "perPIdolNote": "アイドルへの道はPアイドルごとのランキングなので、Pアイドルごとに分けて表示します。",
+    "seeBoard": "このPアイドルのランをすべて見る",
     "noRuns": "このステージの共有ランはまだありません。シミュレーターで開いて、あなたのランを共有してみましょう。",
-    "rehearsalGap": "過去{days}日間に{sources}人のプレイヤーが共有したリハーサル{count}件。シミュレーターの平均と実際のゲームとの差（中央値）：{gap}"
+    "rehearsalGap": "過去{days}日間に{sources}人のプレイヤーが共有したリハーサル{count}件。シミュレーターの平均と実際のゲームとの差（中央値）：{gap}",
+    "stageTexts": "応援・トラブル",
+    "stageTextsNote": "おすすめ効果ごとの効果を、ゲーム内の表記のまま載せています。",
+    "recommendedEffect": "おすすめ効果：{effect}",
+    "turnN": "{n}ターン目",
+    "support": "応援",
+    "trouble": "トラブル"
   }
 }
