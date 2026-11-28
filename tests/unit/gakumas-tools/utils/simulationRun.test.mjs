@@ -5,6 +5,7 @@ import {
   extractLoadoutFields,
   formatRelative,
   normalizeSavedRun,
+  pIdolLabel,
   sameRunInputs,
   stageLabelOf,
 } from "../../../../gakumas-tools/utils/simulationRun.js";
@@ -81,4 +82,10 @@ test("run metadata doesn't make the same inputs a different run", () => {
     ),
     true,
   );
+});
+
+test("pIdolLabel reads 【<title>】<idol>, and nothing for an unknown P-idol", () => {
+  assert.equal(pIdolLabel(1), "【学園生活】花海 咲季");
+  assert.equal(pIdolLabel(null), null);
+  assert.equal(pIdolLabel(999999), null);
 });

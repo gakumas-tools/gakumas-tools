@@ -471,6 +471,7 @@
     "event": "Event",
     "idolRoad": "Idol Road",
     "produceExam": "Produce exam",
+    "idolRoadNone": "No stages on this idol's road yet.",
     "custom": "Custom"
   },
   "StageSummary": {
@@ -686,6 +687,8 @@
     "hint": "Simulator runs players listed on their stages, newest first. Pick a stage to see its runs on one score axis; open one to run it beside your own. Scores are the site's own simulation of each run.",
     "stage": "Stage",
     "allStages": "All stages",
+    "pIdol": "P-idol",
+    "allPIdols": "All P-idols",
     "stageOption": "{name} ({count})",
     "sort": {
       "new": "Newest",
@@ -717,7 +720,9 @@
     "cancel": "Cancel",
     "listFailed": "Couldn't list it. Try again.",
     "signInToList": "Listing a run requires sign-in. Continue to Discord?",
-    "listedNote": "Listed. It's saved in Compare, where you can take it off this page."
+    "listedNote": "Listed. It's saved in Compare, where you can take it off this page.",
+    "titlePIdol": "Shared runs for this stage with {pIdol}",
+    "pickPIdol": "Idol Road is ranked per P-idol. Pick a P-idol to see its runs."
   },
   "SimulatorStats": {
     "total": "Total",
@@ -1002,7 +1007,16 @@
     "sharedRuns": "Shared runs for this stage",
     "metaDescription": "{name} ({type}): criteria Vo {vocal}% Da {dance}% Vi {visual}%, {turns} turns. Open it in the simulator or compare players' shared runs.",
     "topRuns": "Top shared runs",
+    "topRunsPerPIdol": "Top shared runs per P-idol",
+    "perPIdolNote": "Idol Road is ranked per P-idol, so each P-idol has its own board.",
+    "seeBoard": "See this P-idol's board",
     "noRuns": "No one has shared a run for this stage yet. Open it in the simulator and share yours.",
-    "rehearsalGap": "{count} rehearsals shared by {sources} players in the last {days} days. Median gap between the simulator's mean and the game's: {gap}."
+    "rehearsalGap": "{count} rehearsals shared by {sources} players in the last {days} days. Median gap between the simulator's mean and the game's: {gap}.",
+    "stageTexts": "Support and trouble effects",
+    "stageTextsNote": "Each recommended effect's lines, as the game words them.",
+    "recommendedEffect": "Recommended effect: {effect}",
+    "turnN": "Turn {n}",
+    "support": "Support",
+    "trouble": "Trouble"
   }
 }

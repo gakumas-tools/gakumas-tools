@@ -471,6 +471,7 @@
     "event": "이벤트",
     "idolRoad": "Idol Road",
     "produceExam": "프로듀스 시험",
+    "idolRoadNone": "이 아이돌의 길 스테이지는 아직 없습니다.",
     "custom": "커스텀"
   },
   "StageSummary": {
@@ -686,6 +687,8 @@
     "hint": "플레이어가 스테이지 페이지에 게시한 시뮬레이터 런(최신순). 스테이지를 고르면 같은 점수 축에 나란히 표시됩니다. 열면 내 런과 나란히 돌려볼 수 있습니다. 점수는 사이트가 각 런을 직접 시뮬레이션한 결과입니다.",
     "stage": "스테이지",
     "allStages": "모든 스테이지",
+    "pIdol": "P아이돌",
+    "allPIdols": "모든 P아이돌",
     "stageOption": "{name} ({count})",
     "sort": {
       "new": "최신순",
@@ -717,7 +720,9 @@
     "cancel": "취소",
     "listFailed": "게시하지 못했습니다. 다시 시도해 주세요.",
     "signInToList": "런을 게시하려면 로그인이 필요합니다. Discord로 이동할까요?",
-    "listedNote": "게시했습니다. 비교 탭에 저장되어 있으며, 거기서 이 페이지에서 내릴 수 있습니다."
+    "listedNote": "게시했습니다. 비교 탭에 저장되어 있으며, 거기서 이 페이지에서 내릴 수 있습니다.",
+    "titlePIdol": "{pIdol}의 이 스테이지 공유된 런",
+    "pickPIdol": "Idol Road는 P아이돌별로 순위가 매겨집니다. P아이돌을 선택하면 해당 런이 표시됩니다."
   },
   "SimulatorStats": {
     "total": "합계",
@@ -1002,7 +1007,16 @@
     "sharedRuns": "이 스테이지의 공유 런",
     "metaDescription": "{name} ({type}): 심사 기준 Vo {vocal}% Da {dance}% Vi {visual}%, {turns}턴. 시뮬레이터에서 열거나 다른 플레이어의 공유 런과 비교하세요.",
     "topRuns": "상위 공유 런",
+    "topRunsPerPIdol": "P아이돌별 상위 공유된 런",
+    "perPIdolNote": "Idol Road는 P아이돌별로 순위가 매겨지므로 P아이돌마다 따로 표시합니다.",
+    "seeBoard": "이 P아이돌의 런 모두 보기",
     "noRuns": "이 스테이지에 공유된 런이 아직 없습니다. 시뮬레이터에서 열고 당신의 런을 공유해 보세요.",
-    "rehearsalGap": "최근 {days}일 동안 {sources}명의 플레이어가 공유한 리허설 {count}건. 시뮬레이터 평균과 실제 게임의 차이(중앙값): {gap}"
+    "rehearsalGap": "최근 {days}일 동안 {sources}명의 플레이어가 공유한 리허설 {count}건. 시뮬레이터 평균과 실제 게임의 차이(중앙값): {gap}",
+    "stageTexts": "응원・트러블",
+    "stageTextsNote": "추천 효과별 효과를 게임 내 표기 그대로 실었습니다.",
+    "recommendedEffect": "추천 효과: {effect}",
+    "turnN": "{n}턴째",
+    "support": "응원",
+    "trouble": "트러블"
   }
 }
