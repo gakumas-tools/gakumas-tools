@@ -471,6 +471,7 @@
     "event": "Event",
     "idolRoad": "Idol Road",
     "produceExam": "Produce exam",
+    "idolRoadNone": "No stages on this idol's road yet.",
     "custom": "Custom"
   },
   "StageSummary": {

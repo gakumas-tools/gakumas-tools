@@ -471,6 +471,7 @@
     "event": "이벤트",
     "idolRoad": "Idol Road",
     "produceExam": "프로듀스 시험",
+    "idolRoadNone": "이 아이돌의 길 스테이지는 아직 없습니다.",
     "custom": "커스텀"
   },
   "StageSummary": {
