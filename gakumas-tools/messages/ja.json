@@ -1022,14 +1022,14 @@
     "rehearsalGap": "過去{days}日間に{sources}人のプレイヤーが共有したリハーサル{count}件。シミュレーターの平均と実際のゲームとの差（中央値）：{gap}",
     "stageTexts": "応援・トラブル",
     "stageTextsNote": "おすすめ効果ごとの効果を、ゲーム内の表記のまま載せています。",
-    "recommendedEffect": "おすすめ効果：{effect}",
+    "recommendedEffect": "おすすめ効果：{effect, select, goodConditionTurns {好調} concentration {集中} goodImpressionTurns {好印象} motivation {やる気} strength {強気} fullPower {全力} other {{effect}}}",
     "turnN": "{n}ターン目",
     "support": "応援",
     "trouble": "トラブル",
     "pItem": "Pアイテム"
   },
   "IdolRoadStageLines": {
-    "title": "このPアイドルの応援・トラブル（{effect}）",
+    "title": "このPアイドルの応援・トラブル（{effect, select, goodConditionTurns {好調} concentration {集中} goodImpressionTurns {好印象} motivation {やる気} strength {強気} fullPower {全力} other {{effect}}}）",
     "turnN": "{n}ターン目",
     "support": "応援",
     "trouble": "トラブル",

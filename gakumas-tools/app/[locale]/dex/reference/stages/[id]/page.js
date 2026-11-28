@@ -126,7 +126,6 @@ export default async function StagePage({ params }) {
   const tType = await getTranslations({ locale, namespace: "StageSelectModal" });
   const tDex = await getTranslations({ locale, namespace: "Dex" });
   const tPage = await getTranslations({ locale, namespace: "EntityPage" });
-  const tEffect = await getTranslations({ locale, namespace: "stage" });
   const { counts, total } = stageTurns(stage);
   const idolRoad = stage.type == "idolRoad";
   const [runs, gap] = await Promise.all([
@@ -221,7 +220,7 @@ export default async function StagePage({ params }) {
             <div key={recommendedEffect} className={styles.branch}>
               <h3>
                 {t("recommendedEffect", {
-                  effect: tEffect(recommendedEffect),
+                  effect: recommendedEffect,
                 })}
               </h3>
               <ul className={`${styles.list} ${styles.effectLines}`}>

@@ -11,7 +11,6 @@ import styles from "./IdolRoadStageLines.module.scss";
 // jumps on a turn. Nothing for other stages, or when there are no lines.
 function IdolRoadStageLines({ stage, pIdolId }) {
   const t = useTranslations("IdolRoadStageLines");
-  const tEffect = useTranslations("stage");
   if (stage?.type !== "idolRoad") return null;
   const effect = IdolRoad.getRecommendedEffect(pIdolId);
   const branch = IdolRoad.getStageTexts(Number(stage.id)).find(
@@ -20,7 +19,7 @@ function IdolRoadStageLines({ stage, pIdolId }) {
   if (!branch) return null;
 
   return (
-    <GuideSection title={t("title", { effect: tEffect(effect) })}>
+    <GuideSection title={t("title", { effect })}>
       <ul className={styles.lines}>
         {branch.lines.map((line, i) => (
           <li key={i} className={styles.line}>

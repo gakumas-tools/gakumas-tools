@@ -1014,14 +1014,14 @@
     "rehearsalGap": "최근 {days}일 동안 {sources}명의 플레이어가 공유한 리허설 {count}건. 시뮬레이터 평균과 실제 게임의 차이(중앙값): {gap}",
     "stageTexts": "응원・트러블",
     "stageTextsNote": "추천 효과별 효과를 게임 내 표기 그대로 실었습니다.",
-    "recommendedEffect": "추천 효과: {effect}",
+    "recommendedEffect": "추천 효과: {effect, select, goodConditionTurns {호조} concentration {집중} goodImpressionTurns {호인상} motivation {의욕} strength {강기} fullPower {전력} other {{effect}}}",
     "turnN": "{n}턴째",
     "support": "응원",
     "trouble": "트러블",
     "pItem": "P아이템"
   },
   "IdolRoadStageLines": {
-    "title": "이 P아이돌의 응원・트러블 ({effect})",
+    "title": "이 P아이돌의 응원・트러블 ({effect, select, goodConditionTurns {호조} concentration {집중} goodImpressionTurns {호인상} motivation {의욕} strength {강기} fullPower {전력} other {{effect}}})",
     "turnN": "{n}턴째",
     "support": "응원",
     "trouble": "트러블",
