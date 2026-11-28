@@ -197,3 +197,11 @@
   grid-column: 3;
   font-size: tokens.$text-sm;
 }
+
+.seeBoard {
+  align-self: flex-end;
+  color: tokens.$link;
+  font-size: tokens.$text-sm;
+  font-weight: tokens.$weight-semibold;
+  text-decoration: none;
+}

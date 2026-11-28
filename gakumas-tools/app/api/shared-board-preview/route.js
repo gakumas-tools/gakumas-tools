@@ -19,7 +19,11 @@ import {
   listedRunStages,
   parseStageId,
 } from "@/utils/sharedRuns";
-import { computeRange, deriveRunMeta } from "@/utils/simulationRun";
+import {
+  computeRange,
+  deriveRunMeta,
+  pIdolLabel,
+} from "@/utils/simulationRun";
 import { formatStageNameText } from "@/utils/stages";
 
 const SHOWN = 5;
@@ -53,6 +57,8 @@ async function cardIcon(run, origin) {
 
 // The link card of a stage's board of shared runs (/shared?stage=<id>): its
 // top runs by the server's median, as the board ranks them on Top score.
+// With &pIdol=<id>, one P-idol's board (an Idol Road stage is ranked per
+// P-idol), as /shared?stage=<id>&sort=top&pIdol=<id> shows it.
 export async function GET(request) {
   const url = new URL(request.url);
   const stageId = parseStageId(url.searchParams.get("stage"));
@@ -62,10 +68,16 @@ export async function GET(request) {
   // getStage falls back to a default stage for an id it doesn't know.
   const stage = stageId != null ? getStage(stageId) : null;
   if (stage?.id != stageId) return new Response("Not found", { status: 404 });
+  const pIdolParam = url.searchParams.get("pIdol");
+  const pIdolId = pIdolParam == null ? null : parseStageId(pIdolParam);
+  const pIdolName = pIdolId != null ? pIdolLabel(pIdolId) : null;
+  if (pIdolParam != null && !pIdolName) {
+    return new Response("Not found", { status: 404 });
+  }
 
   const { db } = await connect();
   const [top, listed] = await Promise.all([
-    listStageRuns(db, stageId, SHOWN),
+    listStageRuns(db, stageId, SHOWN, pIdolId),
     listedRunStages(db),
   ]);
   const shown = top.filter(hasScores);
@@ -87,9 +99,14 @@ export async function GET(request) {
     stats: run.stats,
   }));
   const title = tTools("sharedRuns.title");
-  const stageName = formatStageNameText(stage, tStage);
+  const stageName = [formatStageNameText(stage, tStage), pIdolName]
+    .filter(Boolean)
+    .join(" ");
+  // The stage's count is every P-idol's, so one P-idol's board shows none.
   const more =
-    total > runs.length ? t("metaMore", { count: total - runs.length }) : null;
+    !pIdolName && total > runs.length
+      ? t("metaMore", { count: total - runs.length })
+      : null;
 
   const text = [title, stageName, more, ...runs.flatMap((r) => [r.name, r.by])]
     .filter(Boolean)
