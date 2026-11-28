@@ -26,6 +26,7 @@ import Button from "@/components/Button";
 import ButtonGroup from "@/components/ButtonGroup";
 import Checkbox from "@/components/Checkbox";
 import IdolRoadDataNotice from "@/components/IdolRoadDataNotice";
+import IdolRoadStageLines from "@/components/IdolRoadStageLines";
 import Input from "@/components/Input";
 import KofiAd from "@/components/KofiAd";
 import LoadoutEditor from "@/components/LoadoutEditor";
@@ -382,6 +383,7 @@ export default function Simulator() {
         {stage.preview && <Alert>{t("previewNote")}</Alert>}
         <StageSelect />
         <IdolRoadDataNotice stage={stage} pIdolId={config.idol.pIdolId} />
+        <IdolRoadStageLines stage={stage} pIdolId={config.idol.pIdolId} />
         {stage.type == "produceExam" && (
           <>
             <TurnOrder />

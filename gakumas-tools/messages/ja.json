@@ -1025,6 +1025,15 @@
     "recommendedEffect": "おすすめ効果：{effect}",
     "turnN": "{n}ターン目",
     "support": "応援",
-    "trouble": "トラブル"
+    "trouble": "トラブル",
+    "pItem": "Pアイテム"
+  },
+  "IdolRoadStageLines": {
+    "title": "このPアイドルの応援・トラブル（{effect}）",
+    "turnN": "{n}ターン目",
+    "support": "応援",
+    "trouble": "トラブル",
+    "pItem": "Pアイテム",
+    "stagePage": "このステージの効果をすべて見る"
   }
 }

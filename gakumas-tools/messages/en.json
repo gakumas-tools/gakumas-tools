@@ -1017,6 +1017,15 @@
     "recommendedEffect": "Recommended effect: {effect}",
     "turnN": "Turn {n}",
     "support": "Support",
-    "trouble": "Trouble"
+    "trouble": "Trouble",
+    "pItem": "P-item"
+  },
+  "IdolRoadStageLines": {
+    "title": "This P-idol's support and trouble effects ({effect})",
+    "turnN": "Turn {n}",
+    "support": "Support",
+    "trouble": "Trouble",
+    "pItem": "P-item",
+    "stagePage": "All of this stage's effects"
   }
 }

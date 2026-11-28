@@ -229,10 +229,32 @@ test("every stage text row is a known Idol Road stage, turn and kind", () => {
         ["goodImpressionTurns", "goodConditionTurns"].includes(recommendedEffect),
       );
       for (const line of lines) {
-        assert.ok(Number.isInteger(line.turn) && line.turn >= 1);
-        assert.ok([null, "support", "trouble"].includes(line.kind));
+        if (line.kind == "pItem") {
+          // The stage P-item: no turn, its name, then its text.
+          assert.equal(line.turn, null);
+          assert.ok(line.text.split("\n").length >= 2);
+        } else {
+          assert.ok(Number.isInteger(line.turn) && line.turn >= 1);
+          assert.ok([null, "support", "trouble"].includes(line.kind));
+        }
         assert.ok(line.text.length > 0);
       }
     }
   }
+});
+
+test("a stage P-item text has no turn and comes before the turn lines", () => {
+  const texts = createIdolRoad([], [], [], [], undefined, [], [
+    { stageId: 900, recommendedEffect: "concentration", turn: "4", kind: "trouble", text: "b" },
+    { stageId: 900, recommendedEffect: "concentration", turn: "", kind: "pItem", text: "名前\n本文" },
+  ]);
+  assert.deepEqual(texts.getStageTexts(900), [
+    {
+      recommendedEffect: "concentration",
+      lines: [
+        { turn: null, kind: "pItem", text: "名前\n本文" },
+        { turn: 4, kind: "trouble", text: "b" },
+      ],
+    },
+  ]);
 });

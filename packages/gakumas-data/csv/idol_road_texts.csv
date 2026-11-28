@@ -92,6 +92,10 @@ stageId,recommendedEffect,turn,kind,text
 204,goodConditionTurns,12,support,スコアが2400以上の場合、消費体力減少5ターン
 204,goodConditionTurns,14,support,スコアが3200以上の場合、以降、ターン終了時、スコア+30
 204,goodConditionTurns,16,support,スコアが4000以上の場合、スコア上昇量増加200%（1ターン）
+207,goodImpressionTurns,,pItem,"初星ライト（オレンジ）
+メンタルスキルカード使用時、直前にメンタルスキルカードを使用した状態の場合、
+好印象+4
+（開始7ターンの間有効）"
 207,goodImpressionTurns,1,support,以降、ターン開始後、スキルカードを引く
 207,goodImpressionTurns,4,trouble,好印象が15以下の場合、不安4ターン
 207,goodImpressionTurns,7,support,元気が14以上の場合、体力回復5
@@ -99,6 +103,10 @@ stageId,recommendedEffect,turn,kind,text
 207,goodImpressionTurns,10,trouble,スコアが6900未満の場合、不調4ターン
 207,goodImpressionTurns,13,support,好印象が60以上の場合、好印象2倍
 207,goodImpressionTurns,16,trouble,スコアが20000未満の場合、不調3ターン
+207,goodConditionTurns,,pItem,"初星オブジェ（紫）
+メンタルスキルカード使用時、直前にメンタルスキルカードを使用した状態の場合、
+集中+3
+（開始7ターンの間有効）"
 207,goodConditionTurns,1,support,以降、ターン開始後、スキルカードを引く
 207,goodConditionTurns,4,trouble,好調状態でない場合、不安4ターン
 207,goodConditionTurns,7,support,体力が50%以上の場合、体力回復5

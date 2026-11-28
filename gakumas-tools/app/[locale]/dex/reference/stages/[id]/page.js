@@ -228,16 +228,25 @@ export default async function StagePage({ params }) {
                 {lines.map((line, i) => (
                   <li key={i} className={styles.effectLine}>
                     <span className={styles.turns}>
-                      {t("turnN", { n: line.turn })}
+                      {line.turn != null && t("turnN", { n: line.turn })}
                     </span>
                     {line.kind && (
                       <span className={`${styles.tag} ${styles[line.kind]}`}>
                         {t(line.kind)}
                       </span>
                     )}
-                    <span lang="ja" className={styles.effectText}>
-                      {line.text}
-                    </span>
+                    {line.kind == "pItem" ? (
+                      <span lang="ja" className={styles.effectText}>
+                        <strong>{line.text.split("\n")[0]}</strong>
+                        <span className={styles.pItemText}>
+                          {line.text.split("\n").slice(1).join("\n")}
+                        </span>
+                      </span>
+                    ) : (
+                      <span lang="ja" className={styles.effectText}>
+                        {line.text}
+                      </span>
+                    )}
                   </li>
                 ))}
               </ul>

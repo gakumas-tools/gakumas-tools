@@ -991,6 +991,15 @@
     "recommendedEffect": "Efecto recomendado: {effect}",
     "turnN": "Turno {n}",
     "support": "Apoyo",
-    "trouble": "Problema"
+    "trouble": "Problema",
+    "pItem": "Objeto P"
+  },
+  "IdolRoadStageLines": {
+    "title": "Efectos de apoyo y problemas de esta P-idol ({effect})",
+    "turnN": "Turno {n}",
+    "support": "Apoyo",
+    "trouble": "Problema",
+    "pItem": "Objeto P",
+    "stagePage": "Todos los efectos de esta etapa"
   }
 }

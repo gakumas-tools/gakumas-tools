@@ -1017,6 +1017,15 @@
     "recommendedEffect": "추천 효과: {effect}",
     "turnN": "{n}턴째",
     "support": "응원",
-    "trouble": "트러블"
+    "trouble": "트러블",
+    "pItem": "P아이템"
+  },
+  "IdolRoadStageLines": {
+    "title": "이 P아이돌의 응원・트러블 ({effect})",
+    "turnN": "{n}턴째",
+    "support": "응원",
+    "trouble": "트러블",
+    "pItem": "P아이템",
+    "stagePage": "이 스테이지의 효과 모두 보기"
   }
 }

@@ -1017,6 +1017,15 @@
     "recommendedEffect": "推荐效果：{effect}",
     "turnN": "第{n}回合",
     "support": "应援",
-    "trouble": "麻烦"
+    "trouble": "麻烦",
+    "pItem": "P 道具"
+  },
+  "IdolRoadStageLines": {
+    "title": "该P偶像的应援・麻烦（{effect}）",
+    "turnN": "第{n}回合",
+    "support": "应援",
+    "trouble": "麻烦",
+    "pItem": "P 道具",
+    "stagePage": "查看该关卡的全部效果"
   }
 }
