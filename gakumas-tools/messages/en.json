@@ -1014,9 +1014,18 @@
     "rehearsalGap": "{count} rehearsals shared by {sources} players in the last {days} days. Median gap between the simulator's mean and the game's: {gap}.",
     "stageTexts": "Support and trouble effects",
     "stageTextsNote": "Each recommended effect's lines, as the game words them.",
-    "recommendedEffect": "Recommended effect: {effect}",
+    "recommendedEffect": "Recommended effect: {effect, select, goodConditionTurns {Good condition} concentration {Concentration} goodImpressionTurns {Good impression} motivation {Motivation} strength {Strength} fullPower {Full power} other {{effect}}}",
     "turnN": "Turn {n}",
     "support": "Support",
-    "trouble": "Trouble"
+    "trouble": "Trouble",
+    "pItem": "P-item"
+  },
+  "IdolRoadStageLines": {
+    "title": "This P-idol's support and trouble effects ({effect, select, goodConditionTurns {Good condition} concentration {Concentration} goodImpressionTurns {Good impression} motivation {Motivation} strength {Strength} fullPower {Full power} other {{effect}}})",
+    "turnN": "Turn {n}",
+    "support": "Support",
+    "trouble": "Trouble",
+    "pItem": "P-item",
+    "stagePage": "All of this stage's effects"
   }
 }

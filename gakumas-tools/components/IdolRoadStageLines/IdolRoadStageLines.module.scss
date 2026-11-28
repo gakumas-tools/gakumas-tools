@@ -1,0 +1,50 @@
+@use "../../styles/mixins";
+@use "../../styles/tokens";
+
+.lines {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  gap: tokens.$space-2 tokens.$space-3;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: tokens.$text-sm;
+  color: tokens.$surface-ink;
+}
+
+.line {
+  display: contents;
+}
+
+.turn {
+  color: tokens.$surface-ink-muted;
+  white-space: nowrap;
+}
+
+.tag {
+  justify-self: start;
+  align-self: start;
+}
+
+.support {
+  @include mixins.tag(tokens.$success-tint, tokens.$success-ink);
+}
+
+.trouble {
+  @include mixins.tag(tokens.$danger-tint, tokens.$danger);
+}
+
+.pItem {
+  @include mixins.tag(tokens.$accent-tint, tokens.$accent-ink);
+}
+
+.pItemText {
+  display: block;
+  white-space: pre-line;
+}
+
+.more {
+  display: inline-block;
+  margin-top: tokens.$space-3;
+  font-size: tokens.$text-sm;
+}

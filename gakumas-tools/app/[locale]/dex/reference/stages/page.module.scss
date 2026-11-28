@@ -191,6 +191,15 @@
   .trouble {
     @include mixins.tag(tokens.$danger-tint, tokens.$danger);
   }
+
+  .pItem {
+    @include mixins.tag(tokens.$accent-tint, tokens.$accent-ink);
+  }
+}
+
+.pItemText {
+  display: block;
+  white-space: pre-line;
 }
 
 .effectText {
