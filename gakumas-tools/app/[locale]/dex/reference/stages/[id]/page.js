@@ -9,7 +9,9 @@ import { Link } from "@/i18n/routing";
 import { generateMetadataForStage } from "@/utils/metadata";
 import { connect } from "@/utils/mongodb";
 import { withOpeners } from "@/utils/shareOpens";
-import { listStageRuns } from "@/utils/sharedRuns";
+import { runPIdolId } from "@/utils/runStats";
+import { STAGE_RUNS_MAX, listStageRuns } from "@/utils/sharedRuns";
+import { pIdolLabel } from "@/utils/simulationRun";
 import { getReferenceStage, stageTurns } from "@/utils/stageReference";
 import {
   STAGE_GAP_DAYS,
@@ -23,17 +25,54 @@ import styles from "../page.module.scss";
 const PARAMS = ["vocal", "dance", "visual"];
 // How many of the stage's best shared runs its page shows.
 const TOP_RUNS = 3;
+// An Idol Road stage is ranked per P-idol, as in the game: its page shows the
+// boards of the P-idols with the best runs, this many.
+const TOP_BOARDS = 5;
 
 // The stage's best listed runs, as /shared?stage=<id>&sort=top ranks them.
 // The page still renders without them if the database can't be reached.
+const serializable = (runs) =>
+  runs.map((run) => ({
+    ...run,
+    createdAt: run.createdAt?.toISOString?.() ?? null,
+  }));
+
 async function topRuns(stageId) {
   try {
     const { db } = await connect();
-    const runs = await withOpeners(db, await listStageRuns(db, stageId, TOP_RUNS));
-    return runs.map((run) => ({
-      ...run,
-      createdAt: run.createdAt?.toISOString?.() ?? null,
-    }));
+    return serializable(
+      await withOpeners(db, await listStageRuns(db, stageId, TOP_RUNS)),
+    );
+  } catch (e) {
+    console.error(e);
+    return [];
+  }
+}
+
+// An Idol Road stage's boards, one per P-idol, as /shared?stage=<id>&sort=top
+// &pIdol=<id> ranks each: the P-idols of the stage's best listed runs, best
+// first, each with its own top runs. The P-idol is read from each run's
+// loadout, as the server does when it lists one.
+async function topBoards(stageId) {
+  try {
+    const { db } = await connect();
+    const pIdolIds = [];
+    for (const run of await listStageRuns(db, stageId, STAGE_RUNS_MAX)) {
+      const pIdolId = runPIdolId(run);
+      if (pIdolId && !pIdolIds.includes(pIdolId)) pIdolIds.push(pIdolId);
+      if (pIdolIds.length >= TOP_BOARDS) break;
+    }
+    return await Promise.all(
+      pIdolIds.map(async (pIdolId) => ({
+        pIdolId,
+        runs: serializable(
+          await withOpeners(
+            db,
+            await listStageRuns(db, stageId, TOP_RUNS, pIdolId),
+          ),
+        ),
+      })),
+    ).then((boards) => boards.filter((board) => board.runs.length));
   } catch (e) {
     console.error(e);
     return [];
@@ -91,7 +130,7 @@ export default async function StagePage({ params }) {
   const { counts, total } = stageTurns(stage);
   const idolRoad = stage.type == "idolRoad";
   const [runs, gap] = await Promise.all([
-    topRuns(Number(stage.id)),
+    idolRoad ? topBoards(Number(stage.id)) : topRuns(Number(stage.id)),
     rehearsalGap(Number(stage.id)),
   ]);
   // The 応援/トラブル lines stay in the game's own wording in every locale.
@@ -217,11 +256,38 @@ export default async function StagePage({ params }) {
       </div>
 
       <section className={styles.section}>
-        <h2>{t("topRuns")}</h2>
-        {runs.length ? (
-          <SharedRunsList runs={runs} stageId={Number(stage.id)} ranked />
-        ) : (
+        <h2>{idolRoad ? t("topRunsPerPIdol") : t("topRuns")}</h2>
+        {idolRoad && runs.length > 0 && (
+          <p className={styles.note}>{t("perPIdolNote")}</p>
+        )}
+        {!runs.length ? (
           <p className={styles.note}>{t("noRuns")}</p>
+        ) : idolRoad ? (
+          runs.map(({ pIdolId, runs: boardRuns }) => (
+            <div key={pIdolId} className={styles.branch}>
+              <h3>{pIdolLabel(pIdolId)}</h3>
+              <SharedRunsList
+                runs={boardRuns}
+                stageId={Number(stage.id)}
+                ranked
+              />
+              <Link
+                className={styles.seeBoard}
+                href={{
+                  pathname: "/shared",
+                  query: {
+                    stage: String(stage.id),
+                    sort: "top",
+                    pIdol: String(pIdolId),
+                  },
+                }}
+              >
+                {t("seeBoard")}
+              </Link>
+            </div>
+          ))
+        ) : (
+          <SharedRunsList runs={runs} stageId={Number(stage.id)} ranked />
         )}
       </section>
     </article>

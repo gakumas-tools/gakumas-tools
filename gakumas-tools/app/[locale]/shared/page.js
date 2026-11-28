@@ -19,7 +19,10 @@ import {
 
 export async function generateMetadata({ params, searchParams }) {
   const { locale } = await params;
-  const stageId = parseStageId((await searchParams).stage);
+  const query = await searchParams;
+  const stageId = parseStageId(query.stage);
+  // One P-idol's board of an Idol Road stage gets that board's card.
+  const pIdolId = query.sort == "top" ? parseStageId(query.pIdol) : null;
   // getStage falls back to a default stage for an id it doesn't know.
   const stage = stageId != null ? getStage(stageId) : null;
   if (stage?.id == stageId) {
@@ -34,9 +37,14 @@ export async function generateMetadata({ params, searchParams }) {
       );
       // The count changes the URL, so where it was posted fetches a new card
       // once more runs are listed.
-      const query = new URLSearchParams({ stage: stageId, locale, n: count });
+      const imageQuery = new URLSearchParams({
+        stage: stageId,
+        locale,
+        n: count,
+      });
+      if (pIdolId != null) imageQuery.set("pIdol", pIdolId);
       metadata.openGraph.images = [
-        { url: `/api/shared-board-preview?${query}`, ...OG_SIZE },
+        { url: `/api/shared-board-preview?${imageQuery}`, ...OG_SIZE },
       ];
       return metadata;
     }
