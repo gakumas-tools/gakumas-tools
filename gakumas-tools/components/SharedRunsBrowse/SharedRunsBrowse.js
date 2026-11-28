@@ -2,27 +2,31 @@
 import { memo } from "react";
 import { useTranslations } from "next-intl";
 import { FaShareNodes } from "react-icons/fa6";
+import { IdolRoad, PIdols } from "gakumas-data";
 import { getStage } from "gakumas-loadout";
 import Button from "@/components/Button";
 import ButtonGroup from "@/components/ButtonGroup";
 import Select from "@/components/Select";
 import SharedRunsList from "@/components/SharedRunsList";
+import { pIdolLabel } from "@/utils/simulationRun";
 import { useRouter } from "@/i18n/routing";
 import { formatStageName } from "@/utils/stages";
 import styles from "./SharedRunsBrowse.module.scss";
 
-function pageQuery({ stageId = null, sort = "new", after = null }) {
+function pageQuery({ stageId = null, sort = "new", pIdolId = null, after = null }) {
   const query = {};
   if (stageId != null) query.stage = String(stageId);
   if (stageId != null && sort == "top") query.sort = "top";
+  if (stageId != null && sort == "top" && pIdolId) query.pIdol = String(pIdolId);
   if (after) query.after = after;
   return query;
 }
 
 // The runs players listed on their stages, newest first. Picking a stage
 // shows only its runs, on one score axis so they read against each other,
-// and can rank them by the score the server simulated.
-function SharedRunsBrowse({ stages, stageId, sort, runs, next, paged }) {
+// and can rank them by the score the server simulated. An Idol Road stage is
+// ranked per P-idol in the game, so its top runs can be one P-idol's board.
+function SharedRunsBrowse({ stages, stageId, sort, pIdolId, runs, next, paged }) {
   const t = useTranslations("SharedRunsBrowse");
   const tStage = useTranslations("StageSummary");
   const router = useRouter();
@@ -50,6 +54,29 @@ function SharedRunsBrowse({ stages, stageId, sort, runs, next, paged }) {
     });
   }
 
+  // The P-idols whose road has this stage (one whose road isn't known may
+  // have it too), for the top runs of an Idol Road stage.
+  const idolRoad = stageId != null && getStage(stageId)?.type == "idolRoad";
+  const pIdolOptions =
+    idolRoad && sort == "top"
+      ? [
+          { value: "", label: t("allPIdols") },
+          ...PIdols.getAll()
+            .filter((pIdol) => {
+              const ids = IdolRoad.getStageIds(pIdol.id);
+              return ids == null || ids.includes(stageId) || pIdol.id == pIdolId;
+            })
+            .map((pIdol) => ({ value: pIdol.id, label: pIdolLabel(pIdol.id) })),
+        ]
+      : null;
+
+  function pickPIdol(value) {
+    router.push({
+      pathname: "/shared",
+      query: pageQuery({ stageId, sort, pIdolId: value ? Number(value) : null }),
+    });
+  }
+
   return (
     <div className={styles.browse}>
       <div className={styles.header}>
@@ -71,9 +98,23 @@ function SharedRunsBrowse({ stages, stageId, sort, runs, next, paged }) {
             options={["new", "top"].map((key) => ({
               value: key,
               label: t(`sort.${key}`),
-              href: { pathname: "/shared", query: pageQuery({ stageId, sort: key }) },
+              href: {
+                pathname: "/shared",
+                query: pageQuery({ stageId, sort: key, pIdolId }),
+              },
             }))}
           />
+        )}
+        {pIdolOptions && (
+          <label className={styles.stagePicker}>
+            {t("pIdol")}
+            <Select
+              value={pIdolId ?? ""}
+              options={pIdolOptions}
+              onChange={pickPIdol}
+              size="sm"
+            />
+          </label>
         )}
       </div>
 

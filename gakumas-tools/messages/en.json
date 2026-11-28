@@ -687,6 +687,8 @@
     "hint": "Simulator runs players listed on their stages, newest first. Pick a stage to see its runs on one score axis; open one to run it beside your own. Scores are the site's own simulation of each run.",
     "stage": "Stage",
     "allStages": "All stages",
+    "pIdol": "P-idol",
+    "allPIdols": "All P-idols",
     "stageOption": "{name} ({count})",
     "sort": {
       "new": "Newest",
@@ -718,7 +720,9 @@
     "cancel": "Cancel",
     "listFailed": "Couldn't list it. Try again.",
     "signInToList": "Listing a run requires sign-in. Continue to Discord?",
-    "listedNote": "Listed. It's saved in Compare, where you can take it off this page."
+    "listedNote": "Listed. It's saved in Compare, where you can take it off this page.",
+    "titlePIdol": "Shared runs for this stage with {pIdol}",
+    "pickPIdol": "Idol Road is ranked per P-idol. Pick a P-idol to see its runs."
   },
   "SimulatorStats": {
     "total": "Total",

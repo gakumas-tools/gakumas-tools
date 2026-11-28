@@ -132,6 +132,13 @@ export function getIdolName(idolId) {
   return Idols.getById(idolId)?.name || null;
 }
 
+// "【<title>】<idol>" for a P-idol, as the game names a P-idol card.
+export function pIdolLabel(pIdolId) {
+  const pIdol = pIdolId ? PIdols.getById(pIdolId) : null;
+  if (!pIdol) return null;
+  return `【${pIdol.title}】${getIdolName(pIdol.idolId) || ""}`;
+}
+
 const RANGE_PAD_RATIO = 0.05;
 const TARGET_TICKS = 5;
 

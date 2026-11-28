@@ -663,6 +663,8 @@
     "hint": "Simulaciones que los jugadores muestran en sus etapas, de la más reciente a la más antigua. Elige una etapa para ver sus simulaciones en un mismo eje de puntuación; abre una para ejecutarla junto a las tuyas. Las puntuaciones son la propia simulación del sitio de cada una.",
     "stage": "Etapa",
     "allStages": "Todas las etapas",
+    "pIdol": "P-idol",
+    "allPIdols": "Todos los P-idols",
     "stageOption": "{name} ({count})",
     "sort": {
       "new": "Más recientes",
@@ -694,7 +696,9 @@
     "cancel": "Cancelar",
     "listFailed": "No se ha podido mostrar. Inténtalo de nuevo.",
     "signInToList": "Para mostrar una simulación hay que iniciar sesión. ¿Continuar a Discord?",
-    "listedNote": "Mostrada. Está guardada en Comparar, donde puedes quitarla de esta página."
+    "listedNote": "Mostrada. Está guardada en Comparar, donde puedes quitarla de esta página.",
+    "titlePIdol": "Simulaciones compartidas de esta etapa con {pIdol}",
+    "pickPIdol": "Idol Road se clasifica por P-idol. Elige un P-idol para ver sus simulaciones."
   },
   "SimulatorStats": {
     "total": "Total",
