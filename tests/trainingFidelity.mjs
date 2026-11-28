@@ -84,6 +84,7 @@ const FIXTURES = [
   "produce-exam-saki-hif-r2-ranked-to-turn10",
   "produce-exam-saki-hif-r2-ranked-abilities-to-turn10",
   "produce-exam-saki-hif-r2-ranked-abilities-to-turn11",
+  "produce-exam-saki-hif-r2-ranked-abilities-to-turn11-play9",
   "produce-exam-tsubame-hif-r2-ranked-to-turn2",
 ];
 
