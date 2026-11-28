@@ -687,6 +687,8 @@
     "hint": "玩家在舞台页面展示的模拟器记录（从新到旧）。选择舞台后会在同一分数轴上排列；打开即可与自己的记录并排运行。分数是本站对每条记录的模拟结果。",
     "stage": "舞台",
     "allStages": "全部舞台",
+    "pIdol": "P偶像",
+    "allPIdols": "全部P偶像",
     "stageOption": "{name}（{count}）",
     "sort": {
       "new": "最新",
@@ -718,7 +720,9 @@
     "cancel": "取消",
     "listFailed": "无法展示，请重试。",
     "signInToList": "展示记录需要登录。是否前往 Discord？",
-    "listedNote": "已展示。它已保存在比较页，可在那里从本页撤下。"
+    "listedNote": "已展示。它已保存在比较页，可在那里从本页撤下。",
+    "titlePIdol": "{pIdol}在本舞台的分享记录",
+    "pickPIdol": "Idol Road 按P偶像分别排名。选择P偶像即可查看其记录。"
   },
   "SimulatorStats": {
     "total": "合计",

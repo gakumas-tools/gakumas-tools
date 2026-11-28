@@ -56,12 +56,14 @@ export default async function SharedRunsPage({ params, searchParams }) {
   const stageId = parseStageId(query.stage);
   const top = stageId != null && query.sort == "top";
   const after = top ? null : parseCursor(query.after);
+  // An Idol Road stage's top runs can be one P-idol's board (&pIdol=<id>).
+  const pIdolId = top ? parseStageId(query.pIdol) : null;
 
   const { db } = await connect();
   const [stages, { runs: found, next }] = await Promise.all([
     listedRunStages(db),
     top
-      ? listStageRuns(db, stageId, STAGE_RUNS_MAX).then((runs) => ({
+      ? listStageRuns(db, stageId, STAGE_RUNS_MAX, pIdolId).then((runs) => ({
           runs,
           next: null,
         }))
@@ -74,6 +76,7 @@ export default async function SharedRunsPage({ params, searchParams }) {
       stages={stages}
       stageId={stageId}
       sort={top ? "top" : "new"}
+      pIdolId={pIdolId}
       runs={runs.map((run) => ({ ...run, createdAt: iso(run.createdAt) }))}
       next={next}
       paged={!!after}
