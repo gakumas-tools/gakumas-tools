@@ -93,6 +93,7 @@ const FIXTURES = [
   "produce-exam-tsubame-hif-r2-ranked-pitems-to-turn4-play2",
   "produce-exam-chinami-hif-r2-ranked-to-turn2",
   "produce-exam-chinami-hif-r2-ranked-to-turn3",
+  "produce-exam-chinami-hif-r2-ranked-to-turn5",
 ];
 
 // Captures of a produce exam that has a ProduceExams row replay through
@@ -524,6 +525,17 @@ function replay(capture, play) {
         ),
       });
       putInHand(state, hand, action.handCardIds !== undefined);
+      // drinkDrawnCardIds: the cards the drinks draw, as the ログ shows them
+      // (センブリソーダ: 「…」を1枚山札から引いた), put on top of the 山札
+      // first so the drinks draw those copies.
+      for (const cardId of [...(action.drinkDrawnCardIds ?? [])].reverse()) {
+        const drawn = findCopy(state, cardId, state[S.handCards]);
+        assert.ok(drawn >= 0, `turn ${turn}: no copy of card ${cardId} left for the drink to draw`);
+        for (const pile of [S.deckCards, S.discardedCards]) {
+          state[pile] = state[pile].filter((c) => c != drawn);
+        }
+        state[S.deckCards].push(drawn);
+      }
       for (const drink of action.drinksBefore ?? []) {
         drinkAsCaptured(engine, state, drink);
       }
@@ -623,6 +635,40 @@ function replay(capture, play) {
         }
       };
     }
+    // movedCardIds: the cards a play moves to the 山札 top at random
+    // (天賦の才+: 「…」を山札から1枚山札の一番上に移動), in the order the ログ
+    // lists them, so the last is on top. The engine moves those copies,
+    // from the 山札 where it has one, instead of random ones.
+    let moveToTop;
+    let moves = 0;
+    if (action.movedCardIds) {
+      const manager = engine.cardManager;
+      moveToTop = manager.moveToTopOfDeckByTarget;
+      manager.moveToTopOfDeckByTarget = function (s, targetRule, num = 1) {
+        moves++;
+        assert.equal(num, action.movedCardIds.length, `turn ${turn}: cards moved`);
+        const candidates = this.findCardsMatchingTargetInPiles(s, targetRule, [
+          S.handCards,
+          S.deckCards,
+          S.discardedCards,
+          S.removedCards,
+        ]);
+        for (const cardId of action.movedCardIds) {
+          const match = (c) => s[S.cardMap][c.cardIdx].id == cardId;
+          const pick =
+            candidates.find((c) => c.pile == S.deckCards && match(c)) ??
+            candidates.find(match);
+          assert.ok(pick, `turn ${turn}: no ${cardId} to move to the 山札 top`);
+          candidates.splice(candidates.indexOf(pick), 1);
+          this.moveCardBetweenPiles(s, pick, S.deckCards, candidates);
+          s[S.movedCard] = pick.cardIdx;
+          this.logger.log(s, "moveCardToTopOfDeck", {
+            type: "skillCard",
+            id: s[S.cardMap][pick.cardIdx].id,
+          });
+        }
+      };
+    }
     if (!action.fromDrink) {
       for (const drink of action.drinksBefore ?? []) {
         drinkAsCaptured(engine, state, drink);
@@ -660,7 +706,9 @@ function replay(capture, play) {
       state = engine.useCard(state, card);
     } finally {
       if (recycle) delete engine.cardManager.recycleDiscards;
+      if (moveToTop) delete engine.cardManager.moveToTopOfDeckByTarget;
     }
+    assert.equal(moves, action.movedCardIds ? 1 : 0, `turn ${turn}: random moves to the 山札 top`);
 
     assert.equal(holds, action.hold ? heldIds(action.hold).length : 0);
     assert.equal(grows, action.grow ? 1 : 0, `turn ${turn} grow picks`);
