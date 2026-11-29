@@ -200,9 +200,11 @@ export function resolveScore(state, score, growth, rhsNode, getTurnMultiplier) {
       0,
     );
 
-    // Apply poor condition
+    // Apply poor condition. The in-game plays bound the factor to above 2/3 and
+    // at most about 0.669: 0.67 gives 182 where the game gives 180
+    // (idol-road-saki-s10-9182, turn 13), and exactly 2/3 misses other plays.
     if (state[S.poorConditionTurns]) {
-      score *= 0.67;
+      score *= 0.668;
     }
 
     // Round
