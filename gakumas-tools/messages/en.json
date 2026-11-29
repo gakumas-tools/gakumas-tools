@@ -61,6 +61,10 @@
     "sharedRuns": {
       "title": "Shared Runs",
       "description": "Browse simulator runs other players listed on their stages"
+    },
+    "hifTop100": {
+      "title": "H.I.F Top 100",
+      "description": "What the top 100 H.I.F players use, per idol"
     }
   },
   "NavbarMenu": {
@@ -714,6 +718,24 @@
     "metaStage": "{count, plural, one {# run} other {# runs}} players shared on {name}, each simulated by the site. Open one to run it beside your own.",
     "metaSeason": "Season {season}'s contest stages, with the best run each player shared on each ({count, plural, one {# run} other {# runs}}), simulated by the site.",
     "metaMore": "+{count} more"
+  },
+  "HifTop100": {
+    "title": "H.I.F Top 100",
+    "hint": "How many of the top 100 players in an H.I.F ranking use each P-item, memory skill card and customization. Counts only.",
+    "sample": "Sample data: these counts are made up and show how the page will look.",
+    "hif": "H.I.F",
+    "readAt": "Read on",
+    "notRead": "Not read yet",
+    "idol": "Idol",
+    "pItems": "P-items",
+    "memory": "Memory skill cards",
+    "customizations": "Customizations",
+    "count": "{count} / {players}",
+    "noData": "No data for this idol yet.",
+    "unknown": "Not in the site's data yet",
+    "ambiguous": "More than one item has this name",
+    "either": "+ or not",
+    "partial": "Read from {players} of the top 100: the rest couldn't be read, so each count is out of {players}."
   },
   "StageSharedRuns": {
     "title": "Shared runs for this stage",

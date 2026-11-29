@@ -1,0 +1,39 @@
+import { setRequestLocale } from "next-intl/server";
+import { Idols } from "gakumas-data";
+import HifTop100 from "@/components/HifTop100";
+import { HIF_TOP100_BY_IDOL, HIF_TOP100_META } from "@/data/hifTop100";
+import { resolveHifTop100 } from "@/utils/hifTop100";
+import { generateMetadataForTool } from "@/utils/metadata";
+
+export async function generateMetadata({ params }) {
+  const { locale } = await params;
+
+  return await generateMetadataForTool("hifTop100", locale, "/hif-top100");
+}
+
+const BY_IDOL = Object.fromEntries(
+  Object.entries(HIF_TOP100_BY_IDOL).map(([idolId, { records, players, sample }]) => [
+    idolId,
+    { sample: !!sample, players, groups: resolveHifTop100(records, players) },
+  ]),
+);
+
+// /hif-top100?idol=<idolId> opens on that idol; otherwise the first idol
+// with data.
+export default async function HifTop100Page({ params, searchParams }) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const query = await searchParams;
+  const asked = Number(query.idol);
+  const initialIdolId = Idols.getById(asked)
+    ? asked
+    : Number(Object.keys(BY_IDOL)[0] ?? Idols.getAll()[0].id);
+
+  return (
+    <HifTop100
+      byIdol={BY_IDOL}
+      meta={HIF_TOP100_META}
+      initialIdolId={initialIdolId}
+    />
+  );
+}
