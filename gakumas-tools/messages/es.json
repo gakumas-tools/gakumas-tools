@@ -204,6 +204,10 @@
       "tierlist": {
         "title": "Tier lists",
         "description": "Clasifica cartas de habilidad, objetos P, bebidas P o ídolos P por niveles"
+      },
+      "hifTop100": {
+        "title": "Top 100 de H.I.F",
+        "description": "Lo que usó el top 100 de la clasificación P de cada ídolo en el H.I.F 本戦"
       }
     }
   },

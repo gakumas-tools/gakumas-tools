@@ -1,5 +1,10 @@
 import { setRequestLocale, getTranslations } from "next-intl/server";
-import { FaBook, FaListCheck, FaTableList } from "react-icons/fa6";
+import {
+  FaBook,
+  FaListCheck,
+  FaRankingStar,
+  FaTableList,
+} from "react-icons/fa6";
 import { Link } from "@/i18n/routing";
 import { generateMetadataForTool } from "@/utils/metadata";
 import styles from "./page.module.scss";
@@ -25,6 +30,11 @@ const CATEGORIES = [
     key: "tierlist",
     href: "/dex/tier-list/skill-cards",
     icon: <FaTableList />,
+  },
+  {
+    key: "hifTop100",
+    href: "/hif-top100",
+    icon: <FaRankingStar />,
   },
 ];
 

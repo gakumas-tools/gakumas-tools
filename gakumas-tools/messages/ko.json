@@ -204,6 +204,10 @@
       "tierlist": {
         "title": "티어리스트",
         "description": "스킬 카드・P아이템・P드링크・P아이돌 티어리스트 만들기"
+      },
+      "hifTop100": {
+        "title": "H.I.F 상위 100명",
+        "description": "아이돌별 P랭킹 상위 100명이 H.I.F 본전에서 사용한 것"
       }
     }
   },

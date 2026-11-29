@@ -204,6 +204,10 @@
       "tierlist": {
         "title": "梯队表",
         "description": "为技能卡、P 道具、P 饮料或 P 偶像分梯队"
+      },
+      "hifTop100": {
+        "title": "H.I.F 前100名",
+        "description": "按偶像查看P排行榜前100名在 H.I.F 本战中使用的内容"
       }
     }
   },

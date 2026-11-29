@@ -204,6 +204,10 @@
       "tierlist": {
         "title": "Tier Lists",
         "description": "Rank skill cards, p-items, p-drinks, or p-idols by tier"
+      },
+      "hifTop100": {
+        "title": "H.I.F Top 100",
+        "description": "What each idol's P ranking top 100 ran in the H.I.F 本戦"
       }
     }
   },
