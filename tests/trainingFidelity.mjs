@@ -88,6 +88,9 @@ const FIXTURES = [
   "produce-exam-saki-hif-r2-ranked-abilities-to-end",
   "produce-exam-tsubame-hif-r2-ranked-to-turn2",
   "produce-exam-tsubame-hif-r2-ranked-to-turn4-play2",
+  "produce-exam-tsubame-hif-r2-ranked-to-turn4-play3",
+  "produce-exam-tsubame-hif-r2-ranked-to-turn5",
+  "produce-exam-tsubame-hif-r2-ranked-to-turn6",
   "produce-exam-tsubame-hif-r2-ranked-pitems-to-turn4-play2",
   "produce-exam-chinami-hif-r2-ranked-to-turn2",
 ];
@@ -291,10 +294,24 @@ function supplyHand(state, action, heldCard) {
   return hand;
 }
 
-function putInHand(state, hand) {
+function putInHand(state, hand, wholeHand) {
+  // The cards the engine drew that the game's hand doesn't show: the game
+  // never drew them, so they go back to the 山札, where effects that look
+  // there (a memory ability or 夏夜に咲く思い出+ moving a 眠気 to 除外) find
+  // them. That needs the game's whole hand (handCardIds). An action that names
+  // only the played card leaves the rest of the hand unknown: the engine's
+  // draw stands in for it, and turn-start effects (ダメダメクッキング+'s
+  // upgradeHand) have already acted on that stand-in, so it leaves every pile
+  // except for extra copies of the cards it names (both 眠気 against the
+  // game's one), which still go back.
+  const ids = hand.map((c) => state[S.cardMap][c].id);
+  const extra = state[S.handCards].filter(
+    (c) => !hand.includes(c) && (wholeHand || ids.includes(state[S.cardMap][c].id)),
+  );
   for (const pile of [S.handCards, S.deckCards, S.discardedCards]) {
     state[pile] = state[pile].filter((c) => !hand.includes(c));
   }
+  state[S.deckCards].unshift(...extra);
   state[S.handCards] = hand;
 }
 
@@ -328,12 +345,27 @@ function drinkThroughEngine(engine, state, drinks) {
   return state;
 }
 
+// The cards a hold puts in 保留, in the order the ログ lists them:
+// hold.selectedIds when the play holds more than one (本領発揮: 「…」を捨札から
+// 1枚保留に移動, twice), else hold.selectedId.
+function heldIds(hold) {
+  return hold.selectedIds ?? [hold.selectedId];
+}
+
 function holdAsCaptured(hold, onHold) {
   return {
     pickCardsToHold(state, candidates, count, optional) {
       assert.ok(hold, "held a card the capture didn't");
-      assert.equal(count, 1);
-      assert.equal(optional, false);
+      const ids = heldIds(hold);
+      if (hold.selectedIds) {
+        // A choice of up to count cards (…を最大2枚): the game's pick may
+        // be fewer only when the choice is optional.
+        assert.ok(ids.length <= count, `held ${ids.length} of ${count}`);
+        assert.ok(optional || ids.length == count, `held ${ids.length} of ${count}`);
+      } else {
+        assert.equal(count, 1);
+        assert.equal(optional, false);
+      }
       const candidateIds = candidates.map((c) => state[S.cardMap][c].id);
       // No candidateIds: the game showed which card went to 保留 but not
       // the order it offered them in (a hold from 山札/捨札, e.g. ほっと緑茶).
@@ -341,19 +373,55 @@ function holdAsCaptured(hold, onHold) {
       // told apart, so they fail rather than guess.
       if (hold.candidateIds) {
         assert.deepEqual(candidateIds, hold.candidateIds);
-      } else {
-        const copies = candidates.filter(
-          (c) => state[S.cardMap][c].id == hold.selectedId,
-        );
-        assert.ok(copies.length > 0, `no ${hold.selectedId} to hold`);
-        const entries = new Set(
-          copies.map((c) => JSON.stringify(state[S.cardMap][c])),
-        );
-        assert.equal(entries.size, 1, `copies of ${hold.selectedId} differ`);
       }
-      const choice = candidateIds.indexOf(hold.selectedId);
-      onHold(candidates[choice]);
-      return [choice];
+      const choices = [];
+      for (const id of ids) {
+        const open = candidates
+          .map((c, i) => i)
+          .filter((i) => !choices.includes(i) && candidateIds[i] == id);
+        assert.ok(open.length > 0, `no ${id} to hold`);
+        if (!hold.candidateIds) {
+          const entries = new Set(
+            open.map((i) => JSON.stringify(state[S.cardMap][candidates[i]])),
+          );
+          assert.equal(entries.size, 1, `copies of ${id} differ`);
+        }
+        choices.push(open[0]);
+        onHold(candidates[open[0]]);
+      }
+      return choices;
+    },
+  };
+}
+
+// grow.selectedIds: the cards a pick grows (恩に報いる一番星: 「…」を成長 for
+// each card the player chose, up to 2), by id, in the order the ログ lists
+// them. The pick can come at a turn's start, so it is answered on the action
+// whose play or skip ends the turn before it.
+function growAsCaptured(grow, onGrow) {
+  return {
+    pickCardsToGrow(state, candidates, count, optional) {
+      assert.ok(grow, "grew cards by a pick the capture didn't");
+      const ids = grow.selectedIds;
+      assert.ok(ids.length <= count, `grew ${ids.length} of ${count}`);
+      assert.ok(optional || ids.length == count, `grew ${ids.length} of ${count}`);
+      const candidateIds = candidates.map((c) => state[S.cardMap][c].id);
+      const choices = [];
+      for (const id of ids) {
+        const open = candidates
+          .map((c, i) => i)
+          .filter((i) => !choices.includes(i) && candidateIds[i] == id);
+        assert.ok(open.length > 0, `no ${id} to grow`);
+        // Copies that differ (growth, customizations) can't be told apart
+        // from the ログ's name, so they fail rather than guess.
+        const entries = new Set(
+          open.map((i) => JSON.stringify(state[S.cardMap][candidates[i]])),
+        );
+        assert.equal(entries.size, 1, `copies of ${id} differ`);
+        choices.push(open[0]);
+      }
+      onGrow();
+      return choices;
     },
   };
 }
@@ -407,7 +475,13 @@ function replay(capture, play) {
       state = drinkThroughEngine(engine, state, action.drinksBefore);
       action = { ...action, drinksBefore: undefined };
     }
+    let grows = 0;
+    const onGrow = () => grows++;
     if (action.skip) {
+      engine.strategy = {
+        ...holdAsCaptured(undefined, () => {}),
+        ...growAsCaptured(action.grow, onGrow),
+      };
       // Drinks taken on a turn whose card play was skipped.
       for (const drink of action.drinksBefore ?? []) {
         const pDrink = PDrinks.getById(drink.id);
@@ -416,6 +490,7 @@ function replay(capture, play) {
       }
       state = engine.endTurn(state);
       assert.equal(state[S.turnsElapsed], action.turnsElapsed ?? turn);
+      assert.equal(grows, action.grow ? 1 : 0, `turn ${turn} grow picks`);
       for (const [field, value] of Object.entries(action.expected)) {
         assert.equal(state[S[field]], value, `turn ${turn} ${field} (skip)`);
       }
@@ -448,14 +523,14 @@ function replay(capture, play) {
           (id) => id != action.cardId,
         ),
       });
-      putInHand(state, hand);
+      putInHand(state, hand, action.handCardIds !== undefined);
       for (const drink of action.drinksBefore ?? []) {
         drinkAsCaptured(engine, state, drink);
       }
       hand = state[S.handCards];
     } else {
       hand = supplyHand(state, action, heldCard);
-      putInHand(state, hand);
+      putInHand(state, hand, action.handCardIds !== undefined);
     }
     const played = (c) =>
       state[S.cardMap][c].id == action.cardId &&
@@ -490,18 +565,25 @@ function replay(capture, play) {
         action.hold.from
       ];
       assert.ok(pile, `turn ${turn}: hold.from ${action.hold.from}`);
-      const copy = findCopy(state, action.hold.selectedId, hand);
-      assert.ok(copy >= 0, `turn ${turn}: no ${action.hold.selectedId} to hold`);
-      for (const p of [S.deckCards, S.discardedCards]) {
-        state[p] = state[p].filter((c) => c != copy);
+      const placed = [];
+      for (const id of heldIds(action.hold)) {
+        const copy = findCopy(state, id, [...hand, ...placed]);
+        assert.ok(copy >= 0, `turn ${turn}: no ${id} to hold`);
+        for (const p of [S.deckCards, S.discardedCards]) {
+          state[p] = state[p].filter((c) => c != copy);
+        }
+        state[pile].push(copy);
+        placed.push(copy);
       }
-      state[pile].push(copy);
     }
     let holds = 0;
-    engine.strategy = holdAsCaptured(action.hold, (held) => {
-      holds++;
-      heldCard = held;
-    });
+    engine.strategy = {
+      ...holdAsCaptured(action.hold, (held) => {
+        holds++;
+        heldCard = held;
+      }),
+      ...growAsCaptured(action.grow, onGrow),
+    };
     // Cards the play draws, as the game showed them: put copies on top of
     // the deck so the engine draws the same ones.
     for (const cardId of [...(action.drawnCardIds ?? [])].reverse()) {
@@ -580,7 +662,8 @@ function replay(capture, play) {
       if (recycle) delete engine.cardManager.recycleDiscards;
     }
 
-    assert.equal(holds, action.hold ? 1 : 0);
+    assert.equal(holds, action.hold ? heldIds(action.hold).length : 0);
+    assert.equal(grows, action.grow ? 1 : 0, `turn ${turn} grow picks`);
     assert.equal(state[S.turnsElapsed], action.turnsElapsed ?? turn, `action ${turn} turnsElapsed`);
     if (action.heldCardIds) {
       const heldIds = state[S.heldCards].map((c) => state[S.cardMap][c].id);
