@@ -98,6 +98,11 @@ const FIXTURES = [
   "produce-exam-chinami-hif-r2-ranked-to-turn5",
   "produce-exam-chinami-hif-r2-ranked-to-turn9-play1",
   "produce-exam-chinami-hif-r2-ranked-to-end",
+  "produce-exam-saki-wf-hif-r1-to-turn2-play2",
+  "produce-exam-saki-wf-hif-r2-to-turn1",
+  "produce-exam-lilja-hif-r2-to-turn1-play3",
+  "produce-exam-saki-gr-hif-r1-to-turn2",
+  "produce-exam-saki-gr-hif-r2-to-turn2-play1",
 ];
 
 // Captures of a produce exam that has a ProduceExams row replay through
