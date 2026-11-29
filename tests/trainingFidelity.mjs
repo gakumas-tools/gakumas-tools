@@ -91,6 +91,7 @@ const FIXTURES = [
   "produce-exam-tsubame-hif-r2-ranked-to-turn4-play3",
   "produce-exam-tsubame-hif-r2-ranked-to-turn5",
   "produce-exam-tsubame-hif-r2-ranked-to-turn6",
+  "produce-exam-tsubame-hif-r2-ranked-to-turn7",
   "produce-exam-tsubame-hif-r2-ranked-pitems-to-turn4-play2",
   "produce-exam-chinami-hif-r2-ranked-to-turn2",
   "produce-exam-chinami-hif-r2-ranked-to-turn3",
