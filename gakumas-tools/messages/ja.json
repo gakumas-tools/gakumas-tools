@@ -710,6 +710,8 @@
     },
     "season": "シーズン",
     "seasonOption": "シーズン{season}",
+    "seasonRunBy": "ステージ{stage}・{name}さん",
+    "seasonRun": "ステージ{stage}",
     "seasonHint": "シーズンのコンテスト各ステージを、サイトが全ランを同じシードでシミュレートしたスコア順に並べています。1アカウントにつき各ステージのベストランが1つ載ります。サインインしてステージのページからランを載せると参加できます。",
     "seasonEmpty": "このステージに載せられたランはまだありません。",
     "scores": "平均 {mean}・中央値 {median}",
@@ -718,6 +720,7 @@
     "newest": "最新に戻る",
     "emptyAction": "自分のランを共有",
     "metaStage": "{name}でみんなが共有した編成 {count}件。サイトがシミュレーションしたスコア付きで、自分の編成と並べて比べられます。",
+    "metaSeason": "シーズン{season}のコンテスト各ステージで、みんなが共有したベストの編成 {count}件。サイトがシミュレーションしたスコア順です。",
     "metaMore": "ほか{count}件"
   },
   "StageSharedRuns": {
