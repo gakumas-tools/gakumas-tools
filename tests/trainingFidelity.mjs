@@ -683,23 +683,44 @@ function replay(capture, play) {
     }
     // nextTurnDraw: the hand the ログ shows the next turn drawing, put on
     // top of the deck so start-of-turn effects (発動予約) act on it.
-    if (action.nextTurnDraw) {
+    // { cardId, fromHand }: a card in this turn's hand, unplayed, that the
+    // next turn draws again. It can only be drawn after the turn ends and
+    // discards the hand, so then the whole draw goes on top of the deck at
+    // that discard, and its copies are found there.
+    const placeNextTurnDraw = (s, hand) => {
       const drawn = [];
       for (const entry of action.nextTurnDraw) {
         const cardId = entry.cardId ?? entry;
-        const copy = findCopy(state, cardId, [...drawn, card]);
+        const copy = findCopy(s, cardId, [...drawn, ...hand]);
         assert.ok(copy >= 0, `turn ${turn}: no copy of card ${cardId} to draw`);
         // { cardId, supportUpgrades }: スキルカードサポート raised it as it
         // was drawn (the badge on the card in hand).
         for (let n = 0; n < (entry.supportUpgrades ?? 0); n++) {
-          engine.cardManager.supportUpgrade(state, copy);
+          engine.cardManager.supportUpgrade(s, copy);
         }
         drawn.push(copy);
       }
       for (const pile of [S.deckCards, S.discardedCards]) {
-        state[pile] = state[pile].filter((c) => !drawn.includes(c));
+        s[pile] = s[pile].filter((c) => !drawn.includes(c));
       }
-      state[S.deckCards].push(...[...drawn].reverse());
+      s[S.deckCards].push(...[...drawn].reverse());
+    };
+    let discardHand;
+    let placed = false;
+    if (action.nextTurnDraw) {
+      const inHand = action.nextTurnDraw.some((entry) => entry.fromHand);
+      if (inHand) {
+        const manager = engine.cardManager;
+        discardHand = manager.discardHand;
+        manager.discardHand = function (s) {
+          discardHand.call(this, s);
+          if (!placed) placeNextTurnDraw(s, []);
+          placed = true;
+        };
+      } else {
+        placeNextTurnDraw(state, [card]);
+        placed = true;
+      }
     }
     assert.ok(engine.isCardUsable(state, card), `turn ${turn}: usable`);
     try {
@@ -707,7 +728,9 @@ function replay(capture, play) {
     } finally {
       if (recycle) delete engine.cardManager.recycleDiscards;
       if (moveToTop) delete engine.cardManager.moveToTopOfDeckByTarget;
+      if (discardHand) delete engine.cardManager.discardHand;
     }
+    assert.ok(!action.nextTurnDraw || placed, `turn ${turn}: the turn ended, for nextTurnDraw`);
     assert.equal(moves, action.movedCardIds ? 1 : 0, `turn ${turn}: random moves to the 山札 top`);
 
     assert.equal(holds, action.hold ? heldIds(action.hold).length : 0);
