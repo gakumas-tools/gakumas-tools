@@ -652,11 +652,7 @@ export default class CardManager extends EngineComponent {
     // back at its own level. Seen in the game: an H.I.F R2 replay plays
     // 手を伸ばした先に+ raised to ++, then 不屈の輝き+ grows
     // 「手を伸ばした先に+」 and its 再演 plays the + card's numbers.
-    const used = state[S.cardMap][card];
-    if (used.supportBaseId !== undefined) {
-      const { supportBaseId, supportUpgraded, ...rest } = used;
-      state[S.cardMap][card] = { ...rest, id: supportBaseId };
-    }
+    this.revertSupportUpgrade(state, card);
 
     if (state[S.thisCardHeld]) {
       state[S.thisCardHeld] = false;
@@ -823,6 +819,14 @@ export default class CardManager extends EngineComponent {
       supportBaseId: orig.supportBaseId ?? orig.id,
     };
     return true;
+  }
+
+  // Undoes スキルカードサポート's raise: the card is back at its own level.
+  revertSupportUpgrade(state, card) {
+    const raised = state[S.cardMap][card];
+    if (raised.supportBaseId === undefined) return;
+    const { supportBaseId, supportUpgraded, ...rest } = raised;
+    state[S.cardMap][card] = { ...rest, id: supportBaseId };
   }
 
   discardHand(state) {
