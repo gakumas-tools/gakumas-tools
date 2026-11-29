@@ -1,11 +1,13 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { Stages } from "gakumas-data";
 import {
   STAGE_RUNS_LIMIT,
   contestSeasons,
   parseSeason,
   placeAmongRuns,
   seasonStageIds,
+  stageSeason,
 } from "../../../../gakumas-tools/utils/stageListing";
 
 const runs = (...medians) => medians.map((median) => ({ stats: { median } }));
@@ -82,4 +84,16 @@ test("contest seasons come newest first, each once, and only numbered ones", () 
 test("parseSeason reads a season from a query string", () => {
   assert.equal(parseSeason("56"), 56);
   for (const bad of [null, "", "0", "-1", "5.5", "x"]) assert.equal(parseSeason(bad), null);
+});
+
+test("stageSeason: a contest stage's season, null otherwise", () => {
+  for (const season of contestSeasons().slice(0, 3)) {
+    for (const id of seasonStageIds(season)) {
+      assert.equal(stageSeason(id), season);
+      assert.equal(stageSeason(String(id)), season);
+    }
+  }
+  const other = Stages.getAll().find((stage) => stage.type != "contest");
+  assert.equal(stageSeason(other.id), null);
+  assert.equal(stageSeason("nope"), null);
 });

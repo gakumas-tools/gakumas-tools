@@ -60,3 +60,9 @@ export function parseSeason(value) {
   const season = Number(value);
   return Number.isSafeInteger(season) && season > 0 ? season : null;
 }
+
+/** The season whose board a contest stage is on, or null (pre-seasons, other stages). */
+export function stageSeason(stageId) {
+  const id = Number(stageId);
+  return contestStages().find((stage) => Number(stage.id) === id)?.season ?? null;
+}
