@@ -292,9 +292,18 @@ function supplyHand(state, action, heldCard) {
 }
 
 function putInHand(state, hand) {
+  // A card the engine drew more copies of than the game's hand shows (both
+  // 眠気 against the game's one): the game left the others in the 山札, so
+  // they go back there, where effects that look in the 山札 (a memory
+  // ability that moves a 眠気 to 除外) find them.
+  const ids = hand.map((c) => state[S.cardMap][c].id);
+  const extra = state[S.handCards].filter(
+    (c) => !hand.includes(c) && ids.includes(state[S.cardMap][c].id),
+  );
   for (const pile of [S.handCards, S.deckCards, S.discardedCards]) {
     state[pile] = state[pile].filter((c) => !hand.includes(c));
   }
+  state[S.deckCards].unshift(...extra);
   state[S.handCards] = hand;
 }
 
