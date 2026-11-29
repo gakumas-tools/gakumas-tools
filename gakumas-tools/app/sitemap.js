@@ -24,6 +24,7 @@ const PATHS = [
   "/simulator",
   "/rehearsal",
   "/shared",
+  "/hif-top100",
 ];
 
 export default function sitemap() {
