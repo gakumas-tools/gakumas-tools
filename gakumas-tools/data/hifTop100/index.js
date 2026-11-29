@@ -1,6 +1,7 @@
 import SAKI from "./1.csv";
 import TEMARI from "./2.csv";
 import KOTONE from "./3.csv";
+import MAO from "./4.csv";
 import TSUBAME from "./13.csv";
 import HIF_TOP100_META from "./meta";
 
@@ -14,6 +15,7 @@ export const HIF_TOP100_BY_IDOL = {
   1: { records: SAKI, players: 100, readAt: "2026-11-29" },
   2: { records: TEMARI, players: 97, readAt: "2026-11-29" },
   3: { records: KOTONE, players: 98, readAt: "2026-11-29" },
+  4: { records: MAO, players: 99, readAt: "2026-11-29" },
   13: { records: TSUBAME, players: 97, readAt: "2026-11-29" },
 };
 
