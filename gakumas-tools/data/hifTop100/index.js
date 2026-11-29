@@ -1,4 +1,5 @@
 import SAKI from "./1.csv";
+import TEMARI from "./2.csv";
 import KOTONE from "./3.csv";
 import HIF_TOP100_META from "./meta";
 
@@ -10,6 +11,7 @@ import HIF_TOP100_META from "./meta";
 // is the JST date that idol's top 100 were read.
 export const HIF_TOP100_BY_IDOL = {
   1: { records: SAKI, players: 100, readAt: "2026-11-29" },
+  2: { records: TEMARI, players: 97, readAt: "2026-11-29" },
   3: { records: KOTONE, players: 98, readAt: "2026-11-29" },
 };
 
