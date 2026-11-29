@@ -5,6 +5,7 @@ import MAO from "./4.csv";
 import LILJA from "./5.csv";
 import CHINA from "./6.csv";
 import SUMIKA from "./7.csv";
+import HIRO from "./8.csv";
 import TSUBAME from "./13.csv";
 import HIF_TOP100_META from "./meta";
 
@@ -22,6 +23,7 @@ export const HIF_TOP100_BY_IDOL = {
   5: { records: LILJA, players: 98, readAt: "2026-11-29" },
   6: { records: CHINA, players: 93, readAt: "2026-11-29" },
   7: { records: SUMIKA, players: 96, readAt: "2026-11-29" },
+  8: { records: HIRO, players: 98, readAt: "2026-11-29" },
   13: { records: TSUBAME, players: 97, readAt: "2026-11-29" },
 };
 
