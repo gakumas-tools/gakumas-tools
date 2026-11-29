@@ -89,6 +89,7 @@ const FIXTURES = [
   "produce-exam-tsubame-hif-r2-ranked-to-turn4-play2",
   "produce-exam-tsubame-hif-r2-ranked-to-turn4-play3",
   "produce-exam-tsubame-hif-r2-ranked-to-turn5",
+  "produce-exam-tsubame-hif-r2-ranked-to-turn6",
   "produce-exam-tsubame-hif-r2-ranked-pitems-to-turn4-play2",
   "produce-exam-chinami-hif-r2-ranked-to-turn2",
 ];
@@ -392,6 +393,38 @@ function holdAsCaptured(hold, onHold) {
   };
 }
 
+// grow.selectedIds: the cards a pick grows (恩に報いる一番星: 「…」を成長 for
+// each card the player chose, up to 2), by id, in the order the ログ lists
+// them. The pick can come at a turn's start, so it is answered on the action
+// whose play or skip ends the turn before it.
+function growAsCaptured(grow, onGrow) {
+  return {
+    pickCardsToGrow(state, candidates, count, optional) {
+      assert.ok(grow, "grew cards by a pick the capture didn't");
+      const ids = grow.selectedIds;
+      assert.ok(ids.length <= count, `grew ${ids.length} of ${count}`);
+      assert.ok(optional || ids.length == count, `grew ${ids.length} of ${count}`);
+      const candidateIds = candidates.map((c) => state[S.cardMap][c].id);
+      const choices = [];
+      for (const id of ids) {
+        const open = candidates
+          .map((c, i) => i)
+          .filter((i) => !choices.includes(i) && candidateIds[i] == id);
+        assert.ok(open.length > 0, `no ${id} to grow`);
+        // Copies that differ (growth, customizations) can't be told apart
+        // from the ログ's name, so they fail rather than guess.
+        const entries = new Set(
+          open.map((i) => JSON.stringify(state[S.cardMap][candidates[i]])),
+        );
+        assert.equal(entries.size, 1, `copies of ${id} differ`);
+        choices.push(open[0]);
+      }
+      onGrow();
+      return choices;
+    },
+  };
+}
+
 function replay(capture, play) {
   const engine = createEngine(capture, play);
   const initialState = engine.getInitialState();
@@ -441,7 +474,13 @@ function replay(capture, play) {
       state = drinkThroughEngine(engine, state, action.drinksBefore);
       action = { ...action, drinksBefore: undefined };
     }
+    let grows = 0;
+    const onGrow = () => grows++;
     if (action.skip) {
+      engine.strategy = {
+        ...holdAsCaptured(undefined, () => {}),
+        ...growAsCaptured(action.grow, onGrow),
+      };
       // Drinks taken on a turn whose card play was skipped.
       for (const drink of action.drinksBefore ?? []) {
         const pDrink = PDrinks.getById(drink.id);
@@ -450,6 +489,7 @@ function replay(capture, play) {
       }
       state = engine.endTurn(state);
       assert.equal(state[S.turnsElapsed], action.turnsElapsed ?? turn);
+      assert.equal(grows, action.grow ? 1 : 0, `turn ${turn} grow picks`);
       for (const [field, value] of Object.entries(action.expected)) {
         assert.equal(state[S[field]], value, `turn ${turn} ${field} (skip)`);
       }
@@ -536,10 +576,13 @@ function replay(capture, play) {
       }
     }
     let holds = 0;
-    engine.strategy = holdAsCaptured(action.hold, (held) => {
-      holds++;
-      heldCard = held;
-    });
+    engine.strategy = {
+      ...holdAsCaptured(action.hold, (held) => {
+        holds++;
+        heldCard = held;
+      }),
+      ...growAsCaptured(action.grow, onGrow),
+    };
     // Cards the play draws, as the game showed them: put copies on top of
     // the deck so the engine draws the same ones.
     for (const cardId of [...(action.drawnCardIds ?? [])].reverse()) {
@@ -619,6 +662,7 @@ function replay(capture, play) {
     }
 
     assert.equal(holds, action.hold ? heldIds(action.hold).length : 0);
+    assert.equal(grows, action.grow ? 1 : 0, `turn ${turn} grow picks`);
     assert.equal(state[S.turnsElapsed], action.turnsElapsed ?? turn, `action ${turn} turnsElapsed`);
     if (action.heldCardIds) {
       const heldIds = state[S.heldCards].map((c) => state[S.cardMap][c].id);
