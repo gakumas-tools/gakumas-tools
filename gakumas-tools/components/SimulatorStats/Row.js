@@ -8,7 +8,9 @@ import styles from "./SimulatorStats.module.scss";
 
 function Row({ row, numRuns }) {
   const isPItem = row.type === "pItem";
-  const entity = isPItem ? PItems.getById(row.id) : SkillCards.getById(row.id);
+  const entity = isPItem
+    ? PItems.getById(row.id)
+    : SkillCards.getAtLevel(row.id, row.level);
   if (!entity) return null;
   const usePct = row.draw ? (row.use / row.draw) * 100 : null;
   const score = row.score / numRuns;

@@ -1,10 +1,11 @@
 import { PItems, SkillCards } from "gakumas-data";
-import { addScoreByType } from "@/utils/simulator";
+import { addScoreByType, cardStatId } from "@/utils/simulator";
 
 // Fold cardUsage (keyed by {id, c}) and scoreStats (keyed by type:id) into
 // a single per-turn byCard map.
 //
 // Rows are keyed by (type, id, c) so a loadout with two of the same card
+// (a ++ card, the id of its + card at level 2, keys as its own "id++")
 // — one customized, one not — shows as two rows, and p-items share the
 // keyspace without colliding with skill-card ids. `draw` is undefined for
 // p-items (no hand concept); UI shows "—" for usePct on those rows.
@@ -21,8 +22,9 @@ import { addScoreByType } from "@/utils/simulator";
 export function combineTurn(usageTurn, scoreTurn, runUses = {}) {
   const byCard = {};
 
-  const ensure = (type, id, c) => {
-    const key = `${type}|${id}|${JSON.stringify(c || null)}`;
+  const ensure = (type, id, c, level) => {
+    const statId = type == "skillCard" ? cardStatId(id, level) : id;
+    const key = `${type}|${statId}|${JSON.stringify(c || null)}`;
     if (!byCard[key]) {
       byCard[key] = {
         type,
@@ -33,6 +35,7 @@ export function combineTurn(usageTurn, scoreTurn, runUses = {}) {
         score: 0,
         scoreByType: { vocal: 0, dance: 0, visual: 0 },
       };
+      if (type == "skillCard" && level == 2) byCard[key].level = 2;
     }
     return byCard[key];
   };
@@ -42,7 +45,7 @@ export function combineTurn(usageTurn, scoreTurn, runUses = {}) {
   for (const key in usageTurn) {
     const e = usageTurn[key];
     if (e.id === 0) continue; // synthetic SKIP row
-    const row = ensure("skillCard", e.id, e.c);
+    const row = ensure("skillCard", e.id, e.c, e.level);
     row.use += e.use;
     row.draw += e.draw;
   }
@@ -51,7 +54,8 @@ export function combineTurn(usageTurn, scoreTurn, runUses = {}) {
   for (const key in byCard) {
     const r = byCard[key];
     if (r.type !== "skillCard") continue;
-    skillCardUseById[r.id] = (skillCardUseById[r.id] || 0) + r.use;
+    const statId = cardStatId(r.id, r.level);
+    skillCardUseById[statId] = (skillCardUseById[statId] || 0) + r.use;
   }
 
   for (const key in scoreTurn?.byEntity || {}) {
@@ -66,23 +70,24 @@ export function combineTurn(usageTurn, scoreTurn, runUses = {}) {
     }
 
     if (e.type !== "skillCard") continue;
-    const totalUse = skillCardUseById[e.id] || 0;
+    const statId = cardStatId(e.id, e.level);
+    const totalUse = skillCardUseById[statId] || 0;
     if (totalUse === 0) {
       // Card produced score but wasn't hand-used this turn (e.g. the score
       // came from its passive/delayed effect firing). Split it by the
       // variants' uses over the run; a card never used at all gets a
       // single (id, null) row so the score still surfaces.
-      const variants = runUses[e.id] || [];
+      const variants = runUses[statId] || [];
       const runTotal = variants.reduce((acc, v) => acc + v.use, 0);
       if (!runTotal) {
-        const row = ensure("skillCard", e.id, null);
+        const row = ensure("skillCard", e.id, null, e.level);
         row.score += e.score;
         addScoreByType(row.scoreByType, e.scoreByType);
         continue;
       }
       for (const { c, use } of variants) {
         if (!use) continue;
-        const row = ensure("skillCard", e.id, c);
+        const row = ensure("skillCard", e.id, c, e.level);
         const share = use / runTotal;
         row.score += e.score * share;
         addScoreByType(row.scoreByType, e.scoreByType, share);
@@ -91,7 +96,9 @@ export function combineTurn(usageTurn, scoreTurn, runUses = {}) {
     }
     for (const k in byCard) {
       const r = byCard[k];
-      if (r.type !== "skillCard" || r.id !== e.id) continue;
+      if (r.type !== "skillCard" || cardStatId(r.id, r.level) !== statId) {
+        continue;
+      }
       const share = r.use / totalUse;
       r.score += e.score * share;
       addScoreByType(r.scoreByType, e.scoreByType, share);
@@ -101,21 +108,22 @@ export function combineTurn(usageTurn, scoreTurn, runUses = {}) {
 }
 
 // Each skill card's variants (by c) with their use counts over all turns:
-// { [id]: [{ c, use }] }.
+// { [id]: [{ c, use }] } (a ++ card under "id++").
 export function runVariantUses(usageTurns) {
   const byKey = {};
   for (const usageTurn of usageTurns) {
     for (const key in usageTurn) {
       const e = usageTurn[key];
       if (e.id === 0) continue; // synthetic SKIP row
-      const k = `${e.id}|${JSON.stringify(e.c || null)}`;
-      byKey[k] ??= { id: e.id, c: e.c || null, use: 0 };
+      const statId = cardStatId(e.id, e.level);
+      const k = `${statId}|${JSON.stringify(e.c || null)}`;
+      byKey[k] ??= { statId, c: e.c || null, use: 0 };
       byKey[k].use += e.use;
     }
   }
   const byId = {};
-  for (const { id, c, use } of Object.values(byKey)) {
-    (byId[id] ??= []).push({ c, use });
+  for (const { statId, c, use } of Object.values(byKey)) {
+    (byId[statId] ??= []).push({ c, use });
   }
   return byId;
 }
@@ -137,6 +145,7 @@ export function combineTotal(perTurn) {
           score: 0,
           scoreByType: { vocal: 0, dance: 0, visual: 0 },
         };
+        if (src.level == 2) byCard[key].level = 2;
       }
       byCard[key].use += src.use;
       byCard[key].draw += src.draw;
@@ -173,7 +182,7 @@ export function formatScore(score) {
 function extractSortValue(row, by) {
   if (by === "card") {
     if (row.type === "pItem") return PItems.getById(row.id)?.name || "";
-    return SkillCards.getById(row.id)?.name || "";
+    return SkillCards.getAtLevel(row.id, row.level)?.name || "";
   }
   if (by === "use") return row.use;
   if (by === "usePct") return row.draw ? row.use / row.draw : 0;

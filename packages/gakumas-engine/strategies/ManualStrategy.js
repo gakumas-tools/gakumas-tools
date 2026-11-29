@@ -1,5 +1,10 @@
 import { S, STANCES } from "../constants";
-import { recordRand, rewindRand, stopRecordingRand } from "../utils";
+import {
+  handLogCard,
+  recordRand,
+  rewindRand,
+  stopRecordingRand,
+} from "../utils";
 import BaseStrategy from "./BaseStrategy";
 
 export class HoldSelectionRequest extends Error {
@@ -71,10 +76,9 @@ export default class ManualStrategy extends BaseStrategy {
       );
 
       handLog.data = {
-        handCards: state[S.handCards].map((card) => ({
-          id: state[S.cardMap][card].id,
-          c: state[S.cardMap][card].c11n,
-        })),
+        handCards: state[S.handCards].map((card) =>
+          handLogCard(state[S.cardMap][card]),
+        ),
         scores: state[S.handCards].map((card) =>
           usableCards.includes(card) ? 0 : -Infinity
         ),

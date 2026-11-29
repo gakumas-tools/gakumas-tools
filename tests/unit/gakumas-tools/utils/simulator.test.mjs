@@ -118,3 +118,27 @@ test("the log drops an effect block that changed nothing, keeping the card playe
     { logType: "group", entity: drink, childLogs: [] },
   ]);
 });
+
+test("a ++ card (its + card's id at level 2) counts apart from the + card", () => {
+  const cardUsage = {};
+  accumulateCardUsage(
+    [
+      { logType: "startTurn" },
+      {
+        logType: "hand",
+        data: {
+          handCards: [{ id: 87 }, { id: 87, level: 2 }, { id: 155 }],
+          selectedIndex: 1,
+        },
+      },
+    ],
+    cardUsage,
+  );
+  const usage = Object.values(cardUsage.turns[0])
+    .filter((u) => u.id === 87)
+    .map(({ level, use, draw }) => ({ level, use, draw }));
+  assert.deepEqual(usage, [
+    { level: undefined, use: 0, draw: 1 },
+    { level: 2, use: 1, draw: 1 },
+  ]);
+});
