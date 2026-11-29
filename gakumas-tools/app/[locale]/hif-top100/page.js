@@ -18,14 +18,15 @@ const BY_IDOL = Object.fromEntries(
   ]),
 );
 
-// /hif-top100?idol=<idolId> opens on that idol; otherwise the first idol
-// with data.
+// /hif-top100?idol=<idolId> opens on that idol if it has data; otherwise
+// the first idol with data. Only idols with data are listed (香名江 had no
+// IDOL FESTIVAL entries in the ranking).
 export default async function HifTop100Page({ params, searchParams }) {
   const { locale } = await params;
   setRequestLocale(locale);
   const query = await searchParams;
   const asked = Number(query.idol);
-  const initialIdolId = Idols.getById(asked)
+  const initialIdolId = BY_IDOL[asked]
     ? asked
     : Number(Object.keys(BY_IDOL)[0] ?? Idols.getAll()[0].id);
 

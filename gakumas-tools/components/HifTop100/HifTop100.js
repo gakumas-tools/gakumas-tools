@@ -113,7 +113,7 @@ function HifTop100({ byIdol, meta, initialIdolId }) {
           </div>
         </dl>
         <IconSelect
-          options={IDOL_OPTIONS}
+          options={IDOL_OPTIONS.filter((option) => byIdol[option.id])}
           selected={idolId}
           onChange={(id) => id != null && setIdolId(id)}
         />
