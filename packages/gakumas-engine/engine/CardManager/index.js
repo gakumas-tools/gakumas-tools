@@ -648,6 +648,16 @@ export default class CardManager extends EngineComponent {
     const beforeCardUsedState = conditionState;
     conditionState = shallowCopy(state);
 
+    // スキルカードサポート raises a card for this one use: once used it is
+    // back at its own level. Seen in the game: an H.I.F R2 replay plays
+    // 手を伸ばした先に+ raised to ++, then 不屈の輝き+ grows
+    // 「手を伸ばした先に+」 and its 再演 plays the + card's numbers.
+    const used = state[S.cardMap][card];
+    if (used.supportBaseId !== undefined) {
+      const { supportBaseId, supportUpgraded, ...rest } = used;
+      state[S.cardMap][card] = { ...rest, id: supportBaseId };
+    }
+
     if (state[S.thisCardHeld]) {
       state[S.thisCardHeld] = false;
     } else if (!skillCard.limit) {
@@ -788,7 +798,9 @@ export default class CardManager extends EngineComponent {
     if (!orig.supportUpgraded || orig.upgradedInStage) return false;
     const plusPlus = SkillCards.getPlusPlus(orig.id);
     if (!plusPlus) return false;
-    state[S.cardMap][card] = { ...orig, id: plusPlus.id, upgradedInStage: true };
+    // A レッスン中強化 is the card's own: it stays after use.
+    const { supportBaseId, ...rest } = orig;
+    state[S.cardMap][card] = { ...rest, id: plusPlus.id, upgradedInStage: true };
     state[S.turnCardsUpgraded]++;
     return true;
   }
@@ -804,7 +816,12 @@ export default class CardManager extends EngineComponent {
       ? SkillCards.getPlusPlus(orig.id)?.id
       : this.isUpgradable(state, card) && orig.id + 1;
     if (!nextId) return false;
-    state[S.cardMap][card] = { ...orig, id: nextId, supportUpgraded: true };
+    state[S.cardMap][card] = {
+      ...orig,
+      id: nextId,
+      supportUpgraded: true,
+      supportBaseId: orig.supportBaseId ?? orig.id,
+    };
     return true;
   }
 
