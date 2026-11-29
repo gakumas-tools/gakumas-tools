@@ -1,0 +1,531 @@
+id,name,rarity,upgraded,plan,mode,sourceType,pIdolId,welfare,effects
+1,はつぼしブローチ,SSR,FALSE,free,produce,produce,,FALSE,
+2,はつぼしブレスレット,SSR,FALSE,free,produce,produce,,FALSE,
+3,はつぼし手帳,SSR,FALSE,sense,stage,produce,,FALSE,at:startOfTurn { if:concentration>=5 { cardUsesRemaining+=1; concentration+=2 }; limit:1 }
+4,はつぼしTシャツ,SSR,FALSE,sense,stage,produce,,FALSE,at:startOfTurn { if:goodConditionTurns>=1 { cardUsesRemaining+=1; goodConditionTurns+=2 }; limit:1 }
+5,はつぼしキーホルダー,SSR,FALSE,logic,stage,produce,,FALSE,at:startOfTurn { if:goodImpressionTurns>=3 { cardUsesRemaining+=1; goodImpressionTurns+=3 }; limit:1 }
+6,マスコット（非公認）,SSR,FALSE,logic,stage,produce,,FALSE,at:startOfTurn { if:motivation>=5 { cardUsesRemaining+=1; motivation+=3 }; limit:1 }
+7,ばくおんライオン,R,FALSE,sense,stage,pIdol,1,FALSE,at:startOfTurn { if:goodConditionTurns>=1 { score+=6 }; limit:1 }
+8,ばくおんライオン+,R,TRUE,sense,stage,pIdol,1,FALSE,at:startOfTurn { if:goodConditionTurns>=1 { score+=11 }; limit:1 }
+9,必携ステンレスボトル,R,FALSE,sense,stage,pIdol,2,FALSE,at:startOfTurn { if:concentration>=3 { concentration+=4 }; limit:1 }
+10,必携ステンレスボトル+,R,TRUE,sense,stage,pIdol,2,FALSE,at:startOfTurn { if:concentration>=3 { concentration+=6 }; limit:1 }
+11,ちびども手作りメダル,R,FALSE,logic,stage,pIdol,3,FALSE,at:endOfTurn { if:goodImpressionTurns>=6 { goodImpressionTurns+=2 }; limit:2 }
+12,ちびども手作りメダル+,R,TRUE,logic,stage,pIdol,3,FALSE,at:endOfTurn { if:goodImpressionTurns>=6 { goodImpressionTurns+=2 }; limit:3 }
+13,紳士風ハンカチーフ,R,FALSE,sense,stage,pIdol,4,FALSE,at:afterStartOfTurn { if:goodConditionTurns>=1 { concentration+=1 }; limit:2 }
+14,紳士風ハンカチーフ+,R,TRUE,sense,stage,pIdol,4,FALSE,at:afterStartOfTurn { if:goodConditionTurns>=1 { concentration+=2 }; limit:2 }
+15,緑のお揃いブレス,R,FALSE,logic,stage,pIdol,5,FALSE,at:goodImpressionTurnsIncreased { if:isDirectEffect { goodImpressionTurns+=3 }; limit:1 }
+16,緑のお揃いブレス+,R,TRUE,logic,stage,pIdol,5,FALSE,at:goodImpressionTurnsIncreased { if:isDirectEffect { goodImpressionTurns+=5 }; limit:1 }
+17,願いを叶えるお守り,R,FALSE,logic,stage,pIdol,6,FALSE,at:motivationIncreased { if:isDirectEffect { motivation+=2 }; limit:1 }
+18,願いを叶えるお守り+,R,TRUE,logic,stage,pIdol,6,FALSE,at:motivationIncreased { if:isDirectEffect { motivation+=3 }; limit:1 }
+19,ピンクのお揃いブレス,R,FALSE,sense,stage,pIdol,7,FALSE,at:startOfTurn { concentration+=1; limit:2 }
+20,ピンクのお揃いブレス+,R,TRUE,sense,stage,pIdol,7,FALSE,at:startOfTurn { concentration+=1; limit:3 }
+21,超絶あんみんマスク,R,FALSE,logic,stage,pIdol,8,FALSE,at:startOfTurn { if:turnsRemaining==1 { score+=genki*0.5; fixedStamina-=1 } }
+22,超絶あんみんマスク+,R,TRUE,logic,stage,pIdol,8,FALSE,at:startOfTurn { if:turnsRemaining==1 { score+=genki*0.7; fixedStamina-=1 } }
+23,いつものメイクポーチ,R,FALSE,sense,stage,pIdol,9,FALSE,at:cardUsed[active] { if:stamina>=maxStamina*0.5 { concentration+=2 }; limit:1 }
+24,いつものメイクポーチ+,R,TRUE,sense,stage,pIdol,9,FALSE,at:cardUsed[active] { if:stamina>=maxStamina*0.5 { concentration+=3 }; limit:1 }
+25,咲季の完全食レシピ,SR,FALSE,sense,stage,pIdol,10,FALSE,at:startOfTurn { if:goodConditionTurns>=1 { genki+=9 }; limit:1 }
+26,咲季の完全食レシピ+,SR,TRUE,sense,stage,pIdol,10,FALSE,at:startOfTurn { if:goodConditionTurns>=1 { genki+=12 }; limit:1 }
+27,私の「初」の楽譜,SR,FALSE,sense,stage,pIdol,11,FALSE,at:startOfTurn { if:genki==0 { cost-=1; concentration+=3 }; limit:2 }
+28,私の「初」の楽譜+,SR,TRUE,sense,stage,pIdol,11,FALSE,at:startOfTurn { if:genki==0 { cost-=1; concentration+=4 }; limit:2 }
+29,お気にのスニーカー,SR,FALSE,logic,stage,pIdol,12,FALSE,at:endOfTurn { if:genki>=7 { goodImpressionTurns+=4 }; limit:1 }
+30,お気にのスニーカー+,SR,TRUE,logic,stage,pIdol,12,FALSE,at:endOfTurn { if:genki>=7 { goodImpressionTurns+=5 }; limit:1 }
+31,Dearリトルプリンス,SR,FALSE,sense,stage,pIdol,13,FALSE,at:goodConditionTurnsIncreased { if:isDirectEffect { goodConditionTurns+=3 }; limit:1 }
+32,Dearリトルプリンス+,SR,TRUE,sense,stage,pIdol,13,FALSE,at:goodConditionTurnsIncreased { if:isDirectEffect { goodConditionTurns+=4 }; limit:1 }
+33,思い出ロボ,SR,FALSE,logic,stage,pIdol,14,FALSE,at:endOfTurn { if:stamina>=maxStamina*0.5 { goodImpressionTurns+=3 }; limit:1 }
+34,思い出ロボ+,SR,TRUE,logic,stage,pIdol,14,FALSE,at:endOfTurn { if:stamina>=maxStamina*0.5 { goodImpressionTurns+=4 }; limit:1 }
+35,しょげないハンカチ,SR,FALSE,logic,stage,pIdol,15,FALSE,at:afterCardUsed[active] { score+=genki*0.6; fixedStamina-=2; limit:2 }
+36,しょげないハンカチ+,SR,TRUE,logic,stage,pIdol,15,FALSE,at:afterCardUsed[active] { score+=genki*0.7; fixedStamina-=2; limit:2 }
+37,放課後のらくがき,SR,FALSE,sense,stage,pIdol,16,FALSE,at:concentrationIncreased { if:isDirectEffect & stamina>=maxStamina*0.5 { concentration+=2 }; limit:2 }
+38,放課後のらくがき+,SR,TRUE,sense,stage,pIdol,16,FALSE,at:concentrationIncreased { if:isDirectEffect { concentration+=2 }; limit:2 }
+39,だれでもわかる入門書,SR,FALSE,logic,stage,pIdol,17,FALSE,at:startOfTurn { if:genki>=7 { motivation+=5 }; limit:1 }
+40,だれでもわかる入門書+,SR,TRUE,logic,stage,pIdol,17,FALSE,at:startOfTurn { if:genki>=7 { motivation+=6 }; limit:1 }
+41,きみへの差し入れ,SR,FALSE,sense,stage,pIdol,18,FALSE,at:startOfTurn { if:concentration>=5 { fixedStamina+=2 }; limit:3 }
+42,きみへの差し入れ+,SR,TRUE,sense,stage,pIdol,18,FALSE,at:startOfTurn { if:concentration>=5 { fixedStamina+=2 }; limit:4 }
+43,共に戦うタオル,SSR,FALSE,sense,stage,pIdol,19,FALSE,at:afterCardUsed[active] { goodConditionTurns+=1; cardUsesRemaining+=1; limit:1 }
+44,共に戦うタオル+,SSR,TRUE,sense,stage,pIdol,19,FALSE,at:afterCardUsed[active] { goodConditionTurns+=1; cardUsesRemaining+=1; genki+=5; limit:1 }
+45,自分を守るイヤホン,SSR,FALSE,sense,stage,pIdol,20,FALSE,at:cardUsed { if:concentration>=5 { cardUsesRemaining+=1; concentration+=1 }; limit:1 }
+46,自分を守るイヤホン+,SSR,TRUE,sense,stage,pIdol,20,FALSE,at:cardUsed { if:concentration>=5 { cardUsesRemaining+=1; concentration+=3 }; limit:1 }
+47,ピッグドリーム貯金箱,SSR,FALSE,logic,stage,pIdol,21,FALSE,at:afterCardUsed { if:goodImpressionTurns>=6 { goodImpressionTurns+=3; cardUsesRemaining+=1 }; limit:1 }
+48,ピッグドリーム貯金箱+,SSR,TRUE,logic,stage,pIdol,21,FALSE,at:afterCardUsed { if:goodImpressionTurns>=6 { goodImpressionTurns+=5; cardUsesRemaining+=1 }; limit:1 }
+49,内なる光の耳飾り,SSR,FALSE,sense,stage,pIdol,22,FALSE,at:afterStartOfTurn { if:goodConditionTurns>=1 { concentration+=2; genki+=1 }; limit:2 }
+50,内なる光の耳飾り+,SSR,TRUE,sense,stage,pIdol,22,FALSE,at:afterStartOfTurn { if:goodConditionTurns>=1 { concentration+=3; genki+=1 }; limit:2 }
+51,夢へのライフログ,SSR,FALSE,logic,stage,pIdol,23,FALSE,at:endOfTurn { if:genki>=7 { goodImpressionTurns*=1.5; score+=goodImpressionTurns*0.3 }; limit:1 }
+52,夢へのライフログ+,SSR,TRUE,logic,stage,pIdol,23,FALSE,at:endOfTurn { if:genki>=7 { goodImpressionTurns*=1.5; score+=goodImpressionTurns }; limit:1 }
+53,ひみつ特訓カーデ,SSR,FALSE,logic,stage,pIdol,24,FALSE,at:motivationIncreased { if:isDirectEffect { motivation+=3 }; limit:2 }
+54,ひみつ特訓カーデ+,SSR,TRUE,logic,stage,pIdol,24,FALSE,at:motivationIncreased { if:isDirectEffect { motivation+=3 }; limit:3 }
+55,ゲーセンの戦利品,SSR,FALSE,sense,stage,pIdol,25,FALSE,at:startOfStage { concentration+=3; limit:1 }
+56,ゲーセンの戦利品+,SSR,TRUE,sense,stage,pIdol,25,FALSE,at:startOfStage { concentration+=4; limit:1 }
+57,みちくさ研究ノート,SSR,FALSE,logic,stage,pIdol,26,FALSE,at:startOfTurn { if:turnsRemaining<=2 { score+=genki*0.5; fixedStamina-=1 } }
+58,みちくさ研究ノート+,SSR,TRUE,logic,stage,pIdol,26,FALSE,at:startOfTurn { if:turnsRemaining<=2 { score+=genki*0.65; fixedStamina-=1 } }
+59,等身大のレディリップ,SSR,FALSE,sense,stage,pIdol,27,FALSE,at:startOfTurn { if:turnsRemaining<=2 { score+=5 }; limit:2 }
+60,等身大のレディリップ+,SSR,TRUE,sense,stage,pIdol,27,FALSE,at:startOfTurn { if:turnsRemaining<=3 { score+=5 }; limit:3 }
+61,美鈴からの贈り物,SR,FALSE,free,produce,support,,FALSE,
+62,打倒！墾田永年私財法,SR,FALSE,free,produce,support,,FALSE,
+63,手作りのご褒美,SR,FALSE,free,produce,support,,FALSE,
+64,ふわふわでもこもこ,SR,FALSE,free,produce,support,,FALSE,
+65,お姉さま大百科,SR,FALSE,free,produce,support,,FALSE,
+66,例のSSDの秘密,SR,FALSE,free,produce,support,,FALSE,
+67,一緒にお昼寝ポプリ,SR,FALSE,free,produce,support,,FALSE,
+68,私が見つけた逸材メモ,SR,FALSE,free,produce,support,,FALSE,
+69,朝一の助け舟,SR,FALSE,free,produce,support,,FALSE,
+70,誓いの花びら,SR,FALSE,free,produce,support,,FALSE,
+71,得体のしれないモノ,SSR,FALSE,free,stage,support,,FALSE,"at:startOfTurn { if:isVisualTurn { setScoreBuff(0.5,1) }; limit:3 }"
+72,星のリトルプリンス,SSR,FALSE,free,stage,support,,FALSE,at:startOfTurn { if:isVisualTurn { fixedGenki+=2 } }
+73,悔しさの象徴,SSR,FALSE,free,stage,support,,FALSE,"at:startOfTurn { if:isDanceTurn { setScoreBuff(0.5,1) }; limit:3 }"
+74,曇りをぬぐったタオル,SSR,FALSE,free,stage,support,,FALSE,at:cardUsed[active] { if:isVocalTurn { fixedStamina+=2 }; limit:3 }
+75,スカウト遮り帽,SSR,FALSE,free,stage,support,,FALSE,at:afterStartOfTurn { if:isVocalTurn { drawCard; fixedGenki+=2 }; limit:3 }
+76,信頼の証,SSR,FALSE,free,produce,support,,FALSE,
+77,満開ペアヘアピン,SSR,FALSE,free,stage,support,,FALSE,at:cardUsed[active] { if:isVisualTurn { fixedStamina+=2 }; limit:3 }
+78,仲直りのきっかけ,SSR,FALSE,free,stage,support,,FALSE,at:startOfTurn { if:isVisualTurn { cardUsesRemaining+=1 }; limit:1 }
+79,夢にあふれた大荷物,SSR,FALSE,free,stage,support,,FALSE,at:startOfTurn { if:isDanceTurn { cardUsesRemaining+=1 }; limit:1 }
+80,これが、私,SSR,FALSE,logic,stage,pIdol,28,FALSE,at:endOfTurn { if:goodImpressionTurns>=10 { score+=goodImpressionTurns; genki+=3 }; limit:2 }
+81,これが、私+,SSR,TRUE,logic,stage,pIdol,28,FALSE,at:endOfTurn { if:goodImpressionTurns>=10 { score+=goodImpressionTurns; genki+=3 }; limit:3 }
+82,天川ラーメン巡り,SSR,FALSE,free,stage,support,,FALSE,at:startOfTurn { if:isVocalTurn { cardUsesRemaining+=1 }; limit:1 }
+83,テクノドッグ,R,FALSE,logic,stage,pIdol,29,FALSE,at:afterCardUsed { if:motivation>=3 { motivation+=2 }; limit:1 }
+84,テクノドッグ+,R,TRUE,logic,stage,pIdol,29,FALSE,at:afterCardUsed { if:motivation>=3 { motivation+=3 }; limit:1 }
+85,柴犬ポシェット,SR,FALSE,logic,stage,pIdol,30,FALSE,at:everyTurn { if:turnsElapsed%2==1 { genki+=5 }; limit:2 }
+86,柴犬ポシェット+,SR,TRUE,logic,stage,pIdol,30,FALSE,at:everyTurn { if:turnsElapsed%2==1 { genki+=5 }; limit:3 }
+87,転がり続ける元気の源,SSR,FALSE,logic,stage,pIdol,31,FALSE,at:afterCardUsed[mental] { if:motivation>=5 { motivation+=3; cardUsesRemaining+=1 }; limit:1 }
+88,転がり続ける元気の源+,SSR,TRUE,logic,stage,pIdol,31,FALSE,at:afterCardUsed[mental] { if:motivation>=5 { motivation+=5; cardUsesRemaining+=1 }; limit:1 }
+89,最高にハッピーの源,SSR,FALSE,sense,stage,pIdol,32,FALSE,at:cardUsed { if:usedCardBaseId==278 { goodConditionTurns+=3; fixedGenki+=5 }; limit:1 }
+90,最高にハッピーの源+,SSR,TRUE,sense,stage,pIdol,32,FALSE,at:cardUsed { if:usedCardBaseId==278 { goodConditionTurns+=3; fixedGenki+=11 }; limit:1 }
+91,ダブルボトル,SR,FALSE,sense,produce,support,,FALSE,
+92,虹かけるクロス,SSR,FALSE,free,stage,support,,FALSE,at:cardUsed[active] { if:isDanceTurn { fixedStamina+=2 }; limit:3 }
+93,勝ちへのこだわり,SSR,FALSE,logic,stage,pIdol,33,FALSE,at:staminaDecreased { if:isDirectEffect { goodImpressionTurns+=2 }; limit:4 }
+94,勝ちへのこだわり+,SSR,TRUE,logic,stage,pIdol,33,FALSE,at:staminaDecreased { if:isDirectEffect { goodImpressionTurns+=2 } }
+95,咲季オススメマット,SR,FALSE,logic,produce,support,,FALSE,
+96,最後の夏の思い出,SSR,FALSE,sense,stage,pIdol,34,FALSE,at:startOfTurn { if:concentration>=3 { genki+=10 }; limit:1 }
+97,最後の夏の思い出+,SSR,TRUE,sense,stage,pIdol,34,FALSE,at:startOfTurn { if:concentration>=3 { genki+=14 }; limit:1 }
+98,カエル印の扇風機,SSR,FALSE,logic,stage,pIdol,35,FALSE,at:afterCardUsed[active] { if:motivation>=12 { score+=motivation*2.7; fixedStamina-=2 }; limit:4 }
+99,カエル印の扇風機+,SSR,TRUE,logic,stage,pIdol,35,FALSE,at:afterCardUsed[active] { if:motivation>=12 { score+=motivation*3.4; fixedStamina-=2 }; limit:4 }
+100,負けず嫌いの勲章,SSR,FALSE,logic,stage,support,,FALSE,at:startOfTurn { if:isDanceTurn { score+=motivation*0.5 } }
+101,きみと分け合う夏,SSR,FALSE,sense,stage,pIdol,36,FALSE,at:afterStartOfTurn { if:halfCostTurns>=1 { perfectConditionTurns+=1; drawCard }; limit:2 }
+102,きみと分け合う夏+,SSR,TRUE,sense,stage,pIdol,36,FALSE,at:afterStartOfTurn { if:halfCostTurns>=1 { perfectConditionTurns+=1; drawCard }; limit:3 }
+103,可愛い隠しバスタオル,SR,FALSE,logic,produce,support,,FALSE,
+104,まだ見ぬ世界へ,SSR,FALSE,sense,stage,pIdol,37,FALSE,at:afterStartOfTurn { if:stamina<=maxStamina*0.5 { concentration+=5; costReduction+=2; upgradeHand }; limit:1 }
+105,まだ見ぬ世界へ+,SSR,TRUE,sense,stage,pIdol,37,FALSE,at:afterStartOfTurn { if:stamina<=maxStamina*0.5 { concentration+=7; costReduction+=3; upgradeHand }; limit:1 }
+106,オーバーパワーボール,SSR,FALSE,sense,stage,support,,FALSE,at:startOfTurn { if:isVocalTurn { concentration+=4; fixedStamina-=2 }; limit:1 }
+107,ウチュウジンデアル,SR,FALSE,sense,produce,support,,FALSE,
+108,敗れ知らずのポイ,SSR,FALSE,logic,stage,pIdol,38,FALSE,at:startOfTurn { if:goodImpressionTurns>=6 { fixedStamina+=4 }; limit:2 }
+109,敗れ知らずのポイ+,SSR,TRUE,logic,stage,pIdol,38,FALSE,at:startOfTurn { if:goodImpressionTurns>=6 { fixedStamina+=5 }; limit:2 }
+110,瓶の中のきらめき,SSR,FALSE,sense,stage,pIdol,39,FALSE,at:endOfTurn { if:goodConditionTurns>=6 { goodConditionTurns+=2 }; limit:3 }
+111,瓶の中のきらめき+,SSR,TRUE,sense,stage,pIdol,39,FALSE,at:endOfTurn { if:goodConditionTurns>=3 { goodConditionTurns+=2 }; limit:4 }
+112,ぱちぱち線香花火,SSR,FALSE,logic,stage,pIdol,40,FALSE,at:everyTurn { if:turnsElapsed%3==2 & goodImpressionTurns>=6 { genki+=goodImpressionTurns; motivation+=2; fixedStamina-=1 }; limit:4 }
+113,ぱちぱち線香花火+,SSR,TRUE,logic,stage,pIdol,40,FALSE,at:everyTurn { if:turnsElapsed%3==2 & goodImpressionTurns>=6 { genki+=goodImpressionTurns; motivation+=3; fixedStamina-=1 } }
+114,873シューター,SSR,FALSE,logic,stage,support,,FALSE,at:startOfTurn { if:isDanceTurn { goodImpressionTurns+=2; fixedStamina+=1 }; limit:2 }
+115,ハンターの戦利品,SR,FALSE,free,produce,support,,FALSE,
+116,初声の証・咲季,R,FALSE,logic,stage,pIdol,41,FALSE,at:staminaDecreased { if:isDirectEffect { goodImpressionTurns+=2 }; limit:2 }
+117,初声の証・咲季+,R,TRUE,logic,stage,pIdol,41,FALSE,at:staminaDecreased { if:isDirectEffect { goodImpressionTurns+=2 }; limit:3 }
+118,初声の証・手毬,R,FALSE,logic,stage,pIdol,42,FALSE,at:endOfTurn { if:goodImpressionTurns>=6 { score+=goodImpressionTurns }; limit:2 }
+119,初声の証・手毬+,R,TRUE,logic,stage,pIdol,42,FALSE,at:endOfTurn { if:goodImpressionTurns>=6 { score+=goodImpressionTurns }; limit:3 }
+120,初声の証・ことね,R,FALSE,sense,stage,pIdol,43,FALSE,at:cardUsed { if:usedCardBaseId==326 { goodConditionTurns+=2 }; limit:1 }
+121,初声の証・ことね+,R,TRUE,sense,stage,pIdol,43,FALSE,at:cardUsed { if:usedCardBaseId==326 { goodConditionTurns+=2; fixedGenki+=5 }; limit:1 }
+122,ときめきのいっぱい,SSR,FALSE,sense,stage,pIdol,44,FALSE,at:startOfTurn { if:turnsRemaining==1 { score+=3+3*cardsUsed; fixedStamina-=2 }; limit:1 }
+123,ときめきのいっぱい+,SSR,TRUE,sense,stage,pIdol,44,FALSE,at:startOfTurn { if:turnsRemaining==1 { score+=5+3*cardsUsed; fixedStamina-=1 }; limit:1 }
+124,ほっこりまんぷく,SSR,FALSE,sense,produce,support,,FALSE,
+125,きっかけの帯,SR,FALSE,sense,produce,support,,FALSE,
+126,初心の証・リーリヤ,R,FALSE,sense,stage,pIdol,45,FALSE,at:endOfTurn { if:goodConditionTurns>=6 { goodConditionTurns+=2; fixedStamina-=1 }; limit:2 }
+127,初心の証・リーリヤ+,R,TRUE,sense,stage,pIdol,45,FALSE,at:endOfTurn { if:goodConditionTurns>=6 { goodConditionTurns+=2 }; limit:2 }
+128,初心の証・千奈,R,FALSE,sense,stage,pIdol,46,FALSE,at:startOfTurn { if:turnsRemaining==1 { score+=2+cardsUsed; fixedStamina-=1 }; limit:1 }
+129,初心の証・千奈+,R,TRUE,sense,stage,pIdol,46,FALSE,at:startOfTurn { if:turnsRemaining==1 { score+=6+cardsUsed; fixedStamina-=1 }; limit:1 }
+130,初心の証・莉波,R,FALSE,logic,stage,pIdol,47,FALSE,at:cardUsed { if:cardsUsed%3==2 { motivation+=2 }; limit:2 }
+131,初心の証・莉波+,R,TRUE,logic,stage,pIdol,47,FALSE,at:cardUsed { if:cardsUsed%3==2 { motivation+=3 }; limit:2 }
+132,ぱたぱたうちわ,SSR,FALSE,logic,stage,pIdol,48,FALSE,at:cardUsed { if:cardsUsed%3==2 { genki+=1; motivation+=3 }; limit:2 }
+133,ぱたぱたうちわ+,SSR,TRUE,logic,stage,pIdol,48,FALSE,at:cardUsed { if:cardsUsed%3==2 { genki+=2; motivation+=4 }; limit:2 }
+134,大きくてつやつや,SR,FALSE,logic,produce,support,,FALSE,
+135,温泉の後のお楽しみ,SSR,FALSE,sense,stage,pIdol,49,FALSE,at:cardUsed { if:cardsUsed%4==3 { concentration*=1.3; fixedGenki+=2 }; limit:2 }
+136,温泉の後のお楽しみ+,SSR,TRUE,sense,stage,pIdol,49,FALSE,at:cardUsed { if:cardsUsed%4==3 { concentration*=1.3; fixedGenki+=7 }; limit:2 }
+137,とうちょーのきろく,SSR,FALSE,free,produce,support,,FALSE,
+138,みんなの教科書,SSR,FALSE,free,stage,support,,TRUE,at:startOfTurn { if:isVocalTurn & stamina<=maxStamina*0.5 { fixedStamina+=4 }; limit:1 }
+139,スタイリッシュモード,SSR,FALSE,logic,stage,pIdol,50,FALSE,at:startOfTurn { if:motivation>=3 { goodImpressionTurns+=3; motivation-=1 }; limit:3 }
+140,スタイリッシュモード+,SSR,TRUE,logic,stage,pIdol,50,FALSE,at:startOfTurn { if:motivation>=3 { goodImpressionTurns+=3; motivation-=1 }; limit:4 }
+141,とろけた時間,SSR,FALSE,free,stage,support,,FALSE,"at:startOfTurn { if:isVocalTurn { setScoreBuff(0.5,1) }; limit:3 }"
+142,優しさミルクシュガー,SR,FALSE,logic,produce,support,,FALSE,
+143,う～ら～め～し～や～,SSR,FALSE,sense,stage,pIdol,51,FALSE,at:cardUsed[active] { fixedGenki+=5; limit:2 }
+144,う～ら～め～し～や～+,SSR,TRUE,sense,stage,pIdol,51,FALSE,at:cardUsed[active] { fixedGenki+=7; limit:2 }
+145,ぶきっちょコウモリ,SSR,FALSE,logic,stage,pIdol,52,FALSE,at:everyTurn { if:turnsElapsed%3==2 & goodImpressionTurns>=3 { score+=genki*0.9; score+=motivation*1.6; goodImpressionTurns-=2 }; limit:3 }
+146,ぶきっちょコウモリ+,SSR,TRUE,logic,stage,pIdol,52,FALSE,at:everyTurn { if:turnsElapsed%3==2 & goodImpressionTurns>=3 { score+=genki; score+=motivation*2.3; goodImpressionTurns-=2 }; limit:3 }
+147,いじっぱりバルーン,SSR,FALSE,logic,stage,support,,FALSE,at:startOfTurn { if:isDanceTurn & goodImpressionTurns>=3 { motivation+=3 }; limit:2 }
+148,お嬢様の恩返し,SR,FALSE,logic,stage,support,,FALSE,at:startOfTurn { if:isDanceTurn & goodImpressionTurns>=6 { score+=goodImpressionTurns*0.8 }; limit:2 }
+149,いたずらパペット,SSR,FALSE,sense,stage,pIdol,53,FALSE,at:cardUsed[active] { if:stamina<=maxStamina*0.5 { score+=consumedStamina*1.8; fixedStamina+=5; nullifyGenkiTurns+=2 }; limit:2 }
+150,いたずらパペット+,SSR,TRUE,sense,stage,pIdol,53,FALSE,at:cardUsed[active] { if:stamina<=maxStamina*0.5 { score+=consumedStamina*2.2; fixedStamina+=6; nullifyGenkiTurns+=2 }; limit:2 }
+151,つやつやでふさふさ,SSR,FALSE,sense,produce,support,,FALSE,
+152,初恋の証・麻央,R,FALSE,logic,stage,pIdol,54,FALSE,at:startOfTurn { if:motivation>=3 { goodImpressionTurns+=3; motivation-=1 }; limit:1 }
+153,初恋の証・麻央+,R,TRUE,logic,stage,pIdol,54,FALSE,at:startOfTurn { if:motivation>=3 { goodImpressionTurns+=3; motivation-=1 }; limit:2 }
+154,初恋の証・清夏,R,FALSE,logic,stage,pIdol,55,FALSE,at:afterCardUsed { if:motivation>=8 { score+=motivation*1.5; fixedStamina-=1 }; limit:2 }
+155,初恋の証・清夏+,R,TRUE,logic,stage,pIdol,55,FALSE,at:afterCardUsed { if:motivation>=8 { score+=motivation*2.1; fixedStamina-=1 }; limit:2 }
+156,初恋の証・広,R,FALSE,sense,stage,pIdol,56,FALSE,at:afterStartOfTurn { if:stamina<=maxStamina*0.5 { concentration+=2; costReduction+=1; upgradeRandomCardInHand }; limit:1; group:1 }
+157,初恋の証・広+,R,TRUE,sense,stage,pIdol,56,FALSE,at:afterStartOfTurn { if:stamina<=maxStamina*0.5 { concentration+=4; costReduction+=2; upgradeRandomCardInHand }; limit:1; group:1 }
+158,これでばっちり,SSR,FALSE,logic,stage,pIdol,57,FALSE,at:afterCardUsed { if:cardHasEffect(fixedStamina) { goodImpressionTurns+=genki*0.5; genki=0; score+=goodImpressionTurns*2; fixedStamina-=5 }; limit:1 }
+159,これでばっちり+,SSR,TRUE,logic,stage,pIdol,57,FALSE,at:afterCardUsed { if:cardHasEffect(fixedStamina) { goodImpressionTurns+=genki*0.7; genki=0; score+=goodImpressionTurns*2; fixedStamina-=5 }; limit:1 }
+160,会長の完璧な計画,SSR,FALSE,logic,produce,support,,FALSE,
+161,ぜったいマル秘レシピ,SR,FALSE,logic,produce,support,,FALSE,
+162,アニメイト装備,SSR,FALSE,sense,stage,pIdol,58,FALSE,at:everyTurn { if:turnsElapsed%2==1 & goodConditionTurns>=1 { concentration+=goodConditionTurns*0.4; concentration+=1 }; limit:2 }
+163,アニメイト装備+,SSR,TRUE,sense,stage,pIdol,58,FALSE,at:everyTurn { if:turnsElapsed%2==1 & goodConditionTurns>=1 { concentration+=goodConditionTurns*0.5; concentration+=1; genki+=3 }; limit:2 }
+164,ごちそうさまでした,SSR,FALSE,free,produce,support,,FALSE,
+165,小さい秋見つけた,SR,FALSE,sense,stage,support,,FALSE,at:startOfTurn { if:isDanceTurn & concentration>=5 { score+=10 }; limit:2 }
+166,はつぼし時計,SSR,FALSE,anomaly,stage,produce,,FALSE,at:startOfTurn { if:fullPowerCharge>=3 { cardUsesRemaining+=1; fullPowerCharge+=3 }; limit:1 }
+167,はつぼしフィギュア,SSR,FALSE,anomaly,stage,produce,,FALSE,at:startOfTurn { if:isStrength { setStance(preservation2); cardUsesRemaining+=1 }; limit:1 }
+168,ティーキャディー,R,FALSE,anomaly,stage,pIdol,59,FALSE,at:afterCardUsed[active] { if:isStrength { score+=5; fixedStamina+=1 }; limit:1 }
+169,ティーキャディー+,R,TRUE,anomaly,stage,pIdol,59,FALSE,at:afterCardUsed[active] { if:isStrength { score+=7; fixedStamina+=3 }; limit:1 }
+170,みんなの憧れ,SR,FALSE,anomaly,stage,pIdol,60,FALSE,at:cardUsed { if:isFullPower { score+=9; genki+=9 }; limit:1 }
+171,みんなの憧れ+,SR,TRUE,anomaly,stage,pIdol,60,FALSE,at:cardUsed { if:isFullPower { score+=18; genki+=9 }; limit:1 }
+172,新しい、私,SSR,FALSE,anomaly,stage,pIdol,61,FALSE,at:afterCardUsed[active] { if:isStrength { score+=8; fixedStamina+=4 }; limit:1 }
+173,新しい、私+,SSR,TRUE,anomaly,stage,pIdol,61,FALSE,at:afterCardUsed[active] { if:isStrength { score+=12; fixedStamina+=6 }; limit:1 }
+174,アイドルパワー測定機,SSR,FALSE,anomaly,stage,support,,TRUE,at:startOfTurn { if:isDanceTurn & isPreservation { fixedStamina+=5 }; limit:1 }
+175,費用0円愛情MAX,SSR,FALSE,logic,stage,pIdol,62,FALSE,at:startOfTurn { if:motivation>=5 { genki+=4 }; limit:2 }
+176,費用0円愛情MAX+,SSR,TRUE,logic,stage,pIdol,62,FALSE,at:startOfTurn { if:motivation>=5 { genki+=6 }; limit:2 }
+177,めりくりライオン,SSR,FALSE,sense,stage,pIdol,63,FALSE,at:startOfTurn { if:turnsRemaining<=2 { score+=goodConditionTurns*0.7; fixedStamina-=1 }; limit:2 }
+178,めりくりライオン+,SSR,TRUE,sense,stage,pIdol,63,FALSE,at:startOfTurn { if:turnsRemaining<=2 { score+=goodConditionTurns*0.7 }; limit:2 }
+179,イケてるセーター,SR,FALSE,sense,stage,support,,FALSE,at:startOfTurn { if:isDanceTurn & concentration>=1 { goodConditionTurns+=3; concentration-=1 }; limit:1 }
+180,海の向こうまで,SSR,FALSE,logic,stage,pIdol,64,FALSE,at:afterStartOfTurn { if:motivation>=5 { motivation*=1.3; drawCard; fixedStamina-=1 }; limit:3; group:1 }
+181,海の向こうまで+,SSR,TRUE,logic,stage,pIdol,64,FALSE,at:afterStartOfTurn { if:motivation>=5 { motivation*=1.3; drawCard }; limit:3; group:1 }
+182,ぬくもりふたりぶん,SSR,FALSE,logic,stage,support,,FALSE,at:cardUsed { if:isVisualTurn & motivation>=5 { genki+=2 }; limit:2 }
+183,カワイイのつくり方,SR,FALSE,logic,produce,support,,FALSE,
+184,あの日のビニール傘,SSR,FALSE,anomaly,stage,pIdol,65,FALSE,at:startOfTurn { if:cumulativeFullPowerCharge>=5 { fullPowerCharge+=5; holdCard(466) }; limit:1 }
+185,あの日のビニール傘+,SSR,TRUE,anomaly,stage,pIdol,65,FALSE,at:startOfTurn { if:cumulativeFullPowerCharge>=5 { fullPowerCharge+=8; holdCard(466) }; limit:1 }
+186,はいぼくせんげん,SSR,FALSE,anomaly,stage,support,,FALSE,at:startOfTurn { if:isDanceTurn & isFullPower { score+=13 }; limit:2 }
+187,ほっこりはんぶんこ,SR,FALSE,free,produce,support,,FALSE,
+188,向き合う覚悟,SSR,FALSE,sense,stage,pIdol,66,FALSE,at:afterCardUsed { if:usedCardBaseId==24 { goodConditionTurns+=1; cardUsesRemaining+=1; fixedStamina-=1 }; limit:3 }
+189,向き合う覚悟+,SSR,TRUE,sense,stage,pIdol,66,FALSE,at:afterCardUsed { if:usedCardBaseId==24 { goodConditionTurns+=2; cardUsesRemaining+=1; fixedStamina-=1 }; limit:3 }
+190,太陽まで届ける歌声,SSR,FALSE,sense,stage,pIdol,67,FALSE,at:afterCardUsed { if:usedCardBaseId==32 { concentration+=1; cardUsesRemaining+=1; fixedStamina-=1 }; limit:3 }
+191,太陽まで届ける歌声+,SSR,TRUE,sense,stage,pIdol,67,FALSE,at:afterCardUsed { if:usedCardBaseId==32 { concentration+=2; cardUsesRemaining+=1; fixedStamina-=1 }; limit:3 }
+192,あたしだけの一番星,SSR,FALSE,logic,stage,pIdol,68,FALSE,at:afterCardUsed { if:usedCardBaseId==64 { goodImpressionTurns+=2; cardUsesRemaining+=1; fixedStamina-=2 }; limit:3 }
+193,あたしだけの一番星+,SSR,TRUE,logic,stage,pIdol,68,FALSE,at:afterCardUsed { if:usedCardBaseId==64 { goodImpressionTurns+=3; cardUsesRemaining+=1; fixedStamina-=1 }; limit:3 }
+194,N.I.Aワッペン,SSR,FALSE,free,produce,produce,,FALSE,
+195,N.I.Aバンド（紫）,SSR,FALSE,sense,produce,produce,,FALSE,
+196,N.I.Aライト（紫）,SSR,FALSE,sense,produce,produce,,FALSE,
+197,N.I.Aバンド（白）,SSR,FALSE,logic,produce,produce,,FALSE,
+198,N.I.Aライト（白）,SSR,FALSE,logic,produce,produce,,FALSE,
+199,N.I.Aバンド（黒）,SSR,FALSE,anomaly,produce,produce,,FALSE,
+200,N.I.Aライト（黒）,SSR,FALSE,anomaly,produce,produce,,FALSE,
+201,すごすぎるバトン,SSR,FALSE,free,produce,support,,FALSE,
+202,ボクの一部,SSR,FALSE,anomaly,stage,pIdol,69,FALSE,at:cardUsed { if:usedCardBaseId==382 & isPreservation { drawCard; halfCostTurns+=1; fixedStamina-=1; target:382 { g.score+=10 } }; limit:3 }
+203,ボクの一部+,SSR,TRUE,anomaly,stage,pIdol,69,FALSE,at:cardUsed { if:usedCardBaseId==382 & isPreservation { drawCard(2); halfCostTurns+=1; fixedStamina-=1; target:382 { g.score+=10 } }; limit:3 }
+204,いつかの小さな星,SSR,FALSE,sense,stage,pIdol,70,FALSE,at:afterCardUsed { if:usedCardBaseId==30 { turnsRemaining+=1; perfectConditionTurns+=2; fixedStamina-=3 }; limit:2 }
+205,いつかの小さな星+,SSR,TRUE,sense,stage,pIdol,70,FALSE,at:afterCardUsed { if:usedCardBaseId==30 { turnsRemaining+=1; perfectConditionTurns+=3; fixedStamina-=2 }; limit:2 }
+206,きみが見つけた私,SSR,FALSE,anomaly,stage,pIdol,71,FALSE,"at:afterCardUsed { if:usedCardBaseId==394 { setScoreBuff(0.6,2); fullPowerCharge+=10; fixedStamina-=1 }; limit:1 }"
+207,きみが見つけた私+,SSR,TRUE,anomaly,stage,pIdol,71,FALSE,"at:afterCardUsed { if:usedCardBaseId==394 { setScoreBuff(0.6,2); fullPowerCharge+=15; fixedStamina-=1 }; limit:1 }"
+208,描いた夢へのあゆみ,SSR,FALSE,logic,stage,pIdol,72,FALSE,at:cardUsed { if:usedCardBaseId==40 { turnsRemaining+=1; genki*=1.5; fixedStamina-=2 }; limit:1 }
+209,描いた夢へのあゆみ+,SSR,TRUE,logic,stage,pIdol,72,FALSE,at:cardUsed { if:usedCardBaseId==40 { turnsRemaining+=1; genki*=1.6 }; limit:1 }
+210,選びとった熱,SSR,FALSE,logic,stage,pIdol,73,FALSE,at:cardUsed { if:usedCardBaseId==60 & stamina>=maxStamina*0.5 { motivation+=2; cardUsesRemaining+=1; fixedStamina-=maxStamina*0.15 }; limit:5 }
+211,選びとった熱+,SSR,TRUE,logic,stage,pIdol,73,FALSE,at:cardUsed { if:usedCardBaseId==60 & stamina>=maxStamina*0.5 { motivation+=3; cardUsesRemaining+=1; fixedStamina-=maxStamina*0.15 }; limit:5 }
+212,叶える覚悟,SSR,FALSE,anomaly,stage,pIdol,74,FALSE,at:afterCardUsed { if:usedCardBaseId==380 & countCards[held]>=1 { setStance(preservation); fullPowerCharge+=2; target:held { g.scoreTimes+=1; g.cost-=2 } } limit:1 }
+213,叶える覚悟+,SSR,TRUE,anomaly,stage,pIdol,74,FALSE,at:afterCardUsed { if:usedCardBaseId==380 & countCards[held]>=1 { setStance(preservation2); fullPowerCharge+=4; target:held { g.scoreTimes+=1; g.cost-=1 } } limit:1 }
+214,ぜったいいっぱい！,SSR,FALSE,anomaly,produce,support,,FALSE,
+215,いつか見た夢,SSR,FALSE,sense,stage,pIdol,75,FALSE,at:afterCardUsed { if:usedCardBaseId==28 { concentration+=1; fixedStamina-=3; at:startOfTurn { concentration+=3; limit:3 } } limit:2 }
+216,いつか見た夢+,SSR,TRUE,sense,stage,pIdol,75,FALSE,at:afterCardUsed { if:usedCardBaseId==28 { concentration+=1; fixedStamina-=1; at:startOfTurn { concentration+=3; limit:3 } } limit:2 }
+217,翼,SSR,FALSE,logic,stage,pIdol,76,FALSE,at:afterCardUsed { if:usedCardBaseId==58 & genki>=7 { goodImpressionTurns*=1.5; fixedStamina-=2; at:turn { moveRandomToHand[baseId(490) & removed]; limit:1 } } limit:2 }
+218,翼+,SSR,TRUE,logic,stage,pIdol,76,FALSE,at:afterCardUsed { if:usedCardBaseId==58 & genki>=7 { goodImpressionTurns*=1.5; at:turn { moveRandomToHand[baseId(490) & removed]; limit:1 } } limit:2 }
+219,体ほぐしローラー,SR,FALSE,free,produce,support,,FALSE,
+220,うるおいのどケア,SR,FALSE,free,produce,support,,FALSE,
+221,トレーナーの優しさ,SR,FALSE,free,produce,support,,FALSE,
+222,れんしゅーのしるし,SSR,FALSE,anomaly,stage,pIdol,77,FALSE,at:cardUsed { if:cardHasEffect(fullPowerCharge) { genki+=10 }; limit:1 }
+223,れんしゅーのしるし+,SSR,TRUE,anomaly,stage,pIdol,77,FALSE,at:cardUsed { if:cardHasEffect(fullPowerCharge) { genki+=13 }; limit:1 }
+224,あまいくちどけ,SSR,FALSE,anomaly,stage,pIdol,78,FALSE,at:endOfTurn { if:isStrength { setStance(preservation); genki+=2 }; limit:2 }
+225,あまいくちどけ+,SSR,TRUE,anomaly,stage,pIdol,78,FALSE,at:endOfTurn { if:isStrength { setStance(preservation); genki+=5 }; limit:2 }
+226,相手への深い愛,SSR,FALSE,logic,stage,pIdol,79,FALSE,at:cardUsed[active] { if:motivation>=8 { motivationMultiplier=2.2; genki+=2; fixedStamina-=2 }; limit:2 }
+227,相手への深い愛+,SSR,TRUE,logic,stage,pIdol,79,FALSE,at:cardUsed[active] { if:motivation>=8 { motivationMultiplier=2.2; genki+=2 }; limit:2 }
+228,お姉さまビッグラブ,SSR,FALSE,logic,stage,support,,FALSE,"at:cardUsed[active] { if:isVocalTurn { setScoreBuff(0.5,1); motivationMultiplier=1.3; genki+=2 }; limit:1 }"
+229,勝利の1枚,SSR,FALSE,anomaly,stage,pIdol,80,FALSE,at:afterStartOfTurn { if:isStrength { genki+=6 }; limit:2 }
+230,勝利の1枚+,SSR,TRUE,anomaly,stage,pIdol,80,FALSE,at:afterStartOfTurn { if:isStrength { genki+=8 }; limit:2 }
+231,春のおとずれ,SSR,FALSE,logic,stage,pIdol,81,FALSE,at:buffCostConsumed { if:goodImpressionTurns>=3 { goodImpressionTurns+=2; motivation+=1; fixedStamina-=1 }; limit:4 }
+232,春のおとずれ+,SSR,TRUE,logic,stage,pIdol,81,FALSE,at:buffCostConsumed { if:goodImpressionTurns>=3 { goodImpressionTurns+=2; motivation+=1 }; limit:4 }
+233,ゆうじょーのきろく,SSR,FALSE,logic,produce,support,,FALSE,
+234,まあるい春色,SSR,FALSE,anomaly,stage,pIdol,82,FALSE,at:stanceChanged { if:isFullPower & strengthTimes>=1 { target:effect(fullPowerCharge) & active { g.score+=11 }; fixedStamina-=2; at:turn { setStance(preservation2); limit:1 } } limit:2 }
+235,まあるい春色+,SSR,TRUE,anomaly,stage,pIdol,82,FALSE,at:stanceChanged { if:isFullPower & strengthTimes>=1 { target:effect(fullPowerCharge) & active { g.score+=11 }; at:turn { setStance(preservation2); limit:1 } } limit:2 }
+236,体力自慢の本気,SSR,FALSE,anomaly,produce,support,,FALSE,
+237,小さな銀河,SSR,FALSE,anomaly,stage,pIdol,83,FALSE,at:cardUsed[mental] { if:stance==strength2 { target:mental { g.genki+=4 }; fixedStamina-=2 } limit:3 }
+238,小さな銀河+,SSR,TRUE,anomaly,stage,pIdol,83,FALSE,at:cardUsed[mental] { if:stance==strength2 { target:mental { g.genki+=4 }; fixedStamina-=1 } limit:3 }
+239,ひとりだちシューズ,SSR,FALSE,free,stage,support,,FALSE,at:startOfTurn { if:isDanceTurn & stamina<=maxStamina*0.5 { fixedStamina+=maxStamina*0.15 }; limit:2 }
+240,積み重ねた努力,SSR,FALSE,anomaly,stage,pIdol,84,FALSE,at:startOfTurn { if:cumulativeFullPowerCharge>=5 { genki+=6 }; limit:2 }
+241,積み重ねた努力+,SSR,TRUE,anomaly,stage,pIdol,84,FALSE,at:startOfTurn { if:cumulativeFullPowerCharge>=5 { genki+=8 }; limit:2 }
+242,「Pっち」,SSR,FALSE,sense,stage,pIdol,85,FALSE,at:cardUsed { if:concentration>=8 { effectCounter+=1; if:effectCounter%2==1 { goodConditionTurns+=3; concentration-=1 } } }
+243,「Pっち」+,SSR,TRUE,sense,stage,pIdol,85,FALSE,at:cardUsed { if:concentration>=3 { effectCounter+=1; if:effectCounter%2==1 { goodConditionTurns+=3; concentration-=1 } } }
+244,夢へのスタートライン,SSR,FALSE,sense,stage,support,,FALSE,at:startOfTurn { if:isDanceTurn & goodConditionTurns>=3 { goodConditionTurns+=3; fixedStamina-=1 }; limit:2 }
+245,ギャルめいきんぐ！,SR,FALSE,sense,produce,support,,FALSE,
+246,運命の出逢い,SSR,FALSE,anomaly,stage,pIdol,86,FALSE,at:afterStartOfTurn { if:isFullPower { genki+=10; fullPowerCharge+=3; fixedStamina-=3; target:hand { g.score+=10 }; at:turn { setStance(preservation); limit:1 } } limit:1 }
+247,運命の出逢い+,SSR,TRUE,anomaly,stage,pIdol,86,FALSE,at:afterStartOfTurn { if:isFullPower { genki+=10; fullPowerCharge+=3; target:hand { g.score+=10 }; at:turn { setStance(preservation); limit:1 } } limit:1 }
+248,絆のなわとび,SR,FALSE,anomaly,produce,support,,FALSE,
+249,一番星の挑戦状,SSR,FALSE,logic,stage,pIdol,87,FALSE,at:afterCardUsed { if:goodImpressionTurns>=6 { goodImpressionTurns+=2; motivation+=2; fixedStamina-=1 }; limit:3 }
+250,一番星の挑戦状+,SSR,TRUE,logic,stage,pIdol,87,FALSE,at:afterCardUsed { if:goodImpressionTurns>=6 { goodImpressionTurns+=2; motivation+=2 }; limit:3 }
+251,幼馴染の意地,SSR,FALSE,logic,produce,support,,FALSE,
+252,嚙み締めたタオル,SR,FALSE,logic,produce,support,,FALSE,
+253,雨上がりの花,SSR,FALSE,logic,stage,pIdol,88,FALSE,at:startOfTurn { motivation+=9; fixedStamina-=4; at:turn { uneaseTurns+=5; limit:1; delay:2 } limit:1 }
+254,雨上がりの花+,SSR,TRUE,logic,stage,pIdol,88,FALSE,at:startOfTurn { motivation+=10; fixedStamina-=3; at:turn { uneaseTurns+=5; limit:1; delay:2 } limit:1 }
+255,雨上がりの女神,SSR,FALSE,sense,stage,pIdol,89,FALSE,at:afterStartOfTurn { cardUsesRemaining+=1; genki+=5; addCardToTopOfDeck(23); limit:5 }
+256,雨上がりの女神+,SSR,TRUE,sense,stage,pIdol,89,FALSE,at:afterStartOfTurn { cardUsesRemaining+=1; genki+=6; addCardToTopOfDeck(23); limit:5 }
+257,雨上がりの虹,SSR,FALSE,anomaly,stage,pIdol,90,FALSE,at:afterCardUsed[mental] { if:stance==preservation2 { setEnthusiasmBonus(4); fixedStamina-=1 }; limit:4 }
+258,雨上がりの虹+,SSR,TRUE,anomaly,stage,pIdol,90,FALSE,at:afterCardUsed[mental] { if:stance==preservation2 { setEnthusiasmBonus(4) }; limit:4 }
+259,パワーをくれるモノ,SSR,FALSE,free,produce,support,,FALSE,
+260,お残しにんじん,SR,FALSE,free,produce,support,,FALSE,
+261,休憩中のおやつ,R,FALSE,anomaly,stage,pIdol,91,FALSE,at:afterCardUsed { if:cardHasEffect(preservation) & isFullPower { score+=floor(cumulativeFullPowerCharge*0.6) }; limit:3 }
+262,休憩中のおやつ+,R,TRUE,anomaly,stage,pIdol,91,FALSE,at:afterCardUsed { if:cardHasEffect(preservation) & isFullPower { score+=floor(cumulativeFullPowerCharge*0.6) } }
+263,そよ風に揺れる髪飾り,SR,FALSE,anomaly,stage,pIdol,92,FALSE,at:afterCardUsed[active] { setStance(preservation); fixedStamina-=2; target:effect(strength) { g.score+=3 } limit:2 }
+264,そよ風に揺れる髪飾り+,SR,TRUE,anomaly,stage,pIdol,92,FALSE,at:afterCardUsed[active] { setStance(preservation); fixedStamina-=2; target:effect(strength) { g.score+=3 } limit:3 }
+265,いつもの持ち物,SSR,FALSE,anomaly,stage,pIdol,93,FALSE,at:afterCardUsed { if:cardHasEffect(preservation) & isFullPower { score+=cumulativeFullPowerCharge*1.4; fixedStamina-=1 } }
+266,いつもの持ち物+,SSR,TRUE,anomaly,stage,pIdol,93,FALSE,at:afterCardUsed { if:cardHasEffect(preservation) & isFullPower { score+=cumulativeFullPowerCharge*1.4 } }
+267,思い出カタメコイメ,SSR,FALSE,anomaly,produce,support,,FALSE,
+268,おもてなしの気持ち,SR,FALSE,anomaly,produce,support,,FALSE,
+269,勝利より大切なもの,SSR,FALSE,free,stage,support,,TRUE,at:startOfTurn { if:isVisualTurn & stamina<=maxStamina*0.5 { fixedGenki+=10 }; limit:1 }
+270,N.I.Aキーホルダー,SSR,FALSE,free,produce,produce,,FALSE,
+271,N.I.Aスマホリング,SSR,FALSE,free,produce,produce,,FALSE,
+272,N.I.Aトートバッグ,SSR,FALSE,free,produce,produce,,FALSE,
+273,N.I.Aパスケース,SSR,FALSE,free,produce,produce,,FALSE,
+274,N.I.Aバンド（金紫）,SSR,FALSE,sense,stage,produce,,FALSE,at:afterStartOfTurn { if:countCards[deck | discarded]>=12 { drawCard; setScoreBuff(0.05); goodConditionTurns+=1 }; limit:5 }
+275,N.I.Aライト（金紫）,SSR,FALSE,sense,stage,produce,,FALSE,at:afterStartOfTurn { if:countCards[deck | discarded]>=12 { drawCard; setScoreBuff(0.05); concentration+=1 }; limit:5 }
+276,N.I.Aバンド（金白）,SSR,FALSE,logic,stage,produce,,FALSE,at:afterStartOfTurn { if:countCards[deck | discarded]>=12 { drawCard; setScoreBuff(0.05); goodImpressionTurns+=1 }; limit:5 }
+277,N.I.Aライト（金白）,SSR,FALSE,logic,stage,produce,,FALSE,at:afterStartOfTurn { if:countCards[deck | discarded]>=12 { drawCard; setScoreBuff(0.05); motivation+=1 }; limit:5 }
+278,N.I.Aバンド（金黒）,SSR,FALSE,anomaly,stage,produce,,FALSE,at:afterStartOfTurn { if:countCards[deck | discarded]>=18 { setScoreBuff(0.25); target:effect(fullPowerCharge) { g.score+=10 } }; limit:1 }
+279,N.I.Aライト（金黒）,SSR,FALSE,anomaly,stage,produce,,FALSE,at:afterStartOfTurn { if:countCards[deck | discarded]>=18 { setScoreBuff(0.25); target:effect(strength) { g.score+=10 } }; limit:1 }
+280,伝説のidol装備,SSR,FALSE,anomaly,stage,pIdol,94,FALSE,at:stanceChanged { if:isDirectEffect & isStrength & genki>=50 { score+=genki*4.4; genki=0; fixedStamina-=2 }; limit:2 }
+281,伝説のidol装備+,SSR,TRUE,anomaly,stage,pIdol,94,FALSE,at:stanceChanged { if:isDirectEffect & isStrength & genki>=50 { score+=genki*5; genki=0 }; limit:2 }
+282,居残りの生徒会室,SSR,FALSE,anomaly,stage,support,,FALSE,at:startOfTurn { if:isDanceTurn & strengthTimes>=3 { setEnthusiasmBonus(10) }; limit:1 }
+283,のびのびバンド,SR,FALSE,anomaly,produce,support,,FALSE,
+284,世界を救ったマイク,SSR,FALSE,sense,stage,pIdol,95,FALSE,at:cardUsed { if:cardHasEffect(concentration) { halfCostTurns+=2 }; limit:2 }
+285,世界を救ったマイク+,SSR,TRUE,sense,stage,pIdol,95,FALSE,at:cardUsed { if:cardHasEffect(concentration) { halfCostTurns+=2 }; limit:3 }
+286,勝利をその手に,SSR,FALSE,sense,stage,support,,FALSE,at:afterStartOfStage { addCardToHand(111); limit:1 }
+287,迷子のお呼び出し,SSR,FALSE,logic,stage,support,,TRUE,at:afterStartOfStage { addCardToHand(131); limit:1 }
+288,麻央にぴったし,SSR,FALSE,anomaly,stage,support,,FALSE,at:afterStartOfStage { addCardToHand(421); limit:1 }
+289,シルヴェスタ出撃！,SSR,FALSE,logic,stage,pIdol,96,FALSE,"at:endOfTurn { if:turnsElapsed%2==1 & countCards[removed]<=8 { setGoodImpressionTurnsEffectBuff(0.7,3); fixedStamina-=1 } }"
+290,シルヴェスタ出撃！+,SSR,TRUE,logic,stage,pIdol,96,FALSE,"at:endOfTurn { if:turnsElapsed%2==1 & countCards[removed]<=8 { setGoodImpressionTurnsEffectBuff(0.7,3) } }"
+291,おとものミミズク,SSR,FALSE,logic,produce,support,,FALSE,
+292,へとへとできゅー,SR,FALSE,logic,produce,support,,FALSE,
+293,あの日の約束,SSR,FALSE,sense,stage,pIdol,97,FALSE,"at:cardUsed[active] { if:activeCardsUsed%2==1 { setConcentrationBuff(0.25,5) }; limit:2 }"
+294,あの日の約束+,SSR,TRUE,sense,stage,pIdol,97,FALSE,"at:cardUsed[active] { if:activeCardsUsed%2==1 { setConcentrationBuff(0.25,5) }; limit:3 }"
+295,包まれるやさしさ,SSR,FALSE,sense,stage,support,,FALSE,at:startOfTurn { if:isVisualTurn & goodConditionTurns>=10 { perfectConditionTurns+=4; genki+=10 }; limit:1 }
+296,お似合いネクタイ,SR,FALSE,sense,produce,support,,FALSE,
+297,太陽を追い越す歌声,SSR,FALSE,logic,stage,pIdol,98,FALSE,"at:cardUsed { if:usedCardBaseId==132 { motivation+=15; halfCostTurns+=5; setScoreDebuff(0.75, 2); at:turn { setScoreBuff(0.5, 4); limit:1; delay:2 } } limit:1 }"
+298,太陽を追い越す歌声+,SSR,TRUE,logic,stage,pIdol,98,FALSE,"at:cardUsed { if:usedCardBaseId==132 { motivation+=15; halfCostTurns+=5; setScoreDebuff(0.5, 2); at:turn { setScoreBuff(0.5, 5); limit:1; delay:2 } } limit:1 }"
+299,手作りサブスク弁当,SSR,FALSE,logic,stage,support,,FALSE,at:startOfTurn { if:isVocalTurn & genki>=30 { goodImpressionTurns+=4; motivation+=4; genki+=2 }; limit:1 }
+300,初陣の証・星南,R,FALSE,logic,stage,pIdol,99,FALSE,at:cardUsed[active] { if:motivation>=5 { motivationMultiplier=1.4; genki+=1; fixedStamina-=1 }; limit:2 }
+301,初陣の証・星南+,R,TRUE,logic,stage,pIdol,99,FALSE,at:cardUsed[active] { if:motivation>=5 { motivationMultiplier=1.4; genki+=1 }; limit:2 }
+302,初陣の証・美鈴,R,FALSE,logic,stage,pIdol,100,FALSE,at:startOfTurn { nullifyGenkiTurns+=2; limit:1 }; at:turn { motivation+=8; limit:1; delay:2 }
+303,初陣の証・美鈴+,R,TRUE,logic,stage,pIdol,100,FALSE,at:startOfTurn { nullifyGenkiTurns+=2; limit:1 }; at:turn { motivation+=10; limit:1; delay:2 }
+304,初陣の証・佑芽,R,FALSE,sense,stage,pIdol,101,FALSE,at:startOfTurn { if:turnsRemaining<=2 { score+=goodConditionTurns*0.3; fixedStamina-=1 }; limit:2 }
+305,初陣の証・佑芽+,R,TRUE,sense,stage,pIdol,101,FALSE,at:startOfTurn { if:turnsRemaining<=2 { score+=goodConditionTurns*0.3 }; limit:2 }
+306,好き嫌い禁止！,SSR,FALSE,free,stage,support,,TRUE,at:startOfTurn { if:isDanceTurn & stamina<=maxStamina*0.5 { fixedGenki+=10 }; limit:1 }
+307,原点へのチケット,SSR,FALSE,anomaly,stage,pIdol,102,FALSE,at:staminaDecreased { if:parentPhase==processCost { setEnthusiasmBuff(0.4) }; limit:3 }
+308,原点へのチケット+,SSR,TRUE,anomaly,stage,pIdol,102,FALSE,at:staminaDecreased { if:parentPhase==processCost { setEnthusiasmBuff(0.6) }; limit:3 }
+309,面白くて心配な子,SSR,FALSE,anomaly,produce,support,,FALSE,
+310,ビシッバシッ竹刀,SR,FALSE,anomaly,produce,support,,FALSE,
+311,咲き誇る星,SSR,FALSE,logic,stage,pIdol,103,FALSE,at:afterCardUsed[mental] { if:genki>=30 { goodImpressionTurns+=genki*0.5; goodImpressionTurns+=2 }; limit:1 }
+312,咲き誇る星+,SSR,TRUE,logic,stage,pIdol,103,FALSE,at:afterCardUsed[mental] { if:genki>=30 { goodImpressionTurns+=genki*0.5; goodImpressionTurns+=5 }; limit:1 }
+313,夜闇の星,SSR,FALSE,sense,stage,pIdol,104,FALSE,"at:startOfTurn { if:turnsElapsed==3 { setGoodConditionTurnsBuff(0.5,4) }; limit:1 }"
+314,夜闇の星+,SSR,TRUE,sense,stage,pIdol,104,FALSE,"at:startOfTurn { if:turnsElapsed==3 { setGoodConditionTurnsBuff(0.5,5) }; limit:1 }"
+315,夢見る星,SSR,FALSE,anomaly,stage,pIdol,105,FALSE,"at:cardUsed { if:isFullPower & turnCardsUsed%3==2 { setFullPowerChargeBuff(0.5,1); fixedStamina-=1 }; group:1 }; at:cardUsed { if:isFullPower & turnCardsUsed%3==2 { at:turn { setStance(preservation2); limit:1 } }; group:11 }"
+316,夢見る星+,SSR,TRUE,anomaly,stage,pIdol,105,FALSE,"at:cardUsed { if:isFullPower & turnCardsUsed%3==2 { setFullPowerChargeBuff(0.5,1) }; group:1 }; at:cardUsed { if:isFullPower & turnCardsUsed%3==2 { at:turn { setStance(preservation2); limit:1 } }; group:11 }"
+317,おさぼりタオル,SR,FALSE,free,stage,support,,FALSE,at:startOfTurn { if:isDanceTurn { fixedGenki+=4; at:turn { nullifyDebuff+=1; limit:1 } } limit:1 }
+318,わいわいタンバリン,SSR,FALSE,free,produce,support,,FALSE,
+319,しゅきしゅきはーと,SSR,FALSE,sense,stage,pIdol,106,FALSE,at:afterCardUsed[mental] { if:concentration>=13 { genki+=2; drawCard; cardUsesRemaining+=1; at:cardUsed[mental] { if:cardRarity!=L { doubleCardEffectCards+=1 }; limit:1; ttl:1 } } limit:1 }
+320,しゅきしゅきはーと+,SSR,TRUE,sense,stage,pIdol,106,FALSE,at:afterCardUsed[mental] { if:concentration>=13 { genki+=10; drawCard(2); cardUsesRemaining+=1; at:cardUsed[mental] { if:cardRarity!=L { doubleCardEffectCards+=1 }; limit:1; ttl:1 } } limit:1 }
+321,ピークタイムフラッグ,SSR,FALSE,sense,produce,support,,FALSE,
+322,ふっかつのアイス,SR,FALSE,sense,produce,support,,FALSE,
+323,ミラクルヘッド,SSR,FALSE,logic,stage,pIdol,107,FALSE,"at:startOfTurn { setMotivationBuff(0.5,3); fixedStamina-=2; limit:1 }; at:turn { if:turnsElapsed==1 { genki+=2 }; limit:1 }"
+324,ミラクルヘッド+,SSR,TRUE,logic,stage,pIdol,107,FALSE,"at:startOfTurn { setMotivationBuff(0.5,3); limit:1 }; at:turn { if:turnsElapsed==1 { genki+=2 }; limit:1 }"
+325,体力作りの教材？,SSR,FALSE,logic,produce,support,,FALSE,
+326,落ち葉つかみの型,SR,FALSE,logic,produce,support,,FALSE,
+327,シェアハピ缶バッジ,SSR,FALSE,logic,stage,pIdol,108,FALSE,at:everyTurn { if:turnsElapsed%2==1 { fixedStamina+=3; goodImpressionTurns+=1 }; limit:2 }
+328,シェアハピ缶バッジ+,SSR,TRUE,logic,stage,pIdol,108,FALSE,at:everyTurn { if:turnsElapsed%2==1 { fixedStamina+=3; goodImpressionTurns+=2 }; limit:2 }
+329,たこやきテクノドッグ,SSR,FALSE,anomaly,stage,pIdol,109,FALSE,at:stanceChanged { if:prevStance==fullPower & countCards[removed & 604]>=1 { target:604 { g.fullPowerCharge+=2; g.score+=5; g.typedCost-=2 }; holdCard(604) } limit:3 }
+330,たこやきテクノドッグ+,SSR,TRUE,anomaly,stage,pIdol,109,FALSE,at:stanceChanged { if:prevStance==fullPower & countCards[removed & 604]>=1 { target:604 { g.fullPowerCharge+=2; g.score+=12; g.typedCost-=2 }; holdCard(604) } limit:3 }
+331,しぼまない思い出,SSR,FALSE,anomaly,stage,support,,FALSE,"at:startOfTurn { if:isVocalTurn & stanceChangedTimes>=4 { setScoreBuff(0.25,1); genki+=8 }; limit:2 }"
+332,かごいっぱいの成果,SR,FALSE,anomaly,produce,support,,FALSE,
+333,アイドルになりたい,SSR,FALSE,logic,stage,pIdol,110,FALSE,at:goodImpressionTurnsIncreased { if:isDirectEffect & goodImpressionTurnsDelta>=7 & genki>=30 { score+=goodImpressionTurns*2.5; fixedStamina+=3 }; limit:2 }
+334,アイドルになりたい+,SSR,TRUE,logic,stage,pIdol,110,FALSE,at:goodImpressionTurnsIncreased { if:isDirectEffect & goodImpressionTurnsDelta>=7 & genki>=30 { score+=goodImpressionTurns*2.5; fixedStamina+=3 }; limit:3 }
+335,月刊アニメトーク♪,SSR,FALSE,logic,stage,support,,FALSE,at:afterStartOfTurn { if:isVisualTurn { goodImpressionTurns+=3; moveRandomToHand[SSR & (deck | discarded)] }; limit:1 }
+336,メリハリストレッチ,SR,FALSE,logic,produce,support,,FALSE,
+337,フレフレあたし！,SSR,FALSE,sense,stage,pIdol,111,FALSE,at:afterCardUsed[active] { if:perfectConditionTurns>=1 { cardUsesRemaining+=1; drawCard; fixedStamina-=1 }; limit:2 }
+338,フレフレあたし！+,SSR,TRUE,sense,stage,pIdol,111,FALSE,at:afterCardUsed[active] { if:perfectConditionTurns>=1 { cardUsesRemaining+=1; drawCard(2) }; limit:2 }
+339,お礼のティーセット,SSR,FALSE,sense,produce,support,,FALSE,
+340,びっくり仮装グッズ,SR,FALSE,sense,produce,support,,FALSE,
+341,ごちゃまぜパッション,SSR,FALSE,anomaly,stage,pIdol,112,FALSE,at:startOfTurn { if:isStrength { setStance(preservation); genki+=6 }; limit:1 }
+342,ごちゃまぜパッション+,SSR,TRUE,anomaly,stage,pIdol,112,FALSE,at:startOfTurn { if:isStrength { setStance(preservation); genki+=10 }; limit:1 }
+343,高くジャンプ！,SSR,FALSE,logic,stage,pIdol,113,FALSE,"at:cardUsed { if:turnCardsUsed%2==1 { genki+=5; setGoodImpressionTurnsBuff(0.5,1); fixedStamina-=1 }; limit:2 }"
+344,高くジャンプ！+,SSR,TRUE,logic,stage,pIdol,113,FALSE,"at:cardUsed { if:turnCardsUsed%2==1 { genki+=7; setGoodImpressionTurnsBuff(0.5,1) }; limit:2 }"
+345,激痛のちぽかぽか,SR,FALSE,logic,produce,support,,FALSE,
+346,届けたい想い,SSR,FALSE,sense,stage,pIdol,114,FALSE,at:afterStartOfTurn { if:turnsRemaining<=3 { moveRandomToHand[SSR & (deck | discarded)]; concentration+=goodConditionTurns*0.2; fixedStamina-=1 }; limit:3 }
+347,届けたい想い+,SSR,TRUE,sense,stage,pIdol,114,FALSE,at:afterStartOfTurn { if:turnsRemaining<=3 { moveRandomToHand[SSR & (deck | discarded)]; concentration+=goodConditionTurns*0.3; fixedStamina-=1 }; limit:3 }
+348,ごきげんようレッスン,SR,FALSE,sense,produce,support,,FALSE,
+349,水も滴る王子様,SSR,FALSE,sense,stage,pIdol,115,FALSE,at:afterCardUsed[active] { goodConditionTurns+=concentration*0.5; concentration+=1; limit:1 }
+350,水も滴る王子様+,SSR,TRUE,sense,stage,pIdol,115,FALSE,at:afterCardUsed[active] { goodConditionTurns+=concentration*0.5; concentration+=3; limit:1 }
+351,おひるねブランケット,SR,FALSE,sense,produce,support,,FALSE,
+352,はばたくブローチ,R,FALSE,anomaly,stage,pIdol,116,FALSE,at:stanceChanged { if:isDirectEffect & isStrength { setEnthusiasmBonus(3) }; limit:1 }
+353,はばたくブローチ+,R,TRUE,anomaly,stage,pIdol,116,FALSE,at:stanceChanged { if:isDirectEffect & isStrength { setEnthusiasmBonus(5) }; limit:1 }
+354,一筆入魂,SR,FALSE,logic,stage,pIdol,117,FALSE,at:motivationIncreased { if:isDirectEffect & goodImpressionTurns>=6 { prideTurns+=2; motivation+=4 }; limit:1 }
+355,一筆入魂+,SR,TRUE,logic,stage,pIdol,117,FALSE,at:motivationIncreased { if:isDirectEffect & goodImpressionTurns>=6 { prideTurns+=3; motivation+=5 }; limit:1 }
+356,ふさわしい、私,SSR,FALSE,logic,stage,pIdol,118,FALSE,at:motivationIncreased { if:isDirectEffect & genki>=7 { motivation+=4; genki+=1; fixedStamina-=2 }; limit:2 }
+357,ふさわしい、私+,SSR,TRUE,logic,stage,pIdol,118,FALSE,at:motivationIncreased { if:isDirectEffect & genki>=7 { motivation+=6; genki+=1; fixedStamina-=2 }; limit:2 }
+358,寝心地は良好,SSR,FALSE,logic,stage,support,,FALSE,"at:motivationIncreased { if:isDirectEffect & isDanceTurn { setGoodImpressionTurnsBuff(0.5,2); setMotivationBuff(0.5,2) }; limit:1 }"
+359,お直し刺繍セット,SR,FALSE,logic,produce,support,,FALSE,
+360,地球とランデブー！,SSR,FALSE,anomaly,stage,pIdol,119,FALSE,at:afterStartOfTurn { if:stanceChangedTimes>=4 { moveRandomToHand[effect(preservation) & (deck | discarded)]; target:634 { g.scoreTimes+=1; g.score+=10; g.cost-=4 } } limit:2 }
+361,地球とランデブー！+,SSR,TRUE,anomaly,stage,pIdol,119,FALSE,at:afterStartOfTurn { if:stanceChangedTimes>=4 { moveRandomToHand[effect(preservation) & (deck | discarded)]; target:634 { g.scoreTimes+=1; g.score+=15; g.cost-=3 } } limit:2 }
+362,たたいてかぶって,SR,FALSE,anomaly,stage,support,,FALSE,at:afterStartOfTurn { if:isDanceTurn & isStrength { target:hand { g.cost+=3 } }; limit:1 }
+363,めちゃかわプリ,SSR,FALSE,free,stage,support,,FALSE,at:afterStartOfTurn { if:lastUsedCardType==active { moveRandomToHand[pIdol & (deck | discarded)]; upgradeRandomCardInHand }; limit:1 }
+364,交わした約束,SSR,FALSE,anomaly,stage,pIdol,120,FALSE,"at:endOfTurn { if:fullPowerCharge>=10 { holdCard(638); genki+=5; at:turn { setFullPowerChargeBuff(0.5, 1); limit:1 } } limit:2 }"
+365,交わした約束+,SSR,TRUE,anomaly,stage,pIdol,120,FALSE,"at:endOfTurn { if:fullPowerCharge>=10 { holdCard(638); genki+=5; at:turn { setFullPowerChargeBuff(0.5, 1); limit:1 } } limit:3 }"
+366,完全制覇でポン,SSR,FALSE,anomaly,produce,support,,FALSE,
+367,ゲレンデを翔ける赤,SR,FALSE,anomaly,produce,support,,FALSE,
+368,あの頃憧れたヒーロー,SSR,FALSE,sense,stage,pIdol,121,FALSE,at:cardUsed { if:usedCardBaseId==106 { cardUsesRemaining+=1; moveRandomToHand[removed & 640]; goodConditionTurns+=7; fixedStamina-=3 }; limit:1 }
+369,あの頃憧れたヒーロー+,SSR,TRUE,sense,stage,pIdol,121,FALSE,at:cardUsed { if:usedCardBaseId==106 { cardUsesRemaining+=1; moveRandomToHand[removed & 640]; goodConditionTurns+=9 }; limit:1 }
+370,無我の境地,SSR,FALSE,sense,produce,support,,FALSE,
+371,はつぼし記章,SSR,FALSE,free,stage,produce,,FALSE,at:startOfStage { if:countCards[!(N | T)]>=21 { fixedStamina+=7; removeRandom[basic & (deck | discarded | hand)] } }
+372,はつぼしメダル（橙）,SSR,FALSE,sense,stage,produce,,FALSE,at:startOfStage { if:countCards[!(N | T)]>=21 { goodConditionTurns+=5; removeRandom[basic & (deck | discarded | hand)] } }
+373,ガラスはつみ（橙）,SSR,FALSE,sense,stage,produce,,FALSE,at:startOfStage { if:countCards[!(N | T)]>=21 { concentration+=5; removeRandom[basic & (deck | discarded | hand)] } }
+374,はつぼしメダル（白）,SSR,FALSE,logic,stage,produce,,FALSE,at:startOfStage { if:countCards[!(N | T)]>=21 { goodImpressionTurns+=5; removeRandom[basic & (deck | discarded | hand)] } }
+375,ガラスはつみ（白）,SSR,FALSE,logic,stage,produce,,FALSE,at:startOfStage { if:countCards[!(N | T)]>=21 { motivation+=5; removeRandom[basic & (deck | discarded | hand)] } }
+376,はつぼしメダル（黒）,SSR,FALSE,anomaly,stage,produce,,FALSE,at:startOfStage { if:countCards[!(N | T)]>=21 { target:effect(strength) { g.score+=10 }; removeRandom[basic & (deck | discarded | hand)] } }
+377,ガラスはつみ（黒）,SSR,FALSE,anomaly,stage,produce,,FALSE,at:startOfStage { if:countCards[!(N | T)]>=21 { target:effect(fullPowerCharge) { g.score+=10 }; removeRandom[basic & (deck | discarded | hand)] } }
+378,だから、おいで,SSR,FALSE,logic,stage,pIdol,122,FALSE,"at:startOfTurn { if:goodImpressionTurns>=6 { goodImpressionTurns+=10; setScoreDebuff(0.6, 2); at:cardUsed[mental] { motivation+=1; limit:5 } } limit:1 }"
+379,だから、おいで+,SSR,TRUE,logic,stage,pIdol,122,FALSE,"at:startOfTurn { if:goodImpressionTurns>=6 { goodImpressionTurns+=13; setScoreDebuff(0.6, 2); at:cardUsed[mental] { motivation+=1; limit:5 } } limit:1 }"
+380,ぴったしコレクション,SSR,FALSE,sense,stage,support,,TRUE,at:cardUsed[active] { if:isVisualTurn & goodConditionTurns>=3 { concentration+=2; score+=4 }; limit:1 }
+381,憧れのはじまり,SSR,FALSE,anomaly,stage,pIdol,123,FALSE,at:stanceChanged { if:isFullPower { nullifyCostActiveCards+=1; target:mental { g.genki+=4 } } limit:2 }
+382,憧れのはじまり+,SSR,TRUE,anomaly,stage,pIdol,123,FALSE,at:stanceChanged { if:isFullPower { nullifyCostActiveCards+=1; target:mental { g.genki+=5 } } limit:3 }
+383,そっくりワンワン,SR,FALSE,anomaly,produce,support,,FALSE,
+384,ひろがる未来へ,SSR,FALSE,sense,stage,pIdol,124,FALSE,at:buffCostConsumed { if:goodConditionTurns>=3 { concentration+=2; goodConditionTurns-=1; at:turn { drawCard; limit:1 } } }
+385,ひろがる未来へ+,SSR,TRUE,sense,stage,pIdol,124,FALSE,at:buffCostConsumed { if:goodConditionTurns>=3 { concentration+=2; goodConditionTurns-=1; at:turn { drawCard(2); limit:1 } } }
+386,みちなるシグナル,SSR,FALSE,logic,stage,pIdol,125,FALSE,at:startOfStage { genki+=7; motivation+=4; fixedStamina-=maxStamina*0.8; limit:1 }; at:buffCostConsumed { fixedStamina+=maxStamina*0.2; setGoodImpressionTurnsEffectBuff(0.1) }
+387,みちなるシグナル+,SSR,TRUE,logic,stage,pIdol,125,FALSE,at:startOfStage { genki+=8; motivation+=5; fixedStamina-=maxStamina*0.8; limit:1 }; at:buffCostConsumed { fixedStamina+=maxStamina*0.2; setGoodImpressionTurnsEffectBuff(0.1) }
+388,はじめてのけんか？,SSR,FALSE,sense,produce,support,,FALSE,
+389,迷子のゆくえ,SSR,FALSE,logic,stage,support,,FALSE,at:startOfTurn { if:isVocalTurn & stamina<=maxStamina*0.5 { motivation+=2; halfCostTurns+=2 }; limit:1 }
+390,最初の鳥,SSR,FALSE,logic,stage,pIdol,126,FALSE,at:turn { if:turnsElapsed%2==1 & genki>=30 { fixedStamina+=1; score+=genki*0.2*countCards[removed & 757] } }
+391,最初の鳥+,SSR,TRUE,logic,stage,pIdol,126,FALSE,at:turn { if:turnsElapsed%2==1 & genki>=30 { fixedStamina+=2; score+=genki*0.25*countCards[removed & 757] } }
+392,幸せの詰め合わせ,SR,FALSE,logic,produce,support,,FALSE,
+393,知らない世界へ,SSR,FALSE,sense,stage,pIdol,127,FALSE,at:cardUsed { if:cardHasEffect(concentration) { effectCounter+=1; if:effectCounter%3==2 { concentration+=countCards[removed]*0.5 } } }
+394,知らない世界へ+,SSR,TRUE,sense,stage,pIdol,127,FALSE,at:cardUsed { if:cardHasEffect(concentration) { effectCounter+=1; if:effectCounter%3==2 { concentration+=countCards[removed]*0.5; genki+=2 } } }
+395,箱庭のバラ,SSR,FALSE,logic,stage,pIdol,128,FALSE,at:afterCardUsed[mental] { if:goodImpressionTurns>=6 { genki+=4; goodImpressionTurns+=1 }; limit:2 }
+396,箱庭のバラ+,SSR,TRUE,logic,stage,pIdol,128,FALSE,at:afterCardUsed[mental] { if:goodImpressionTurns>=6 { genki+=4; goodImpressionTurns+=2 }; limit:2 }
+397,花海メモリアル,SSR,FALSE,sense,produce,support,,FALSE,
+398,お洗濯の必需品,SR,FALSE,sense,produce,support,,FALSE,
+399,ユートピアへの誘い,SSR,FALSE,anomaly,stage,pIdol,129,FALSE,at:stanceChanged { if:isDirectEffect & isStrength & fullPowerCharge>=5 { genki+=4; fullPowerCharge-=2; target:active { g.score+=3 }; at:turn { drawCard; limit:1 } } }
+400,ユートピアへの誘い+,SSR,TRUE,anomaly,stage,pIdol,129,FALSE,at:stanceChanged { if:isDirectEffect & isStrength & fullPowerCharge>=5 { genki+=6; fullPowerCharge-=2; target:active { g.score+=3 }; at:turn { drawCard; limit:1 } } }
+401,ほくほくハンバーガー,SR,FALSE,anomaly,produce,support,,FALSE,
+402,すべてを超えた先へ,SSR,FALSE,logic,stage,pIdol,130,FALSE,"at:startOfStage { setScoreDebuff(0.2,4); limit:1 }; at:turn { if:turnsElapsed==3 { motivation+=2; cardUsesRemaining+=1 }; limit:1 }; at:turn { if:turnsElapsed==6 { goodImpressionTurns+=4 }; limit:1 }"
+403,すべてを超えた先へ+,SSR,TRUE,logic,stage,pIdol,130,FALSE,"at:startOfStage { setScoreDebuff(0.2,4); limit:1 }; at:turn { if:turnsElapsed==3 { motivation+=2; cardUsesRemaining+=1 }; limit:1 }; at:turn { if:turnsElapsed==6 { goodImpressionTurns+=4; cardUsesRemaining+=1 }; limit:1 }"
+404,咲季の完全食・改,SSR,FALSE,logic,stage,support,,FALSE,at:cardUsed { if:turnCardsUsed%2==1 { goodImpressionTurns+=2; setGoodImpressionTurnsEffectBuff(0.25) }; limit:1 }
+405,演技のたしなみ,SR,FALSE,logic,stage,support,,FALSE,at:staminaDecreased { if:parentPhase==processCost & isVisualTurn { goodImpressionTurns+=2; halfCostTurns+=2 }; limit:1 }
+406,あさり先生のおまもり,SSR,FALSE,sense,stage,pIdol,131,FALSE,at:everyTurn { if:turnsElapsed%4==3 { moveRandomToTopOfDeck[baseId(789)] } }
+407,あさり先生のおまもり,SSR,FALSE,logic,stage,pIdol,132,FALSE,at:everyTurn { if:turnsElapsed%4==3 { moveRandomToTopOfDeck[baseId(791)] } }
+408,あさり先生のおまもり,SSR,FALSE,anomaly,stage,pIdol,133,FALSE,at:everyTurn { if:turnsElapsed%4==3 { moveRandomToTopOfDeck[baseId(793)] } }
+409,わたしたちの約束,SSR,FALSE,sense,stage,pIdol,134,FALSE,at:goodConditionTurnsIncreased { if:isDirectEffect & goodConditionTurnsDelta>=7 & concentration>=13 { goodConditionTurns+=concentration*0.75; concentration/=2; perfectConditionTurns+=1; genki+=2 } }
+410,わたしたちの約束+,SSR,TRUE,sense,stage,pIdol,134,FALSE,at:goodConditionTurnsIncreased { if:isDirectEffect & goodConditionTurnsDelta>=7 & concentration>=13 { goodConditionTurns+=concentration*0.75; concentration/=2; perfectConditionTurns+=2; genki+=2 } }
+411,あたしたちの約束,SSR,FALSE,anomaly,stage,pIdol,135,FALSE,at:endOfTurn { if:cumulativeFullPowerCharge>=13 { target:797 { g.scoreTimes+=1 }; fixedStamina-=1; at:turn { moveRandomToHand[baseId(797)]; limit:1 } }; limit:2 }
+412,あたしたちの約束+,SSR,TRUE,anomaly,stage,pIdol,135,FALSE,at:endOfTurn { if:cumulativeFullPowerCharge>=13 { target:797 { g.scoreTimes+=1 }; at:turn { moveRandomToHand[baseId(797)]; limit:1 } }; limit:2 }
+413,夢を叶えるために,SSR,FALSE,sense,stage,support,,FALSE,at:startOfTurn { if:isVisualTurn & countCards[removed]>=7 { goodConditionTurns+=1 } }
+414,切磋琢磨のタオル,SR,FALSE,anomaly,produce,support,,FALSE,
+415,おかいものバッグ,SSR,FALSE,anomaly,stage,support,,TRUE,at:stanceChanged { if:isDirectEffect & isStrength & isDanceTurn & genki==0 { halfCostTurns+=1 } }
+416,夢を創るステッキ,SSR,FALSE,logic,stage,pIdol,136,FALSE,at:endOfTurn { if:turnsElapsed%3==2 { score+=genki*1.1; genki=0; at:turn { drawCard; limit:1 } }; limit:3 }
+417,夢を創るステッキ+,SSR,TRUE,logic,stage,pIdol,136,FALSE,at:endOfTurn { if:turnsElapsed%3==2 { score+=genki*1.3; genki=0; at:turn { drawCard(2); limit:1 } }; limit:3 }
+418,もぐもぐ定食,SR,FALSE,logic,produce,support,,FALSE,
+419,夜空を従える花,SSR,FALSE,anomaly,stage,pIdol,137,FALSE,"at:afterCardUsed { if:prevStance!=none & cardHasEffect(strength) { effectCounter+=1; if:effectCounter%3==2 { setStance(leisure); setEnthusiasmBuff(0.4,1); genki+=3; limit:5 } } }"
+420,夜空を従える花+,SSR,TRUE,anomaly,stage,pIdol,137,FALSE,"at:afterCardUsed { if:prevStance!=none & cardHasEffect(strength) { effectCounter+=1; if:effectCounter%3==2 { setStance(leisure); setEnthusiasmBuff(0.4,1); genki+=3 } } }"
+421,のんびりアフタヌーン,SR,FALSE,anomaly,stage,support,,FALSE,at:fullPowerChargeIncreased { if:isVisualTurn & isDirectEffect & isFullPower { fullPowerCharge+=6 }; limit:1 }
+422,太陽を超える輝き,SSR,FALSE,logic,stage,pIdol,138,FALSE,at:startOfTurn { if:turnsRemaining==1 { genki+=consumedGenki*0.75; drawCard(2); fixedStamina-=3 }; limit:1 }
+423,太陽を超える輝き+,SSR,TRUE,logic,stage,pIdol,138,FALSE,at:startOfTurn { if:turnsRemaining==1 { genki+=consumedGenki*0.75; drawCard(2); fixedStamina-=1 }; limit:1 }
+424,憧れ続けた輝き,SSR,FALSE,sense,stage,pIdol,139,FALSE,at:cardUsed { if:goodConditionTurns>=8 & cardHasEffect(goodConditionTurns) { effectCounter+=1; if:effectCounter%4==3 { perfectConditionTurns+=1; cardUsesRemaining+=1; drawCard; fixedStamina-=1; limit:5 } } }
+425,憧れ続けた輝き+,SSR,TRUE,sense,stage,pIdol,139,FALSE,at:cardUsed { if:goodConditionTurns>=6 & cardHasEffect(goodConditionTurns) { effectCounter+=1; if:effectCounter%4==3 { perfectConditionTurns+=1; cardUsesRemaining+=1; drawCard; limit:5 } } }
+426,想定外のチケット,SSR,FALSE,sense,stage,support,,FALSE,at:afterStartOfTurn { if:isVisualTurn & goodConditionTurns>=10 { goodConditionTurns+=3; moveRandomToHand[pIdol & (deck | discarded)]; cardUsesRemaining+=1 }; limit:1 }
+427,H.I.F応援棒（紫）,SSR,FALSE,sense,stage,produce,,FALSE,at:startOfStage { if:countCards[deck]<22 { addRandomBasicCardToDeckAtRandom(22-countCards[deck]) }}
+428,H.I.F応援棒（緑）,SSR,FALSE,sense,stage,produce,,FALSE,at:startOfStage { if:countCards[deck]<22 { addRandomBasicCardToDeckAtRandom(22-countCards[deck]) }}
+429,H.I.F応援棒（黄）,SSR,FALSE,logic,stage,produce,,FALSE,at:startOfStage { if:countCards[deck]<22 { addRandomBasicCardToDeckAtRandom(22-countCards[deck]) }}
+430,H.I.F応援棒（赤）,SSR,FALSE,logic,stage,produce,,FALSE,at:startOfStage { if:countCards[deck]<22 { addRandomBasicCardToDeckAtRandom(22-countCards[deck]) }}
+431,ポーチ（赤）,SSR,FALSE,sense,produce,produce,,FALSE,
+432,ポーチ（緑）,SSR,FALSE,sense,produce,produce,,FALSE,
+433,ポーチ（黄）,SSR,FALSE,sense,produce,produce,,FALSE,
+434,ポーチ（赤）,SSR,FALSE,logic,produce,produce,,FALSE,
+435,ポーチ（緑）,SSR,FALSE,logic,produce,produce,,FALSE,
+436,ポーチ（黄）,SSR,FALSE,logic,produce,produce,,FALSE,
+437,ポーチ（赤）,SSR,FALSE,anomaly,produce,produce,,FALSE,
+438,ポーチ（緑）,SSR,FALSE,anomaly,produce,produce,,FALSE,
+439,ポーチ（黄）,SSR,FALSE,anomaly,produce,produce,,FALSE,
+440,H.I.F応援棒（青）,SSR,FALSE,anomaly,stage,produce,,FALSE,at:startOfStage { if:countCards[deck]<22 { addRandomBasicCardToDeckAtRandom(22-countCards[deck]) }}
+441,H.I.F応援棒（桃）,SSR,FALSE,anomaly,stage,produce,,FALSE,at:startOfStage { if:countCards[deck]<22 { addRandomBasicCardToDeckAtRandom(22-countCards[deck]) }}
+442,すべてを賭けた輝き,SSR,FALSE,sense,stage,pIdol,140,FALSE,at:afterCardUsed { if:cardSourceType==pIdol & stamina>=maxStamina*0.8 { costReduction+=1; cardUsesRemaining+=1; fixedStamina-=2 }; limit:3 }
+443,すべてを賭けた輝き+,SSR,TRUE,sense,stage,pIdol,140,FALSE,at:afterCardUsed { if:cardSourceType==pIdol & stamina>=maxStamina*0.8 { costReduction+=1; genki+=1; cardUsesRemaining+=1; fixedStamina-=1 }; limit:3 }
+444,夢の手助け,SSR,FALSE,free,produce,support,,FALSE,
+445,強い意志の輝き,SSR,FALSE,logic,stage,pIdol,141,FALSE,at:motivationIncreased { if:isDirectEffect { effectCounter+=1; if:effectCounter%5==4 { motivationMultiplier=2; genki+=10; fixedStamina-=1; limit:2 } } }
+446,強い意志の輝き+,SSR,TRUE,logic,stage,pIdol,141,FALSE,at:motivationIncreased { if:isDirectEffect { effectCounter+=1; if:effectCounter%5==4 { motivationMultiplier=2; genki+=15; limit:2 } } }
+447,H.I.Fワッペン,SSR,FALSE,free,produce,produce,,FALSE,
+448,溢れ出る想い,SSR,FALSE,sense,stage,pIdol,142,FALSE,at:afterCardUsed[mental] { if:goodConditionTurns>=5 { effectCounter+=1; if:effectCounter%3==2 { goodConditionTurns+=3; perfectConditionTurns+=1; limit:3 } } }
+449,溢れ出る想い+,SSR,TRUE,sense,stage,pIdol,142,FALSE,at:afterCardUsed[mental] { if:goodConditionTurns>=5 { effectCounter+=1; if:effectCounter%3==2 { goodConditionTurns+=3; perfectConditionTurns+=1; genki+=3; limit:3 } } }
+450,揺れ動く想い,SSR,FALSE,anomaly,stage,pIdol,143,FALSE,"at:cardUsed[active] { if:strengthTimes>=4 { setStance(strength); setEnthusiasmBonus(3,1) } }"
+451,揺れ動く想い+,SSR,TRUE,anomaly,stage,pIdol,143,FALSE,"at:cardUsed[active] { if:strengthTimes>=3 { setStance(strength); setEnthusiasmBonus(3,1) } }"
+452,恋心のゆくえ,SSR,FALSE,anomaly,stage,support,,FALSE,at:startOfTurn { if:isVisualTurn & isPreservation { genki+=3; moveRandomToHand[effect(strength) & (deck | discarded)]; limit:3 } }
+453,懐かしパーティー論争,SR,FALSE,sense,produce,support,,FALSE,
+454,あこがれチャージャー,SSR,FALSE,anomaly,stage,pIdol,144,FALSE,at:stanceChanged { if:isFullPower { setFullPowerEffectBuff(0.25); limit:4 } }
+455,あこがれチャージャー+,SSR,TRUE,anomaly,stage,pIdol,144,FALSE,at:stanceChanged { if:isFullPower { setFullPowerEffectBuff(0.35); limit:4 } }
+456,居眠り注意！,SR,FALSE,anomaly,produce,support,,FALSE,
+457,ふらいとライオン,SSR,FALSE,sense,stage,pIdol,145,FALSE,at:startOfTurn { if:goodConditionTurns>=6 { perfectConditionTurns+=3; halfCostTurns+=2 }; limit:1 }
+458,ふらいとライオン+,SSR,TRUE,sense,stage,pIdol,145,FALSE,at:startOfTurn { if:goodConditionTurns>=6 { perfectConditionTurns+=4; halfCostTurns+=3 }; limit:1 }
+459,アイドル博士の必需品,SSR,FALSE,logic,stage,pIdol,146,FALSE,at:activeCardUsed { if:goodImpressionTurns>=10 { effectCounter+=1; if:effectCounter%2==1 { goodImpressionTurns+=6; at:turn { drawCard; limit:1 }; limit:2 } } }
+460,アイドル博士の必需品+,SSR,TRUE,logic,stage,pIdol,146,FALSE,at:activeCardUsed { if:goodImpressionTurns>=10 { effectCounter+=1; if:effectCounter%2==1 { goodImpressionTurns+=6; at:turn { drawCard; limit:1 }; limit:3 } } }
+461,全力おうえんうちわ,SSR,FALSE,logic,stage,support,,FALSE,"at:cardUsed[active] { if:isVocalTurn & genki<=30 { goodImpressionTurns+=3; setScoreBuff(0.1,5) }; limit:1 }"
+462,ドキドキ目隠し,SR,FALSE,logic,produce,support,,FALSE,
+463,火花散るナイトキラー,SSR,FALSE,anomaly,stage,pIdol,147,FALSE,at:stanceChanged { if:isFullPower & fullPowerCharge>=10 { genki+=6; fullPowerCharge+=6; target:all { g.score+=3 }; limit:2 } }
+464,火花散るナイトキラー+,SSR,TRUE,anomaly,stage,pIdol,147,FALSE,at:stanceChanged { if:isFullPower & fullPowerCharge>=10 { genki+=6; fullPowerCharge+=6; target:all { g.score+=3 }; limit:3 } }
+465,不屈の輝き,SSR,FALSE,anomaly,stage,pIdol,148,FALSE,at:afterCardUsed[baseId(849)] { if:preservationTimes>=2 { target:849 { g.score+=100 }; at:turn { drawCard; limit:1 }; fixedStamina-=3 }; limit:2 }
+466,不屈の輝き+,SSR,TRUE,anomaly,stage,pIdol,148,FALSE,at:afterCardUsed[baseId(849)] { if:preservationTimes>=2 { target:849 { g.score+=100 }; at:turn { drawCard; limit:1 } }; limit:2 }
+467,注目インタビュー！,SSR,FALSE,anomaly,stage,support,,FALSE,at:startOfTurn { if:isVisualTurn & preservationTimes>=4 { target:active { g.score+=22 }; limit:1 } }
+468,きっちりファン装備,SR,FALSE,anomaly,produce,support,,FALSE,
+469,夏を編んだ影,SSR,FALSE,anomaly,stage,pIdol,149,FALSE,at:cardUsed { if:cardHasEffect(strength) & stance==strength2 { setStrengthEffectBuff(0.35); at:turn { setStance(preservation); limit:1 } }; limit:2 }
+470,夏を編んだ影+,SSR,TRUE,anomaly,stage,pIdol,149,FALSE,at:cardUsed { if:cardHasEffect(strength) & stance==strength2 { setStrengthEffectBuff(0.6); at:turn { setStance(preservation); limit:1 } }; limit:2 }
+471,大満足レポート♪,SSR,FALSE,anomaly,produce,support,,FALSE,
+472,ほっぺたぺたり,SR,FALSE,anomaly,produce,support,,FALSE,
+473,溶けてゆく夏,SSR,FALSE,sense,stage,pIdol,150,FALSE,at:everyTurn { if:turnsElapsed%3==2 { genki+=3; concentration+=2 }; limit:2 }
+474,溶けてゆく夏+,SSR,TRUE,sense,stage,pIdol,150,FALSE,at:everyTurn { if:turnsElapsed%3==2 { genki+=5; concentration+=3 }; limit:2 }
+475,夏の足音,SSR,FALSE,sense,stage,pIdol,151,FALSE,"at:buffCostConsumed { if:concentration>=13 { concentration+=2; setConcentrationEffectBuff(0.05,1); genki+=1 } }"
+476,夏の足音+,SSR,TRUE,sense,stage,pIdol,151,FALSE,"at:buffCostConsumed { if:concentration>=13 { concentration+=3; setConcentrationEffectBuff(0.05,1); genki+=1 } }"
+477,真夏に咲く太陽,SSR,FALSE,sense,produce,support,,FALSE,
+478,憧れの標,SSR,FALSE,sense,stage,pIdol,152,FALSE,at:afterActiveCardUsed { if:goodConditionTurns>=8 { goodConditionTurns+=4; cardUsesRemaining+=1 }; limit:1 }
+479,憧れの標+,SSR,TRUE,sense,stage,pIdol,152,FALSE,at:afterActiveCardUsed { if:goodConditionTurns>=8 { goodConditionTurns+=5; cardUsesRemaining+=1; genki+=5 }; limit:1 }
+480,可能性の標,SSR,FALSE,logic,stage,pIdol,153,FALSE,at:startOfTurn { if:turnsRemaining<=2 { score+=genki*0.65; fixedStamina-=2 } }
+481,可能性の標+,SSR,TRUE,logic,stage,pIdol,153,FALSE,at:startOfTurn { if:turnsRemaining<=2 { score+=genki*0.8; fixedStamina-=2 } }
+482,勇気の標,SSR,FALSE,sense,stage,pIdol,154,FALSE,at:cardUsed { if:concentration>=13 { cardUsesRemaining+=1; concentration+=4 }; limit:1 }
+483,勇気の標+,SSR,TRUE,sense,stage,pIdol,154,FALSE,at:cardUsed { if:concentration>=13 { cardUsesRemaining+=1; concentration+=7 }; limit:1 }
+484,たらふくすし放題♪,SSR,FALSE,logic,produce,support,,TRUE,
+485,頂点の輝き,SSR,FALSE,logic,stage,pIdol,155,FALSE,at:startOfTurn { if:turnsRemaining==1 { goodImpressionTurns+=5; turnsRemaining+=1; goodImpressionTurns-=6 }; limit:2 }
+486,頂点の輝き+,SSR,TRUE,logic,stage,pIdol,155,FALSE,at:startOfTurn { if:turnsRemaining==1 { goodImpressionTurns+=5; turnsRemaining+=1; fixedStamina+=1; goodImpressionTurns-=6 }; limit:2 }
+487,素敵なお仕事,SSR,FALSE,free,produce,support,,FALSE,
+488,止まない嵐,SSR,FALSE,anomaly,stage,pIdol,156,FALSE,"at:startOfTurn { setFullPowerChargeBuff(0.25,1); setStance(preservation); genki+=2; doubleBuffCostTurns+=1 }"
+489,止まない嵐+,SSR,TRUE,anomaly,stage,pIdol,156,FALSE,"at:startOfTurn { setFullPowerChargeBuff(0.4,1); setStance(preservation); genki+=2; doubleBuffCostTurns+=1 }"
+490,限界への挑戦券,SR,FALSE,anomaly,produce,support,,FALSE,
+491,小悪魔の色気,SSR,FALSE,anomaly,stage,pIdol,157,FALSE,at:startOfTurn { if:isFullPower { genki+=7; fullPowerCharge+=1 }; limit:2 }
+492,小悪魔の色気+,SSR,TRUE,anomaly,stage,pIdol,157,FALSE,at:startOfTurn { if:isFullPower { genki+=7; fullPowerCharge+=2 }; limit:2 }
+493,天性の才能,SSR,FALSE,sense,stage,pIdol,158,FALSE,at:afterCardUsed { if:countCards[hand & baseId(23)]>=1 { score+=goodConditionTurns*0.3 } }
+494,天性の才能+,SSR,TRUE,sense,stage,pIdol,158,FALSE,at:afterCardUsed { if:countCards[hand & baseId(23)]>=1 { genki+=1; score+=goodConditionTurns*0.5 } }
+495,王子様隠しかぼちゃ,SR,FALSE,sense,produce,support,,FALSE,
+496,規格外の魅力,SSR,FALSE,logic,stage,pIdol,159,FALSE,at:mentalCardUsed { if:motivation>=5 { effectCounter+=1; if:effectCounter%2==1 { motivation+=4; costReduction+=1; limit:2 } } }
+497,規格外の魅力+,SSR,TRUE,logic,stage,pIdol,159,FALSE,at:mentalCardUsed { if:motivation>=5 { effectCounter+=1; if:effectCounter%2==1 { motivation+=5; goodImpressionTurns+=1; costReduction+=1; limit:2 } } }
+498,花海ファームランタン,SSR,FALSE,logic,produce,support,,FALSE,
+499,お手製ぴったり衣装,SR,FALSE,logic,produce,support,,FALSE,
+500,世界を魅了する姿,SSR,FALSE,sense,stage,pIdol,160,FALSE,at:afterStartOfTurn { if:turnsRemaining<=4 { genki+=1; moveRandomToHand[removed & baseId(909)]; fixedStamina-=1; doubleBuffCostTurns+=1 }; limit:4 }
+501,世界を魅了する姿+,SSR,TRUE,sense,stage,pIdol,160,FALSE,at:afterStartOfTurn { if:turnsRemaining<=5 { genki+=2; moveRandomToHand[removed & baseId(909)]; fixedStamina-=1; doubleBuffCostTurns+=1 }; limit:5 }
+502,お誘いチケット,SSR,FALSE,sense,produce,support,,FALSE,
+503,ねぎらいコーヒー,SR,FALSE,sense,produce,support,,FALSE,
+504,ヒーローの輝き,SSR,FALSE,anomaly,stage,pIdol,161,FALSE,at:afterStartOfTurn { if:cumulativeFullPowerCharge>=10 { genki+=4; setScoreBuff(0.25); moveRandomToHand[baseId(911) & (deck | discarded)] }; limit:1 }
+505,ヒーローの輝き+,SSR,TRUE,anomaly,stage,pIdol,161,FALSE,at:afterStartOfTurn { if:cumulativeFullPowerCharge>=10 { genki+=11; setScoreBuff(0.25); moveRandomToHand[baseId(911) & (deck | discarded)] }; limit:1 }
+506,夢見る輝き,SSR,FALSE,anomaly,stage,pIdol,162,FALSE,at:afterCardUsed { if:usedCardBaseId==917 { moveRandomToTopOfDeck[removed & baseId(917)]; fixedStamina-=1 }; limit:3 }
+507,夢見る輝き+,SSR,TRUE,anomaly,stage,pIdol,162,FALSE,at:afterCardUsed { if:usedCardBaseId==917 { moveRandomToTopOfDeck[removed & baseId(917)]; genki+=2 }; limit:3 }
+508,星々を統べる輝き,SSR,FALSE,logic,stage,pIdol,163,FALSE,"at:goodImpressionTurnsIncreased { if:isDirectEffect { effectCounter+=1; if:effectCounter%4==3 { setGoodImpressionTurnsTimesBuff(1,2); setGoodImpressionTurnsEffectBuff(0.1,2); fixedStamina-=1 } } }"
+509,星々を統べる輝き+,SSR,TRUE,logic,stage,pIdol,163,FALSE,"at:goodImpressionTurnsIncreased { if:isDirectEffect { effectCounter+=1; if:effectCounter%4==3 { setGoodImpressionTurnsTimesBuff(1,2); setGoodImpressionTurnsEffectBuff(0.1,2) } } }"
+510,過激め？チョイス,SSR,FALSE,logic,produce,support,,FALSE,
+511,仲良しアルバム,SSR,FALSE,sense,produce,support,,TRUE,
+512,なにかが変わる予感,SSR,FALSE,sense,stage,pIdol,164,FALSE,"at:afterStartOfStage { setMetamorphosis; concentration+=1; limit:1 }"
+513,なにかが変わる予感+,SSR,TRUE,sense,stage,pIdol,164,FALSE,"at:afterStartOfStage { setMetamorphosis; concentration+=1; goodConditionTurns+=1; limit:1 }"
+514,お返しの髪飾り,SR,FALSE,sense,stage,pIdol,165,FALSE,"at:endOfTurn { if:turnsRemaining<=2 { score+=3 }; limit:2 }"
+515,お返しの髪飾り+,SR,TRUE,sense,stage,pIdol,165,FALSE,"at:endOfTurn { if:turnsRemaining<=2 { score+=5 }; limit:2 }"
+516,お嬢様おでかけセット,SSR,FALSE,sense,produce,support,,FALSE,
+517,お掃除の成果,SR,FALSE,sense,produce,support,,FALSE,
+518,従者の必需品,R,FALSE,sense,stage,pIdol,166,FALSE,"at:afterStartOfStage { concentration+=2; setScoreDebuff(0.1,2); limit:1 }"
+519,従者の必需品+,R,TRUE,sense,stage,pIdol,166,FALSE,"at:afterStartOfStage { concentration+=3; setScoreDebuff(0.1,2); limit:1 }"
+520,乖離する美学,SSR,FALSE,sense,stage,pIdol,167,FALSE,"at:mentalCardUsed { if:concentration>=13 { effectCounter+=1; if:effectCounter%3==2 { concentration+=6; limit:3 } } }"
+521,乖離する美学+,SSR,TRUE,sense,stage,pIdol,167,FALSE,"at:mentalCardUsed { if:concentration>=13 { effectCounter+=1; if:effectCounter%3==2 { concentration+=6; genki+=5; limit:3 } } }"
+522,轟く名前,SSR,FALSE,anomaly,stage,pIdol,168,FALSE,"at:afterCardUsed { if:fullPowerTimes>=1 & cardHasEffect(strength) { effectCounter+=1; if:effectCounter%3==2 { setStance(preservation2); setStrengthEffectBuff(0.3); genki+=6; limit:2 } } }"
+523,轟く名前+,SSR,TRUE,anomaly,stage,pIdol,168,FALSE,"at:afterCardUsed { if:fullPowerTimes>=1 & cardHasEffect(strength) { effectCounter+=1; if:effectCounter%3==2 { setStance(preservation2); setStrengthEffectBuff(0.3); genki+=14; limit:2 } } }"
+524,変身ヒーローズ,SR,FALSE,anomaly,produce,support,,FALSE,
+525,協力シューティング,SSR,FALSE,anomaly,produce,support,,TRUE,
+692,花もじゃ（黄）,SSR,FALSE,anomaly,stage,produce,,FALSE,"at:startOfStage { target:all { g.score+=12 }; limit:1 }"
+568,花ロボ（黄）,SSR,FALSE,sense,stage,produce,,FALSE,"at:startOfStage { concentration+=3; goodConditionTurns+=3; limit:1 }; at:startOfStage { concentration+=3; goodConditionTurns+=3; limit:1 }"
+572,花もじゃ（黄）,SSR,FALSE,sense,stage,produce,,FALSE,"at:startOfStage { concentration+=6; goodConditionTurns+=6; limit:1 }"
+628,花ロボ（黄）,SSR,FALSE,logic,stage,produce,,FALSE,"at:startOfStage { goodImpressionTurns+=3; motivation+=3; limit:1 }; at:startOfStage { goodImpressionTurns+=3; motivation+=3; limit:1 }"
+688,花ロボ（黄）,SSR,FALSE,anomaly,stage,produce,,FALSE,"at:startOfStage { target:all { g.score+=6 }; limit:1 }; at:startOfStage { target:all { g.score+=6 }; limit:1 }"
