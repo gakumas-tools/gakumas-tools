@@ -7,6 +7,7 @@ import CHINA from "./6.csv";
 import SUMIKA from "./7.csv";
 import HIRO from "./8.csv";
 import SENA from "./11.csv";
+import MISUZU from "./12.csv";
 import TSUBAME from "./13.csv";
 import HIF_TOP100_META from "./meta";
 
@@ -26,6 +27,7 @@ export const HIF_TOP100_BY_IDOL = {
   7: { records: SUMIKA, players: 96, readAt: "2026-11-29" },
   8: { records: HIRO, players: 98, readAt: "2026-11-29" },
   11: { records: SENA, players: 98, readAt: "2026-11-29" },
+  12: { records: MISUZU, players: 100, readAt: "2026-11-29" },
   13: { records: TSUBAME, players: 97, readAt: "2026-11-29" },
 };
 
