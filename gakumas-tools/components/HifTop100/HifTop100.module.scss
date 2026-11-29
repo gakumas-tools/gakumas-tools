@@ -54,6 +54,8 @@
 
   dt {
     @include mixins.label;
+    flex-shrink: 0;
+    white-space: nowrap;
   }
 
   dd {

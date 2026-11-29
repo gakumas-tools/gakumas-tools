@@ -64,7 +64,7 @@
     },
     "hifTop100": {
       "title": "H.I.F Top 100",
-      "description": "What the top 100 H.I.F players use, per idol"
+      "description": "What each idol's P ranking top 100 ran in the H.I.F 本戦"
     }
   },
   "NavbarMenu": {
@@ -721,8 +721,9 @@
   },
   "HifTop100": {
     "title": "H.I.F Top 100",
-    "hint": "How many of the top 100 players in an H.I.F ranking use each P-item, memory skill card and customization. Counts only.",
+    "hint": "For each idol's P ranking top 100: how many used each P-item, memory skill card and customization in the H.I.F 本戦 run their 詳細履歴 shows. Counts only.",
     "sample": "Sample data: these counts are made up and show how the page will look.",
+    "ranking": "From",
     "hif": "H.I.F",
     "readAt": "Read on",
     "notRead": "Not read yet",

@@ -1,10 +1,11 @@
-// Which H.I.F ranking the CSVs were read from, and when. Placeholders until
-// the first real read: the page shows "not read yet" for a null field.
+// The ranking the top 100 were read from, as the game names it. Its
+// ranking screen names the season and period; each entry's 詳細履歴 shows
+// the run the loadouts are read from (hif). Each idol's read date is in
+// index.js.
 const HIF_TOP100_META = {
-  // The H.I.F as the game names it on its ranking screen.
-  hif: null,
-  // When the top 100 were read (ISO date, JST), e.g. "2026-12-01".
-  readAt: null,
+  ranking: "ランキング シーズン5",
+  period: "26/11/16 11:00~27/02/15 04:59",
+  hif: "Hatsuboshi IDOL FESTIVAL 本戦",
 };
 
 export default HIF_TOP100_META;

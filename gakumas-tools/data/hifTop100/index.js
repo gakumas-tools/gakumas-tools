@@ -5,9 +5,10 @@ import HIF_TOP100_META from "./meta";
 // <idolId>.csv. A sample (made-up counts) is <idolId>.sample.csv with
 // sample: true, so the page labels it; drop it when the real file lands.
 // players is how many of the top 100 could be read for that idol (a hidden
-// or unreadable entry is left out), and each count is out of it.
+// or unreadable entry is left out), and each count is out of it. readAt
+// is the JST date that idol's top 100 were read.
 export const HIF_TOP100_BY_IDOL = {
-  1: { records: SAKI, players: 100 },
+  1: { records: SAKI, players: 100, readAt: "2026-11-29" },
 };
 
 export { HIF_TOP100_META };

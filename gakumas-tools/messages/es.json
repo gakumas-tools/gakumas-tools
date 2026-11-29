@@ -64,7 +64,7 @@
     },
     "hifTop100": {
       "title": "Top 100 de H.I.F",
-      "description": "Lo que usan los 100 mejores jugadores de H.I.F, por ídolo"
+      "description": "Lo que usó el top 100 de la clasificación P de cada ídolo en el H.I.F 本戦"
     }
   },
   "NavbarMenu": {
@@ -697,8 +697,9 @@
   },
   "HifTop100": {
     "title": "Top 100 de H.I.F",
-    "hint": "Cuántos de los 100 mejores jugadores de una clasificación de H.I.F usan cada objeto P, carta de habilidad de memoria y personalización. Solo recuentos.",
+    "hint": "Para el top 100 de la clasificación P de cada ídolo: cuántos usaron cada objeto P, carta de habilidad de memoria y personalización en la partida del H.I.F 本戦 que muestra su 詳細履歴. Solo recuentos.",
     "sample": "Datos de ejemplo: estos recuentos son inventados y muestran cómo se verá la página.",
+    "ranking": "Origen",
     "hif": "H.I.F",
     "readAt": "Leído el",
     "notRead": "Aún no leído",

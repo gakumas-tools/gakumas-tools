@@ -97,12 +97,19 @@ function HifTop100({ byIdol, meta, initialIdolId }) {
         <p className={styles.hint}>{t("hint")}</p>
         <dl className={styles.meta}>
           <div>
+            <dt>{t("ranking")}</dt>
+            <dd>
+              {meta.ranking || t("notRead")}
+              {meta.period && ` (${meta.period})`}
+            </dd>
+          </div>
+          <div>
             <dt>{t("hif")}</dt>
             <dd>{meta.hif || t("notRead")}</dd>
           </div>
           <div>
             <dt>{t("readAt")}</dt>
-            <dd>{meta.readAt || t("notRead")}</dd>
+            <dd>{data?.readAt || t("notRead")}</dd>
           </div>
         </dl>
         <IconSelect

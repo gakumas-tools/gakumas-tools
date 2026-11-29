@@ -12,9 +12,9 @@ export async function generateMetadata({ params }) {
 }
 
 const BY_IDOL = Object.fromEntries(
-  Object.entries(HIF_TOP100_BY_IDOL).map(([idolId, { records, players, sample }]) => [
+  Object.entries(HIF_TOP100_BY_IDOL).map(([idolId, { records, players, readAt, sample }]) => [
     idolId,
-    { sample: !!sample, players, groups: resolveHifTop100(records, players) },
+    { sample: !!sample, players, readAt, groups: resolveHifTop100(records, players) },
   ]),
 );
 
