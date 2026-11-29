@@ -679,6 +679,8 @@
     "moreForStage": "이 스테이지의 다른 공유된 런",
     "openedBy": "{count}명이 열어 봤어요",
     "openedByMore": "{count}명 이상이 열어 봤어요",
+    "usedBy": "{count}명이 사용했어요",
+    "usedByMore": "{count}명 이상이 사용했어요",
     "sharedBy": "{name}님",
     "shownAs": "{name}(으)로 표시됩니다"
   },
@@ -694,12 +696,23 @@
       "new": "최신순",
       "top": "점수순"
     },
+    "view": {
+      "stages": "스테이지별",
+      "season": "시즌별"
+    },
+    "season": "시즌",
+    "seasonOption": "시즌 {season}",
+    "seasonRunBy": "스테이지 {stage} · {name}",
+    "seasonRun": "스테이지 {stage}",
+    "seasonHint": "시즌의 콘테스트 각 스테이지를, 사이트가 모든 런을 같은 시드로 시뮬레이션한 점수 순으로 보여 줘요. 계정마다 스테이지별 최고 런 하나가 올라가요. 로그인하고 스테이지 페이지에서 런을 올리면 참여할 수 있어요.",
+    "seasonEmpty": "이 스테이지에 올라온 런이 아직 없어요.",
     "scores": "평균 {mean} · 중앙값 {median}",
     "empty": "아직 게시된 런이 없습니다. 시뮬레이터에서 편성을 시뮬레이트한 뒤, 「공유」로 게시할 수 있습니다.",
     "older": "이전 런",
     "newest": "최신으로",
     "emptyAction": "내 런 공유",
     "metaStage": "{name}에서 플레이어들이 공유한 편성 {count}개. 사이트가 시뮬레이션한 점수와 함께, 내 편성과 나란히 비교할 수 있습니다.",
+    "metaSeason": "시즌 {season}의 콘테스트 각 스테이지에서 플레이어가 공유한 최고 런 {count}개. 사이트가 시뮬레이션한 점수순입니다.",
     "metaMore": "외 {count}개"
   },
   "StageSharedRuns": {
@@ -713,6 +726,7 @@
     "belowTop": "게시된 상위 {count}개보다 아래",
     "howToList": "내 런을 게시하려면 시뮬레이트한 뒤 「공유」를 누르세요.",
     "seeAll": "모두 보기",
+    "seeSeason": "시즌 {season} 보드",
     "listYours": "여기에 게시",
     "namePlaceholder": "이름 (선택)",
     "list": "게시",
@@ -1005,6 +1019,7 @@
     "firstTurn": "첫 턴",
     "openSimulator": "시뮬레이터에서 열기",
     "sharedRuns": "이 스테이지의 공유 런",
+    "seasonBoard": "시즌 {season} 보드",
     "metaDescription": "{name} ({type}): 심사 기준 Vo {vocal}% Da {dance}% Vi {visual}%, {turns}턴. 시뮬레이터에서 열거나 다른 플레이어의 공유 런과 비교하세요.",
     "topRuns": "상위 공유 런",
     "topRunsPerPIdol": "P아이돌별 상위 공유된 런",

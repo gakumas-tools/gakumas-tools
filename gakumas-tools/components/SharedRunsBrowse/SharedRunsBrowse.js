@@ -11,6 +11,7 @@ import SharedRunsList from "@/components/SharedRunsList";
 import { pIdolLabel } from "@/utils/simulationRun";
 import { useRouter } from "@/i18n/routing";
 import { formatStageName } from "@/utils/stages";
+import SeasonBoard from "./SeasonBoard";
 import styles from "./SharedRunsBrowse.module.scss";
 
 function pageQuery({ stageId = null, sort = "new", pIdolId = null, after = null }) {
@@ -26,7 +27,19 @@ function pageQuery({ stageId = null, sort = "new", pIdolId = null, after = null 
 // shows only its runs, on one score axis so they read against each other,
 // and can rank them by the score the server simulated. An Idol Road stage is
 // ranked per P-idol in the game, so its top runs can be one P-idol's board.
-function SharedRunsBrowse({ stages, stageId, sort, pIdolId, runs, next, paged }) {
+// With a season, it's that contest season's board instead (SeasonBoard).
+function SharedRunsBrowse({
+  stages,
+  stageId,
+  sort,
+  pIdolId,
+  runs,
+  next,
+  paged,
+  seasons = [],
+  season = null,
+  board = null,
+}) {
   const t = useTranslations("SharedRunsBrowse");
   const tStage = useTranslations("StageSummary");
   const router = useRouter();
@@ -77,11 +90,38 @@ function SharedRunsBrowse({ stages, stageId, sort, pIdolId, runs, next, paged })
     });
   }
 
+  const views = seasons.length > 0 && (
+    <ButtonGroup
+      className={styles.views}
+      selected={season != null ? "season" : "stages"}
+      options={[
+        { value: "stages", label: t("view.stages"), href: "/shared" },
+        {
+          value: "season",
+          label: t("view.season"),
+          href: { pathname: "/shared", query: { season: String(seasons[0]) } },
+        },
+      ]}
+    />
+  );
+
+  if (season != null) {
+    return (
+      <div className={styles.browse}>
+        <SeasonBoard seasons={seasons} season={season} board={board ?? []}>
+          <h2 className={styles.title}>{t("title")}</h2>
+          {views}
+        </SeasonBoard>
+      </div>
+    );
+  }
+
   return (
     <div className={styles.browse}>
       <div className={styles.header}>
         <h2 className={styles.title}>{t("title")}</h2>
         <p className={styles.hint}>{t("hint")}</p>
+        {views}
         <label className={styles.stagePicker}>
           {t("stage")}
           <Select

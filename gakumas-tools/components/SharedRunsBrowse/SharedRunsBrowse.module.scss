@@ -85,3 +85,25 @@
   margin-left: auto;
 }
 
+
+.views {
+  align-self: flex-start;
+}
+
+.seasonHint {
+  margin: 0;
+  color: tokens.$surface-ink-muted;
+  font-size: tokens.$text-sm;
+}
+
+.seasonStage {
+  display: flex;
+  flex-direction: column;
+  gap: tokens.$space-2;
+}
+
+.seasonStageName {
+  margin: 0;
+  font-size: tokens.$text-lg;
+  font-weight: tokens.$weight-bold;
+}

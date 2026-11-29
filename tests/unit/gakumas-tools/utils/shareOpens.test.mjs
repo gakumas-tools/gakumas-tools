@@ -131,6 +131,23 @@ test("withOpeners counts each run's distinct openers, 0 for a run no one opened"
   assert.equal(runs[0].name, "a");
 });
 
+test("withOpeners counts the distinct people who used each run", async () => {
+  const full = Array.from({ length: MAX_IP_HASHES }, (_, i) => `ip${i}`);
+  const db = opensDb([
+    { _id: sharedRunKey("AAAAAAAA"), ipHashes: ["a", "b", "c"], reuses: 5, reuserHashes: ["b", "c"] },
+    { _id: sharedRunKey("BBBBBBBB"), ipHashes: full, reuserHashes: full },
+  ]);
+  const runs = await withOpeners(db, [{ id: "AAAAAAAA" }, { id: "BBBBBBBB" }, { id: "CCCCCCCC" }]);
+  assert.deepEqual(
+    runs.map(({ id, usedBy, usedByMore }) => [id, usedBy, usedByMore]),
+    [
+      ["AAAAAAAA", 2, false],
+      ["BBBBBBBB", MAX_IP_HASHES, true],
+      ["CCCCCCCC", 0, false],
+    ],
+  );
+});
+
 test("withOpeners says 'or more' once the kept openers are full", async () => {
   const full = Array.from({ length: MAX_IP_HASHES }, (_, i) => `ip${i}`);
   const db = opensDb([{ _id: sharedRunKey("AAAAAAAA"), ipHashes: full }]);
