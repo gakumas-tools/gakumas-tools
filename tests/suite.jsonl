@@ -17,7 +17,7 @@
 {"id":"seed1-017","query":"stage=61&support_bonus=0.04&params=2594-3314-77-46&items=158-108-334&cards=508-214-306-532-772-472_730-584-573-193-711-616&customizations=----e27x1-_-----","score":6320,"note":"random"}
 {"id":"seed1-018","query":"stage=124&support_bonus=0.04&params=588-1361-2790-30&items=71-180-85&cards=608-744-725-484-19-503_267-772-325-399-121-573&customizations=-e20x1----e59x1_---e50x1-e56x1-","score":36937,"note":"random"}
 {"id":"seed1-019","query":"stage=19&support_bonus=0.04&params=2954-2066-235-43&items=55-244-97&cards=331-199-24-708-18-48_641-100-75-537-318-562&customizations=-----_--e52x1e48x1---","score":8907,"note":"random"}
-{"id":"seed1-020","query":"stage=49&support_bonus=0.04&params=1405-2255-1844-44&items=402-48-30&cards=240-791-296-249-759-48_246-626-760-61-457-160&customizations=---e3x1--_----e29x1e27x1-","score":3338,"note":"random"}
+{"id":"seed1-020","query":"stage=49&support_bonus=0.04&params=1405-2255-1844-44&items=402-48-30&cards=240-791-296-249-759-48_246-626-760-61-457-160&customizations=---e3x1--_----e29x1e27x1-","score":3398,"note":"random"}
 {"id":"seed1-021","query":"stage=120&support_bonus=0.04&params=1555-700-2356-34&items=131-57-323&cards=170-211-187-571-464-239_630-508-10-501-799-533&customizations=-----_-----","score":3933,"note":"random"}
 {"id":"seed1-022","query":"stage=147&support_bonus=0.04&params=724-2840-461-34&items=278-225-415&cards=262-721-545-635-406-409_247-425-663-547-380-548&customizations=-----_-----","score":20387,"note":"random"}
 {"id":"seed1-023","query":"stage=88&support_bonus=0.04&params=611-2153-968-38&items=73-269-162&cards=6-692-574-626-317-158_706-99-362-50-488-468&customizations=-----_-e27x1e24x1----","score":9360,"note":"random"}
@@ -84,7 +84,7 @@
 {"id":"seed1-084","query":"stage=59&support_bonus=0.04&params=2414-812-2036-40&items=121-41-49&cards=610-52-463-105-294-530_76-231-640-28-691-248&customizations=---e59x1--_-----","score":11649,"note":"random"}
 {"id":"seed1-085","query":"stage=21&support_bonus=0.04&params=2732-1-1466-30&items=375-153-228&cards=322-126-38-177-606-272_14-155-365-299-93-62&customizations=-----_-----","score":3554,"note":"random"}
 {"id":"seed1-086","query":"stage=94&support_bonus=0.04&params=2027-1833-586-41&items=294-7-295&cards=670-751-693-645-624-75_25-189-261-525-665-671&customizations=-----_-----","score":3583,"note":"random"}
-{"id":"seed1-087","query":"stage=137&support_bonus=0.04&params=1403-2137-315-38&items=402-403-356&cards=782-236-196-240-697-348_473-128-238-344-193-517&customizations=----e20x1e75x1-_-----","score":12000,"note":"random"}
+{"id":"seed1-087","query":"stage=137&support_bonus=0.04&params=1403-2137-315-38&items=402-403-356&cards=782-236-196-240-697-348_473-128-238-344-193-517&customizations=----e20x1e75x1-_-----","score":7430,"note":"random"}
 {"id":"seed1-088","query":"stage=138&support_bonus=0.04&params=442-2676-1208-47&items=84-72-80&cards=120-210-122-800-344-192_99-801-490-139-131-12&customizations=-----_---e33x1-e29x1-","score":8507,"note":"random"}
 {"id":"seed1-089","query":"stage=104&support_bonus=0.04&params=2281-1893-1326-41&items=395-132-71&cards=159-473-334-239-244-43_89-457-96-192-150-48&customizations=e26x1---e58x1e59x1--e72x1e27x1_-----","score":10469,"note":"random"}
 {"id":"seed1-090","query":"stage=73&support_bonus=0.04&params=1734-1498-1222-42&items=177-313-384&cards=623-584-332-106-242-642_2-140-33-213-341-707&customizations=-----_----e3x1e52x1-e13x1","score":13978,"note":"random"}
@@ -109,7 +109,7 @@
 {"id":"seed1-109","query":"stage=130&support_bonus=0.04&params=2419-2452-351-33&items=123-317-256&cards=82-302-456-256-276-311_239-237-262-274-27-85&customizations=-----e2x1e14x1_-----","score":7786,"note":"random"}
 {"id":"seed1-110","query":"stage=28&support_bonus=0.04&params=2087-716-2453-42&items=238-262-330&cards=660-787-556-554-719-561_486-511-753-548-656-1&customizations=----e28x1-_-----","score":20230,"note":"random"}
 {"id":"seed1-111","query":"stage=70&support_bonus=0.04&params=1427-1325-2128-41&items=307-258-329&cards=688-749-405-260-246-457_590-549-383-684-546-431&customizations=-----e29x1e27x1_-e36x1e60x1-e65x1---","score":14037,"note":"random"}
-{"id":"seed1-112","query":"stage=33&support_bonus=0.04&params=2439-2284-1248-31&items=175-100-403&cards=484-398-602-291-324-307_286-242-614-427-533-276&customizations=-----e8x1e33x1_---e6x1--","score":19070,"note":"random"}
+{"id":"seed1-112","query":"stage=33&support_bonus=0.04&params=2439-2284-1248-31&items=175-100-403&cards=484-398-602-291-324-307_286-242-614-427-533-276&customizations=-----e8x1e33x1_---e6x1--","score":21757,"note":"random"}
 {"id":"seed1-113","query":"stage=114&support_bonus=0.04&params=961-1602-1210-36&items=282-230-279&cards=659-585-719-699-544-160_793-382-541-476-369-736&customizations=-----_-----","score":6153,"note":"random"}
 {"id":"seed1-114","query":"stage=137&support_bonus=0.04&params=886-1349-3657-36&items=208-253-299&cards=792-306-13-129-245-748_209-508-100-211-500-192&customizations=-----e34x1e37x1_-----","score":13167,"note":"random"}
 {"id":"seed1-115","query":"stage=147&support_bonus=0.04&params=858-1811-1250-33&items=225-230-229&cards=577-437-530-238-50-798_551-410-717-496-476-544&customizations=-----_e35x1e28x1--e42x1e28x1---","score":12735,"note":"random"}
@@ -121,7 +121,7 @@
 {"id":"seed1-121","query":"stage=124&support_bonus=0.04&params=138-3127-308-34&items=92-217-301&cards=50-160-69-508-304-48_520-609-100-677-778-11&customizations=-----_----e105x1e106x1-","score":1406,"note":"random"}
 {"id":"seed1-122","query":"stage=98&support_bonus=0.04&params=1739-1121-1871-41&items=381-317-207&cards=262-50-386-779-554-425_375-638-663-438-436-561&customizations=-----e44x1_-----","score":5624,"note":"random"}
 {"id":"seed1-123","query":"stage=136&support_bonus=0.04&params=662-2697-2417-38&items=394-138-384&cards=5-764-141-537-2-786_452-292-109-312-624-260&customizations=-----_-----","score":20135,"note":"random"}
-{"id":"seed1-124","query":"stage=6&support_bonus=0.04&params=1505-219-2981-38&items=402-159-306&cards=315-337-771-321-51-71_12-173-725-124-322-747&customizations=-----e4x1_-----","score":11329,"note":"random"}
+{"id":"seed1-124","query":"stage=6&support_bonus=0.04&params=1505-219-2981-38&items=402-159-306&cards=315-337-771-321-51-71_12-173-725-124-322-747&customizations=-----e4x1_-----","score":10520,"note":"random"}
 {"id":"seed1-125","query":"stage=54&support_bonus=0.04&params=1639-1905-1827-47&items=53-81-82&cards=614-21-520-617-41-12_680-45-273-251-4-426&customizations=----e27x1e72x1-_-----","score":9721,"note":"random"}
 {"id":"seed1-126","query":"stage=2&support_bonus=0.04&params=1973-2680-916-40&items=349-7-31&cards=790-73-362-786-795-112_331-649-669-328-16-690&customizations=-e14x1e48x1----_-----","score":11287,"note":"random"}
 {"id":"seed1-127","query":"stage=79&support_bonus=0.04&params=1980-627-2498-44&items=239-384-105&cards=353-243-103-563-56-379_312-230-24-15-588-80&customizations=e54x1--e54x1---e14x1e65x1_-----","score":3967,"note":"random"}
@@ -169,7 +169,7 @@
 {"id":"seed1-169","query":"stage=95&support_bonus=0.04&params=1493-2773-1023-45&items=39-71-289&cards=2-67-42-252-160-681_179-49-452-500-174-151&customizations=-----_-e75x1e74x1----e27x1","score":15584,"note":"random"}
 {"id":"seed1-170","query":"stage=136&support_bonus=0.04&params=1430-3358-1118-42&items=41-105-24&cards=693-530-279-593-457-278_705-479-795-489-618-243&customizations=e28x1-----_e3x1-----","score":29187,"note":"random"}
 {"id":"seed1-171","query":"stage=27&support_bonus=0.04&params=1526-2422-1338-46&items=85-53-395&cards=96-277-741-322-88-3_695-506-92-534-68-781&customizations=-e26x1----_e71x1e27x1-----","score":1987,"note":"random"}
-{"id":"seed1-172","query":"stage=63&support_bonus=0.04&params=406-2547-1570-48&items=403-71-5&cards=615-91-356-121-334-11_67-148-253-626-299-507&customizations=-----_-----","score":18970,"note":"random"}
+{"id":"seed1-172","query":"stage=63&support_bonus=0.04&params=406-2547-1570-48&items=403-71-5&cards=615-91-356-121-334-11_67-148-253-626-299-507&customizations=-----_-----","score":16575,"note":"random"}
 {"id":"seed1-173","query":"stage=136&support_bonus=0.04&params=2020-829-2038-46&items=269-97-44&cards=155-626-207-111-706-73_51-37-353-4-705-217&customizations=---e54x1e28x1--_--e54x1e3x1---","score":11293,"note":"random"}
 {"id":"seed1-174","query":"stage=132&support_bonus=0.04&params=2089-861-1940-35&items=202-400-224&cards=239-14-237-768-262-386_50-417-49-629-370-583&customizations=-----_--e75x1---","score":6923,"note":"random"}
 {"id":"seed1-175","query":"stage=56&support_bonus=0.04&params=2082-598-1707-40&items=156-286-306&cards=580-31-184-51-160-4_275-706-346-107-243-77&customizations=-e65x1e16x1----_e54x1e3x1----e48x1-e54x1","score":11353,"note":"random"}
@@ -345,7 +345,7 @@
 {"id":"seed1-345","query":"stage=74&support_bonus=0.04&params=3232-1038-946-49&items=238-411-331&cards=638-663-452-431-487-522_373-396-576-497-155-241&customizations=---e29x1--_----e38x1e3x1-","score":13103,"note":"random"}
 {"id":"seed1-346","query":"stage=10&support_bonus=0.04&params=1907-439-1229-46&items=97-255-165&cards=189-575-460-644-74-592_611-580-790-251-330-242&customizations=-----_-----","score":2191,"note":"random"}
 {"id":"seed1-347","query":"stage=69&support_bonus=0.04&params=495-3059-1642-50&items=297-175-84&cards=784-766-21-426-324-125_186-94-360-160-456-726&customizations=-----e7x1e29x1_-----","score":14257,"note":"random"}
-{"id":"seed1-348","query":"stage=55&support_bonus=0.04&params=157-5030-661-31&items=403-407-211&cards=89-263-756-215-244-19_287-676-490-564-615-135&customizations=-----_-----e59x1","score":8347,"note":"random"}
+{"id":"seed1-348","query":"stage=55&support_bonus=0.04&params=157-5030-661-31&items=403-407-211&cards=89-263-756-215-244-19_287-676-490-564-615-135&customizations=-----_-----e59x1","score":9405,"note":"random"}
 {"id":"seed1-349","query":"stage=139&support_bonus=0.04&params=1262-1924-1619-44&items=42-350-369&cards=463-762-52-16-254-26_598-49-3-340-608-626&customizations=e14x1-e31x1e17x1----_-e75x1----","score":11376,"note":"random"}
 {"id":"seed1-350","query":"stage=80&support_bonus=0.04&params=2982-786-2099-47&items=33-405-86&cards=254-531-64-160-765-627_678-14-264-11-42-291&customizations=-----e83x1_-----e7x1e71x1","score":7119,"note":"random"}
 {"id":"seed1-351","query":"stage=124&support_bonus=0.04&params=1014-1032-2272-39&items=78-192-395&cards=724-320-280-186-240-606_321-94-131-712-98-160&customizations=-----_-----","score":30305,"note":"random"}
@@ -353,7 +353,7 @@
 {"id":"seed1-353","query":"stage=97&support_bonus=0.04&params=522-3726-1080-47&items=350-269-101&cards=318-83-23-198-457-460_331-263-452-581-642-6&customizations=-e14x1----_-----","score":4366,"note":"random"}
 {"id":"seed1-354","query":"stage=53&support_bonus=0.04&params=887-326-3930-41&items=82-120-179&cards=470-144-692-489-34-525_608-246-200-379-584-81&customizations=-----_-----e48x1","score":7027,"note":"random"}
 {"id":"seed1-355","query":"stage=59&support_bonus=0.04&params=1185-462-2959-47&items=25-242-43&cards=622-293-23-26-326-525_98-316-328-261-202-236&customizations=-e4x1----_---e24x1--","score":14382,"note":"random"}
-{"id":"seed1-356","query":"stage=104&support_bonus=0.04&params=2760-446-1264-49&items=405-193-402&cards=128-244-615-506-138-520_606-534-205-156-356-283&customizations=-----_-----","score":11937,"note":"random"}
+{"id":"seed1-356","query":"stage=104&support_bonus=0.04&params=2760-446-1264-49&items=405-193-402&cards=128-244-615-506-138-520_606-534-205-156-356-283&customizations=-----_-----","score":11477,"note":"random"}
 {"id":"seed1-357","query":"stage=30&support_bonus=0.04&params=1952-708-1974-48&items=16-277-404&cards=90-655-726-603-262-679_160-59-170-335-491-192&customizations=-----_-----","score":11476,"note":"random"}
 {"id":"seed1-358","query":"stage=33&support_bonus=0.04&params=1407-2987-400-32&items=239-181-407&cards=173-276-457-92-325-710_608-485-508-651-609-626&customizations=-----_----e36x1e39x1-","score":7617,"note":"random"}
 {"id":"seed1-359","query":"stage=140&support_bonus=0.04&params=3930-954-267-43&items=218-35-208&cards=675-490-348-61-255-757_632-606-800-571-269-262&customizations=---e72x1e9x1-e27x1-_-----","score":22289,"note":"random"}
