@@ -2,7 +2,10 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   STAGE_RUNS_LIMIT,
+  contestSeasons,
+  parseSeason,
   placeAmongRuns,
+  seasonStageIds,
 } from "../../../../gakumas-tools/utils/stageListing";
 
 const runs = (...medians) => medians.map((median) => ({ stats: { median } }));
@@ -59,4 +62,24 @@ test("placeAmongRuns ranks by median, as the stage lists runs, not by mean", () 
     rank: 2,
     below: false,
   });
+});
+
+test("a contest season's board has its three stages, in stage order", () => {
+  assert.deepEqual(seasonStageIds(56), [193, 194, 195]);
+  assert.deepEqual(seasonStageIds(1), [1, 2, 3]);
+  assert.deepEqual(seasonStageIds(0), []);
+  assert.deepEqual(seasonStageIds(99999), []);
+});
+
+test("contest seasons come newest first, each once, and only numbered ones", () => {
+  const seasons = contestSeasons();
+  assert.equal(seasons[0], 56);
+  assert.equal(seasons.at(-1), 1);
+  assert.equal(new Set(seasons).size, seasons.length);
+  assert.ok(seasons.every((season) => Number.isSafeInteger(season) && season > 0));
+});
+
+test("parseSeason reads a season from a query string", () => {
+  assert.equal(parseSeason("56"), 56);
+  for (const bad of [null, "", "0", "-1", "5.5", "x"]) assert.equal(parseSeason(bad), null);
 });

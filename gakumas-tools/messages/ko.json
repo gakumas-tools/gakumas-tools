@@ -679,6 +679,8 @@
     "moreForStage": "이 스테이지의 다른 공유된 런",
     "openedBy": "{count}명이 열어 봤어요",
     "openedByMore": "{count}명 이상이 열어 봤어요",
+    "usedBy": "{count}명이 사용했어요",
+    "usedByMore": "{count}명 이상이 사용했어요",
     "sharedBy": "{name}님",
     "shownAs": "{name}(으)로 표시됩니다"
   },
@@ -694,6 +696,14 @@
       "new": "최신순",
       "top": "점수순"
     },
+    "view": {
+      "stages": "스테이지별",
+      "season": "시즌별"
+    },
+    "season": "시즌",
+    "seasonOption": "시즌 {season}",
+    "seasonHint": "시즌의 콘테스트 각 스테이지를, 사이트가 모든 런을 같은 시드로 시뮬레이션한 점수 순으로 보여 줘요. 계정마다 스테이지별 최고 런 하나가 올라가요. 로그인하고 스테이지 페이지에서 런을 올리면 참여할 수 있어요.",
+    "seasonEmpty": "이 스테이지에 올라온 런이 아직 없어요.",
     "scores": "평균 {mean} · 중앙값 {median}",
     "empty": "아직 게시된 런이 없습니다. 시뮬레이터에서 편성을 시뮬레이트한 뒤, 「공유」로 게시할 수 있습니다.",
     "older": "이전 런",

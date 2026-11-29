@@ -655,6 +655,8 @@
     "moreForStage": "Más simulaciones compartidas de esta etapa",
     "openedBy": "{count, plural, one {Abierta por # jugador} other {Abierta por # jugadores}}",
     "openedByMore": "Abierta por {count} o más jugadores",
+    "usedBy": "{count, plural, one {Usada por # jugador} other {Usada por # jugadores}}",
+    "usedByMore": "Usada por {count} o más jugadores",
     "sharedBy": "de {name}",
     "shownAs": "Se mostrará como {name}"
   },
@@ -670,6 +672,14 @@
       "new": "Más recientes",
       "top": "Mejor puntuación"
     },
+    "view": {
+      "stages": "Por etapa",
+      "season": "Por temporada"
+    },
+    "season": "Temporada",
+    "seasonOption": "Temporada {season}",
+    "seasonHint": "Cada etapa de concurso de la temporada, ordenada por la puntuación que el sitio simuló para cada partida, con las mismas semillas para todas. Cada cuenta muestra su mejor partida en una etapa. Inicia sesión y publica una partida desde su etapa para participar.",
+    "seasonEmpty": "Aún no hay partidas publicadas en esta etapa.",
     "scores": "Media {mean} · Mediana {median}",
     "empty": "Aún no hay simulaciones mostradas aquí. Simula una configuración y toca Compartir para mostrar la tuya.",
     "older": "Más antiguas",
