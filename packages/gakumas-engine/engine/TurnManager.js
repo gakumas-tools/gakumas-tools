@@ -169,7 +169,13 @@ export default class TurnManager extends EngineComponent {
     this.engine.effectManager.decrementDelay(state);
     this.engine.effectManager.clearExpiredEffects(state);
 
-    // Discard hand
+    // Discard hand. A card スキルカードサポート raised that goes unused is
+    // back at its own level: seen in the game, an H.I.F R2 replay draws
+    // 至高のエンタメ raised to + on turn 4, ends the turn without it, and
+    // draws it again on turn 5 as 至高のエンタメ.
+    for (const card of state[S.handCards]) {
+      this.engine.cardManager.revertSupportUpgrade(state, card);
+    }
     this.engine.cardManager.discardHand(state);
 
     state[S.turnsElapsed]++;
