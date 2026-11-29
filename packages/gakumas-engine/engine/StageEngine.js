@@ -89,8 +89,11 @@ export default class StageEngine {
     this.effectManager.triggerEffectsForPhase(state, "prestage");
     this.effectManager.clearPrestageEffects(state);
     this.logger.enable();
+    // Buffs gained before turn 1 tick down at the end of turn 1
+    state[S.unfreshPhase] = true;
     this.effectManager.triggerEffectsForPhase(state, "startOfStage");
     this.effectManager.triggerEffectsForPhase(state, "afterStartOfStage");
+    state[S.unfreshPhase] = false;
     this.logger.pushGraphData(state);
     this.turnManager.startTurn(state);
     return state;
