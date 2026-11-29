@@ -164,6 +164,6 @@ test("every hifTop100 CSV is a known idol's, with no ambiguous name", () => {
   }
   assert.ok(HIF_TOP100_META.ranking && HIF_TOP100_META.hif);
   for (const [idolId, { readAt }] of Object.entries(HIF_TOP100_BY_IDOL)) {
-    assert.match(String(readAt), /^\d{4}-\d{2}-\d{2}$/, `idol ${idolId} readAt`);
+    assert.match(String(readAt), /^\d{4}-\d{2}-\d{2}(–\d{2})?$/, `idol ${idolId} readAt`);
   }
 });

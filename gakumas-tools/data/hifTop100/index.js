@@ -21,18 +21,18 @@ import HIF_TOP100_META from "./meta";
 // is the JST date that idol's top 100 were read.
 export const HIF_TOP100_BY_IDOL = {
   1: { records: SAKI, players: 100, readAt: "2026-11-29" },
-  2: { records: TEMARI, players: 97, readAt: "2026-11-29" },
-  3: { records: KOTONE, players: 98, readAt: "2026-11-29" },
-  4: { records: MAO, players: 99, readAt: "2026-11-29" },
-  5: { records: LILJA, players: 98, readAt: "2026-11-29" },
-  6: { records: CHINA, players: 93, readAt: "2026-11-29" },
+  2: { records: TEMARI, players: 99, readAt: "2026-11-29" },
+  3: { records: KOTONE, players: 99, readAt: "2026-11-29" },
+  4: { records: MAO, players: 100, readAt: "2026-11-29" },
+  5: { records: LILJA, players: 99, readAt: "2026-11-29–30" },
+  6: { records: CHINA, players: 97, readAt: "2026-11-29–30" },
   7: { records: SUMIKA, players: 96, readAt: "2026-11-29" },
   8: { records: HIRO, players: 98, readAt: "2026-11-29" },
-  9: { records: RINAMI, players: 98, readAt: "2026-11-29" },
-  10: { records: UME, players: 97, readAt: "2026-11-29" },
+  9: { records: RINAMI, players: 100, readAt: "2026-11-29–30" },
+  10: { records: UME, players: 99, readAt: "2026-11-29–30" },
   11: { records: SENA, players: 98, readAt: "2026-11-29" },
   12: { records: MISUZU, players: 100, readAt: "2026-11-29" },
-  13: { records: TSUBAME, players: 97, readAt: "2026-11-29" },
+  13: { records: TSUBAME, players: 100, readAt: "2026-11-29" },
 };
 
 export { HIF_TOP100_META };
