@@ -25,3 +25,10 @@ id,name,availableCustomizations,rarity,type,plan,unlockPlv,upgraded,unique,sourc
 10850,手を伸ばした先に++,,SSR,active,anomaly,1,TRUE,TRUE,pIdol,148,FALSE,if:preservationTimes>=2,cost-=4,enthusiasmMultiplier=2; score+=3; genki+=1; if:isStrength { setStance(preservation2) },1,at:endOfTurn { if:countCards[baseId(849) & removed] > 0 & turnsRemaining<=3 { useRandomCardFree[baseId(849)]; limit:3 } },850
 10087,シュプレヒコール++,,SR,active,sense,33,TRUE,TRUE,produce,,FALSE,,concentration-=2,score+=12; goodConditionTurns+=3; cardUsesRemaining+=1,,,87
 10551,トレンドリーダー++,,SR,active,anomaly,36,TRUE,TRUE,produce,,FALSE,,fullPowerCharge-=2,holdThisCard; if:stance!=fullPower { cardUsesRemaining+=1 }; if:isFullPower { score+=12+floor(cumulativeFullPowerCharge*1.2); score+=12+floor(cumulativeFullPowerCharge*1.2) },,at:afterCardUsed { if:usedCardBaseId==550 & isFullPower { target:this { g.score+=5; g.typedCost-=1 } }; limit:4 },551
+10159,アイドル魂++,,SSR,mental,free,35,TRUE,TRUE,produce,,TRUE,,cost-=1,genki+=6; nullifyDebuff+=1; cardUsesRemaining+=1; at:turn { upgradeHand; limit:1 },1,,159
+10305,輝くキミへ++,,SSR,active,logic,50,TRUE,TRUE,produce,,FALSE,,motivation-=3,cardUsesRemaining+=1; @trigger at:cardUsed { score+=goodImpressionTurns*0.5; goodImpressionTurns+=1 },1,,305
+10127,ファンシーチャーム++,,SR,mental,logic,17,TRUE,TRUE,produce,,FALSE,,cost-=3,goodImpressionTurns+=5; at:cardUsed[mental] { goodImpressionTurns+=1 },1,,127
+10519,タフネス++,,SR,mental,anomaly,63,TRUE,TRUE,produce,,FALSE,@usable if:preservationTimes>=2,cost-=3,setStance(preservation); cardUsesRemaining+=1; target:active { g.score+=18; g.cost-=1 },1,,519
+10111,静かな意志++,,SR,mental,sense,20,TRUE,FALSE,produce,,TRUE,,cost-=3,concentration+=4; goodConditionTurns+=3,1,,111
+10299,オトメゴコロ++,,SR,mental,logic,52,TRUE,TRUE,produce,,FALSE,,motivation-=3,goodImpressionTurns+=6; cardUsesRemaining+=1; if:goodImpressionTurns>=10 { goodImpressionTurns+=2 },,,299
+10301,至高のエンタメ++,,SSR,active,sense,50,TRUE,TRUE,produce,,FALSE,,concentration-=2,genki+=4; at:turn { drawCard; limit:1 }; at:cardUsed[active] { score+=5 },1,,301
