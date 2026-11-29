@@ -525,3 +525,7 @@ id,name,rarity,upgraded,plan,mode,sourceType,pIdolId,welfare,effects
 524,変身ヒーローズ,SR,FALSE,anomaly,produce,support,,FALSE,
 525,協力シューティング,SSR,FALSE,anomaly,produce,support,,TRUE,
 692,花もじゃ（黄）,SSR,FALSE,anomaly,stage,produce,,FALSE,"at:startOfStage { target:all { g.score+=12 }; limit:1 }"
+568,花ロボ（黄）,SSR,FALSE,sense,stage,produce,,FALSE,"at:startOfStage { concentration+=3; goodConditionTurns+=3; limit:1 }; at:startOfStage { concentration+=3; goodConditionTurns+=3; limit:1 }"
+572,花もじゃ（黄）,SSR,FALSE,sense,stage,produce,,FALSE,"at:startOfStage { concentration+=6; goodConditionTurns+=6; limit:1 }"
+628,花ロボ（黄）,SSR,FALSE,logic,stage,produce,,FALSE,"at:startOfStage { goodImpressionTurns+=3; motivation+=3; limit:1 }; at:startOfStage { goodImpressionTurns+=3; motivation+=3; limit:1 }"
+688,花ロボ（黄）,SSR,FALSE,anomaly,stage,produce,,FALSE,"at:startOfStage { target:all { g.score+=6 }; limit:1 }; at:startOfStage { target:all { g.score+=6 }; limit:1 }"
