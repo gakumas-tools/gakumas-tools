@@ -138,6 +138,20 @@ test("counts are out of the entries read for that idol", () => {
   assert.throws(() => resolveHifTop100(records, 0), /players must be/);
 });
 
+// The only P-items the site may lack are カスタム pouches whose rows haven't
+// shipped (花ロボ（黄）, メダルもじゃ（黄）...). Any other unknown name is a
+// misread, as "H.I.F応援棒（赤）+" was: the game has no + form of it.
+const UNSHIPPED_CUSTOM = /^.+(ロボ|もじゃ|インコ|うさぎ)（[赤青黄緑桃紫]）$/;
+
+test("every P-item a tally names is in the data, or an unshipped カスタム pouch", () => {
+  for (const [idolId, { records, players }] of Object.entries(HIF_TOP100_BY_IDOL)) {
+    for (const row of resolveHifTop100(records, players).pItem) {
+      if (row.pItemId != null) continue;
+      assert.match(row.name, UNSHIPPED_CUSTOM, `idol ${idolId}: ${row.name}`);
+    }
+  }
+});
+
 // A row the site has no entity for yet (a カスタム P-item whose row hasn't
 // shipped) shows as text; but no row may be left ambiguous.
 test("every hifTop100 CSV is a known idol's, with no ambiguous name", () => {
