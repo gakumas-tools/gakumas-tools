@@ -702,6 +702,8 @@
     },
     "season": "Season",
     "seasonOption": "Season {season}",
+    "seasonRunBy": "Stage {stage} · by {name}",
+    "seasonRun": "Stage {stage}",
     "seasonHint": "Each contest stage of the season, ranked by the score the site simulated for each run, with the same seeds for all. Each account shows its best run on a stage. Sign in and list a run from its stage to join.",
     "seasonEmpty": "No runs listed on this stage yet.",
     "scores": "Average {mean} · Median {median}",
@@ -710,6 +712,7 @@
     "newest": "Back to newest",
     "emptyAction": "Share yours",
     "metaStage": "{count, plural, one {# run} other {# runs}} players shared on {name}, each simulated by the site. Open one to run it beside your own.",
+    "metaSeason": "Season {season}'s contest stages, with the best run each player shared on each ({count, plural, one {# run} other {# runs}}), simulated by the site.",
     "metaMore": "+{count} more"
   },
   "StageSharedRuns": {

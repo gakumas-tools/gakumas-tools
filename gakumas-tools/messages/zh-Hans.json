@@ -702,6 +702,8 @@
     },
     "season": "赛季",
     "seasonOption": "第{season}赛季",
+    "seasonRunBy": "舞台{stage} · {name}",
+    "seasonRun": "舞台{stage}",
     "seasonHint": "本赛季的各竞赛关卡，按网站用相同种子模拟每个配置所得的分数排序。每个账号在每个关卡只显示其最佳配置。登录后在关卡页面发布配置即可参与。",
     "seasonEmpty": "这个关卡还没有发布的配置。",
     "scores": "平均 {mean} · 中位数 {median}",
@@ -710,6 +712,7 @@
     "newest": "回到最新",
     "emptyAction": "分享你的记录",
     "metaStage": "玩家在{name}分享的 {count} 个编组，附网站模拟的分数，可与自己的编组并排比较。",
+    "metaSeason": "第{season}赛季各比赛舞台上玩家分享的最佳记录 {count} 条，按网站模拟的分数排序。",
     "metaMore": "另有 {count} 个"
   },
   "StageSharedRuns": {

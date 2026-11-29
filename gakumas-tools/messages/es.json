@@ -678,6 +678,8 @@
     },
     "season": "Temporada",
     "seasonOption": "Temporada {season}",
+    "seasonRunBy": "Etapa {stage} · de {name}",
+    "seasonRun": "Etapa {stage}",
     "seasonHint": "Cada etapa de concurso de la temporada, ordenada por la puntuación que el sitio simuló para cada partida, con las mismas semillas para todas. Cada cuenta muestra su mejor partida en una etapa. Inicia sesión y publica una partida desde su etapa para participar.",
     "seasonEmpty": "Aún no hay partidas publicadas en esta etapa.",
     "scores": "Media {mean} · Mediana {median}",
@@ -686,6 +688,7 @@
     "newest": "Volver a las más recientes",
     "emptyAction": "Compartir la tuya",
     "metaStage": "{count, plural, one {# simulación compartida} other {# simulaciones compartidas}} por jugadores en {name}, cada una simulada por el sitio. Abre una para compararla con la tuya.",
+    "metaSeason": "Las etapas de concurso de la temporada {season}, con la mejor partida que cada jugador compartió en cada una ({count, plural, one {# partida} other {# partidas}}), simuladas por el sitio.",
     "metaMore": "y {count} más"
   },
   "StageSharedRuns": {

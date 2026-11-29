@@ -2,6 +2,7 @@ import { setRequestLocale } from "next-intl/server";
 import SharedRunsBrowse from "@/components/SharedRunsBrowse";
 import { getStage } from "gakumas-loadout";
 import {
+  generateMetadataForSharedSeason,
   generateMetadataForSharedStage,
   generateMetadataForTool,
 } from "@/utils/metadata";
@@ -26,6 +27,25 @@ import {
 export async function generateMetadata({ params, searchParams }) {
   const { locale } = await params;
   const query = await searchParams;
+  // A season's board gets its own card once it has a run.
+  const season = parseSeason(query.season);
+  if (season != null && seasonStageIds(season).length) {
+    const { db } = await connect();
+    const board = await listSeasonBoard(db, season);
+    const count = board.reduce((sum, { runs }) => sum + runs.length, 0);
+    if (count) {
+      const metadata = await generateMetadataForSharedSeason(
+        season,
+        count,
+        locale,
+      );
+      const imageQuery = new URLSearchParams({ season, locale, n: count });
+      metadata.openGraph.images = [
+        { url: `/api/shared-board-preview?${imageQuery}`, ...OG_SIZE },
+      ];
+      return metadata;
+    }
+  }
   const stageId = parseStageId(query.stage);
   // One P-idol's board of an Idol Road stage gets that board's card.
   const pIdolId = query.sort == "top" ? parseStageId(query.pIdol) : null;
