@@ -292,14 +292,19 @@ function supplyHand(state, action, heldCard) {
   return hand;
 }
 
-function putInHand(state, hand) {
-  // A card the engine drew more copies of than the game's hand shows (both
-  // 眠気 against the game's one): the game left the others in the 山札, so
-  // they go back there, where effects that look in the 山札 (a memory
-  // ability that moves a 眠気 to 除外) find them.
+function putInHand(state, hand, wholeHand) {
+  // The cards the engine drew that the game's hand doesn't show: the game
+  // never drew them, so they go back to the 山札, where effects that look
+  // there (a memory ability or 夏夜に咲く思い出+ moving a 眠気 to 除外) find
+  // them. That needs the game's whole hand (handCardIds). An action that names
+  // only the played card leaves the rest of the hand unknown: the engine's
+  // draw stands in for it, and turn-start effects (ダメダメクッキング+'s
+  // upgradeHand) have already acted on that stand-in, so it leaves every pile
+  // except for extra copies of the cards it names (both 眠気 against the
+  // game's one), which still go back.
   const ids = hand.map((c) => state[S.cardMap][c].id);
   const extra = state[S.handCards].filter(
-    (c) => !hand.includes(c) && ids.includes(state[S.cardMap][c].id),
+    (c) => !hand.includes(c) && (wholeHand || ids.includes(state[S.cardMap][c].id)),
   );
   for (const pile of [S.handCards, S.deckCards, S.discardedCards]) {
     state[pile] = state[pile].filter((c) => !hand.includes(c));
@@ -477,14 +482,14 @@ function replay(capture, play) {
           (id) => id != action.cardId,
         ),
       });
-      putInHand(state, hand);
+      putInHand(state, hand, action.handCardIds !== undefined);
       for (const drink of action.drinksBefore ?? []) {
         drinkAsCaptured(engine, state, drink);
       }
       hand = state[S.handCards];
     } else {
       hand = supplyHand(state, action, heldCard);
-      putInHand(state, hand);
+      putInHand(state, hand, action.handCardIds !== undefined);
     }
     const played = (c) =>
       state[S.cardMap][c].id == action.cardId &&
