@@ -23,3 +23,4 @@ id,name,availableCustomizations,rarity,type,plan,unlockPlv,upgraded,unique,sourc
 10231,ワンモアステップ++,,SSR,active,sense,1,TRUE,TRUE,pIdol,25,FALSE,,cost-=2,score+=10; score+=10; if:concentration>=6 { score+=9 },1,,231
 10439,全身全霊++,,SSR,active,anomaly,50,TRUE,TRUE,produce,,FALSE,,cost-=7,setStance(strength); nullifyCostCards+=2; cardUsesRemaining+=2; drawCard(3),1,,439
 10850,手を伸ばした先に++,,SSR,active,anomaly,1,TRUE,TRUE,pIdol,148,FALSE,if:preservationTimes>=2,cost-=4,enthusiasmMultiplier=2; score+=3; genki+=1; if:isStrength { setStance(preservation2) },1,at:endOfTurn { if:countCards[baseId(849) & removed] > 0 & turnsRemaining<=3 { useRandomCardFree[baseId(849)]; limit:3 } },850
+10087,シュプレヒコール++,,SR,active,sense,33,TRUE,TRUE,produce,,FALSE,,concentration-=2,score+=12; goodConditionTurns+=3; cardUsesRemaining+=1,,,87
