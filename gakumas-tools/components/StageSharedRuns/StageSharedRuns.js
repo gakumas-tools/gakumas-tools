@@ -15,7 +15,11 @@ import { MAX_NAME_LENGTH } from "@/utils/apiValidation";
 import { Link } from "@/i18n/routing";
 import c from "@/utils/classNames";
 import { getIdolName, pIdolLabel } from "@/utils/simulationRun";
-import { isListableStageId, placeAmongRuns } from "@/utils/stageListing";
+import {
+  isListableStageId,
+  placeAmongRuns,
+  stageSeason,
+} from "@/utils/stageListing";
 import styles from "./StageSharedRuns.module.scss";
 
 // Runs other players listed for the stage being simulated, best first. Closed
@@ -51,6 +55,7 @@ function StageSharedRuns({ stageId, perPIdol = false, pIdolId = null, yourRun })
   const yourListing = listing?.runId === yourRun?.id ? listing : null;
 
   const board = perPIdol ? pIdolId : null;
+  const season = stageSeason(stageId);
   const needsPIdol = perPIdol && !board;
   const key = board ? `${stageId}:${board}` : String(stageId);
   const runs = byStage[key];
@@ -295,6 +300,14 @@ function StageSharedRuns({ stageId, perPIdol = false, pIdolId = null, yourRun })
               className={styles.seeAll}
             >
               {t("seeAll")}
+            </Link>
+          )}
+          {season && (
+            <Link
+              href={{ pathname: "/shared", query: { season: String(season) } }}
+              className={styles.seeAll}
+            >
+              {t("seeSeason", { season })}
             </Link>
           )}
           {yourListing?.step == "done" ? (

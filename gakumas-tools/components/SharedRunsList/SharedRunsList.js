@@ -32,13 +32,16 @@ function SharedRunsList({ runs: listed, stageId = null, ranked = false }) {
   const tRun = useTranslations("SharedRun");
   const tStage = useTranslations("StageSummary");
 
-  // normalizeSavedRun keeps a saved run's fields; how many opened it rides along.
+  // normalizeSavedRun keeps a saved run's fields; how many opened and used it
+  // ride along.
   const runs = useMemo(
     () =>
       listed.map((run) => ({
         ...normalizeSavedRun(run),
         openedBy: run.openedBy ?? 0,
         openedByMore: !!run.openedByMore,
+        usedBy: run.usedBy ?? 0,
+        usedByMore: !!run.usedByMore,
       })),
     [listed],
   );
@@ -78,6 +81,13 @@ function SharedRunsList({ runs: listed, stageId = null, ranked = false }) {
               <span className={styles.opened}>
                 {tRun(run.openedByMore ? "openedByMore" : "openedBy", {
                   count: run.openedBy,
+                })}
+              </span>
+            )}
+            {run.usedBy > 0 && (
+              <span className={styles.opened}>
+                {tRun(run.usedByMore ? "usedByMore" : "usedBy", {
+                  count: run.usedBy,
                 })}
               </span>
             )}

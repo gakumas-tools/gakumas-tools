@@ -18,6 +18,27 @@ test("a shared run is scored by simulating it, whatever stats it carries", async
   assert.ok(result.stats.mean <= result.stats.max);
 });
 
+test("the same run gets the same stats each time it's simulated", async () => {
+  const first = await simulateRunStats(loadout, { numRuns: 200 });
+  // Draws taken between the two must not change the second.
+  Math.random();
+  const second = await simulateRunStats(loadout, { numRuns: 200 });
+  assert.deepEqual(second, first);
+});
+
+test("two simulations at once get what each gets alone", async () => {
+  const other = { ...loadout, stageId: 94 };
+  const alone = [
+    await simulateRunStats(loadout, { numRuns: 200 }),
+    await simulateRunStats(other, { numRuns: 200 }),
+  ];
+  const together = await Promise.all([
+    simulateRunStats(loadout, { numRuns: 200 }),
+    simulateRunStats(other, { numRuns: 200 }),
+  ]);
+  assert.deepEqual(together, alone);
+});
+
 test("no game stage, no score", async () => {
   for (const stageId of ["custom", 0, 99999999, null]) {
     assert.equal(await simulateRunStats({ ...loadout, stageId }), null);

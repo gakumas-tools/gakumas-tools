@@ -142,6 +142,24 @@ export async function generateMetadataForSharedStage(stage, count, locale) {
   });
 }
 
+// A season's board of contest stages (/shared?season=<n>); count is the runs
+// on it, one per account per stage.
+export async function generateMetadataForSharedSeason(season, count, locale) {
+  const t_meta = await getTranslations({ locale, namespace: "metadata" });
+  const t_tools = await getTranslations({ locale, namespace: "tools" });
+  const t = await getTranslations({ locale, namespace: "SharedRunsBrowse" });
+  const name = t("seasonOption", { season });
+  const description = t("metaSeason", { count, season });
+  return buildMetadata({
+    locale,
+    path: `/shared?season=${season}`,
+    title: `${name} | ${t_tools("sharedRuns.title")} - ${t_meta("title")}`,
+    description,
+    ogDescription: description,
+    twitterCard: "summary_large_image",
+  });
+}
+
 function buildMetadata({
   locale,
   path,

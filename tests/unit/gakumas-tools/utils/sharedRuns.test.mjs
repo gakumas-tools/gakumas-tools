@@ -11,6 +11,8 @@ import {
   isShareId,
   listSharedRuns,
   listStageRuns,
+  listBestRunPerAccount,
+  listSeasonBoard,
   listedRunStages,
   newShareId,
   ownsSharedRun,
@@ -217,6 +219,21 @@ function valueAt(doc, path) {
   return path.split(".").reduce((value, key) => value?.[key], doc);
 }
 
+function sortBy(docs, spec) {
+  const keys = Object.entries(spec);
+  return [...docs].sort((a, b) => {
+    for (const [key, dir] of keys) {
+      const av = valueAt(a, key);
+      const bv = valueAt(b, key);
+      if (+av === +bv || av === bv) continue;
+      if (av == null) return -dir;
+      if (bv == null) return dir;
+      return av < bv ? -dir : dir;
+    }
+    return 0;
+  });
+}
+
 function listingDb() {
   const collections = {};
   const collection = (name) =>
@@ -250,6 +267,32 @@ function listingDb() {
           toArray: async () => found,
         };
         return cursor;
+      },
+      // The stages the season board's pipeline uses, as MongoDB runs them.
+      aggregate(pipeline) {
+        let found = [...this.docs];
+        for (const stage of pipeline) {
+          const [[op, arg]] = Object.entries(stage);
+          if (op == "$match") found = found.filter((doc) => matches(doc, arg));
+          else if (op == "$sort") found = sortBy(found, arg);
+          else if (op == "$group") {
+            const field = arg._id.slice(1);
+            // Each group keeps its first document whole ($first of $$ROOT).
+            assert.deepEqual(arg.run, { $first: "$$ROOT" });
+            const groups = new Map();
+            for (const doc of found) {
+              if (!groups.has(doc[field])) groups.set(doc[field], { _id: doc[field], run: doc });
+            }
+            found = [...groups.values()];
+          } else if (op == "$replaceRoot") found = found.map((group) => group.run);
+          else if (op == "$limit") found = found.slice(0, arg);
+          else if (op == "$project") {
+            found = found.map((doc) =>
+              Object.fromEntries(Object.entries(doc).filter(([key]) => arg[key] === 1)),
+            );
+          } else throw new Error(`unexpected stage ${op}`);
+        }
+        return { toArray: async () => found };
       },
       async countDocuments(filter) {
         return this.docs.filter((doc) => matches(doc, filter)).length;
@@ -776,4 +819,45 @@ test("a stage's listed runs are ranked by the server's median", async () => {
     { "serverStats.median": -1, createdAt: -1 },
     { "serverStats.median": -1, createdAt: -1 },
   ]);
+});
+
+// The season board.
+test("a season board keeps each account's best run on a stage, best first", async () => {
+  const db = listingDb();
+  const mine = await shareRuns(db, [3000, 5000, 4000], { stageId: 193 });
+  const theirs = await shareRuns(db, [4500], { stageId: 193, userId: "other" });
+  for (const id of mine) await list(db, "owner", id);
+  await list(db, "other", theirs[0]);
+  const runs = await listBestRunPerAccount(db, 193);
+  assert.deepEqual(
+    runs.map((run) => [run.name, run.stats.median]),
+    [
+      ["run 5000", 5000],
+      ["run 4500", 4500],
+    ],
+  );
+  assert.equal("userId" in runs[0], false);
+  assert.equal("listed" in runs[0], false);
+});
+
+test("a season board leaves out unlisted runs and custom stages", async () => {
+  const db = listingDb();
+  const [id] = await shareRuns(db, [3000], { stageId: 193 });
+  assert.deepEqual(await listBestRunPerAccount(db, 193), []);
+  await list(db, "owner", id);
+  assert.equal((await listBestRunPerAccount(db, 193)).length, 1);
+  assert.deepEqual(await listBestRunPerAccount(db, "custom"), []);
+});
+
+test("a season board has each of the season's stages, in order", async () => {
+  const db = listingDb();
+  const [a] = await shareRuns(db, [3000], { stageId: 194 });
+  await list(db, "owner", a);
+  const board = await listSeasonBoard(db, 56);
+  assert.deepEqual(board.map((stage) => [stage.stageId, stage.runs.length]), [
+    [193, 0],
+    [194, 1],
+    [195, 0],
+  ]);
+  assert.deepEqual(await listSeasonBoard(db, 99999), []);
 });

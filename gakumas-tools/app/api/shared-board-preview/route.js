@@ -15,10 +15,12 @@ import {
 import { loadTextFonts } from "@/utils/ogTextFont";
 import { createPngCache, fetchAsPng } from "@/utils/pngCache";
 import {
+  listSeasonBoard,
   listStageRuns,
   listedRunStages,
   parseStageId,
 } from "@/utils/sharedRuns";
+import { parseSeason, seasonStageIds } from "@/utils/stageListing";
 import {
   computeRange,
   deriveRunMeta,
@@ -61,10 +63,11 @@ async function cardIcon(run, origin) {
 // P-idol), as /shared?stage=<id>&sort=top&pIdol=<id> shows it.
 export async function GET(request) {
   const url = new URL(request.url);
-  const stageId = parseStageId(url.searchParams.get("stage"));
   const locale = routing.locales.includes(url.searchParams.get("locale"))
     ? url.searchParams.get("locale")
     : routing.defaultLocale;
+  if (url.searchParams.has("season")) return seasonCard(url, locale);
+  const stageId = parseStageId(url.searchParams.get("stage"));
   // getStage falls back to a default stage for an id it doesn't know.
   const stage = stageId != null ? getStage(stageId) : null;
   if (stage?.id != stageId) return new Response("Not found", { status: 404 });
@@ -108,6 +111,28 @@ export async function GET(request) {
       ? t("metaMore", { count: total - runs.length })
       : null;
 
+  return renderBoard({
+    locale,
+    title,
+    stageName,
+    runs,
+    axis: computeRange(runs),
+    more,
+    icons,
+  });
+}
+
+// The card itself, or the site's own card for a minute when the fonts for its
+// text didn't load.
+async function renderBoard({
+  locale,
+  title,
+  stageName,
+  runs,
+  axis,
+  more,
+  icons,
+}) {
   const text = [title, stageName, more, ...runs.flatMap((r) => [r.name, r.by])]
     .filter(Boolean)
     .join("");
@@ -133,7 +158,7 @@ export async function GET(request) {
       title={title}
       stageName={stageName}
       runs={runs}
-      axis={computeRange(runs)}
+      axis={axis}
       more={more}
     />,
     {
@@ -147,4 +172,52 @@ export async function GET(request) {
       },
     },
   );
+}
+
+// A season's board (/shared?season=<n>): each contest stage's best run, as the
+// board ranks it. Stages score on their own scales, so the card has no plot.
+async function seasonCard(url, locale) {
+  const season = parseSeason(url.searchParams.get("season"));
+  const stageIds = season == null ? [] : seasonStageIds(season);
+  if (!stageIds.length) return new Response("Not found", { status: 404 });
+
+  const { db } = await connect();
+  const board = await listSeasonBoard(db, season);
+  const leaders = board
+    .map(({ stageId, runs }) => ({
+      stage: getStage(stageId),
+      run: runs.find(hasScores),
+    }))
+    .filter(({ run }) => run);
+  if (!leaders.length) return new Response("Not found", { status: 404 });
+  const total = board.reduce((sum, { runs }) => sum + runs.length, 0);
+
+  const [t, tRun, tTools] = await Promise.all(
+    ["SharedRunsBrowse", "SharedRun", "tools"].map((namespace) =>
+      getTranslations({ locale, namespace }),
+    ),
+  );
+  const icons = await Promise.all(
+    leaders.map(({ run }) => cardIcon(run, url.origin)),
+  );
+  const runs = leaders.map(({ stage, run }, i) => ({
+    rank: "",
+    name: run.name || tRun("untitled"),
+    by: run.sharedBy
+      ? t("seasonRunBy", { stage: stage.stage, name: run.sharedBy })
+      : t("seasonRun", { stage: stage.stage }),
+    icon: icons[i] || null,
+    stats: run.stats,
+  }));
+  const more =
+    total > runs.length ? t("metaMore", { count: total - runs.length }) : null;
+  return renderBoard({
+    locale,
+    title: tTools("sharedRuns.title"),
+    stageName: t("seasonOption", { season }),
+    runs,
+    axis: null,
+    more,
+    icons,
+  });
 }

@@ -18,6 +18,7 @@ import {
   refreshStageComparisons,
   stageRehearsalGap,
 } from "@/utils/stageRehearsals";
+import { stageSeason } from "@/utils/stageListing";
 import { formatStageName } from "@/utils/stages";
 import CriteriaBar from "../CriteriaBar";
 import styles from "../page.module.scss";
@@ -261,6 +262,11 @@ export default async function StagePage({ params }) {
         <Button href={`/shared?stage=${stage.id}&sort=top`}>
           {t("sharedRuns")}
         </Button>
+        {stageSeason(stage.id) && (
+          <Button href={`/shared?season=${stageSeason(stage.id)}`}>
+            {t("seasonBoard", { season: stageSeason(stage.id) })}
+          </Button>
+        )}
       </div>
 
       <section className={styles.section}>
