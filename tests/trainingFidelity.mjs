@@ -431,6 +431,47 @@ function growAsCaptured(grow, onGrow) {
   };
 }
 
+// toTop.selectedIds: the cards a pick moves to the 山札 top (好きを集める一番星:
+// 「…」を山札から1枚山札の一番上に移動 for each card the player chose), by id,
+// in the order the ログ lists them, so the last is on top.
+// toHand.selectedIds: the cards a pick moves to the hand (初星黒酢:
+// 「…」を山札から1枚手札に移動), by id, in the order the ログ lists them.
+function movedAsCaptured(method, where, move, onMove) {
+  return {
+    [method](state, candidates, count, optional) {
+      assert.ok(move, `moved cards to ${where} by a pick the capture didn't`);
+      const ids = move.selectedIds;
+      assert.ok(ids.length <= count, `moved ${ids.length} of ${count}`);
+      assert.ok(optional || ids.length == count, `moved ${ids.length} of ${count}`);
+      const candidateIds = candidates.map((c) => state[S.cardMap][c].id);
+      const choices = [];
+      for (const id of ids) {
+        const open = candidates
+          .map((c, i) => i)
+          .filter((i) => !choices.includes(i) && candidateIds[i] == id);
+        assert.ok(open.length > 0, `no ${id} to move to ${where}`);
+        // Copies that differ (growth, customizations) can't be told apart
+        // from the ログ's name, so they fail rather than guess.
+        const entries = new Set(
+          open.map((i) => JSON.stringify(state[S.cardMap][candidates[i]])),
+        );
+        assert.equal(entries.size, 1, `copies of ${id} differ`);
+        choices.push(open[0]);
+      }
+      onMove();
+      return choices;
+    },
+  };
+}
+
+function toTopAsCaptured(toTop, onMove) {
+  return movedAsCaptured("pickCardsToMoveToTopOfDeck", "the 山札 top", toTop, onMove);
+}
+
+function toHandAsCaptured(toHand, onMove) {
+  return movedAsCaptured("pickCardsToMoveToHand", "the hand", toHand, onMove);
+}
+
 function replay(capture, play) {
   const engine = createEngine(capture, play);
   const initialState = engine.getInitialState();
@@ -476,6 +517,15 @@ function replay(capture, play) {
   let heldCard;
   for (let [i, action] of play.actions.entries()) {
     const turn = i + 1;
+    // A drink before the play (初星黒酢: 「…」を山札から手札に移動) picks
+    // too: answer it from this action's capture, not the last one's.
+    let toTops = 0;
+    let toHands = 0;
+    engine.strategy = {
+      ...engine.strategy,
+      ...toTopAsCaptured(action.toTop, () => toTops++),
+      ...toHandAsCaptured(action.toHand, () => toHands++),
+    };
     if (capture.engineDrinks && action.drinksBefore) {
       state = drinkThroughEngine(engine, state, action.drinksBefore);
       action = { ...action, drinksBefore: undefined };
@@ -486,6 +536,8 @@ function replay(capture, play) {
       engine.strategy = {
         ...holdAsCaptured(undefined, () => {}),
         ...growAsCaptured(action.grow, onGrow),
+        ...toTopAsCaptured(undefined, () => {}),
+        ...toHandAsCaptured(undefined, () => {}),
       };
       // Drinks taken on a turn whose card play was skipped.
       for (const drink of action.drinksBefore ?? []) {
@@ -599,6 +651,8 @@ function replay(capture, play) {
         heldCard = held;
       }),
       ...growAsCaptured(action.grow, onGrow),
+      ...toTopAsCaptured(action.toTop, () => toTops++),
+      ...toHandAsCaptured(action.toHand, () => toHands++),
     };
     // Cards the play draws, as the game showed them: put copies on top of
     // the deck so the engine draws the same ones.
@@ -739,6 +793,8 @@ function replay(capture, play) {
 
     assert.equal(holds, action.hold ? heldIds(action.hold).length : 0);
     assert.equal(grows, action.grow ? 1 : 0, `turn ${turn} grow picks`);
+    assert.equal(toTops, action.toTop ? 1 : 0, `turn ${turn} picks to the 山札 top`);
+    assert.equal(toHands, action.toHand ? 1 : 0, `turn ${turn} picks to the hand`);
     assert.equal(state[S.turnsElapsed], action.turnsElapsed ?? turn, `action ${turn} turnsElapsed`);
     if (action.heldCardIds) {
       const heldIds = state[S.heldCards].map((c) => state[S.cardMap][c].id);
