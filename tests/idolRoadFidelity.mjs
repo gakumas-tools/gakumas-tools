@@ -112,6 +112,7 @@ const FIXTURES = [
   "idol-road-misuzu-s7-fullpower-2",
   "idol-road-misuzu-s7-motivation-2",
   "idol-road-saki-fmw-s6-3",
+  "idol-road-saki-s10-9182",
 ];
 
 function createEngine(capture) {

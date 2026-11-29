@@ -522,6 +522,7 @@ import image_521 from "./521.png";
 import image_522 from "./522.png";
 import image_523 from "./523.png";
 import image_525 from "./525.png";
+import image_692 from "./692.png";
 
 const IMAGES = {
   '1': image_1,
@@ -1048,6 +1049,7 @@ const IMAGES = {
   '522': image_522,
   '523': image_523,
   '525': image_525,
+  '692': image_692,
 };
 
 export default IMAGES;
