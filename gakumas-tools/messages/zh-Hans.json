@@ -679,6 +679,8 @@
     "moreForStage": "本舞台的更多分享记录",
     "openedBy": "{count}人打开过",
     "openedByMore": "{count}人以上打开过",
+    "usedBy": "{count}人使用过",
+    "usedByMore": "{count}人以上使用过",
     "sharedBy": "来自 {name}",
     "shownAs": "将显示为 {name}"
   },
@@ -694,6 +696,14 @@
       "new": "最新",
       "top": "最高分"
     },
+    "view": {
+      "stages": "按关卡",
+      "season": "按赛季"
+    },
+    "season": "赛季",
+    "seasonOption": "第{season}赛季",
+    "seasonHint": "本赛季的各竞赛关卡，按网站用相同种子模拟每个配置所得的分数排序。每个账号在每个关卡只显示其最佳配置。登录后在关卡页面发布配置即可参与。",
+    "seasonEmpty": "这个关卡还没有发布的配置。",
     "scores": "平均 {mean} · 中位数 {median}",
     "empty": "这里还没有展示的记录。在模拟器中模拟编成后，点“分享”即可展示。",
     "older": "更早的记录",

@@ -1,3 +1,5 @@
+import { Stages } from "gakumas-data";
+
 // Which stages can have a listing of shared runs: a game stage's, never a
 // custom one. Safe to use in the browser, unlike sharedRuns.js.
 export function isListableStageId(value) {
@@ -24,4 +26,37 @@ export function placeAmongRuns(runs, median, limit = STAGE_RUNS_LIMIT) {
   }
   const below = index === runs.length && runs.length >= limit;
   return { index, rank: below ? null : index + 1, below };
+}
+
+// A contest season's board: its stages side by side. Seasons are numbered in
+// the game (シーズン56), so a stage's season is its own; pre-seasons have none
+// and aren't on a board.
+function contestStages() {
+  return Stages.getAll().filter(
+    (stage) =>
+      stage.type == "contest" &&
+      Number.isSafeInteger(stage.season) &&
+      stage.season > 0,
+  );
+}
+
+/** The contest seasons the game has had, newest first. */
+export function contestSeasons() {
+  return [...new Set(contestStages().map((stage) => stage.season))].sort(
+    (a, b) => b - a,
+  );
+}
+
+/** A season's contest stage ids, in stage order; [] if there's no such season. */
+export function seasonStageIds(season) {
+  return contestStages()
+    .filter((stage) => stage.season === season)
+    .sort((a, b) => a.stage - b.stage)
+    .map((stage) => stage.id);
+}
+
+/** A season number from a query string, or null if it isn't one. */
+export function parseSeason(value) {
+  const season = Number(value);
+  return Number.isSafeInteger(season) && season > 0 ? season : null;
 }

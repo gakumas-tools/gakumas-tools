@@ -2,7 +2,11 @@ import { randomInt } from "node:crypto";
 import { ObjectId } from "mongodb";
 import { MAX_LOADOUTS_PER_USER, isObjectId } from "./apiValidation";
 import { runPIdolId, simulateRunStats } from "./runStats";
-import { STAGE_RUNS_LIMIT, isListableStageId } from "./stageListing";
+import {
+  STAGE_RUNS_LIMIT,
+  isListableStageId,
+  seasonStageIds,
+} from "./stageListing";
 
 // A shared run is a public copy of one saved run (a loadout with its
 // simulated stats), reachable by a short id at /s/<id>. It's a copy, so
@@ -338,6 +342,52 @@ export async function listStageRuns(
     stats: withoutVersion(doc.serverStats),
     createdAt: doc.createdAt,
   }));
+}
+
+// A contest season's board: each of its stages' listed runs, best first, with
+// one row per account (its best run on that stage), so one account can't
+// fill a board by listing many. Ranked by serverStats alone, as the stage
+// page is.
+
+/**
+ * A stage's best listed run from each account, highest server-simulated
+ * median first, as anyone may see them: never their owners.
+ * Uses the { stageId: 1, listed: 1, "serverStats.median": -1 } index.
+ */
+export async function listBestRunPerAccount(db, stageId, limit = STAGE_RUNS_LIMIT) {
+  if (!isListableStageId(stageId)) return [];
+  const count = Math.min(Math.max(1, Math.floor(limit) || 1), STAGE_RUNS_MAX);
+  const best = { "serverStats.median": -1, createdAt: -1 };
+  const project = { _id: 1, createdAt: 1, serverStats: 1 };
+  for (const field of PUBLIC_FIELDS) project[field] = 1;
+  const docs = await db
+    .collection(SHARED_RUNS)
+    .aggregate([
+      { $match: { stageId, listed: true } },
+      { $sort: best },
+      { $group: { _id: "$userId", run: { $first: "$$ROOT" } } },
+      { $replaceRoot: { newRoot: "$run" } },
+      { $sort: best },
+      { $limit: count },
+      { $project: project },
+    ])
+    .toArray();
+  return docs.map((doc) => ({
+    id: doc._id,
+    ...publicFields(doc),
+    stats: withoutVersion(doc.serverStats),
+    createdAt: doc.createdAt,
+  }));
+}
+
+/** A season's board: [{ stageId, runs }] for each of its stages, in order. */
+export async function listSeasonBoard(db, season, limit = STAGE_RUNS_LIMIT) {
+  return Promise.all(
+    seasonStageIds(season).map(async (stageId) => ({
+      stageId,
+      runs: await listBestRunPerAccount(db, stageId, limit),
+    })),
+  );
 }
 
 // The /shared page: every listed run, one stage at a time or all of them.

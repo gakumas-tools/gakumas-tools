@@ -90,8 +90,10 @@ export function sharedRunKey(id) {
  * The runs, each with openedBy: how many people (by pseudonym, not crawlers)
  * have opened its /s/<id> link. Only MAX_IP_HASHES are kept, so at that many
  * openedByMore is true: it's at least that. The owner's own opens aren't
- * counted (the page skips them), so it's how many others used it. If the
- * counts can't be read, the runs come back as they were.
+ * counted (the page skips them), so it's how many others used it. usedBy
+ * (and usedByMore) is the same for the people who acted on it: ran it, edited
+ * it or took it as theirs (shareUseWrites). If the counts can't be read, the
+ * runs come back as they were.
  */
 export async function withOpeners(db, runs) {
   if (!runs.length) return runs;
@@ -100,18 +102,28 @@ export async function withOpeners(db, runs) {
   try {
     docs = await db
       .collection(SHARE_OPENS)
-      .find({ _id: { $in: keys } }, { projection: { ipHashes: 1 } })
+      .find(
+        { _id: { $in: keys } },
+        { projection: { ipHashes: 1, reuserHashes: 1 } },
+      )
       .toArray();
   } catch (error) {
     console.warn("shareOpens:", error.message);
     return runs;
   }
-  const counts = new Map(
-    docs.map((doc) => [doc._id, Math.min(doc.ipHashes?.length ?? 0, MAX_IP_HASHES)]),
-  );
+  const capped = (hashes) => Math.min(hashes?.length ?? 0, MAX_IP_HASHES);
+  const byKey = new Map(docs.map((doc) => [doc._id, doc]));
   return runs.map((run, i) => {
-    const openedBy = counts.get(keys[i]) ?? 0;
-    return { ...run, openedBy, openedByMore: openedBy >= MAX_IP_HASHES };
+    const doc = byKey.get(keys[i]);
+    const openedBy = capped(doc?.ipHashes);
+    const usedBy = capped(doc?.reuserHashes);
+    return {
+      ...run,
+      openedBy,
+      openedByMore: openedBy >= MAX_IP_HASHES,
+      usedBy,
+      usedByMore: usedBy >= MAX_IP_HASHES,
+    };
   });
 }
 

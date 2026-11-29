@@ -679,6 +679,8 @@
     "moreForStage": "More shared runs for this stage",
     "openedBy": "{count, plural, one {Opened by # player} other {Opened by # players}}",
     "openedByMore": "Opened by {count}+ players",
+    "usedBy": "{count, plural, one {Used by # player} other {Used by # players}}",
+    "usedByMore": "Used by {count}+ players",
     "sharedBy": "by {name}",
     "shownAs": "Shown as {name}"
   },
@@ -694,6 +696,14 @@
       "new": "Newest",
       "top": "Top score"
     },
+    "view": {
+      "stages": "By stage",
+      "season": "By season"
+    },
+    "season": "Season",
+    "seasonOption": "Season {season}",
+    "seasonHint": "Each contest stage of the season, ranked by the score the site simulated for each run, with the same seeds for all. Each account shows its best run on a stage. Sign in and list a run from its stage to join.",
+    "seasonEmpty": "No runs listed on this stage yet.",
     "scores": "Average {mean} · Median {median}",
     "empty": "No listed runs here yet. Simulate a loadout, then tap Share to put yours here.",
     "older": "Older runs",
