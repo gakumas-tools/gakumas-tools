@@ -87,6 +87,7 @@ const FIXTURES = [
   "produce-exam-saki-hif-r2-ranked-abilities-to-turn11-play9",
   "produce-exam-tsubame-hif-r2-ranked-to-turn2",
   "produce-exam-tsubame-hif-r2-ranked-to-turn4-play2",
+  "produce-exam-tsubame-hif-r2-ranked-to-turn4-play3",
   "produce-exam-tsubame-hif-r2-ranked-pitems-to-turn4-play2",
   "produce-exam-chinami-hif-r2-ranked-to-turn2",
 ];
@@ -327,12 +328,27 @@ function drinkThroughEngine(engine, state, drinks) {
   return state;
 }
 
+// The cards a hold puts in 保留, in the order the ログ lists them:
+// hold.selectedIds when the play holds more than one (本領発揮: 「…」を捨札から
+// 1枚保留に移動, twice), else hold.selectedId.
+function heldIds(hold) {
+  return hold.selectedIds ?? [hold.selectedId];
+}
+
 function holdAsCaptured(hold, onHold) {
   return {
     pickCardsToHold(state, candidates, count, optional) {
       assert.ok(hold, "held a card the capture didn't");
-      assert.equal(count, 1);
-      assert.equal(optional, false);
+      const ids = heldIds(hold);
+      if (hold.selectedIds) {
+        // A choice of up to count cards (…を最大2枚): the game's pick may
+        // be fewer only when the choice is optional.
+        assert.ok(ids.length <= count, `held ${ids.length} of ${count}`);
+        assert.ok(optional || ids.length == count, `held ${ids.length} of ${count}`);
+      } else {
+        assert.equal(count, 1);
+        assert.equal(optional, false);
+      }
       const candidateIds = candidates.map((c) => state[S.cardMap][c].id);
       // No candidateIds: the game showed which card went to 保留 but not
       // the order it offered them in (a hold from 山札/捨札, e.g. ほっと緑茶).
@@ -340,19 +356,23 @@ function holdAsCaptured(hold, onHold) {
       // told apart, so they fail rather than guess.
       if (hold.candidateIds) {
         assert.deepEqual(candidateIds, hold.candidateIds);
-      } else {
-        const copies = candidates.filter(
-          (c) => state[S.cardMap][c].id == hold.selectedId,
-        );
-        assert.ok(copies.length > 0, `no ${hold.selectedId} to hold`);
-        const entries = new Set(
-          copies.map((c) => JSON.stringify(state[S.cardMap][c])),
-        );
-        assert.equal(entries.size, 1, `copies of ${hold.selectedId} differ`);
       }
-      const choice = candidateIds.indexOf(hold.selectedId);
-      onHold(candidates[choice]);
-      return [choice];
+      const choices = [];
+      for (const id of ids) {
+        const open = candidates
+          .map((c, i) => i)
+          .filter((i) => !choices.includes(i) && candidateIds[i] == id);
+        assert.ok(open.length > 0, `no ${id} to hold`);
+        if (!hold.candidateIds) {
+          const entries = new Set(
+            open.map((i) => JSON.stringify(state[S.cardMap][candidates[i]])),
+          );
+          assert.equal(entries.size, 1, `copies of ${id} differ`);
+        }
+        choices.push(open[0]);
+        onHold(candidates[open[0]]);
+      }
+      return choices;
     },
   };
 }
@@ -489,12 +509,16 @@ function replay(capture, play) {
         action.hold.from
       ];
       assert.ok(pile, `turn ${turn}: hold.from ${action.hold.from}`);
-      const copy = findCopy(state, action.hold.selectedId, hand);
-      assert.ok(copy >= 0, `turn ${turn}: no ${action.hold.selectedId} to hold`);
-      for (const p of [S.deckCards, S.discardedCards]) {
-        state[p] = state[p].filter((c) => c != copy);
+      const placed = [];
+      for (const id of heldIds(action.hold)) {
+        const copy = findCopy(state, id, [...hand, ...placed]);
+        assert.ok(copy >= 0, `turn ${turn}: no ${id} to hold`);
+        for (const p of [S.deckCards, S.discardedCards]) {
+          state[p] = state[p].filter((c) => c != copy);
+        }
+        state[pile].push(copy);
+        placed.push(copy);
       }
-      state[pile].push(copy);
     }
     let holds = 0;
     engine.strategy = holdAsCaptured(action.hold, (held) => {
@@ -579,7 +603,7 @@ function replay(capture, play) {
       if (recycle) delete engine.cardManager.recycleDiscards;
     }
 
-    assert.equal(holds, action.hold ? 1 : 0);
+    assert.equal(holds, action.hold ? heldIds(action.hold).length : 0);
     assert.equal(state[S.turnsElapsed], action.turnsElapsed ?? turn, `action ${turn} turnsElapsed`);
     if (action.heldCardIds) {
       const heldIds = state[S.heldCards].map((c) => state[S.cardMap][c].id);
