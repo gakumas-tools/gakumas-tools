@@ -679,6 +679,8 @@
     "moreForStage": "本舞台的更多分享记录",
     "openedBy": "{count}人打开过",
     "openedByMore": "{count}人以上打开过",
+    "usedBy": "{count}人使用过",
+    "usedByMore": "{count}人以上使用过",
     "sharedBy": "来自 {name}",
     "shownAs": "将显示为 {name}"
   },
@@ -694,12 +696,23 @@
       "new": "最新",
       "top": "最高分"
     },
+    "view": {
+      "stages": "按关卡",
+      "season": "按赛季"
+    },
+    "season": "赛季",
+    "seasonOption": "第{season}赛季",
+    "seasonRunBy": "舞台{stage} · {name}",
+    "seasonRun": "舞台{stage}",
+    "seasonHint": "本赛季的各竞赛关卡，按网站用相同种子模拟每个配置所得的分数排序。每个账号在每个关卡只显示其最佳配置。登录后在关卡页面发布配置即可参与。",
+    "seasonEmpty": "这个关卡还没有发布的配置。",
     "scores": "平均 {mean} · 中位数 {median}",
     "empty": "这里还没有展示的记录。在模拟器中模拟编成后，点“分享”即可展示。",
     "older": "更早的记录",
     "newest": "回到最新",
     "emptyAction": "分享你的记录",
     "metaStage": "玩家在{name}分享的 {count} 个编组，附网站模拟的分数，可与自己的编组并排比较。",
+    "metaSeason": "第{season}赛季各比赛舞台上玩家分享的最佳记录 {count} 条，按网站模拟的分数排序。",
     "metaMore": "另有 {count} 个"
   },
   "StageSharedRuns": {
@@ -713,6 +726,7 @@
     "belowTop": "低于展示的前 {count} 条",
     "howToList": "要展示你的记录，请在模拟后点“分享”。",
     "seeAll": "查看全部",
+    "seeSeason": "第{season}赛季榜单",
     "listYours": "在这里展示",
     "namePlaceholder": "名称（可选）",
     "list": "展示",
@@ -1005,6 +1019,7 @@
     "firstTurn": "第一回合",
     "openSimulator": "在模拟器中打开",
     "sharedRuns": "该舞台的共享记录",
+    "seasonBoard": "第{season}赛季榜单",
     "metaDescription": "{name}（{type}）：审查基准 Vo {vocal}% Da {dance}% Vi {visual}%，{turns} 回合。可在模拟器中打开，或与其他玩家的共享记录比较。",
     "topRuns": "排名靠前的共享记录",
     "topRunsPerPIdol": "各P偶像的高分分享记录",

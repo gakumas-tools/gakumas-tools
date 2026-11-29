@@ -679,6 +679,8 @@
     "moreForStage": "More shared runs for this stage",
     "openedBy": "{count, plural, one {Opened by # player} other {Opened by # players}}",
     "openedByMore": "Opened by {count}+ players",
+    "usedBy": "{count, plural, one {Used by # player} other {Used by # players}}",
+    "usedByMore": "Used by {count}+ players",
     "sharedBy": "by {name}",
     "shownAs": "Shown as {name}"
   },
@@ -694,12 +696,23 @@
       "new": "Newest",
       "top": "Top score"
     },
+    "view": {
+      "stages": "By stage",
+      "season": "By season"
+    },
+    "season": "Season",
+    "seasonOption": "Season {season}",
+    "seasonRunBy": "Stage {stage} · by {name}",
+    "seasonRun": "Stage {stage}",
+    "seasonHint": "Each contest stage of the season, ranked by the score the site simulated for each run, with the same seeds for all. Each account shows its best run on a stage. Sign in and list a run from its stage to join.",
+    "seasonEmpty": "No runs listed on this stage yet.",
     "scores": "Average {mean} · Median {median}",
     "empty": "No listed runs here yet. Simulate a loadout, then tap Share to put yours here.",
     "older": "Older runs",
     "newest": "Back to newest",
     "emptyAction": "Share yours",
     "metaStage": "{count, plural, one {# run} other {# runs}} players shared on {name}, each simulated by the site. Open one to run it beside your own.",
+    "metaSeason": "Season {season}'s contest stages, with the best run each player shared on each ({count, plural, one {# run} other {# runs}}), simulated by the site.",
     "metaMore": "+{count} more"
   },
   "StageSharedRuns": {
@@ -713,6 +726,7 @@
     "belowTop": "Below the top {count} listed",
     "howToList": "To list yours, tap Share after simulating.",
     "seeAll": "See them all",
+    "seeSeason": "Season {season}'s board",
     "listYours": "List it here",
     "namePlaceholder": "Name (optional)",
     "list": "List",
@@ -1005,6 +1019,7 @@
     "firstTurn": "First turn",
     "openSimulator": "Open in simulator",
     "sharedRuns": "Shared runs for this stage",
+    "seasonBoard": "All of season {season}",
     "metaDescription": "{name} ({type}): criteria Vo {vocal}% Da {dance}% Vi {visual}%, {turns} turns. Open it in the simulator or compare players' shared runs.",
     "topRuns": "Top shared runs",
     "topRunsPerPIdol": "Top shared runs per P-idol",

@@ -68,6 +68,8 @@ function BoxPlot({ stats, xMin, xMax }) {
   );
 }
 
+// Without an axis (a season's card: each run is on its own stage), the row
+// has no plot and its name takes the plot's width.
 function RunRow({ rank, run, axis }) {
   return (
     <div style={{ display: "flex", alignItems: "center", gap: 18, height: 66 }}>
@@ -106,7 +108,7 @@ function RunRow({ rank, run, axis }) {
         style={{
           display: "flex",
           flexDirection: "column",
-          width: NAME_WIDTH,
+          width: axis ? NAME_WIDTH : NAME_WIDTH + PLOT_WIDTH + 18,
           flexShrink: 0,
         }}
       >
@@ -139,7 +141,7 @@ function RunRow({ rank, run, axis }) {
           </div>
         )}
       </div>
-      <BoxPlot stats={run.stats} xMin={axis.min} xMax={axis.max} />
+      {axis && <BoxPlot stats={run.stats} xMin={axis.min} xMax={axis.max} />}
       <div
         style={{
           display: "flex",
@@ -160,6 +162,7 @@ function RunRow({ rank, run, axis }) {
  * A stage's board of shared runs as a link card: the stage, then its top
  * runs by median on one score axis, as /shared?stage=<id> lists them.
  * runs: [{ name, by, stats: { min, q1, median, q3, max } }].
+ * A season's card passes no axis: one run per stage, each with its own scores.
  */
 export default function BoardCard({ title, stageName, runs, axis, more }) {
   return (
@@ -207,7 +210,7 @@ export default function BoardCard({ title, stageName, runs, axis, more }) {
         }}
       >
         {runs.map((run, i) => (
-          <RunRow key={i} rank={i + 1} run={run} axis={axis} />
+          <RunRow key={i} rank={run.rank ?? i + 1} run={run} axis={axis} />
         ))}
         {more && (
           <div
