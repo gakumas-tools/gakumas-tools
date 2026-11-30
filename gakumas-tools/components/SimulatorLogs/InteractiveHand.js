@@ -142,7 +142,7 @@ function InteractiveHand({
         </div>
       )}
       <div className={styles.skip}>
-        {pendingDecision?.state && (
+        {pendingDecision?.state && !pendingDecision.fixedDraws && (
           <>
             <Button onClick={() => setSettingHand(true)}>{t("setHand")}</Button>
             <Button onClick={() => setSettingValues(true)}>

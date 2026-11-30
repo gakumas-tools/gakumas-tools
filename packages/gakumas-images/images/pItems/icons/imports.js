@@ -525,8 +525,11 @@ import image_525 from "./525.png";
 import image_568 from "./568.png";
 import image_572 from "./572.png";
 import image_628 from "./628.png";
+import image_632 from "./632.png";
+import image_634 from "./634.png";
 import image_688 from "./688.png";
 import image_692 from "./692.png";
+import image_694 from "./694.png";
 
 const IMAGES = {
   '1': image_1,
@@ -1056,8 +1059,11 @@ const IMAGES = {
   '568': image_568,
   '572': image_572,
   '628': image_628,
+  '632': image_632,
+  '634': image_634,
   '688': image_688,
   '692': image_692,
+  '694': image_694,
 };
 
 export default IMAGES;

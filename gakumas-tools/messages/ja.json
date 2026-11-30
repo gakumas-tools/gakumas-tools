@@ -69,6 +69,10 @@
     "sharedRuns": {
       "title": "みんなのラン",
       "description": "他のプレイヤーがステージに載せたシミュレーターのランを見る"
+    },
+    "events": {
+      "title": "イベント",
+      "description": "独自のステージを全員同じ山札で。週ごとのランキング"
     }
   },
   "NavbarMenu": {
@@ -1050,5 +1054,73 @@
     "trouble": "トラブル",
     "pItem": "Pアイテム",
     "stagePage": "このステージの効果をすべて見る"
+  },
+  "Events": {
+    "title": "イベント",
+    "hint": "ゲームにないルールで作った独自ステージです。全員が同じ山札でプレイし、一番いいプレイが勝ちます。",
+    "eventName": "イベント {id}",
+    "status": {
+      "upcoming": "{opens} 開始、{closes} まで",
+      "open": "{closes} まで開催中",
+      "closed": "{closes} 終了"
+    },
+    "open": "プレイ",
+    "seeBoard": "ランキングを見る",
+    "allEvents": "イベント一覧",
+    "rulesTitle": "ルール",
+    "rules": {
+      "1": "全力中にスキルカードを使用するたび、スコア+30。",
+      "2": "メンタルスキルカードを使用するたび、スコア+20。"
+    },
+    "ruleStage": "シーズン{season}のコンテストの採点、{turns}ターン。",
+    "ruleCriteria": "審査基準: Vo {vocal}% Da {dance}% Vi {visual}%。",
+    "ruleSameDraws": "全員同じ山札: どのプレイもイベント共通のシードで引くので、差がつくのは選択だけです。",
+    "ruleFixedLoadout": "全員が下の編成でプレイします。",
+    "ruleReplay": "送るのはスコアではなく選択です。サイトがシード上で再生し、その結果のスコアで順位を決めます。",
+    "ruleBest": "自己ベストが記録されます。1日{max}回まで何度でもエントリーできます。",
+    "ruleSignIn": "エントリーにはDiscordでのログインが必要です。ランキングにはDiscordの名前が表示されます。",
+    "loadoutTitle": "編成",
+    "params": "Vo {vocal} / Da {dance} / Vi {visual}、体力 {stamina}",
+    "play": "プレイ",
+    "playAgain": "最初からプレイし直す",
+    "practice": {
+      "upcoming": "エントリーはイベント開始後から。今は練習できます。",
+      "closed": "このイベントは終了しました。プレイはできます。"
+    },
+    "yourScore": "スコア: {score}",
+    "enter": "このプレイでエントリー",
+    "signInToEnter": "ログインしてエントリー",
+    "enteredBest": "エントリーしました: {score}(自己ベスト)",
+    "enteredNotBest": "エントリーしました: {score}。自己ベストは {best} のままです。",
+    "tooMany": "今日のエントリー上限です。明日(UTC)またどうぞ。",
+    "refused": "このプレイはエントリーできませんでした({reason})。",
+    "playFailed": "このプレイを実行できませんでした。",
+    "boardTitle": "ランキング",
+    "boardEmpty": "まだエントリーがありません。",
+    "yourBest": "自己ベスト: {score}({rank}位)、エントリー {tries}回",
+    "rank": "順位",
+    "player": "プレイヤー",
+    "score": "スコア",
+    "noName": "(名前なし)",
+    "ruleOwnLoadout": "編成は自由: シミュレーターの編成でプレイします。プランは自由。各パラメータ{param}まで、体力{stamina}まで。サポートボーナスは全員{bonus}%。",
+    "ruleBoardLoadout": "ランキングには各自のベストをプレイした編成が表示されます。",
+    "ruleRescore": "開催中にサイトのスコア計算が修正された場合、全員のベストを修正後の計算で再生し直し、スコアが変わった人はランキングに表示されます。",
+    "rescoredFrom": "サイト更新前は{score}",
+    "rescoreError": "サイト更新後は再生できません。もう一度エントリーしてください",
+    "yourLoadoutTitle": "あなたの編成",
+    "yourLoadoutHint": "シミュレーターの編成です。変えるにはシミュレーターで編集して戻ってきてください。",
+    "loadoutProblem": "この編成ではエントリーできません: {reason}",
+    "editInSimulator": "シミュレーターで編集",
+    "problems": {
+      "shape": "コンテストの編成ではありません（メモリー2つ・各6枚まで、Pアイテム4つまで、パラメータは整数）。",
+      "param": "パラメータがイベントの上限を超えています。",
+      "stamina": "体力がイベントの範囲外です。",
+      "noCards": "スキルカードがありません。",
+      "card": "コンテストで使えないスキルカードがあります。",
+      "pItem": "コンテストで使えないPアイテムがあります。",
+      "customization": "スキルカードにないカスタマイズがあります。",
+      "plan": "スキルカードとPアイテムのプランが揃っていません。",
+      "combination": "重複できないスキルカードかPアイテムが2つあるか、Pアイドルの固有が多すぎます。"
+    }
   }
 }

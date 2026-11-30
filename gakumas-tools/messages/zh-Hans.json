@@ -61,6 +61,10 @@
     "sharedRuns": {
       "title": "大家的记录",
       "description": "浏览其他玩家在舞台页面展示的模拟器记录"
+    },
+    "events": {
+      "title": "活动",
+      "description": "我们自己的关卡，所有人抽牌相同，每周排行"
     }
   },
   "NavbarMenu": {
@@ -1042,5 +1046,73 @@
     "trouble": "麻烦",
     "pItem": "P 道具",
     "stagePage": "查看该关卡的全部效果"
+  },
+  "Events": {
+    "title": "活动",
+    "hint": "我们制作的关卡，带有游戏里没有的规则。所有人抽到的牌相同，打得最好的人获胜。",
+    "eventName": "活动 {id}",
+    "status": {
+      "upcoming": "{opens} 开始，至 {closes}",
+      "open": "进行中，至 {closes}",
+      "closed": "已于 {closes} 结束"
+    },
+    "open": "游玩",
+    "seeBoard": "查看排行",
+    "allEvents": "全部活动",
+    "rulesTitle": "规则",
+    "rules": {
+      "1": "全力状态下每使用一张技能卡，分数+30。",
+      "2": "每使用一张精神技能卡，分数+20。"
+    },
+    "ruleStage": "第{season}赛季的竞赛计分，{turns}回合。",
+    "ruleCriteria": "评审标准：Vo {vocal}% Da {dance}% Vi {visual}%。",
+    "ruleSameDraws": "所有人抽牌相同：每次游玩都使用活动的同一个种子，胜负只取决于你的选择。",
+    "ruleFixedLoadout": "所有人使用下面的编成。",
+    "ruleReplay": "提交的是你的选择，而不是分数：网站会用种子重放你的选择，并按重放得到的分数排名。",
+    "ruleBest": "记录你的最好成绩。每天最多可参加{max}次。",
+    "ruleSignIn": "参加需要用 Discord 登录。排行显示你的 Discord 名称。",
+    "loadoutTitle": "编成",
+    "params": "Vo {vocal} / Da {dance} / Vi {visual}，体力 {stamina}",
+    "play": "游玩",
+    "playAgain": "从头再玩",
+    "practice": {
+      "upcoming": "活动开始后才能参加，现在可以练习。",
+      "closed": "本活动已结束，仍可游玩。"
+    },
+    "yourScore": "你的分数：{score}",
+    "enter": "用这次游玩参加",
+    "signInToEnter": "登录后参加",
+    "enteredBest": "已参加：{score}，目前最好成绩。",
+    "enteredNotBest": "已参加：{score}。最好成绩仍为 {best}。",
+    "tooMany": "此账号今天的参加次数已用完，请明天（UTC）再试。",
+    "refused": "网站无法登记这次游玩（{reason}）。",
+    "playFailed": "无法运行这次游玩。",
+    "boardTitle": "排行",
+    "boardEmpty": "还没有人参加。",
+    "yourBest": "最好成绩：{score}（第{rank}名），已参加 {tries} 次",
+    "rank": "名次",
+    "player": "玩家",
+    "score": "分数",
+    "noName": "（无名称）",
+    "ruleOwnLoadout": "自带编成：使用模拟器中的编成游玩，培育方针不限。各属性最多{param}，体力最多{stamina}；所有人的支援加成均为{bonus}%。",
+    "ruleBoardLoadout": "排行榜会显示每个最佳成绩所用的编成。",
+    "ruleRescore": "如果活动期间网站的计分被修正，所有最佳成绩都会按修正后的计分重新回放，分数有变化的会在排行榜上注明。",
+    "rescoredFrom": "网站更新前为{score}",
+    "rescoreError": "网站更新后无法回放，请重新参加",
+    "yourLoadoutTitle": "你的编成",
+    "yourLoadoutHint": "这是模拟器中的编成。请在模拟器中修改后再回来。",
+    "loadoutProblem": "此编成无法参赛：{reason}",
+    "editInSimulator": "在模拟器中编辑",
+    "problems": {
+      "shape": "不是竞赛编成（2个回忆、各最多6张卡，最多4个P道具，属性为整数）。",
+      "param": "有属性超过活动上限。",
+      "stamina": "体力超出活动范围。",
+      "noCards": "没有技能卡。",
+      "card": "有竞赛中不能使用的技能卡。",
+      "pItem": "有竞赛中不能使用的P道具。",
+      "customization": "有技能卡不提供的改造。",
+      "plan": "技能卡和P道具不属于同一培育方针。",
+      "combination": "有不可重复的技能卡或P道具出现两次，或P偶像专属过多。"
+    }
   }
 }
