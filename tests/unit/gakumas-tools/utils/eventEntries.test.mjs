@@ -175,3 +175,48 @@ test("every event's stage effects parse and its times are in order", () => {
   }
   assert.equal(new Set(EVENTS.map((e) => e.id)).size, EVENTS.length);
 });
+
+test("an event that takes your own loadout checks it, replays on it and shows it with your best", async () => {
+  const two = getEvent("2");
+  const open = { ...two, opensAt: "2026-01-01T00:00:00Z", closesAt: "2027-01-01T00:00:00Z" };
+  const mine = structuredClone(getEvent("1").loadout);
+  const opts = { now: during, replay: fakeReplay };
+  const db = fakeDb();
+  assert.match((await submitEntry(db, open, "u1", [1], opts)).error, /Invalid loadout: shape/);
+  const tooStrong = structuredClone(mine);
+  tooStrong.params[3] = 999;
+  assert.match(
+    (await submitEntry(db, open, "u1", [1], { ...opts, loadout: tooStrong })).error,
+    /Invalid loadout: stamina/,
+  );
+  // A fixed-loadout event takes none.
+  assert.equal((await submitEntry(db, event, "u1", [1], { ...opts, loadout: mine })).status, 400);
+
+  // Played by hand on the event's seed with the loadout as it will be
+  // replayed, then entered: the replay reaches the same score.
+  const { loadout } = (await import("../../../../gakumas-tools/utils/eventLoadout.js")).eventLoadout(open, mine);
+  const engine = new StageEngine(
+    new IdolStageConfig(new IdolConfig(loadout), new StageConfig(open.stage), false),
+    null,
+  );
+  const answers = [];
+  const strategy = new STRATEGIES.ManualStrategy(
+    engine,
+    recordingCallback(async (d) =>
+      d.type == "CARD_SELECTION"
+        ? (d.usableCards.at(-1) ?? null)
+        : [...Array(Math.min(d.num, d.cards.length)).keys()],
+    answers),
+  );
+  engine.strategy = strategy;
+  resetRand(open.seed);
+  const { score } = await new StagePlayer(engine, strategy).play();
+  assert.ok(score > 0);
+  const result = await submitEntry(db, open, "u2", answers, { now: during, loadout: mine, name: "B" });
+  assert.equal(result.score, score);
+  const [row] = await listEventBoard(db, open.id);
+  assert.equal(row.score, score);
+  assert.deepEqual(row.loadout.skillCardIdGroups, loadout.skillCardIdGroups);
+  assert.equal(row.loadout.supportBonus, open.supportBonus);
+  assert.deepEqual((await getMyEntry(db, open.id, "u2")).loadout, row.loadout);
+});

@@ -6,8 +6,8 @@ import { deserializeEffectSequence } from "gakumas-data";
 // is on the event's board (eventEntries.js).
 //
 // An event is either one loadout everyone plays (loadout: {...}), or one
-// each player brings (loadout: null); this list holds the fixed ones' only.
-// Times are UTC.
+// each player brings (loadout: null), checked against the event's limits
+// (eventLoadout.js) and played with the event's support bonus. Times are UTC.
 
 // How many entries each account may send an event a day (UTC).
 export const MAX_ENTRIES_PER_DAY = 100;
@@ -56,7 +56,33 @@ export const EVENTS = [
       customizationGroups: [[{}, {}, {}, {}, {}, {}]],
     },
   },
+  {
+    id: "2",
+    opensAt: "2026-12-08T03:00:00Z",
+    closesAt: "2026-12-15T03:00:00Z",
+    seed: 20261208,
+    // Any plan, even turns, and one rule the game doesn't have: every mental
+    // card used adds 20 score.
+    stage: stage({
+      name: "EVENT 2",
+      season: 56,
+      plan: "free",
+      criteria: { vocal: 0.35, dance: 0.3, visual: 0.35 },
+      turnCounts: { vocal: 4, dance: 4, visual: 4 },
+      firstTurns: { vocal: 1, dance: 0, visual: 0 },
+      effects: "at:afterCardUsed[mental] { score+=20 }",
+    }),
+    // Each player brings their own, within these limits (eventLoadout.js).
+    loadout: null,
+    supportBonus: 0.04,
+    limits: { stamina: 60 },
+  },
 ];
+
+/** Whether players bring their own loadout to `event`. */
+export function takesOwnLoadout(event) {
+  return !event.loadout;
+}
 
 /** The event with id `id`, or null. */
 export function getEvent(id) {

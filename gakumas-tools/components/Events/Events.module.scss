@@ -92,3 +92,10 @@
 .board {
   width: 100%;
 }
+
+.boardLoadout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: tokens.$space-1;
+}

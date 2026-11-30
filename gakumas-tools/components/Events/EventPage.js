@@ -1,9 +1,11 @@
 "use client";
-import { memo, useCallback, useEffect, useState } from "react";
+import { memo, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import Button from "@/components/Button";
 import LoadoutSummary from "@/components/LoadoutHistory/LoadoutSummary";
-import { MAX_ENTRIES_PER_DAY } from "@/utils/events";
+import LoadoutContext from "@/contexts/LoadoutContext";
+import { eventLimits, eventLoadout } from "@/utils/eventLoadout";
+import { MAX_ENTRIES_PER_DAY, takesOwnLoadout } from "@/utils/events";
 import EventBoard from "./EventBoard";
 import EventPlay from "./EventPlay";
 import { formatEventTime } from "./eventTime";
@@ -11,8 +13,9 @@ import styles from "./Events.module.scss";
 
 const TYPES = ["vocal", "dance", "visual"];
 
-// One event: its rules, its stage, the loadout everyone plays, manual play
-// on its seed, and its board.
+// One event: its rules, its stage, the loadout everyone plays (or, in an
+// event that takes your own, the one in the simulator), manual play on its
+// seed, and its board.
 function EventPage({ event, board: initialBoard }) {
   const t = useTranslations("Events");
   const locale = useLocale();
@@ -31,7 +34,19 @@ function EventPage({ event, board: initialBoard }) {
     refresh();
   }, [refresh]);
 
-  const { stage, loadout } = event;
+  const own = takesOwnLoadout(event);
+  const { loadout: simulatorLoadout } = useContext(LoadoutContext);
+  // In an own-loadout event, the simulator's loadout as the site will play
+  // it, or why it can't be.
+  const { loadout, problem } = useMemo(
+    () =>
+      own ? eventLoadout(event, simulatorLoadout) : { loadout: event.loadout },
+    [own, event, simulatorLoadout],
+  );
+  const shown = own ? simulatorLoadout : event.loadout;
+  const limits = eventLimits(event);
+
+  const { stage } = event;
   const turns = TYPES.reduce((sum, type) => sum + stage.turnCounts[type], 0);
 
   return (
@@ -61,25 +76,58 @@ function EventPage({ event, board: initialBoard }) {
             })}
           </li>
           <li>{t("ruleSameDraws")}</li>
-          <li>{t("ruleFixedLoadout")}</li>
+          {own ? (
+            <>
+              <li>
+                {t("ruleOwnLoadout", {
+                  param: limits.param.toLocaleString(),
+                  stamina: limits.stamina,
+                  bonus: +((event.supportBonus ?? 0) * 100).toFixed(2),
+                })}
+              </li>
+              <li>{t("ruleBoardLoadout")}</li>
+            </>
+          ) : (
+            <li>{t("ruleFixedLoadout")}</li>
+          )}
           <li>{t("ruleReplay")}</li>
           <li>{t("ruleBest", { max: MAX_ENTRIES_PER_DAY })}</li>
           <li>{t("ruleSignIn")}</li>
         </ul>
-        <h3 className={styles.heading}>{t("loadoutTitle")}</h3>
+        <h3 className={styles.heading}>
+          {t(own ? "yourLoadoutTitle" : "loadoutTitle")}
+        </h3>
+        {own && <p className={styles.hint}>{t("yourLoadoutHint")}</p>}
         <p className={styles.hint}>
           {t("params", {
-            vocal: loadout.params[0],
-            dance: loadout.params[1],
-            visual: loadout.params[2],
-            stamina: loadout.params[3],
+            vocal: shown.params[0],
+            dance: shown.params[1],
+            visual: shown.params[2],
+            stamina: shown.params[3],
           })}
         </p>
-        <LoadoutSummary loadout={loadout} showStage={false} />
+        <LoadoutSummary loadout={shown} showStage={false} />
+        {own && problem && (
+          <p className={styles.error}>
+            {t("loadoutProblem", { reason: t(`problems.${problem}`) })}
+          </p>
+        )}
+        {own && (
+          <div>
+            <Button href="/simulator" size="sm">
+              {t("editInSimulator")}
+            </Button>
+          </div>
+        )}
       </div>
 
       <div className={styles.card}>
-        <EventPlay event={event} onEntered={refresh} />
+        <EventPlay
+          event={event}
+          loadout={loadout}
+          sendLoadout={own}
+          onEntered={refresh}
+        />
       </div>
 
       <div className={styles.card}>
@@ -93,7 +141,7 @@ function EventPage({ event, board: initialBoard }) {
             })}
           </p>
         )}
-        <EventBoard board={board} />
+        <EventBoard board={board} showLoadouts={own} />
       </div>
     </div>
   );

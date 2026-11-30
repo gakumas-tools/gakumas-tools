@@ -1035,7 +1035,8 @@
     "allEvents": "Todos los eventos",
     "rulesTitle": "Reglas",
     "rules": {
-      "1": "Cada carta de habilidad usada en Full power suma 30 de puntuación."
+      "1": "Cada carta de habilidad usada en Full power suma 30 de puntuación.",
+      "2": "Cada carta de habilidad mental usada suma 20 de puntuación."
     },
     "ruleStage": "Puntuación de concurso de la temporada {season}, {turns} turnos.",
     "ruleCriteria": "Criterios: Vo {vocal}% Da {dance}% Vi {visual}%.",
@@ -1066,6 +1067,23 @@
     "rank": "#",
     "player": "Jugador",
     "score": "Puntuación",
-    "noName": "(sin nombre)"
+    "noName": "(sin nombre)",
+    "ruleOwnLoadout": "Trae tu propia configuración: juegas la del simulador, de cualquier plan. Cada parámetro hasta {param}, resistencia hasta {stamina}; bonificación de apoyo del {bonus}% para todos.",
+    "ruleBoardLoadout": "La clasificación muestra la configuración con la que se jugó cada mejor resultado.",
+    "yourLoadoutTitle": "Tu configuración",
+    "yourLoadoutHint": "La configuración del simulador. Cámbiala allí y vuelve.",
+    "loadoutProblem": "Esta configuración no puede participar: {reason}",
+    "editInSimulator": "Editar en el simulador",
+    "problems": {
+      "shape": "no es una configuración de concurso (2 memorias de hasta 6 cartas, hasta 4 objetos P, parámetros enteros).",
+      "param": "un parámetro supera el límite del evento.",
+      "stamina": "la resistencia está fuera del límite del evento.",
+      "noCards": "no tiene cartas de habilidad.",
+      "card": "tiene una carta de habilidad que un concurso no admite.",
+      "pItem": "tiene un objeto P que un concurso no admite.",
+      "customization": "una carta tiene una personalización que no ofrece.",
+      "plan": "sus cartas y objetos P no son todos de un plan.",
+      "combination": "tiene una carta única o un objeto P dos veces, o firmas de demasiadas P-idols."
+    }
   }
 }

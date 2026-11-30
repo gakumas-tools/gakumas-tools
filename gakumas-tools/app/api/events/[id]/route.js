@@ -5,7 +5,8 @@ import { getMyEntry, listEventBoard, submitEntry } from "@/utils/eventEntries";
 import { getEvent } from "@/utils/events";
 import { connect } from "@/utils/mongodb";
 
-// An event's answers are a few thousand small values at most.
+// An event's answers are a few thousand small values at most, its loadout a
+// few dozen.
 const MAX_BODY_BYTES = 64_000;
 const ENGINE_VERSION = process.env.RENDER_GIT_COMMIT || null;
 
@@ -26,8 +27,9 @@ export async function GET(request, { params }) {
   );
 }
 
-// Enter the event: { answers }, the answers you gave in its manual play.
-// The site replays them on the event's seed and keeps your best score.
+// Enter the event: { answers }, the answers you gave in its manual play,
+// and { loadout } if the event takes your own. The site replays them on the
+// event's seed and keeps your best score.
 export async function POST(request, { params }) {
   const { id } = await params;
   const session = await getServerSession(authOptions);
@@ -37,6 +39,7 @@ export async function POST(request, { params }) {
 
   const { db } = await connect();
   const result = await submitEntry(db, getEvent(id), session.user.id, body.answers, {
+    loadout: body.loadout ?? null,
     name: session.user.name,
     version: ENGINE_VERSION,
   });

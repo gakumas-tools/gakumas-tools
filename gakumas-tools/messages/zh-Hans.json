@@ -1061,7 +1061,8 @@
     "allEvents": "全部活动",
     "rulesTitle": "规则",
     "rules": {
-      "1": "全力状态下每使用一张技能卡，分数+30。"
+      "1": "全力状态下每使用一张技能卡，分数+30。",
+      "2": "每使用一张精神技能卡，分数+20。"
     },
     "ruleStage": "第{season}赛季的竞赛计分，{turns}回合。",
     "ruleCriteria": "评审标准：Vo {vocal}% Da {dance}% Vi {visual}%。",
@@ -1092,6 +1093,23 @@
     "rank": "名次",
     "player": "玩家",
     "score": "分数",
-    "noName": "（无名称）"
+    "noName": "（无名称）",
+    "ruleOwnLoadout": "自带编成：使用模拟器中的编成游玩，培育方针不限。各属性最多{param}，体力最多{stamina}；所有人的支援加成均为{bonus}%。",
+    "ruleBoardLoadout": "排行榜会显示每个最佳成绩所用的编成。",
+    "yourLoadoutTitle": "你的编成",
+    "yourLoadoutHint": "这是模拟器中的编成。请在模拟器中修改后再回来。",
+    "loadoutProblem": "此编成无法参赛：{reason}",
+    "editInSimulator": "在模拟器中编辑",
+    "problems": {
+      "shape": "不是竞赛编成（2个回忆、各最多6张卡，最多4个P道具，属性为整数）。",
+      "param": "有属性超过活动上限。",
+      "stamina": "体力超出活动范围。",
+      "noCards": "没有技能卡。",
+      "card": "有竞赛中不能使用的技能卡。",
+      "pItem": "有竞赛中不能使用的P道具。",
+      "customization": "有技能卡不提供的改造。",
+      "plan": "技能卡和P道具不属于同一培育方针。",
+      "combination": "有不可重复的技能卡或P道具出现两次，或P偶像专属过多。"
+    }
   }
 }
