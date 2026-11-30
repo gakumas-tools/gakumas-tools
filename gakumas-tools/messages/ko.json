@@ -61,6 +61,10 @@
     "sharedRuns": {
       "title": "모두의 런",
       "description": "다른 플레이어가 스테이지에 게시한 시뮬레이터 런 보기"
+    },
+    "events": {
+      "title": "이벤트",
+      "description": "자체 스테이지를 모두 같은 덱 순서로, 주간 랭킹"
     }
   },
   "NavbarMenu": {
@@ -1042,5 +1046,52 @@
     "trouble": "트러블",
     "pItem": "P아이템",
     "stagePage": "이 스테이지의 효과 모두 보기"
+  },
+  "Events": {
+    "title": "이벤트",
+    "hint": "게임에 없는 규칙으로 만든 자체 스테이지입니다. 모두 같은 드로우로 플레이하고, 가장 좋은 플레이가 이깁니다.",
+    "eventName": "이벤트 {id}",
+    "status": {
+      "upcoming": "{opens} 시작, {closes}까지",
+      "open": "{closes}까지 진행 중",
+      "closed": "{closes} 종료"
+    },
+    "open": "플레이",
+    "seeBoard": "랭킹 보기",
+    "allEvents": "모든 이벤트",
+    "rulesTitle": "규칙",
+    "rules": {
+      "1": "전력 상태에서 스킬 카드를 사용할 때마다 점수 +30."
+    },
+    "ruleStage": "시즌 {season} 콘테스트 채점, {turns}턴.",
+    "ruleCriteria": "심사 기준: Vo {vocal}% Da {dance}% Vi {visual}%.",
+    "ruleSameDraws": "모두 같은 드로우: 모든 플레이가 이벤트의 시드 하나를 쓰므로, 차이는 선택에서만 납니다.",
+    "ruleFixedLoadout": "모두 아래 편성으로 플레이합니다.",
+    "ruleReplay": "점수가 아니라 선택을 제출합니다. 사이트가 시드로 다시 재생하고 그 점수로 순위를 매깁니다.",
+    "ruleBest": "최고 기록이 남습니다. 하루 {max}회까지 몇 번이든 참가할 수 있습니다.",
+    "ruleSignIn": "참가하려면 Discord로 로그인하세요. 랭킹에는 Discord 이름이 표시됩니다.",
+    "loadoutTitle": "편성",
+    "params": "Vo {vocal} / Da {dance} / Vi {visual}, 체력 {stamina}",
+    "play": "플레이",
+    "playAgain": "처음부터 다시 플레이",
+    "practice": {
+      "upcoming": "참가는 이벤트가 시작되면 가능합니다. 지금은 연습할 수 있습니다.",
+      "closed": "이 이벤트는 종료되었습니다. 플레이는 할 수 있습니다."
+    },
+    "yourScore": "점수: {score}",
+    "enter": "이 플레이로 참가",
+    "signInToEnter": "로그인하고 참가",
+    "enteredBest": "참가 완료: {score}, 지금까지 최고 기록.",
+    "enteredNotBest": "참가 완료: {score}. 최고 기록은 {best} 그대로입니다.",
+    "tooMany": "이 계정의 오늘 참가 횟수를 다 썼습니다. 내일(UTC) 다시 시도하세요.",
+    "refused": "이 플레이로 참가할 수 없었습니다({reason}).",
+    "playFailed": "이 플레이를 실행할 수 없었습니다.",
+    "boardTitle": "랭킹",
+    "boardEmpty": "아직 참가자가 없습니다.",
+    "yourBest": "최고 기록: {score} ({rank}위), 참가 {tries}회",
+    "rank": "순위",
+    "player": "플레이어",
+    "score": "점수",
+    "noName": "(이름 없음)"
   }
 }

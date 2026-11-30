@@ -29,6 +29,8 @@ const INDEXES = {
   communityTierLists: { userId: 1, type: 1 },
   // The stage page (stageRehearsalGap).
   rehearsalComparisons: { "loadout.stageId": 1, updatedAt: -1 },
+  // An event's board and an entry's rank (eventEntries.js).
+  eventEntries: { eventId: 1, score: -1, scoredAt: 1 },
 };
 
 /**

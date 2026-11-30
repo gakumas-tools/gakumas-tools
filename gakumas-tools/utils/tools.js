@@ -3,6 +3,7 @@ import {
   FaCalculator,
   FaChartSimple,
   FaFilm,
+  FaFlag,
   FaPercent,
   FaTrophy,
   FaUsers,
@@ -43,5 +44,10 @@ export const TOOLS = {
     icon: <FaUsers />,
     path: "/shared",
     pinnable: true,
+  },
+  events: {
+    icon: <FaFlag />,
+    path: "/events",
+    pinnable: false,
   },
 };
