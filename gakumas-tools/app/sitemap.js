@@ -1,5 +1,5 @@
 import { routing } from "@/i18n/routing";
-import { EVENTS } from "@/utils/events";
+import { EVENTS, EVENTS_RELEASED } from "@/utils/events";
 import { alternateLanguages, localePath } from "@/utils/localeUrls";
 import { referencePaths } from "@/utils/referenceEntities";
 import { stagePaths } from "@/utils/stageReference";
@@ -25,13 +25,13 @@ const PATHS = [
   "/simulator",
   "/rehearsal",
   "/shared",
-  "/events",
+  ...(EVENTS_RELEASED ? ["/events"] : []),
 ];
 
 export default function sitemap() {
   return [
     ...PATHS,
-    ...EVENTS.map((event) => `/events/${event.id}`),
+    ...(EVENTS_RELEASED ? EVENTS : []).map((event) => `/events/${event.id}`),
     ...referencePaths(),
     ...stagePaths(),
   ].flatMap((path) =>

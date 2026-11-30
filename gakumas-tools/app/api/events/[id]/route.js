@@ -8,7 +8,7 @@ import {
   rescoreOnce,
   submitEntry,
 } from "@/utils/eventEntries";
-import { getEvent } from "@/utils/events";
+import { EVENTS_RELEASED, getEvent } from "@/utils/events";
 import { connect } from "@/utils/mongodb";
 
 // An event's answers are a few thousand small values at most, its loadout a
@@ -17,6 +17,7 @@ const MAX_BODY_BYTES = 64_000;
 
 // The event's board, and your entry if you're signed in.
 export async function GET(request, { params }) {
+  if (!EVENTS_RELEASED) return new Response("Not found", { status: 404 });
   const { id } = await params;
   const event = getEvent(id);
   if (!event) return new Response("Not found", { status: 404 });
@@ -38,6 +39,7 @@ export async function GET(request, { params }) {
 // and { loadout } if the event takes your own. The site replays them on the
 // event's seed and keeps your best score.
 export async function POST(request, { params }) {
+  if (!EVENTS_RELEASED) return new Response("Not found", { status: 404 });
   const { id } = await params;
   const session = await getServerSession(authOptions);
   if (!session) return new Response("Unauthorized", { status: 401 });
