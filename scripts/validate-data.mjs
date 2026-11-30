@@ -170,17 +170,21 @@ function validateUpgradedNames(entity, records) {
 }
 validateUpgradedNames("skillCard", SKILL_CARDS);
 
-// --- ++ rows: each comes from an upgraded + row and is named after it with
-// one more "+"; ids must not collide with skill_cards.csv ---
+// --- ++ rows: a ++ card is its + card at level 2, so each row's id is an
+// upgraded (+) skill_cards.csv row, the name is that row's with one more
+// "+", and no + card has two ++ rows ---
 {
   const byId = new Map(SKILL_CARDS.map((r) => [String(r.id), r]));
+  const seen = new Set();
   for (const record of PLUS_PLUS_CARDS) {
-    const from = byId.get(String(record.fromId));
+    const id = String(record.id);
+    const plus = byId.get(id);
     const errors = [];
-    if (byId.has(String(record.id))) errors.push(`Id #${record.id} is already a skill_cards.csv row.`);
-    if (!from) errors.push(`fromId #${record.fromId} is not a skill_cards.csv row.`);
-    else if (String(from.upgraded).toUpperCase() !== "TRUE") errors.push(`fromId #${record.fromId} is not an upgraded (+) row.`);
-    else if (record.name !== `${from.name}+`) errors.push(`Name should be ${JSON.stringify(`${from.name}+`)} (from #${from.id}).`);
+    if (seen.has(id)) errors.push(`Id #${id} has more than one ++ row.`);
+    seen.add(id);
+    if (!plus) errors.push(`Id #${id} is not a skill_cards.csv row.`);
+    else if (String(plus.upgraded).toUpperCase() !== "TRUE") errors.push(`Id #${id} is not an upgraded (+) row.`);
+    else if (record.name !== `${plus.name}+`) errors.push(`Name should be ${JSON.stringify(`${plus.name}+`)} (from #${plus.id}).`);
     if (errors.length) report("skillCard", record.id, "name", record.name, errors);
   }
 }

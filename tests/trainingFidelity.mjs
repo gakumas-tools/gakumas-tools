@@ -4,11 +4,26 @@ import {
   Customizations,
   PDrinks,
   ProduceExams,
-  SkillCards,
   deserializeEffectSequence,
 } from "gakumas-data";
-import { IdolConfig, StageConfig, StageEngine, S, G } from "gakumas-engine";
-import { hasIngameFixtures, loadIngameFixture } from "./ingameFixtures.mjs";
+import {
+  IdolConfig,
+  StageConfig,
+  StageEngine,
+  S,
+  G,
+  isSameSkillCard,
+  skillCardLogEntity,
+  skillCardOf,
+} from "gakumas-engine";
+import {
+  compareFixtureCards,
+  fixtureCard,
+  fixtureCardOf,
+  hasIngameFixtures,
+  isFixtureCard,
+  loadIngameFixture,
+} from "./ingameFixtures.mjs";
 
 const FIXTURES = [
   "training-exam-impression",
@@ -197,7 +212,9 @@ function createEngine(capture, play) {
       action.skip || action.fromHand || action.earlierCopy
         ? []
         : action.fromDrink
-          ? (action.handCardIds ?? []).filter((id) => id != action.cardId)
+          ? (action.handCardIds ?? []).filter(
+              (id) => !isFixtureCard(fixtureCard(id), action.cardId),
+            )
           : [
               ...(action.handCardIds ?? [action.cardId]),
               ...(action.drawnCardIds ?? []),
@@ -223,6 +240,8 @@ function createEngine(capture, play) {
   // A copy's customization: an array value gives one per copy, in deck order.
   const seen = {};
   const c11nOf = (id) => {
+    // cardCustomizations is keyed by id: a ++ card has none of its own.
+    if (fixtureCard(id).level) return undefined;
     const value = capture.cardCustomizations?.[id];
     if (!Array.isArray(value)) return value;
     seen[id] = (seen[id] ?? 0) + 1;
@@ -278,7 +297,7 @@ function c11nKey(c11n) {
 function findCopy(state, cardId, hand, c11n) {
   return state[S.cardMap].findIndex(
     (c, index) =>
-      c.id == cardId &&
+      isFixtureCard(c, cardId) &&
       (c11n === undefined || c11nKey(c.c11n) == c11nKey(c11n)) &&
       !state[S.removedCards].includes(index) &&
       !state[S.heldCards].includes(index) &&
@@ -293,7 +312,7 @@ function supplyHand(state, action, heldCard) {
   if (action.fromHand) {
     const card = state[S.handCards].find(
       (c) =>
-        state[S.cardMap][c].id == action.cardId &&
+        isFixtureCard(state[S.cardMap][c], action.cardId) &&
         (action.customizations === undefined ||
           c11nKey(state[S.cardMap][c].c11n) == c11nKey(action.customizations)),
     );
@@ -308,7 +327,7 @@ function supplyHand(state, action, heldCard) {
   let named = action.customizations;
   for (const [i, cardId] of (action.handCardIds ?? [action.cardId]).entries()) {
     let c11n = action.handCustomizations?.[i] ?? undefined;
-    if (cardId == action.cardId) {
+    if (isFixtureCard(fixtureCard(cardId), action.cardId)) {
       c11n ??= named;
       named = undefined;
     }
@@ -336,9 +355,10 @@ function putInHand(state, hand, wholeHand) {
   // upgradeHand) have already acted on that stand-in, so it leaves every pile
   // except for extra copies of the cards it names (both 眠気 against the
   // game's one), which still go back.
-  const ids = hand.map((c) => state[S.cardMap][c].id);
+  const named = (c) =>
+    hand.some((h) => isSameSkillCard(state[S.cardMap][h], state[S.cardMap][c]));
   const extra = state[S.handCards].filter(
-    (c) => !hand.includes(c) && (wholeHand || ids.includes(state[S.cardMap][c].id)),
+    (c) => !hand.includes(c) && (wholeHand || named(c)),
   );
   for (const pile of [S.handCards, S.deckCards, S.discardedCards]) {
     state[pile] = state[pile].filter((c) => !hand.includes(c));
@@ -398,7 +418,7 @@ function holdAsCaptured(hold, onHold) {
         assert.equal(count, 1);
         assert.equal(optional, false);
       }
-      const candidateIds = candidates.map((c) => state[S.cardMap][c].id);
+      const candidateIds = candidates.map((c) => fixtureCardOf(state[S.cardMap][c]));
       // No candidateIds: the game showed which card went to 保留 but not
       // the order it offered them in (a hold from 山札/捨札, e.g. ほっと緑茶).
       // Pick it by id; copies that differ (growth, customizations) can't be
@@ -410,7 +430,9 @@ function holdAsCaptured(hold, onHold) {
       for (const id of ids) {
         const open = candidates
           .map((c, i) => i)
-          .filter((i) => !choices.includes(i) && candidateIds[i] == id);
+          .filter(
+            (i) => !choices.includes(i) && isFixtureCard(fixtureCard(candidateIds[i]), id),
+          );
         assert.ok(open.length > 0, `no ${id} to hold`);
         if (!hold.candidateIds) {
           const entries = new Set(
@@ -437,12 +459,14 @@ function growAsCaptured(grow, onGrow) {
       const ids = grow.selectedIds;
       assert.ok(ids.length <= count, `grew ${ids.length} of ${count}`);
       assert.ok(optional || ids.length == count, `grew ${ids.length} of ${count}`);
-      const candidateIds = candidates.map((c) => state[S.cardMap][c].id);
+      const candidateIds = candidates.map((c) => fixtureCardOf(state[S.cardMap][c]));
       const choices = [];
       for (const id of ids) {
         const open = candidates
           .map((c, i) => i)
-          .filter((i) => !choices.includes(i) && candidateIds[i] == id);
+          .filter(
+            (i) => !choices.includes(i) && isFixtureCard(fixtureCard(candidateIds[i]), id),
+          );
         assert.ok(open.length > 0, `no ${id} to grow`);
         // Copies that differ (growth, customizations) can't be told apart
         // from the ログ's name, so they fail rather than guess.
@@ -470,12 +494,14 @@ function movedAsCaptured(method, where, move, onMove) {
       const ids = move.selectedIds;
       assert.ok(ids.length <= count, `moved ${ids.length} of ${count}`);
       assert.ok(optional || ids.length == count, `moved ${ids.length} of ${count}`);
-      const candidateIds = candidates.map((c) => state[S.cardMap][c].id);
+      const candidateIds = candidates.map((c) => fixtureCardOf(state[S.cardMap][c]));
       const choices = [];
       for (const id of ids) {
         const open = candidates
           .map((c, i) => i)
-          .filter((i) => !choices.includes(i) && candidateIds[i] == id);
+          .filter(
+            (i) => !choices.includes(i) && isFixtureCard(fixtureCard(candidateIds[i]), id),
+          );
         assert.ok(open.length > 0, `no ${id} to move to ${where}`);
         // Copies that differ (growth, customizations) can't be told apart
         // from the ログ's name, so they fail rather than guess.
@@ -517,7 +543,7 @@ function replay(capture, play) {
   // 1, e.g. from a P-item), added to every copy of the id.
   for (const [cardId, growth] of Object.entries(capture.initialGrowth ?? {})) {
     const copies = initialState[S.cardMap]
-      .map((entry, card) => (entry.id == cardId ? card : -1))
+      .map((entry, card) => (isFixtureCard(entry, cardId) ? card : -1))
       .filter((card) => card >= 0);
     assert.ok(copies.length > 0, `grown ${cardId} not in deck`);
     for (const card of copies) {
@@ -580,7 +606,7 @@ function replay(capture, play) {
       }
       continue;
     }
-    assert.equal(SkillCards.getById(action.cardId).name, action.name);
+    assert.equal(skillCardOf(fixtureCard(action.cardId)).name, action.name);
 
     // drinksBeforeHand: drinks the game showed before the hand the play
     // came from (ミックススムージー redraws the hand), so they act on the
@@ -594,7 +620,7 @@ function replay(capture, play) {
     let hand;
     if (capture.drawCardIds) {
       hand = state[S.handCards];
-      const cardIds = hand.map((c) => state[S.cardMap][c].id);
+      const cardIds = hand.map((c) => fixtureCardOf(state[S.cardMap][c]));
       assert.deepEqual(
         cardIds,
         action.handCardIds,
@@ -604,7 +630,7 @@ function replay(capture, play) {
       // The card a drink just put in the hand, with the hand the game showed
       hand = supplyHand(state, {
         handCardIds: (action.handCardIds ?? []).filter(
-          (id) => id != action.cardId,
+          (id) => !isFixtureCard(fixtureCard(id), action.cardId),
         ),
       });
       putInHand(state, hand, action.handCardIds !== undefined);
@@ -628,7 +654,7 @@ function replay(capture, play) {
       putInHand(state, hand, action.handCardIds !== undefined);
     }
     const played = (c) =>
-      state[S.cardMap][c].id == action.cardId &&
+      isFixtureCard(state[S.cardMap][c], action.cardId) &&
       (action.customizations === undefined ||
         c11nKey(state[S.cardMap][c].c11n) == c11nKey(action.customizations));
     const card = action.useReturnedHeldCard
@@ -712,7 +738,7 @@ function replay(capture, play) {
         assert.equal(reshuffles, 1, `turn ${turn}: one reshuffle`);
         for (const cardId of [...action.redrawnCardIds].reverse()) {
           const at = s[S.deckCards].findLastIndex(
-            (c) => s[S.cardMap][c].id == cardId,
+            (c) => isFixtureCard(s[S.cardMap][c], cardId),
           );
           assert.ok(at >= 0, `turn ${turn}: no ${cardId} in 捨札 to redraw`);
           const [copy] = s[S.deckCards].splice(at, 1);
@@ -739,7 +765,7 @@ function replay(capture, play) {
           S.removedCards,
         ]);
         for (const cardId of action.movedCardIds) {
-          const match = (c) => s[S.cardMap][c.cardIdx].id == cardId;
+          const match = (c) => isFixtureCard(s[S.cardMap][c.cardIdx], cardId);
           const pick =
             candidates.find((c) => c.pile == S.deckCards && match(c)) ??
             candidates.find(match);
@@ -747,10 +773,11 @@ function replay(capture, play) {
           candidates.splice(candidates.indexOf(pick), 1);
           this.moveCardBetweenPiles(s, pick, S.deckCards, candidates);
           s[S.movedCard] = pick.cardIdx;
-          this.logger.log(s, "moveCardToTopOfDeck", {
-            type: "skillCard",
-            id: s[S.cardMap][pick.cardIdx].id,
-          });
+          this.logger.log(
+            s,
+            "moveCardToTopOfDeck",
+            skillCardLogEntity(s[S.cardMap][pick.cardIdx]),
+          );
         }
       };
     }
@@ -761,7 +788,7 @@ function replay(capture, play) {
     }
     if (action.playedName) {
       assert.equal(
-        SkillCards.getById(state[S.cardMap][card].id).name,
+        skillCardOf(state[S.cardMap][card]).name,
         action.playedName,
         `turn ${turn}: played as`,
       );
@@ -824,11 +851,14 @@ function replay(capture, play) {
     assert.equal(toHands, action.toHand ? 1 : 0, `turn ${turn} picks to the hand`);
     assert.equal(state[S.turnsElapsed], action.turnsElapsed ?? turn, `action ${turn} turnsElapsed`);
     if (action.heldCardIds) {
-      const heldIds = state[S.heldCards].map((c) => state[S.cardMap][c].id);
+      const heldIds = state[S.heldCards].map((c) => fixtureCardOf(state[S.cardMap][c]));
       assert.deepEqual(heldIds, action.heldCardIds);
     }
     if (action.returnedHeldCardId) {
-      assert.equal(state[S.cardMap][heldCard].id, action.returnedHeldCardId);
+      assert.ok(
+        isFixtureCard(state[S.cardMap][heldCard], action.returnedHeldCardId),
+        "returned held card",
+      );
       assert.ok(state[S.handCards].includes(heldCard), "held card in hand");
     }
     for (const [field, value] of Object.entries(action.expected)) {
@@ -836,8 +866,8 @@ function replay(capture, play) {
       // shows cards moved there (e.g. 「眠気」 from 山札 to 除外).
       if (field == "removedCardIds") {
         const ids = state[S.removedCards]
-          .map((c) => state[S.cardMap][c].id)
-          .sort((a, b) => a - b);
+          .map((c) => fixtureCardOf(state[S.cardMap][c]))
+          .sort(compareFixtureCards);
         assert.deepEqual(ids, value, `turn ${turn} 除外 (${action.capture})`);
         continue;
       }
@@ -845,8 +875,8 @@ function replay(capture, play) {
       // shows the cards drawn.
       if (field == "handCardIds") {
         const ids = state[S.handCards]
-          .map((c) => state[S.cardMap][c].id)
-          .sort((a, b) => a - b);
+          .map((c) => fixtureCardOf(state[S.cardMap][c]))
+          .sort(compareFixtureCards);
         assert.deepEqual(ids, value, `turn ${turn} 手札 (${action.capture})`);
         continue;
       }

@@ -17,11 +17,15 @@ const PILES = [
   [S.discardedCards, "discardPile"],
 ];
 
-// A pile by card id, not in pile order, so the deck doesn't show what's
-// drawn next.
+// A pile by card id (a ++ card after its + card), not in pile order, so the
+// deck doesn't show what's drawn next.
 function sortedByCard(state, pile) {
+  const level = (card) => (state[S.cardMap][card].level == 2 ? 1 : 0);
   return [...state[pile]].sort(
-    (a, b) => state[S.cardMap][a].id - state[S.cardMap][b].id || a - b
+    (a, b) =>
+      state[S.cardMap][a].id - state[S.cardMap][b].id ||
+      level(a) - level(b) ||
+      a - b
   );
 }
 
@@ -48,7 +52,7 @@ export default function SetHandModal({ state, idolId, onConfirm, onClose }) {
             <h4>{t(label)}</h4>
             <div className={styles.cardGrid}>
               {sortedByCard(state, pile).map((card) => {
-                const { id, c11n } = state[S.cardMap][card];
+                const { id, level, c11n } = state[S.cardMap][card];
                 return (
                   <button
                     key={card}
@@ -63,12 +67,13 @@ export default function SetHandModal({ state, idolId, onConfirm, onClose }) {
                       <EntityIcon
                         type={EntityTypes.SKILL_CARD}
                         id={id}
+                        level={level}
                         customizations={c11n}
                         idolId={idolId}
                         size="fill"
                       />
                     </div>
-                    {SkillCards.getById(id).name}
+                    {SkillCards.getAtLevel(id, level).name}
                   </button>
                 );
               })}

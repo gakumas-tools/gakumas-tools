@@ -37,13 +37,14 @@ function Hand({ handCards, scores, selectedIndex, state, idolId, hideScores }) {
               <EntityIcon
                 type={EntityTypes.SKILL_CARD}
                 id={card.id}
+                level={card.level}
                 customizations={card.c}
                 idolId={idolId}
                 size="fill"
               />
             </div>
             <span className={styles.cardName}>
-              {SkillCards.getById(card.id).name}
+              {SkillCards.getAtLevel(card.id, card.level).name}
             </span>
             {!hideScores && (
               <span className={styles.cardScore}>
