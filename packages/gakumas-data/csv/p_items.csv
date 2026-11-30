@@ -532,3 +532,6 @@ id,name,rarity,upgraded,plan,mode,sourceType,pIdolId,welfare,effects
 632,花もじゃ（黄）,SSR,FALSE,logic,stage,produce,,FALSE,"at:startOfStage { goodImpressionTurns+=6; motivation+=6; limit:1 }"
 634,メダルもじゃ（黄）,SSR,FALSE,logic,stage,produce,,FALSE,"at:startOfStage { goodImpressionTurns+=6; motivation+=6; limit:1 }"
 694,メダルもじゃ（黄）,SSR,FALSE,anomaly,stage,produce,,FALSE,"at:startOfStage { target:all { g.score+=12 }; limit:1 }"
+574,メダルもじゃ（黄）,SSR,FALSE,sense,stage,produce,,FALSE,"at:startOfStage { concentration+=6; goodConditionTurns+=6; limit:1 }"
+630,羽ロボ（黄）,SSR,FALSE,logic,stage,produce,,FALSE,"at:startOfStage { goodImpressionTurns+=6; motivation+=6; limit:1 }"
+635,羽もじゃ（黄）,SSR,FALSE,logic,stage,produce,,FALSE,"at:startOfStage { goodImpressionTurns+=6; motivation+=6; limit:1 }"
