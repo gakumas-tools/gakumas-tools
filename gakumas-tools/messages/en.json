@@ -61,6 +61,10 @@
     "sharedRuns": {
       "title": "Shared Runs",
       "description": "Browse simulator runs other players listed on their stages"
+    },
+    "events": {
+      "title": "Events",
+      "description": "Our own stages, the same draws for everyone, on a weekly board"
     }
   },
   "NavbarMenu": {
@@ -1042,5 +1046,52 @@
     "trouble": "Trouble",
     "pItem": "P-item",
     "stagePage": "All of this stage's effects"
+  },
+  "Events": {
+    "title": "Events",
+    "hint": "Stages we make, with rules the game doesn't have. Everyone plays the same draws; the best play wins.",
+    "eventName": "Event {id}",
+    "status": {
+      "upcoming": "Opens {opens}, until {closes}",
+      "open": "Open until {closes}",
+      "closed": "Closed {closes}"
+    },
+    "open": "Play",
+    "seeBoard": "See the board",
+    "allEvents": "All events",
+    "rulesTitle": "Rules",
+    "rules": {
+      "1": "Every skill card used in Full power adds 30 score."
+    },
+    "ruleStage": "Contest scoring of season {season}, {turns} turns.",
+    "ruleCriteria": "Criteria: Vo {vocal}% Da {dance}% Vi {visual}%.",
+    "ruleSameDraws": "Same draws for everyone: every play uses the event's one seed, so it comes down to your choices.",
+    "ruleFixedLoadout": "Everyone plays the loadout below.",
+    "ruleReplay": "You enter your choices, not a score: the site replays them on the seed and ranks the score it gets.",
+    "ruleBest": "Your best entry counts. Enter as often as you like, up to {max} a day.",
+    "ruleSignIn": "Sign in with Discord to enter. The board shows your Discord name.",
+    "loadoutTitle": "Loadout",
+    "params": "Vo {vocal} / Da {dance} / Vi {visual}, stamina {stamina}",
+    "play": "Play",
+    "playAgain": "Play again from the start",
+    "practice": {
+      "upcoming": "Entries open when the event opens. You can practice now.",
+      "closed": "This event has closed. You can still play it."
+    },
+    "yourScore": "Your score: {score}",
+    "enter": "Enter this play",
+    "signInToEnter": "Sign in to enter",
+    "enteredBest": "Entered: {score}, your best so far.",
+    "enteredNotBest": "Entered: {score}. Your best stays {best}.",
+    "tooMany": "That's today's entries for this account. Try again tomorrow (UTC).",
+    "refused": "The site couldn't enter this play ({reason}).",
+    "playFailed": "This play couldn't be run.",
+    "boardTitle": "Board",
+    "boardEmpty": "No entries yet.",
+    "yourBest": "Your best: {score} (#{rank}), {tries, plural, one {# play entered} other {# plays entered}}",
+    "rank": "#",
+    "player": "Player",
+    "score": "Score",
+    "noName": "(no name)"
   }
 }

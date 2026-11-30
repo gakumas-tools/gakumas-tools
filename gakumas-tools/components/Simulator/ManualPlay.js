@@ -10,6 +10,7 @@ export default function ManualPlay({
   pendingDecision,
   onDecision,
   idolId,
+  topHref = "#simulator_loadout",
 }) {
   const structuredLogs = useMemo(() => structureLogs(logs), [logs]);
 
@@ -24,7 +25,7 @@ export default function ManualPlay({
             onDecision={onDecision}
           />
 
-          <a className={styles.toTop} href="#simulator_loadout">
+          <a className={styles.toTop} href={topHref}>
             Top
             <FaCircleArrowUp />
           </a>

@@ -61,6 +61,10 @@
     "sharedRuns": {
       "title": "Simulaciones compartidas",
       "description": "Explora las simulaciones que otros jugadores muestran en sus etapas"
+    },
+    "events": {
+      "title": "Eventos",
+      "description": "Nuestras propias etapas, las mismas cartas para todos, con clasificación semanal"
     }
   },
   "NavbarMenu": {
@@ -1016,5 +1020,52 @@
     "trouble": "Problema",
     "pItem": "Objeto P",
     "stagePage": "Todos los efectos de esta etapa"
+  },
+  "Events": {
+    "title": "Eventos",
+    "hint": "Etapas que creamos, con reglas que el juego no tiene. Todos juegan las mismas cartas; gana la mejor jugada.",
+    "eventName": "Evento {id}",
+    "status": {
+      "upcoming": "Abre {opens}, hasta {closes}",
+      "open": "Abierto hasta {closes}",
+      "closed": "Cerró {closes}"
+    },
+    "open": "Jugar",
+    "seeBoard": "Ver la clasificación",
+    "allEvents": "Todos los eventos",
+    "rulesTitle": "Reglas",
+    "rules": {
+      "1": "Cada carta de habilidad usada en Full power suma 30 de puntuación."
+    },
+    "ruleStage": "Puntuación de concurso de la temporada {season}, {turns} turnos.",
+    "ruleCriteria": "Criterios: Vo {vocal}% Da {dance}% Vi {visual}%.",
+    "ruleSameDraws": "Las mismas cartas para todos: cada partida usa la única semilla del evento, así que todo depende de tus decisiones.",
+    "ruleFixedLoadout": "Todos juegan el equipo de abajo.",
+    "ruleReplay": "Envías tus decisiones, no una puntuación: el sitio las repite con la semilla y clasifica la puntuación que obtiene.",
+    "ruleBest": "Cuenta tu mejor entrada. Participa cuanto quieras, hasta {max} veces al día.",
+    "ruleSignIn": "Inicia sesión con Discord para participar. La clasificación muestra tu nombre de Discord.",
+    "loadoutTitle": "Equipo",
+    "params": "Vo {vocal} / Da {dance} / Vi {visual}, resistencia {stamina}",
+    "play": "Jugar",
+    "playAgain": "Jugar de nuevo desde el inicio",
+    "practice": {
+      "upcoming": "Las entradas se abren cuando empiece el evento. Puedes practicar ya.",
+      "closed": "Este evento ha terminado. Aún puedes jugarlo."
+    },
+    "yourScore": "Tu puntuación: {score}",
+    "enter": "Participar con esta partida",
+    "signInToEnter": "Inicia sesión para participar",
+    "enteredBest": "Registrada: {score}, tu mejor hasta ahora.",
+    "enteredNotBest": "Registrada: {score}. Tu mejor sigue siendo {best}.",
+    "tooMany": "Esta cuenta ya llegó al límite de hoy. Vuelve mañana (UTC).",
+    "refused": "El sitio no pudo registrar esta partida ({reason}).",
+    "playFailed": "No se pudo ejecutar esta partida.",
+    "boardTitle": "Clasificación",
+    "boardEmpty": "Aún no hay entradas.",
+    "yourBest": "Tu mejor: {score} (#{rank}), {tries, plural, one {# partida enviada} other {# partidas enviadas}}",
+    "rank": "#",
+    "player": "Jugador",
+    "score": "Puntuación",
+    "noName": "(sin nombre)"
   }
 }
