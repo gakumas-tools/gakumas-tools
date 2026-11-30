@@ -1,25 +1,18 @@
 "use client";
-import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { memo, useEffect, useMemo, useRef, useState } from "react";
 import { signIn, useSession } from "next-auth/react";
 import { useTranslations } from "next-intl";
-import {
-  IdolConfig,
-  IdolStageConfig,
-  StageConfig,
-  StageEngine,
-  StagePlayer,
-  STRATEGIES,
-  resetRand,
-} from "gakumas-engine";
+import { IdolConfig } from "gakumas-engine";
 import Button from "@/components/Button";
 import ManualPlay from "@/components/Simulator/ManualPlay";
-import { recordingCallback } from "@/utils/eventReplay";
 import styles from "./Events.module.scss";
 
-// Plays an event by hand on its seed with `loadout`, as the site will
-// replay it, and enters the answers given (with the loadout, if the event
-// takes the player's own: sendLoadout). Without a loadout there's no play. The score shown here is the one the site's
-// replay reaches, since both play the same answers on the same seed.
+// Plays an event by hand with `loadout`, one prompt at a time on the
+// server, which keeps the seed: each answer goes there with the ones before
+// it, and what the next prompt shows comes back (api/events/[id]/step).
+// The answers given are then entered (with the loadout, if the event takes
+// the player's own: sendLoadout). Without a loadout there's no play. The
+// score shown is the server's, the one its replay of the entry reaches.
 function EventPlay({ event, loadout, sendLoadout = false, onEntered }) {
   const t = useTranslations("Events");
   const { status: sessionStatus } = useSession();
@@ -29,78 +22,73 @@ function EventPlay({ event, loadout, sendLoadout = false, onEntered }) {
   const [entered, setEntered] = useState(null);
   const [error, setError] = useState(null);
   const [sending, setSending] = useState(false);
-  const resolveRef = useRef(null);
-  const abortRef = useRef(null);
+  // The play in hand: its answers so far, and the loadout it's played with.
+  const playRef = useRef(null);
 
-  const config = useMemo(
-    () =>
-      loadout &&
-      new IdolStageConfig(
-        new IdolConfig(loadout),
-        new StageConfig(event.stage),
-        false,
-      ),
-    [event, loadout],
+  const idolId = useMemo(
+    () => (loadout ? new IdolConfig(loadout).idolId : undefined),
+    [loadout],
   );
 
-  useEffect(() => () => abortRef.current?.abort(), []);
+  useEffect(() => () => playRef.current?.controller.abort(), []);
 
-  async function play() {
-    abortRef.current?.abort();
-    const controller = new AbortController();
-    abortRef.current = controller;
-    setPlayed(null);
-    setEntered(null);
-    setError(null);
-    setPending(null);
-
-    const engine = new StageEngine(config, null);
-    const answers = [];
-    const ask = (decision) => {
-      const current = engine.logger.getLogs(decision.state);
-      current[current.length - 1] = {
-        ...current[current.length - 1],
-        isPending: true,
-      };
-      setLogs(current);
-      return new Promise((resolve, reject) => {
-        // Setting the hand or values isn't offered: the draws are the event's.
-        setPending({ ...decision, fixedDraws: true });
-        resolveRef.current = resolve;
-        controller.signal.addEventListener(
-          "abort",
-          () => reject(controller.signal.reason),
-          { once: true },
-        );
-      });
-    };
-    const strategy = new STRATEGIES.ManualStrategy(
-      engine,
-      recordingCallback(ask, answers),
-    );
-    engine.strategy = strategy;
-    resetRand(event.seed);
+  async function step(current) {
     try {
-      const result = await new StagePlayer(engine, strategy).play();
-      setLogs(result.logs);
-      setPending(null);
-      setPlayed({ score: result.score, answers, loadout });
+      const res = await fetch(`/api/events/${event.id}/step`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          answers: current.answers,
+          ...(sendLoadout && { loadout: current.loadout }),
+        }),
+        signal: current.controller.signal,
+      });
+      if (playRef.current !== current) return;
+      const body = await res.json().catch(() => ({}));
+      if (playRef.current !== current) return;
+      if (!res.ok) {
+        setPending(null);
+        setError(res.status == 429 ? t("tooManySteps") : t("playFailed"));
+        return;
+      }
+      setLogs(body.logs);
+      if (body.prompt) {
+        setPending(body.prompt);
+      } else {
+        setPending(null);
+        setPlayed({
+          score: body.score,
+          answers: current.answers,
+          loadout: current.loadout,
+        });
+      }
     } catch (err) {
-      if (controller.signal.aborted) return;
+      if (current.controller.signal.aborted) return;
       console.error(err);
       setPending(null);
       setError(t("playFailed"));
     }
   }
 
-  const decide = useCallback((value) => {
-    if (resolveRef.current) {
-      const resolve = resolveRef.current;
-      resolveRef.current = null;
-      setPending(null);
-      resolve(value);
-    }
-  }, []);
+  function play() {
+    playRef.current?.controller.abort();
+    const current = { answers: [], loadout, controller: new AbortController() };
+    playRef.current = current;
+    setPlayed(null);
+    setEntered(null);
+    setError(null);
+    setPending(null);
+    setLogs(null);
+    step(current);
+  }
+
+  function decide(value) {
+    const current = playRef.current;
+    if (!current || !pending) return;
+    setPending(null);
+    current.answers.push(value);
+    step(current);
+  }
 
   async function enter() {
     setSending(true);
@@ -135,7 +123,7 @@ function EventPlay({ event, loadout, sendLoadout = false, onEntered }) {
   return (
     <div className={styles.play}>
       <div className={styles.buttons}>
-        <Button style="primary" onClick={play} disabled={!config}>
+        <Button style="primary" onClick={play} disabled={!loadout}>
           {logs ? t("playAgain") : t("play")}
         </Button>
       </div>
@@ -174,7 +162,7 @@ function EventPlay({ event, loadout, sendLoadout = false, onEntered }) {
           logs={logs}
           pendingDecision={pending}
           onDecision={decide}
-          idolId={config?.idol.idolId}
+          idolId={idolId}
           topHref="#event_top"
         />
       )}
