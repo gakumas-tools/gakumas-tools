@@ -16,10 +16,11 @@ import ManualPlay from "@/components/Simulator/ManualPlay";
 import { recordingCallback } from "@/utils/eventReplay";
 import styles from "./Events.module.scss";
 
-// Plays an event by hand on its seed, as the site will replay it, and
-// enters the answers given. The score shown here is the one the site's
+// Plays an event by hand on its seed with `loadout`, as the site will
+// replay it, and enters the answers given (with the loadout, if the event
+// takes the player's own: sendLoadout). Without a loadout there's no play. The score shown here is the one the site's
 // replay reaches, since both play the same answers on the same seed.
-function EventPlay({ event, onEntered }) {
+function EventPlay({ event, loadout, sendLoadout = false, onEntered }) {
   const t = useTranslations("Events");
   const { status: sessionStatus } = useSession();
   const [logs, setLogs] = useState(null);
@@ -33,12 +34,13 @@ function EventPlay({ event, onEntered }) {
 
   const config = useMemo(
     () =>
+      loadout &&
       new IdolStageConfig(
-        new IdolConfig(event.loadout),
+        new IdolConfig(loadout),
         new StageConfig(event.stage),
         false,
       ),
-    [event],
+    [event, loadout],
   );
 
   useEffect(() => () => abortRef.current?.abort(), []);
@@ -82,7 +84,7 @@ function EventPlay({ event, onEntered }) {
       const result = await new StagePlayer(engine, strategy).play();
       setLogs(result.logs);
       setPending(null);
-      setPlayed({ score: result.score, answers });
+      setPlayed({ score: result.score, answers, loadout });
     } catch (err) {
       if (controller.signal.aborted) return;
       console.error(err);
@@ -107,7 +109,10 @@ function EventPlay({ event, onEntered }) {
       const res = await fetch(`/api/events/${event.id}`, {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ answers: played.answers }),
+        body: JSON.stringify({
+          answers: played.answers,
+          ...(sendLoadout && { loadout: played.loadout }),
+        }),
       });
       const body = await res.json().catch(() => ({}));
       if (!res.ok) {
@@ -130,7 +135,7 @@ function EventPlay({ event, onEntered }) {
   return (
     <div className={styles.play}>
       <div className={styles.buttons}>
-        <Button style="primary" onClick={play}>
+        <Button style="primary" onClick={play} disabled={!config}>
           {logs ? t("playAgain") : t("play")}
         </Button>
       </div>
@@ -169,7 +174,7 @@ function EventPlay({ event, onEntered }) {
           logs={logs}
           pendingDecision={pending}
           onDecision={decide}
-          idolId={config.idol.idolId}
+          idolId={config?.idol.idolId}
           topHref="#event_top"
         />
       )}

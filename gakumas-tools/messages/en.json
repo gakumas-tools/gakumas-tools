@@ -1061,7 +1061,8 @@
     "allEvents": "All events",
     "rulesTitle": "Rules",
     "rules": {
-      "1": "Every skill card used in Full power adds 30 score."
+      "1": "Every skill card used in Full power adds 30 score.",
+      "2": "Every mental skill card used adds 20 score."
     },
     "ruleStage": "Contest scoring of season {season}, {turns} turns.",
     "ruleCriteria": "Criteria: Vo {vocal}% Da {dance}% Vi {visual}%.",
@@ -1092,6 +1093,23 @@
     "rank": "#",
     "player": "Player",
     "score": "Score",
-    "noName": "(no name)"
+    "noName": "(no name)",
+    "ruleOwnLoadout": "Bring your own loadout: you play the one in the simulator, in any plan. Each param up to {param}, stamina up to {stamina}; support bonus {bonus}% for everyone.",
+    "ruleBoardLoadout": "The board shows the loadout each best was played with.",
+    "yourLoadoutTitle": "Your loadout",
+    "yourLoadoutHint": "The loadout in the simulator. Change it there and come back.",
+    "loadoutProblem": "This loadout can't enter: {reason}",
+    "editInSimulator": "Edit in the simulator",
+    "problems": {
+      "shape": "it isn't a contest loadout (2 memories of up to 6 cards, up to 4 P-items, whole-number params).",
+      "param": "a param is above the event's limit.",
+      "stamina": "stamina is outside the event's limit.",
+      "noCards": "it has no skill cards.",
+      "card": "it has a skill card a contest doesn't take.",
+      "pItem": "it has a P-item a contest doesn't take.",
+      "customization": "a skill card has a customization it doesn't offer.",
+      "plan": "its cards and P-items aren't all one plan.",
+      "combination": "it has a unique skill card or a P-item twice, or signatures of too many P-idols."
+    }
   }
 }
