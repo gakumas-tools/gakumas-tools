@@ -10,6 +10,7 @@ import {
 } from "../../../../gakumas-tools/utils/eventEntries.js";
 import { recordingCallback } from "../../../../gakumas-tools/utils/eventReplay.js";
 import { EVENTS, eventStatus, getEvent } from "../../../../gakumas-tools/utils/events.js";
+import { eventSeed } from "../../../../gakumas-tools/utils/eventSeed.js";
 
 // Just enough of a MongoDB collection for these queries.
 function matches(doc, filter) {
@@ -158,7 +159,7 @@ test("event 1 is playable by hand and its play replays to its score", async () =
     answers),
   );
   engine.strategy = strategy;
-  resetRand(one.seed);
+  resetRand(eventSeed(one));
   const { score } = await new StagePlayer(engine, strategy).play();
   assert.ok(score > 0);
 
@@ -210,7 +211,7 @@ test("an event that takes your own loadout checks it, replays on it and shows it
     answers),
   );
   engine.strategy = strategy;
-  resetRand(open.seed);
+  resetRand(eventSeed(open));
   const { score } = await new StagePlayer(engine, strategy).play();
   assert.ok(score > 0);
   const result = await submitEntry(db, open, "u2", answers, { now: during, loadout: mine, name: "B" });

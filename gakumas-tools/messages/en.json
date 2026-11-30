@@ -1076,7 +1076,7 @@
     "play": "Play",
     "playAgain": "Play again from the start",
     "practice": {
-      "upcoming": "Entries open when the event opens. You can practice now.",
+      "upcoming": "Entries open when the event opens. You can practice now, on other draws than the event's.",
       "closed": "This event has closed. You can still play it."
     },
     "yourScore": "Your score: {score}",
@@ -1085,6 +1085,7 @@
     "enteredBest": "Entered: {score}, your best so far.",
     "enteredNotBest": "Entered: {score}. Your best stays {best}.",
     "tooMany": "That's today's entries for this account. Try again tomorrow (UTC).",
+    "tooManySteps": "You've played as many steps as a day allows. Try again tomorrow (UTC), or sign in for more.",
     "refused": "The site couldn't enter this play ({reason}).",
     "playFailed": "This play couldn't be run.",
     "boardTitle": "Board",

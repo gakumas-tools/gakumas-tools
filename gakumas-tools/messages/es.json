@@ -1050,7 +1050,7 @@
     "play": "Jugar",
     "playAgain": "Jugar de nuevo desde el inicio",
     "practice": {
-      "upcoming": "Las entradas se abren cuando empiece el evento. Puedes practicar ya.",
+      "upcoming": "Las entradas se abren cuando empiece el evento. Puedes practicar ya, con cartas distintas a las del evento.",
       "closed": "Este evento ha terminado. Aún puedes jugarlo."
     },
     "yourScore": "Tu puntuación: {score}",
@@ -1059,6 +1059,7 @@
     "enteredBest": "Registrada: {score}, tu mejor hasta ahora.",
     "enteredNotBest": "Registrada: {score}. Tu mejor sigue siendo {best}.",
     "tooMany": "Esta cuenta ya llegó al límite de hoy. Vuelve mañana (UTC).",
+    "tooManySteps": "Has llegado al límite de jugadas de hoy. Vuelve mañana (UTC), o inicia sesión para jugar más.",
     "refused": "El sitio no pudo registrar esta partida ({reason}).",
     "playFailed": "No se pudo ejecutar esta partida.",
     "boardTitle": "Clasificación",
