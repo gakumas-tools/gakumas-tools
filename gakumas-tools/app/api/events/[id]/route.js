@@ -1,14 +1,19 @@
 import { getServerSession } from "next-auth/next";
 import { authOptions } from "@/utils/auth";
 import { readJsonBody } from "@/utils/apiValidation";
-import { getMyEntry, listEventBoard, submitEntry } from "@/utils/eventEntries";
+import {
+  SITE_VERSION,
+  getMyEntry,
+  listEventBoard,
+  rescoreOnce,
+  submitEntry,
+} from "@/utils/eventEntries";
 import { getEvent } from "@/utils/events";
 import { connect } from "@/utils/mongodb";
 
 // An event's answers are a few thousand small values at most, its loadout a
 // few dozen.
 const MAX_BODY_BYTES = 64_000;
-const ENGINE_VERSION = process.env.RENDER_GIT_COMMIT || null;
 
 // The event's board, and your entry if you're signed in.
 export async function GET(request, { params }) {
@@ -17,6 +22,8 @@ export async function GET(request, { params }) {
   if (!event) return new Response("Not found", { status: 404 });
   const session = await getServerSession(authOptions);
   const { db } = await connect();
+  // Entries another version of the site scored are replayed again first.
+  await rescoreOnce(db, event);
   const [board, mine] = await Promise.all([
     listEventBoard(db, event.id),
     getMyEntry(db, event.id, session?.user?.id),
@@ -41,7 +48,7 @@ export async function POST(request, { params }) {
   const result = await submitEntry(db, getEvent(id), session.user.id, body.answers, {
     loadout: body.loadout ?? null,
     name: session.user.name,
-    version: ENGINE_VERSION,
+    version: SITE_VERSION,
   });
   if (result.error) {
     return Response.json(

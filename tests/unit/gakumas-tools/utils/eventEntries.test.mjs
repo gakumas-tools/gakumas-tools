@@ -5,6 +5,7 @@ import {
   MAX_ENTRIES_PER_DAY,
   getMyEntry,
   listEventBoard,
+  rescoreEntries,
   submitEntry,
 } from "../../../../gakumas-tools/utils/eventEntries.js";
 import { recordingCallback } from "../../../../gakumas-tools/utils/eventReplay.js";
@@ -219,4 +220,48 @@ test("an event that takes your own loadout checks it, replays on it and shows it
   assert.deepEqual(row.loadout.skillCardIdGroups, loadout.skillCardIdGroups);
   assert.equal(row.loadout.supportBonus, open.supportBonus);
   assert.deepEqual((await getMyEntry(db, open.id, "u2")).loadout, row.loadout);
+});
+
+test("a new version of the site replays open events' bests again and the board says whose moved", async () => {
+  const db = fakeDb();
+  const v1 = { now: during, replay: fakeReplay, version: "v1" };
+  await submitEntry(db, event, "u1", [500], { ...v1, name: "Ai" });
+  await submitEntry(db, event, "u2", [400], { ...v1, name: "Bo" });
+  await submitEntry(db, event, "u3", [300], { ...v1, name: "Cy" });
+  // The fix: u1's answers now score less, u3's no longer replay.
+  const fixed = async (_e, _l, answers) =>
+    answers[0] == 300 ? { error: "unusableCard", at: 3 } : { score: answers[0] == 500 ? 350 : answers[0] };
+  const later = new Date(during.getTime() + 3600_000);
+  const counts = await rescoreEntries(db, event, "v2", { now: later, replay: fixed });
+  assert.deepEqual(counts, { rescored: 3, moved: 1, refused: 1 });
+
+  const board = await listEventBoard(db, event.id);
+  assert.deepEqual(
+    board.map(({ name, score, rescoredFrom, rescoreError }) => [name, score, rescoredFrom, rescoreError]),
+    [["Bo", 400, null, null], ["Ai", 350, 500, null], ["Cy", 300, null, "unusableCard"]],
+  );
+  // Done once per version.
+  assert.deepEqual(await rescoreEntries(db, event, "v2", { now: later, replay: fixed }), { rescored: 0, moved: 0, refused: 0 });
+  // A new best clears the note.
+  await submitEntry(db, event, "u1", [600], { now: later, replay: fixed, version: "v2", name: "Ai" });
+  const [top] = await listEventBoard(db, event.id);
+  assert.deepEqual([top.name, top.score, top.rescoredFrom], ["Ai", 600, null]);
+  // Closed events and unknown versions are left as they are.
+  const after = new Date(event.closesAt);
+  assert.equal((await rescoreEntries(db, event, "v3", { now: after, replay: fixed })).rescored, 0);
+  assert.equal((await rescoreEntries(db, event, null, { now: later, replay: fixed })).rescored, 0);
+});
+
+test("a re-score leaves a best the account sent meanwhile alone", async () => {
+  const db = fakeDb();
+  await submitEntry(db, event, "u1", [500], { now: during, replay: fakeReplay, version: "v1" });
+  const later = new Date(during.getTime() + 60_000);
+  // The account enters a new best while the re-score replays the old one.
+  const slow = async (_e, _l, answers) => {
+    await submitEntry(db, event, "u1", [700], { now: later, replay: fakeReplay, version: "v2" });
+    return { score: answers[0] - 100 };
+  };
+  await rescoreEntries(db, event, "v2", { now: later, replay: slow });
+  const [row] = await listEventBoard(db, event.id);
+  assert.deepEqual([row.score, row.rescoredFrom], [700, null]);
 });

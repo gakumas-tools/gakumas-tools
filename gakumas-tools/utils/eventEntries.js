@@ -15,6 +15,11 @@ import { sharerName } from "./sharedRuns";
 export const EVENT_ENTRIES = "eventEntries";
 export { MAX_ENTRIES_PER_DAY };
 export const EVENT_BOARD_MAX = 100;
+// The site's commit, which scored an entry: when it changes, an open event's
+// entries are replayed again (rescoreEntries).
+export const SITE_VERSION = process.env.RENDER_GIT_COMMIT || null;
+// How many entries one re-score replays at most; the rest wait for the next.
+export const RESCORE_MAX = 500;
 
 const entryId = (eventId, userId) => `${eventId}:${userId}`;
 const utcDay = (now) => now.toISOString().slice(0, 10);
@@ -97,6 +102,8 @@ export async function submitEntry(
       loadout: takesOwnLoadout(event) ? loadout : null,
       version,
       scoredAt: now,
+      rescoredFrom: null,
+      rescoreError: null,
     });
   }
   await entries.updateOne({ _id }, { $set: set });
@@ -118,20 +125,26 @@ export async function listEventBoard(db, eventId, limit = EVENT_BOARD_MAX) {
           scoredAt: 1,
           tries: 1,
           loadout: 1,
+          rescoredFrom: 1,
+          rescoreError: 1,
         },
       },
     )
     .sort({ score: -1, scoredAt: 1 })
     .limit(count)
     .toArray();
-  return docs.map(({ name, score, scoredAt, tries, loadout }, i) => ({
-    rank: i + 1,
-    name: name ?? null,
-    score,
-    scoredAt,
-    tries,
-    loadout: loadout ?? null,
-  }));
+  return docs.map(
+    ({ name, score, scoredAt, tries, loadout, rescoredFrom, rescoreError }, i) => ({
+      rank: i + 1,
+      name: name ?? null,
+      score,
+      scoredAt,
+      tries,
+      loadout: loadout ?? null,
+      rescoredFrom: rescoredFrom ?? null,
+      rescoreError: rescoreError ?? null,
+    }),
+  );
 }
 
 /** The user's entry in the event, with the answers (and loadout) of their best, or null. */
@@ -153,5 +166,83 @@ export async function getMyEntry(db, eventId, userId) {
     tries: doc.tries,
     answers: doc.answers,
     loadout: doc.loadout ?? null,
+    rescoredFrom: doc.rescoredFrom ?? null,
+    rescoreError: doc.rescoreError ?? null,
   };
+}
+
+/**
+ * Replays again, on this version of the site, each best in the open `event`
+ * that another version scored, so a fix to the engine mid-event reaches
+ * every entry and not only the ones sent after it. Each account's best
+ * answers are replayed on the loadout they were played with. A score that
+ * moves keeps the one before it (rescoredFrom) for the board to show; best
+ * answers that no longer replay keep their score, with the reason
+ * (rescoreError), until the account enters again. Ranks keep the time each
+ * best was first reached. { rescored, moved, refused }.
+ */
+export async function rescoreEntries(
+  db,
+  event,
+  version,
+  { now = new Date(), replay = replayEntry, max = RESCORE_MAX } = {},
+) {
+  const counts = { rescored: 0, moved: 0, refused: 0 };
+  if (!version || !event || eventStatus(event, now) != "open") return counts;
+  const entries = db.collection(EVENT_ENTRIES);
+  const stale = await entries
+    .find(
+      { eventId: event.id, score: { $ne: null }, version: { $ne: version } },
+      { projection: { _id: 1, score: 1, answers: 1, loadout: 1, scoredAt: 1 } },
+    )
+    .limit(max)
+    .toArray();
+  for (const doc of stale) {
+    const loadout = takesOwnLoadout(event) ? doc.loadout : event.loadout;
+    const result = loadout
+      ? await replay(event, loadout, doc.answers)
+      : { error: "noLoadout" };
+    const set = { version, rescoredAt: now };
+    if (result.error) {
+      set.rescoreError = result.error;
+      counts.refused++;
+    } else {
+      set.rescoreError = null;
+      if (result.score != doc.score) {
+        set.score = result.score;
+        set.rescoredFrom = doc.score;
+        counts.moved++;
+      }
+    }
+    // Only if the account hasn't sent a new best meanwhile.
+    await entries.updateOne(
+      { _id: doc._id, scoredAt: doc.scoredAt, version: { $ne: version } },
+      { $set: set },
+    );
+    counts.rescored++;
+  }
+  return counts;
+}
+
+// One re-score per event and version in this process at a time; page loads
+// and board reads wait on the same one.
+const rescoring = new Map();
+
+/** rescoreEntries, run once per event and site version in this process. */
+export function rescoreOnce(db, event, version = SITE_VERSION) {
+  if (!version || !event || eventStatus(event) != "open") {
+    return Promise.resolve(null);
+  }
+  const key = `${event.id}:${version}`;
+  if (!rescoring.has(key)) {
+    rescoring.set(
+      key,
+      rescoreEntries(db, event, version).catch((error) => {
+        rescoring.delete(key);
+        console.error("rescoreEntries", event.id, error);
+        return null;
+      }),
+    );
+  }
+  return rescoring.get(key);
 }

@@ -91,6 +91,7 @@ function EventPage({ event, board: initialBoard }) {
             <li>{t("ruleFixedLoadout")}</li>
           )}
           <li>{t("ruleReplay")}</li>
+          <li>{t("ruleRescore")}</li>
           <li>{t("ruleBest", { max: MAX_ENTRIES_PER_DAY })}</li>
           <li>{t("ruleSignIn")}</li>
         </ul>
