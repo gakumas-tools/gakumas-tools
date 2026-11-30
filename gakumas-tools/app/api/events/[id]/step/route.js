@@ -2,7 +2,7 @@ import { getServerSession } from "next-auth/next";
 import { authOptions } from "@/utils/auth";
 import { readJsonBody } from "@/utils/apiValidation";
 import { clientIp } from "@/utils/clientIp";
-import { getEvent } from "@/utils/events";
+import { EVENTS_RELEASED, getEvent } from "@/utils/events";
 import { stepEvent } from "@/utils/eventSteps";
 import { connect } from "@/utils/mongodb";
 import { pseudonym } from "@/utils/pseudonym";
@@ -13,6 +13,7 @@ const MAX_BODY_BYTES = 64_000;
 // { loadout } if the event takes your own) in, what the next prompt shows
 // out, or the score when the stage ends. The seed stays on the server.
 export async function POST(request, { params }) {
+  if (!EVENTS_RELEASED) return new Response("Not found", { status: 404 });
   const { id } = await params;
   const { body, error, status } = await readJsonBody(request, MAX_BODY_BYTES);
   if (error) return new Response(error, { status });

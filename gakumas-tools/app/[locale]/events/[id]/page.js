@@ -2,11 +2,12 @@ import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 import { EventPage } from "@/components/Events";
 import { listEventBoard, rescoreOnce } from "@/utils/eventEntries";
-import { eventStatus, getEvent } from "@/utils/events";
+import { EVENTS_RELEASED, eventStatus, getEvent } from "@/utils/events";
 import { generateMetadataForTool } from "@/utils/metadata";
 import { connect } from "@/utils/mongodb";
 
 export async function generateMetadata({ params }) {
+  if (!EVENTS_RELEASED) notFound();
   const { locale, id } = await params;
   return await generateMetadataForTool("events", locale, `/events/${id}`);
 }
@@ -20,6 +21,7 @@ function withoutSeed({ seed, ...event }) {
 }
 
 export default async function EventRoute({ params }) {
+  if (!EVENTS_RELEASED) notFound();
   const { locale, id } = await params;
   setRequestLocale(locale);
   const event = getEvent(id);
