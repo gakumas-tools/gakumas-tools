@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 import { EventPage } from "@/components/Events";
-import { listEventBoard } from "@/utils/eventEntries";
+import { listEventBoard, rescoreOnce } from "@/utils/eventEntries";
 import { eventStatus, getEvent } from "@/utils/events";
 import { generateMetadataForTool } from "@/utils/metadata";
 import { connect } from "@/utils/mongodb";
@@ -20,6 +20,7 @@ export default async function EventRoute({ params }) {
   if (!event) notFound();
 
   const { db } = await connect();
+  await rescoreOnce(db, event);
   const board = (await listEventBoard(db, event.id)).map((row) => ({
     ...row,
     scoredAt: row.scoredAt?.toISOString?.() ?? null,

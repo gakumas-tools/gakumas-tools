@@ -15,7 +15,7 @@ function EventBoard({ board, showLoadouts = false }) {
       className={styles.board}
       headers={[t("rank"), t("player"), t("score")]}
       widths={["15%", "55%", "30%"]}
-      rows={board.map(({ rank, name, score, loadout }) => [
+      rows={board.map(({ rank, name, score, loadout, rescoredFrom, rescoreError }) => [
         rank,
         showLoadouts && loadout ? (
           <div className={styles.boardLoadout}>
@@ -33,7 +33,18 @@ function EventBoard({ board, showLoadouts = false }) {
         ) : (
           (name ?? t("noName"))
         ),
-        score.toLocaleString(),
+        rescoredFrom != null || rescoreError ? (
+          <div className={styles.boardLoadout}>
+            <span>{score.toLocaleString()}</span>
+            <span className={rescoreError ? styles.error : styles.hint}>
+              {rescoreError
+                ? t("rescoreError")
+                : t("rescoredFrom", { score: rescoredFrom.toLocaleString() })}
+            </span>
+          </div>
+        ) : (
+          score.toLocaleString()
+        ),
       ])}
     />
   );
