@@ -1076,7 +1076,7 @@
     "play": "游玩",
     "playAgain": "从头再玩",
     "practice": {
-      "upcoming": "活动开始后才能参加，现在可以练习。",
+      "upcoming": "活动开始后才能参加，现在可以用与活动不同的抽牌练习。",
       "closed": "本活动已结束，仍可游玩。"
     },
     "yourScore": "你的分数：{score}",
@@ -1085,6 +1085,7 @@
     "enteredBest": "已参加：{score}，目前最好成绩。",
     "enteredNotBest": "已参加：{score}。最好成绩仍为 {best}。",
     "tooMany": "此账号今天的参加次数已用完，请明天（UTC）再试。",
+    "tooManySteps": "今天的游玩次数已达上限，请明天（UTC）再试，登录后上限更高。",
     "refused": "网站无法登记这次游玩（{reason}）。",
     "playFailed": "无法运行这次游玩。",
     "boardTitle": "排行",

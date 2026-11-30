@@ -13,6 +13,12 @@ export async function generateMetadata({ params }) {
 
 export const dynamic = "force-dynamic";
 
+// The page shows the event, not its seed: manual play is stepped on the
+// server (api/events/[id]/step).
+function withoutSeed({ seed, ...event }) {
+  return event;
+}
+
 export default async function EventRoute({ params }) {
   const { locale, id } = await params;
   setRequestLocale(locale);
@@ -27,7 +33,7 @@ export default async function EventRoute({ params }) {
   }));
   return (
     <EventPage
-      event={{ ...event, status: eventStatus(event) }}
+      event={{ ...withoutSeed(event), status: eventStatus(event) }}
       board={board}
     />
   );
