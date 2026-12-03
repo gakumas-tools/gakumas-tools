@@ -30,6 +30,7 @@ import {
   applyMoves,
   defaultLocks,
   loadoutIdentity,
+  memoryCandidates,
   singleMoves,
 } from "@/utils/loadoutExplorer/moves";
 import { pickablePItem } from "@/utils/pItemSlots";
@@ -87,10 +88,8 @@ function LoadoutExplorerModal() {
   useEffect(() => () => abortRef.current?.abort(), []);
 
   useEffect(() => {
-    if (mode == "memories" && status == "authenticated" && !memories.length) {
-      fetchMemories();
-    }
-  }, [mode, status]);
+    if (status == "authenticated" && !memories.length) fetchMemories();
+  }, [status]);
 
   const identity = useMemo(() => loadoutIdentity(loadout), [loadout]);
   const idolId = PIdols.getById(identity.pIdolId)?.idolId;
@@ -151,6 +150,18 @@ function LoadoutExplorerModal() {
         filters={[{ callback: (e) => pickablePItem(e, false) }]}
       />,
     );
+
+  const addFromMemories = () => {
+    countUse("explorerMemoryCandidates");
+    const next = memoryCandidates(loadout, memories, { cards, pItemIds });
+    setCards(next.cards);
+    setPItemIds(next.pItemIds);
+  };
+
+  const clearCandidates = () => {
+    setCards([]);
+    setPItemIds([]);
+  };
 
   async function run() {
     const swaps = mode == "swaps";
@@ -230,173 +241,189 @@ function LoadoutExplorerModal() {
   return (
     <Modal dismissable={!running}>
       <h3>{t("title")}</h3>
-      <ButtonGroup
-        className={styles.modes}
-        selected={mode}
-        options={[
-          { value: "swaps", label: t("modeSwaps") },
-          { value: "memories", label: t("modeMemories") },
-        ]}
-        onChange={switchMode}
-      />
-      <p className={styles.help}>
-        {mode == "swaps" ? t("help") : t("pairsHelp")}
-      </p>
-
-      {mode == "swaps" ? (
-        <>
-          <h4 className={styles.heading}>{t("loadout")}</h4>
-          <p className={styles.hint}>{t("lockHint")}</p>
-          <div className={styles.slots}>
-            {loadout.pItemIds.map((id, i) =>
-              slotIcon(`i${i}`, { type: EntityTypes.P_ITEM, id }),
-            )}
-          </div>
-          {loadout.skillCardIdGroups.map((group, g) => (
-            <div key={g} className={styles.slots}>
-              {group.map((_, i) => slotIcon(`c${g}.${i}`, slotContent(loadout, `c${g}.${i}`)))}
-            </div>
-          ))}
-
-          <h4 className={styles.heading}>{t("candidates")}</h4>
-          <p className={styles.hint}>{t("candidateHint")}</p>
-          <div className={styles.slots}>
-            {cards.map((card, i) => (
-              <div key={`c${i}`} className={styles.candidate}>
-                <div className={styles.icon}>
-                  <EntityIcon
-                    type={EntityTypes.SKILL_CARD}
-                    id={card.id}
-                    customizations={card.customizations}
-                    idolId={idolId}
-                    size="fill"
-                    onClick={running ? undefined : () => pickCard(i)}
-                  />
-                </div>
-                <IconButton
-                  icon={FaXmark}
-                  size="small"
-                  disabled={running}
-                  ariaLabel={t("remove")}
-                  onClick={() => setCards((cur) => cur.filter((_, k) => k != i))}
-                />
-              </div>
-            ))}
-            {pItemIds.map((id, i) => (
-              <div key={`i${i}`} className={styles.candidate}>
-                <div className={styles.icon}>
-                  <EntityIcon
-                    type={EntityTypes.P_ITEM}
-                    id={id}
-                    size="fill"
-                    onClick={running ? undefined : () => pickPItem(i)}
-                  />
-                </div>
-                <IconButton
-                  icon={FaXmark}
-                  size="small"
-                  disabled={running}
-                  ariaLabel={t("remove")}
-                  onClick={() => setPItemIds((cur) => cur.filter((_, k) => k != i))}
-                />
-              </div>
-            ))}
-          </div>
-          <div className={styles.actions}>
-            <Button size="sm" disabled={running} onClick={() => pickCard(cards.length)}>
-              {t("addCard")}
-            </Button>
-            <Button size="sm" disabled={running} onClick={() => pickPItem(pItemIds.length)}>
-              {t("addPItem")}
-            </Button>
-          </div>
-        </>
-      ) : status != "authenticated" ? (
-        <p className={styles.hint}>{t("signIn")}</p>
-      ) : memoriesLoading ? (
-        <p className={styles.hint}>{t("loadingMemories")}</p>
-      ) : (
-        <p className={styles.hint}>
-          {t("pairsHint", { memories: memories.length, pairs: pairCount })}
+      <div className={styles.body}>
+        <ButtonGroup
+          className={styles.modes}
+          selected={mode}
+          options={[
+            { value: "swaps", label: t("modeSwaps") },
+            { value: "memories", label: t("modeMemories") },
+          ]}
+          onChange={switchMode}
+        />
+        <p className={styles.help}>
+          {mode == "swaps" ? t("help") : t("pairsHelp")}
         </p>
-      )}
 
-      {running ? (
-        <div className={styles.progress}>
-          <p>
-            {t(`phase.${progress.phase.name}`, { count: progress.phase.count })}
-          </p>
-          <ProgressBar value={progress.done} max={progress.total} />
-          <Button fill onClick={() => abortRef.current?.abort()}>
-            {t("cancel")}
-          </Button>
-        </div>
-      ) : mode == "memories" && status != "authenticated" ? null : (
-        <Button style="primary" fill disabled={!count} onClick={run}>
-          {t(mode == "swaps" ? "start" : "startPairs", { count })}
-        </Button>
-      )}
-      {error && <p className={styles.error}>{error}</p>}
-
-      {result && (
-        <div className={styles.results}>
-          <h4 className={styles.heading}>{t("results")}</h4>
-          {!rows.length && (
-            <p className={styles.hint}>
-              {result.mode == "swaps" ? t("noSwaps") : t("noPairs")}
-            </p>
-          )}
-          {current && (
-            <p className={styles.hint}>
-              {t("currentMean", { score: Math.round(current.mean).toLocaleString(), runs: result.runs })}
-            </p>
-          )}
-          {rows.map((row, k) => (
-            <div key={k} className={c(styles.row, row.better && styles.better)}>
-              <div className={styles.moves}>
-                {result.mode == "memories" ? (
-                  <>
-                    <MemoryLine memory={row.config.main} role={t("slot", { number: 1 })} />
-                    <MemoryLine memory={row.config.sub} role={t("slot", { number: 2 })} />
-                  </>
-                ) : row.config.map((move) => {
-                  const old = slotContent(loadout, move.slot);
-                  return (
-                    <div key={move.slot} className={styles.move}>
-                      <div className={styles.icon}>
-                        <EntityIcon {...old} idolId={idolId} size="fill" showEmptyPlaceholder />
-                      </div>
-                      <FaArrowRight className={styles.arrow} aria-hidden="true" />
-                      <div className={styles.icon}>
-                        <EntityIcon
-                          type={old.type}
-                          id={move.id}
-                          customizations={move.customizations}
-                          idolId={idolId}
-                          size="fill"
-                        />
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-              <div className={styles.delta}>
-                <span className={styles.deltaValue}>{signed(row.delta)}</span>
-                <span className={styles.interval}>
-                  {t("interval", { low: signed(row.low), high: signed(row.high) })}
-                </span>
-                <span className={styles.verdict}>
-                  {row.better ? t("better") : t("notClear")}
-                </span>
-              </div>
-              <Button size="sm" style={row.better ? "primary" : "default"} onClick={() => apply(row)}>
-                {t("apply")}
-              </Button>
+        {mode == "swaps" ? (
+          <>
+            <h4 className={styles.heading}>{t("loadout")}</h4>
+            <p className={styles.hint}>{t("lockHint")}</p>
+            <div className={styles.slots}>
+              {loadout.pItemIds.map((id, i) =>
+                slotIcon(`i${i}`, { type: EntityTypes.P_ITEM, id }),
+              )}
             </div>
-          ))}
-          <p className={styles.caveat}>{t("caveat")}</p>
-        </div>
-      )}
+            {loadout.skillCardIdGroups.map((group, g) => (
+              <div key={g} className={styles.slots}>
+                {group.map((_, i) => slotIcon(`c${g}.${i}`, slotContent(loadout, `c${g}.${i}`)))}
+              </div>
+            ))}
+
+            <h4 className={styles.heading}>{t("candidates")}</h4>
+            <p className={styles.hint}>{t("candidateHint")}</p>
+            <div className={styles.slots}>
+              {cards.map((card, i) => (
+                <div key={`c${i}`} className={styles.candidate}>
+                  <div className={styles.icon}>
+                    <EntityIcon
+                      type={EntityTypes.SKILL_CARD}
+                      id={card.id}
+                      customizations={card.customizations}
+                      idolId={idolId}
+                      size="fill"
+                      onClick={running ? undefined : () => pickCard(i)}
+                    />
+                  </div>
+                  <IconButton
+                    icon={FaXmark}
+                    size="small"
+                    disabled={running}
+                    ariaLabel={t("remove")}
+                    onClick={() => setCards((cur) => cur.filter((_, k) => k != i))}
+                  />
+                </div>
+              ))}
+              {pItemIds.map((id, i) => (
+                <div key={`i${i}`} className={styles.candidate}>
+                  <div className={styles.icon}>
+                    <EntityIcon
+                      type={EntityTypes.P_ITEM}
+                      id={id}
+                      size="fill"
+                      onClick={running ? undefined : () => pickPItem(i)}
+                    />
+                  </div>
+                  <IconButton
+                    icon={FaXmark}
+                    size="small"
+                    disabled={running}
+                    ariaLabel={t("remove")}
+                    onClick={() => setPItemIds((cur) => cur.filter((_, k) => k != i))}
+                  />
+                </div>
+              ))}
+            </div>
+            <div className={styles.actions}>
+              <Button size="sm" disabled={running} onClick={() => pickCard(cards.length)}>
+                {t("addCard")}
+              </Button>
+              <Button size="sm" disabled={running} onClick={() => pickPItem(pItemIds.length)}>
+                {t("addPItem")}
+              </Button>
+              {status == "authenticated" && (
+                <Button
+                  size="sm"
+                  disabled={running || memoriesLoading || !memories.length}
+                  onClick={addFromMemories}
+                >
+                  {t("addFromMemories")}
+                </Button>
+              )}
+              {cards.length + pItemIds.length > 1 && (
+                <Button size="sm" disabled={running} onClick={clearCandidates}>
+                  {t("removeAll")}
+                </Button>
+              )}
+            </div>
+          </>
+        ) : status != "authenticated" ? (
+          <p className={styles.hint}>{t("signIn")}</p>
+        ) : memoriesLoading ? (
+          <p className={styles.hint}>{t("loadingMemories")}</p>
+        ) : (
+          <p className={styles.hint}>
+            {t("pairsHint", { memories: memories.length, pairs: pairCount })}
+          </p>
+        )}
+
+        {running ? (
+          <div className={styles.progress}>
+            <p>
+              {t(`phase.${progress.phase.name}`, { count: progress.phase.count })}
+            </p>
+            <ProgressBar value={progress.done} max={progress.total} />
+            <Button fill onClick={() => abortRef.current?.abort()}>
+              {t("cancel")}
+            </Button>
+          </div>
+        ) : mode == "memories" && status != "authenticated" ? null : (
+          <Button style="primary" fill disabled={!count} onClick={run}>
+            {t(mode == "swaps" ? "start" : "startPairs", { count })}
+          </Button>
+        )}
+        {error && <p className={styles.error}>{error}</p>}
+
+        {result && (
+          <div className={styles.results}>
+            <h4 className={styles.heading}>{t("results")}</h4>
+            {!rows.length && (
+              <p className={styles.hint}>
+                {result.mode == "swaps" ? t("noSwaps") : t("noPairs")}
+              </p>
+            )}
+            {current && (
+              <p className={styles.hint}>
+                {t("currentMean", { score: Math.round(current.mean).toLocaleString(), runs: result.runs })}
+              </p>
+            )}
+            {rows.map((row, k) => (
+              <div key={k} className={c(styles.row, row.better && styles.better)}>
+                <div className={styles.moves}>
+                  {result.mode == "memories" ? (
+                    <>
+                      <MemoryLine memory={row.config.main} role={t("slot", { number: 1 })} />
+                      <MemoryLine memory={row.config.sub} role={t("slot", { number: 2 })} />
+                    </>
+                  ) : row.config.map((move) => {
+                    const old = slotContent(loadout, move.slot);
+                    return (
+                      <div key={move.slot} className={styles.move}>
+                        <div className={styles.icon}>
+                          <EntityIcon {...old} idolId={idolId} size="fill" showEmptyPlaceholder />
+                        </div>
+                        <FaArrowRight className={styles.arrow} aria-hidden="true" />
+                        <div className={styles.icon}>
+                          <EntityIcon
+                            type={old.type}
+                            id={move.id}
+                            customizations={move.customizations}
+                            idolId={idolId}
+                            size="fill"
+                          />
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+                <div className={styles.delta}>
+                  <span className={styles.deltaValue}>{signed(row.delta)}</span>
+                  <span className={styles.interval}>
+                    {t("interval", { low: signed(row.low), high: signed(row.high) })}
+                  </span>
+                  <span className={styles.verdict}>
+                    {row.better ? t("better") : t("notClear")}
+                  </span>
+                </div>
+                <Button size="sm" style={row.better ? "primary" : "default"} onClick={() => apply(row)}>
+                  {t("apply")}
+                </Button>
+              </div>
+            ))}
+            <p className={styles.caveat}>{t("caveat")}</p>
+          </div>
+        )}
+      </div>
     </Modal>
   );
 }

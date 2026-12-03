@@ -1,5 +1,13 @@
 @use "../../styles/tokens";
 
+// The dialog's content below its title scrolls inside it: a long candidate
+// list or results would otherwise run past the screen.
+.body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+
 .help,
 .hint {
   color: tokens.$surface-ink-muted;
@@ -64,6 +72,7 @@
 
 .actions {
   display: flex;
+  flex-wrap: wrap;
   gap: tokens.$space-2;
   margin: tokens.$space-2 0 tokens.$space-3;
 }

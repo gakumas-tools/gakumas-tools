@@ -565,7 +565,9 @@
     "pairsHint": "{memories} memorias guardadas, {pairs} pares para esta fase.",
     "startPairs": "Probar {count} pares",
     "noPairs": "No tienes dos memorias del plan de esta fase.",
-    "slot": "Memoria {number}"
+    "slot": "Memoria {number}",
+    "addFromMemories": "Añadir cartas de mis memorias",
+    "removeAll": "Quitar todo"
   },
   "SimulatorLoadoutImporterModal": {
     "title": "Importar formación desde captura",
