@@ -567,7 +567,9 @@
     "noPairs": "No tienes dos memorias del plan de esta fase.",
     "slot": "Memoria {number}",
     "addFromMemories": "Añadir cartas de mis memorias",
-    "removeAll": "Quitar todo"
+    "removeAll": "Quitar todo",
+    "addPlanCards": "Añadir todas las cartas SSR y SR del plan",
+    "planHint": "Todas las cartas SSR y SR y los P-items del plan, mejorados y sin personalización, incluidos los que quizá no tengas."
   },
   "SimulatorLoadoutImporterModal": {
     "title": "Importar formación desde captura",

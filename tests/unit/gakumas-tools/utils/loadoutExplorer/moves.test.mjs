@@ -1,4 +1,5 @@
 import { test } from "node:test";
+import { PItems, SkillCards } from "gakumas-data";
 import assert from "node:assert/strict";
 import {
   applyMove,
@@ -8,6 +9,7 @@ import {
   isAllowed,
   loadoutIdentity,
   memoryCandidates,
+  planCandidates,
   singleMoves,
 } from "../../../../../gakumas-tools/utils/loadoutExplorer/moves.js";
 
@@ -89,4 +91,27 @@ test("memory candidates: what fits the loadout, each card and カスタム once"
     { id: 127, customizations: { 36: 1 } }, // 127 with 36 and 55 is in the loadout
   ]);
   assert.deepEqual(got.pItemIds, [485]); // 7 another P-idol's, 91 sense, 71 already in the loadout
+});
+
+test("plan candidates: every upgraded SSR/SR card and exam P-item of the plan", () => {
+  const got = planCandidates(LOADOUT, { cards: [{ id: 131, customizations: {} }], pItemIds: [] });
+  assert.deepEqual(got.cards[0], { id: 131, customizations: {} });
+  const ids = got.cards.map((c) => c.id);
+  assert.equal(new Set(ids).size, ids.length);
+  for (const id of ids.slice(1)) {
+    const card = SkillCards.getById(id);
+    assert.ok(["SSR", "SR"].includes(card.rarity) && card.upgraded, `${id} upgraded SSR/SR`);
+    assert.ok(["logic", "free"].includes(card.plan) && !card.pIdolId && card.type != "trouble", `${id}`);
+  }
+  // 127 is held with カスタム, so plain 127 is new; the loadout's plain cards are not.
+  assert.ok(ids.includes(127));
+  for (const id of [617, 299, 173, 181, 297, 521, 778]) assert.ok(!ids.includes(id), `${id} held`);
+  for (const id of got.pItemIds) {
+    const item = PItems.getById(id);
+    assert.ok(item.mode == "stage" && item.sourceType == "support" && ["logic", "free"].includes(item.plan), `${id}`);
+  }
+  assert.ok(!got.pItemIds.includes(71) && !got.pItemIds.includes(82), "the loadout's own P-items left out");
+  const exam = planCandidates(LOADOUT, {}, { produceExam: true });
+  assert.ok(exam.pItemIds.some((id) => PItems.getById(id).sourceType == "produce"));
+  assert.ok(ids.length > 50 && got.pItemIds.length > 20);
 });

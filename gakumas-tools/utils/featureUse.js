@@ -23,6 +23,7 @@ export const FEATURE_EVENTS = [
   "explorerRun",
   "explorerApplied",
   "explorerMemoryCandidates",
+  "explorerPlanCandidates",
   "explorerPairsRun",
   "explorerPairsApplied",
 ];

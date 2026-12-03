@@ -603,7 +603,9 @@
     "noPairs": "このステージのプランのメモリーが2つありません。",
     "slot": "メモリー{number}",
     "addFromMemories": "保存したメモリーのカードを追加",
-    "removeAll": "すべて削除"
+    "removeAll": "すべて削除",
+    "addPlanCards": "プランのSSR・SRカードをすべて追加",
+    "planHint": "プランのSSR・SRカードとPアイテムをすべて、強化済み・カスタムなしで追加しました。持っていないものも含みます。"
   },
   "SimulatorLoadoutImporterModal": {
     "title": "スクリーンショットから編成を読み込み",
