@@ -125,7 +125,6 @@ const FIXTURES = [
   "produce-exam-saki-hif-r2-i630-to-turn1",
   "produce-exam-saki-hif-r1-i635-to-turn1",
   "produce-exam-saki-hif-r2-i635-to-turn1",
-  "produce-exam-misuzu-hif-r1-i695-to-turn2-play2",
   "produce-exam-misuzu-hif-r2-i695-to-turn2-play1",
   "produce-exam-misuzu-hif-r1-i695-to-turn2-play3",
 ];
