@@ -526,7 +526,36 @@
     "share": "Compartir",
     "openLoadouts": "Formaciones",
     "import": "Importar",
-    "copyFailed": "No se ha podido copiar la URL"
+    "copyFailed": "No se ha podido copiar la URL",
+    "explore": "Explorar"
+  },
+  "LoadoutExplorerModal": {
+    "title": "Explorar cambios",
+    "help": "Elige cartas de habilidad y P-items que podrías llevar. El simulador prueba cada uno en cada casilla sin bloquear, luego combina los mejores, y los compara con tu configuración con los mismos sorteos.",
+    "loadout": "Tu configuración",
+    "lockHint": "Toca una casilla para bloquearla o desbloquearla. Las casillas bloqueadas nunca se cambian; la carta y el P-item propios del P-idol empiezan bloqueados.",
+    "candidates": "Candidatos",
+    "candidateHint": "Toca una carta candidata para ajustar su personalización o cambiarla.",
+    "addCard": "Añadir carta",
+    "addPItem": "Añadir P-item",
+    "remove": "Quitar",
+    "locked": "Bloqueada",
+    "start": "Probar {count} cambios",
+    "cancel": "Cancelar",
+    "phase": {
+      "singles": "Probando {count} cambios sueltos…",
+      "combos": "Probando {count} combinaciones de los mejores…",
+      "final": "Comprobando los {count} mejores con sorteos nuevos…"
+    },
+    "failed": "La búsqueda se detuvo por un error.",
+    "results": "Resultados",
+    "noSwaps": "Ningún candidato cabe en una casilla sin bloquear.",
+    "currentMean": "Tu configuración: {score} de media en {runs} partidas.",
+    "interval": "95%: {low} a {high}",
+    "better": "Mejor",
+    "notClear": "No claramente mejor",
+    "apply": "Aplicar",
+    "caveat": "Ordenado por el juego automático del simulador; tu juego puede ser distinto."
   },
   "SimulatorLoadoutImporterModal": {
     "title": "Importar formación desde captura",

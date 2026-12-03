@@ -554,7 +554,36 @@
     "share": "공유",
     "openLoadouts": "편성",
     "import": "가져오기",
-    "copyFailed": "URL을 복사하지 못했습니다"
+    "copyFailed": "URL을 복사하지 못했습니다",
+    "explore": "탐색"
+  },
+  "LoadoutExplorerModal": {
+    "title": "교체 탐색",
+    "help": "가져갈 수 있는 스킬 카드와 P아이템을 고르면, 시뮬레이터가 잠기지 않은 각 칸에 넣어 보고, 좋은 것끼리 조합한 뒤, 같은 난수로 지금 편성과 비교해 순위를 매깁니다.",
+    "loadout": "지금 편성",
+    "lockHint": "칸을 탭하면 잠금/해제됩니다. 잠긴 칸은 교체하지 않습니다. P아이돌 고유 카드와 P아이템은 처음부터 잠겨 있습니다.",
+    "candidates": "후보",
+    "candidateHint": "후보 카드를 탭하면 커스텀을 설정하거나 바꿀 수 있습니다.",
+    "addCard": "스킬 카드 추가",
+    "addPItem": "P아이템 추가",
+    "remove": "삭제",
+    "locked": "잠김",
+    "start": "{count}가지 시도",
+    "cancel": "취소",
+    "phase": {
+      "singles": "{count}가지 교체를 시도하는 중…",
+      "combos": "상위 조합 {count}가지를 시도하는 중…",
+      "final": "상위 {count}개를 새 난수로 확인하는 중…"
+    },
+    "failed": "오류로 탐색이 멈췄습니다.",
+    "results": "결과",
+    "noSwaps": "잠기지 않은 칸에 들어갈 후보가 없습니다.",
+    "currentMean": "지금 편성: {runs}회 평균 {score}",
+    "interval": "95%: {low} ~ {high}",
+    "better": "개선",
+    "notClear": "개선이 확실하지 않음",
+    "apply": "적용",
+    "caveat": "시뮬레이터 자동 플레이 기준 순위입니다. 실제 플레이와 다를 수 있습니다."
   },
   "SimulatorLoadoutImporterModal": {
     "title": "스크린샷에서 편성 불러오기",

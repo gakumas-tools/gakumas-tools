@@ -554,7 +554,36 @@
     "share": "Share",
     "openLoadouts": "Loadouts",
     "import": "Import",
-    "copyFailed": "Couldn't copy the URL"
+    "copyFailed": "Couldn't copy the URL",
+    "explore": "Explore"
+  },
+  "LoadoutExplorerModal": {
+    "title": "Explore swaps",
+    "help": "Pick skill cards and P-items you could bring. The simulator tries each in every unlocked slot, then the best together, and ranks them against your loadout on the same draws.",
+    "loadout": "Your loadout",
+    "lockHint": "Tap a slot to lock or unlock it. Locked slots are never swapped; the P-idol's own card and P-item start locked.",
+    "candidates": "Candidates",
+    "candidateHint": "Tap a candidate card to set its customization or change it.",
+    "addCard": "Add skill card",
+    "addPItem": "Add P-item",
+    "remove": "Remove",
+    "locked": "Locked",
+    "start": "Try {count} swaps",
+    "cancel": "Cancel",
+    "phase": {
+      "singles": "Trying {count} single swaps…",
+      "combos": "Trying {count} combinations of the best…",
+      "final": "Checking the best {count} on fresh draws…"
+    },
+    "failed": "The search stopped with an error.",
+    "results": "Results",
+    "noSwaps": "None of the candidates fits an unlocked slot.",
+    "currentMean": "Your loadout: {score} on average over {runs} runs.",
+    "interval": "95%: {low} to {high}",
+    "better": "Better",
+    "notClear": "Not clearly better",
+    "apply": "Apply",
+    "caveat": "Ranked by the simulator's auto-play; your play may differ."
   },
   "SimulatorLoadoutImporterModal": {
     "title": "Import loadout from screenshot",

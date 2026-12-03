@@ -562,7 +562,36 @@
     "share": "共有",
     "openLoadouts": "編成",
     "import": "読み込み",
-    "copyFailed": "URLをコピーできませんでした"
+    "copyFailed": "URLをコピーできませんでした",
+    "explore": "探索"
+  },
+  "LoadoutExplorerModal": {
+    "title": "入れ替えを探索",
+    "help": "持っていけるスキルカードやPアイテムを選ぶと、シミュレーターがロックされていない各枠に入れて試し、良いものを組み合わせ、同じ乱数で今の編成と比べて順位をつけます。",
+    "loadout": "今の編成",
+    "lockHint": "枠をタップするとロック／解除します。ロックした枠は入れ替えません。Pアイドル固有のスキルカードとPアイテムは最初からロックされています。",
+    "candidates": "候補",
+    "candidateHint": "候補のカードをタップすると、カスタムの設定や変更ができます。",
+    "addCard": "スキルカードを追加",
+    "addPItem": "Pアイテムを追加",
+    "remove": "削除",
+    "locked": "ロック中",
+    "start": "{count}通りを試す",
+    "cancel": "キャンセル",
+    "phase": {
+      "singles": "{count}通りの入れ替えを試しています…",
+      "combos": "上位の組み合わせ{count}通りを試しています…",
+      "final": "上位{count}件を新しい乱数で確認しています…"
+    },
+    "failed": "エラーで探索が止まりました。",
+    "results": "結果",
+    "noSwaps": "ロックされていない枠に入る候補がありません。",
+    "currentMean": "今の編成: {runs}回の平均 {score}",
+    "interval": "95%: {low} 〜 {high}",
+    "better": "改善",
+    "notClear": "改善とは言えない",
+    "apply": "適用",
+    "caveat": "シミュレーターの自動プレイでの順位です。実際のプレイでは異なる場合があります。"
   },
   "SimulatorLoadoutImporterModal": {
     "title": "スクリーンショットから編成を読み込み",

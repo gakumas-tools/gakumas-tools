@@ -19,6 +19,7 @@ All notable changes to the contest simulator will be documented in this file.
 ## 2026-12-03
 
 - Add contest season 57 preview
+- Add Explore: try skill cards and P-items in your loadout's slots, ranked by the simulator's auto-play
 
 ## 2026-11-28
 
