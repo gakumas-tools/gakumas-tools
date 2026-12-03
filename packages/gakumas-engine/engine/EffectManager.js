@@ -1,8 +1,8 @@
-import { PItems, SkillCards } from "gakumas-data";
+import { PItems } from "gakumas-data";
 import { DEFAULT_EFFECTS, S } from "../constants";
 import EngineComponent from "./EngineComponent";
 import { isPIdolPItemEffect } from "./BuffManager";
-import { shallowCopy } from "../utils";
+import { shallowCopy, skillCardLogEntity, skillCardOf } from "../utils";
 import { normalizeEffect } from "../normalizeEffect";
 
 function anyHasConditions(effects) {
@@ -84,15 +84,14 @@ export default class EffectManager extends EngineComponent {
 
   initializeCardEffects(state) {
     for (let i = 0; i < state[S.cardMap].length; i++) {
-      const skillCardId = state[S.cardMap][i].id;
+      const entry = state[S.cardMap][i];
 
-      const skillCard = SkillCards.getById(skillCardId);
+      const skillCard = skillCardOf(entry);
       const cardEffects = this.engine.cardManager.getLines(state, i, "effects");
       if (cardEffects.length) {
         this.logger.debug("Setting card effects", skillCard.name, cardEffects);
         this.setEffects(state, cardEffects, {
-          type: "skillCard",
-          id: skillCardId,
+          ...skillCardLogEntity(entry),
           idx: i,
           primary: true,
         });
@@ -289,8 +288,7 @@ export default class EffectManager extends EngineComponent {
           [effect],
           card != null
             ? {
-                type: "skillCardEffect",
-                id: state[S.cardMap][card].id,
+                ...skillCardLogEntity(state[S.cardMap][card], "skillCardEffect"),
                 idx: card,
               }
             : null,
@@ -408,8 +406,7 @@ export default class EffectManager extends EngineComponent {
         // when they fire.
         if (!inheritedSource && card != null) {
           inheritedSource = {
-            type: "skillCardEffect",
-            id: state[S.cardMap][card].id,
+            ...skillCardLogEntity(state[S.cardMap][card], "skillCardEffect"),
             idx: card,
           };
         }

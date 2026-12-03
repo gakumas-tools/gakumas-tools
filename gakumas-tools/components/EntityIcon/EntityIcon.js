@@ -1,7 +1,7 @@
 import { memo, useContext } from "react";
 import { useTranslations } from "next-intl";
 import { FaPlus } from "react-icons/fa6";
-import { Idols } from "gakumas-data";
+import { Idols, SkillCards } from "gakumas-data";
 import Image from "@/components/Image";
 import c from "@/utils/classNames";
 import {
@@ -18,6 +18,8 @@ import styles from "./EntityIcon.module.scss";
 function EntityIcon({
   type,
   id,
+  // A skill card's level: 2 for a ++ card (the id of its + card).
+  level,
   index,
   customizations,
   indications,
@@ -30,7 +32,10 @@ function EntityIcon({
 }) {
   const t = useTranslations("EntityIcon");
   const SwapButton = useContext(SwapButtonContext);
-  const entity = ENTITY_DATA_BY_TYPE[type].getById(id);
+  const entity =
+    type == EntityTypes.SKILL_CARD
+      ? SkillCards.getAtLevel(id, level)
+      : ENTITY_DATA_BY_TYPE[type].getById(id);
   const icon = resolveEntityIcon(entity, idolId);
 
   let displayName = entity?.name;

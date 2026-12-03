@@ -1,5 +1,5 @@
 import { G, GROWTH_FIELDS, S } from "../constants";
-import { deepCopy, shuffle } from "../utils";
+import { deepCopy, handLogCard, shuffle } from "../utils";
 import BaseStrategy from "./BaseStrategy";
 
 const MAX_DEPTH = 3;
@@ -162,10 +162,9 @@ export default class HeuristicStrategy extends BaseStrategy {
 
     if (handLog)
       handLog.data = {
-        handCards: state[S.handCards].map((card) => ({
-          id: state[S.cardMap][card].id,
-          c: state[S.cardMap][card].c11n,
-        })),
+        handCards: state[S.handCards].map((card) =>
+          handLogCard(state[S.cardMap][card]),
+        ),
         scores,
         selectedIndex,
         state: this.engine.logger.getHandStateForLogging(state),

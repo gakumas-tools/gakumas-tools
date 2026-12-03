@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { SkillCards } from "gakumas-data";
-import { G, S, getBaseId } from "gakumas-engine";
+import { G, S, getBaseId, skillCardOf } from "gakumas-engine";
 import { createEngine, parseActions } from "../helpers.mjs";
 
 const TODOITE_PLUS = 153;
@@ -178,7 +178,7 @@ test("スキルカードサポート raises base to +, + to ++, and stops at ++ 
   const clap = state[S.cardMap].findIndex((c) => c.id === 44);
   const touch = state[S.cardMap].findIndex((c) => c.id === 123);
   const laugh = state[S.cardMap].findIndex((c) => c.id === 65);
-  const name = (card) => SkillCards.getById(state[S.cardMap][card].id).name;
+  const name = (card) => skillCardOf(state[S.cardMap][card]).name;
 
   assert.equal(engine.cardManager.supportUpgrade(state, clap), true);
   assert.equal(name(clap), "手拍子+");
@@ -188,7 +188,8 @@ test("スキルカードサポート raises base to +, + to ++, and stops at ++ 
   assert.equal(engine.cardManager.supportUpgrade(state, clap), false);
   assert.equal(engine.cardManager.supportUpgrade(state, touch), true);
   assert.equal(name(touch), "ふれあい++");
-  assert.equal(state[S.cardMap][touch].id, 10123);
+  assert.equal(state[S.cardMap][touch].id, 123);
+  assert.equal(state[S.cardMap][touch].level, 2);
   assert.equal(engine.cardManager.supportUpgrade(state, laugh), false);
   assert.equal(name(laugh), "思い出し笑い+");
 });
@@ -200,9 +201,10 @@ test("200%スマイル++ (run #16's ログ): cost 5, the + card's effects", () =
   const state = engine.getInitialState(true);
   const smile = state[S.cardMap].findIndex((c) => c.id === 149);
   assert.equal(engine.cardManager.supportUpgrade(state, smile), true);
-  const card = SkillCards.getById(state[S.cardMap][smile].id);
+  const card = skillCardOf(state[S.cardMap][smile]);
   assert.equal(card.name, "200%スマイル++");
-  assert.equal(card.id, 10149);
+  assert.equal(card.id, 149);
+  assert.equal(card.upgradeLevel, 2);
 });
 
 test("run #11's ++ popups: 前途洋々++, 元気な挨拶++ and a support's 紅葉ランニング++", () => {
@@ -210,12 +212,13 @@ test("run #11's ++ popups: 前途洋々++, 元気な挨拶++ and a support's 紅
   // 紅葉ランニング+ 453 (support card) → ++ (adds 元気+1).
   const engine = createEngine({ skillCardIds: [71, 47, 453] });
   const state = engine.getInitialState(true);
-  const name = (card) => SkillCards.getById(state[S.cardMap][card].id).name;
+  const name = (card) => skillCardOf(state[S.cardMap][card]).name;
   for (const [id, plusPlus] of [[71, "前途洋々++"], [47, "元気な挨拶++"], [453, "紅葉ランニング++"]]) {
     const card = state[S.cardMap].findIndex((c) => c.id === id);
     assert.equal(engine.cardManager.supportUpgrade(state, card), true);
     assert.equal(name(card), plusPlus);
-    assert.equal(state[S.cardMap][card].id, 10000 + id);
+    assert.equal(state[S.cardMap][card].id, id);
+    assert.equal(state[S.cardMap][card].level, 2);
     assert.equal(state[S.cardMap][card].baseId, id - 1);
   }
 });
@@ -226,17 +229,21 @@ test("run #14's ++ popup: パステル気分++ costs 2", () => {
   const state = engine.getInitialState(true);
   const card = state[S.cardMap].findIndex((c) => c.id === 67);
   assert.equal(engine.cardManager.supportUpgrade(state, card), true);
-  const plusPlus = SkillCards.getById(state[S.cardMap][card].id);
+  const plusPlus = skillCardOf(state[S.cardMap][card]);
   assert.equal(plusPlus.name, "パステル気分++");
-  assert.equal(state[S.cardMap][card].id, 10067);
+  assert.equal(state[S.cardMap][card].id, 67);
+  assert.equal(state[S.cardMap][card].level, 2);
   assert.equal(state[S.cardMap][card].baseId, 66);
   assert.equal(plusPlus.cost[0].actions[0].rhs.value, 2);
 });
 
-test("++ cards are found by id but never listed", () => {
+test("++ cards are found at level 2 of their + id, never by id alone, and never listed", () => {
   const plusPlus = SkillCards.getPlusPlus(45);
   assert.equal(plusPlus.name, "手拍子++");
-  assert.equal(SkillCards.getById(plusPlus.id), plusPlus);
+  assert.equal(plusPlus.id, 45);
+  assert.equal(SkillCards.getAtLevel(45, 2), plusPlus);
+  assert.equal(SkillCards.getById(45).name, "手拍子+");
+  assert.equal(SkillCards.getAtLevel(45), SkillCards.getById(45));
   assert.equal(getBaseId(plusPlus), 44);
   assert.ok(!SkillCards.getAll().some((c) => c.upgradeLevel == 2));
   assert.ok(

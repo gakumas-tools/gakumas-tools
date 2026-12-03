@@ -159,11 +159,18 @@ export function mergeResults(results) {
   };
 }
 
+// A skill card's identity in the stats: its id, and "++" for a ++ card (the
+// id of its + card at level 2), so a ++ card keeps a row of its own.
+export function cardStatId(id, level) {
+  return level == 2 ? `${id}++` : `${id}`;
+}
+
 const plainCardKeys = new Map();
 const customizedCardKeys = new WeakMap();
 
-// Same string as JSON.stringify({ id, c: c || null }), memoized per card.
-function cardUsageKey(id, c) {
+// Same string as JSON.stringify({ id, c: c || null }) ({ id, level: 2, c }
+// for a ++ card), memoized per card.
+function cardUsageKey(id, c, level) {
   let keys = plainCardKeys;
   if (c) {
     keys = customizedCardKeys.get(c);
@@ -172,10 +179,13 @@ function cardUsageKey(id, c) {
       customizedCardKeys.set(c, keys);
     }
   }
-  let key = keys.get(id);
+  const statId = cardStatId(id, level);
+  let key = keys.get(statId);
   if (key === undefined) {
-    key = JSON.stringify({ id, c: c || null });
-    keys.set(id, key);
+    key = JSON.stringify(
+      level == 2 ? { id, level: 2, c: c || null } : { id, c: c || null },
+    );
+    keys.set(statId, key);
   }
   return key;
 }
@@ -216,14 +226,16 @@ export function accumulateCardUsage(logs, cardUsage) {
     // doesn't double-count.
     const handCounts = new Map();
     for (let i = 0; i < handCards.length; i++) {
-      const { id, c } = handCards[i];
-      const key = cardUsageKey(id, c);
+      const { id, c, level } = handCards[i];
+      const key = cardUsageKey(id, c, level);
       handCounts.set(key, (handCounts.get(key) || 0) + 1);
     }
     for (const [key, count] of handCounts) {
       const prev = drawCountThisTurn.get(key) || 0;
       if (count > prev) {
-        const sample = handCards.find((h) => cardUsageKey(h.id, h.c) === key);
+        const sample = handCards.find(
+          (h) => cardUsageKey(h.id, h.c, h.level) === key,
+        );
         if (!turnData[key]) {
           turnData[key] = {
             id: sample.id,
@@ -231,6 +243,7 @@ export function accumulateCardUsage(logs, cardUsage) {
             use: 0,
             draw: count,
           };
+          if (sample.level == 2) turnData[key].level = 2;
         } else {
           turnData[key].draw += count - prev;
         }
@@ -239,10 +252,11 @@ export function accumulateCardUsage(logs, cardUsage) {
     }
 
     if (selectedIndex != null && handCards[selectedIndex]) {
-      const { id, c } = handCards[selectedIndex];
-      const key = cardUsageKey(id, c);
+      const { id, c, level } = handCards[selectedIndex];
+      const key = cardUsageKey(id, c, level);
       if (!turnData[key]) {
         turnData[key] = { id, c: c || null, use: 0, draw: 0 };
+        if (level == 2) turnData[key].level = 2;
       }
       turnData[key].use++;
       // The played copy has left the hand, so a copy drawn later this turn
@@ -362,15 +376,17 @@ export function accumulateScoreStats(logs, scoreStats) {
       if (!shouldRecord) continue;
 
       const turn = ensureScoreTurn(scoreStats.turns, group.startTurn);
-      const key = `${keyType}:${group.entity.id}`;
+      const { id, level } = group.entity;
+      const key = `${keyType}:${keyType == "skillCard" ? cardStatId(id, level) : id}`;
       if (!turn.byEntity[key]) {
         turn.byEntity[key] = {
           type: keyType,
-          id: group.entity.id,
+          id,
           uses: 0,
           score: 0,
           scoreByType: { vocal: 0, dance: 0, visual: 0 },
         };
+        if (keyType == "skillCard" && level == 2) turn.byEntity[key].level = 2;
       }
       if (countsAsUse) {
         turn.byEntity[key].uses += 1;

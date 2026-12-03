@@ -61,3 +61,27 @@ test("a card that is never used still shows its score", () => {
   const byCard = combineTurn({}, score(100, 50), runVariantUses([{}]));
   assert.deepEqual(rows(byCard), [{ id: 100, c: null, use: 0, score: 50 }]);
 });
+
+test("a ++ card (its + card's id at level 2) keeps a row and its score apart from the + card", () => {
+  const usage = [
+    {
+      a: { id: 87, c: null, use: 1, draw: 1 },
+      b: { id: 87, c: null, level: 2, use: 2, draw: 2 },
+    },
+  ];
+  const scoreTurn = {
+    byEntity: {
+      "skillCard:87": { type: "skillCard", id: 87, score: 100, scoreByType: { vocal: 100, dance: 0, visual: 0 } },
+      "skillCard:87++": { type: "skillCard", id: 87, level: 2, score: 500, scoreByType: { vocal: 500, dance: 0, visual: 0 } },
+    },
+  };
+  const runUses = runVariantUses(usage);
+  const total = combineTotal([{ byCard: combineTurn(usage[0], scoreTurn, runUses) }]);
+  const byLevel = Object.values(total)
+    .map(({ id, level, use, score }) => ({ id, level, use, score }))
+    .sort((a, b) => (a.level ?? 0) - (b.level ?? 0));
+  assert.deepEqual(byLevel, [
+    { id: 87, level: undefined, use: 1, score: 100 },
+    { id: 87, level: 2, use: 2, score: 500 },
+  ]);
+});

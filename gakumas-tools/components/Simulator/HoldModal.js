@@ -50,12 +50,13 @@ export default function HoldModal({ decision, onDecision, idolId }) {
                 <EntityIcon
                   type={EntityTypes.SKILL_CARD}
                   id={card.id}
+                  level={card.level}
                   customizations={card.c11n}
                   idolId={idolId}
                   size="fill"
                 />
               </div>
-              {SkillCards.getById(card.id).name}
+              {SkillCards.getAtLevel(card.id, card.level).name}
             </button>
           );
         })}
