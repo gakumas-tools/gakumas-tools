@@ -1,4 +1,5 @@
 import {
+  resetRand,
   scorePDrinkTurns,
   StageEngine,
   StagePlayer,
@@ -41,6 +42,34 @@ export function scorePDrinkOptions(
     strategyName,
   );
   return scorePDrinkTurns(engine, strategy, options, { seed, runsPerOption });
+}
+
+// The scores of one loadout's runs from .. from + count - 1, run r played on
+// seed + r + 1, so a loadout's runs come out the same however they're split
+// across workers and every loadout in a batch plays the same seeds. Reseeds
+// from Math.random afterwards, so workers that scored the same runs don't
+// go on with the same draws.
+export async function scoreLoadoutRuns(
+  idolStageConfig,
+  linkConfigs,
+  strategyName,
+  { seed, from, count },
+) {
+  const { engine, strategy } = createEngine(
+    idolStageConfig,
+    linkConfigs,
+    strategyName,
+  );
+  try {
+    const scores = [];
+    for (let r = from; r < from + count; r++) {
+      resetRand(seed + r + 1);
+      scores.push((await new StagePlayer(engine, strategy).play()).score);
+    }
+    return scores;
+  } finally {
+    resetRand(Math.floor(Math.random() * 2 ** 32));
+  }
 }
 
 export function createSimulation(

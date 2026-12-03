@@ -33,8 +33,17 @@ class FakeWorker extends EventTarget {
     this.queue = this.queue.then(() => this.handle(message));
   }
 
-  async handle({ type, runId, numRuns }) {
+  async handle({ type, runId, numRuns, ...data }) {
     if (this.terminated) return;
+    if (type === "scoreLoadout") {
+      await sleep(data.count * msPerRun(this.index));
+      const { idolStageConfig, seed, from, count } = data;
+      const scores = Array.from(
+        { length: count },
+        (_, i) => idolStageConfig.k * 1000 + seed + from + i + 1
+      );
+      this.reply({ type: "loadoutScores", runId, scores });
+    }
     if (type === "chunk") {
       await sleep(numRuns * msPerRun(this.index));
       this.runs += numRuns;
@@ -56,7 +65,7 @@ class FakeWorker extends EventTarget {
 }
 globalThis.Worker = FakeWorker;
 
-const { retainWorkerPool, runOnWorkers } = await import(
+const { retainWorkerPool, runOnWorkers, scoreLoadoutsOnWorkers } = await import(
   "../../../../gakumas-tools/simulator/workerPool.js"
 );
 
@@ -130,4 +139,40 @@ test("a worker that fails to load while prewarming is replaced", async () => {
   await runOnWorkers({ ...config, numRuns: 100 }, () => {});
   assert.equal(workers.length, 8);
   release();
+});
+
+test("a batch puts every loadout's runs back in seed order", async () => {
+  msPerRun = (i) => (i % 2 ? 0.02 : 0.05);
+  const progress = [];
+  const scores = await scoreLoadoutsOnWorkers(
+    {
+      ...config,
+      idolStageConfigs: [{ k: 1 }, { k: 2 }, { k: 3 }],
+      seed: 10,
+      runs: 600,
+    },
+    (p) => progress.push(p)
+  );
+  assert.equal(scores.length, 3);
+  scores.forEach((runs, k) =>
+    assert.deepEqual(
+      runs,
+      Array.from({ length: 600 }, (_, r) => (k + 1) * 1000 + 10 + r + 1)
+    )
+  );
+  assert.equal(progress.at(-1).done, 1800);
+  assert.equal(progress.at(-1).total, 1800);
+  assert.ok(progress.every((p) => p.runsPerSecond > 0));
+});
+
+test("aborting a batch rejects it", async () => {
+  msPerRun = () => 1;
+  const controller = new AbortController();
+  const batch = scoreLoadoutsOnWorkers(
+    { ...config, idolStageConfigs: [{ k: 1 }], seed: 0, runs: 1000 },
+    () => {},
+    controller.signal
+  );
+  controller.abort(new DOMException("stop", "AbortError"));
+  await assert.rejects(batch, /stop/);
 });
