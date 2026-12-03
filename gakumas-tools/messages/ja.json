@@ -601,7 +601,9 @@
     "pairsHint": "保存したメモリー{memories}件、このステージで{pairs}通り。",
     "startPairs": "{count}通りを試す",
     "noPairs": "このステージのプランのメモリーが2つありません。",
-    "slot": "メモリー{number}"
+    "slot": "メモリー{number}",
+    "addFromMemories": "保存したメモリーのカードを追加",
+    "removeAll": "すべて削除"
   },
   "SimulatorLoadoutImporterModal": {
     "title": "スクリーンショットから編成を読み込み",

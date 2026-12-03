@@ -593,7 +593,9 @@
     "pairsHint": "저장한 메모리 {memories}개, 이 스테이지에서 {pairs}가지.",
     "startPairs": "{count}가지 시도",
     "noPairs": "이 스테이지 플랜의 메모리가 두 개 이상 없습니다.",
-    "slot": "메모리 {number}"
+    "slot": "메모리 {number}",
+    "addFromMemories": "저장한 메모리의 카드 추가",
+    "removeAll": "모두 삭제"
   },
   "SimulatorLoadoutImporterModal": {
     "title": "스크린샷에서 편성 불러오기",

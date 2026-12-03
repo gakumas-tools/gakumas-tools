@@ -7,6 +7,7 @@ import {
   defaultLocks,
   isAllowed,
   loadoutIdentity,
+  memoryCandidates,
   singleMoves,
 } from "../../../../../gakumas-tools/utils/loadoutExplorer/moves.js";
 
@@ -73,4 +74,19 @@ test("combinations use different slots and stay legal in turn", () => {
   assert.ok(!keys.some((k) => k.includes("c0.1:96") && k.includes("c0.1:131")));
   assert.ok(combos.every((c) => c.length >= 2 && c.length <= 3));
   assert.equal(applyMoves(LOADOUT, combos[0]).skillCardIdGroups[0][1], 96);
+});
+
+test("memory candidates: what fits the loadout, each card and カスタム once", () => {
+  const memories = [
+    { skillCardIds: [96, 186, 24, 131, 0, 96], customizations: [{ 21: 1 }, {}, {}, {}, {}, { 21: 1 }], pItemIds: [485, 7, 91, 71] },
+    { skillCardIds: [96, 131, 127, 127], customizations: [{ 21: 0 }, {}, { 36: 1, 55: 1 }, { 36: 1 }], pItemIds: [485] },
+  ];
+  const got = memoryCandidates(LOADOUT, memories, { cards: [{ id: 131, customizations: {} }], pItemIds: [] });
+  assert.deepEqual(got.cards, [
+    { id: 131, customizations: {} }, // already a candidate, kept first
+    { id: 96, customizations: { 21: 1 } },
+    { id: 96, customizations: { 21: 0 } }, // another カスタム of the same card
+    { id: 127, customizations: { 36: 1 } }, // 127 with 36 and 55 is in the loadout
+  ]);
+  assert.deepEqual(got.pItemIds, [485]); // 7 another P-idol's, 91 sense, 71 already in the loadout
 });

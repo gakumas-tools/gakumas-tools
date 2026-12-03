@@ -134,3 +134,44 @@ export function combineMoves(loadout, rankedMoves, { depth = 2, top = 5 } = {}) 
 export function applyMoves(loadout, moves) {
   return moves.reduce(applyMove, loadout);
 }
+
+// A card's カスタム as a key: the levels it sets, in id order, zeros left out.
+function customizationKey(customizations) {
+  return Object.entries(customizations || {})
+    .filter(([, level]) => level)
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([id, level]) => `${id}x${level}`)
+    .join(",");
+}
+
+// The candidates with the skill cards (each with its カスタム) and P-items of
+// the player's saved memories added: those that fit the loadout's P-idol and
+// plan, each once, leaving out what is already a candidate or already in the
+// loadout (a card with the same カスタム, a P-item).
+export function memoryCandidates(loadout, memories, candidates = {}) {
+  const identity = loadoutIdentity(loadout);
+  const cards = [...(candidates.cards || [])];
+  const pItemIds = [...(candidates.pItemIds || [])];
+  const seen = new Set([
+    ...cards.map((c) => `${c.id}:${customizationKey(c.customizations)}`),
+    ...loadout.skillCardIdGroups.flatMap((ids, g) =>
+      ids.map((id, i) => `${id}:${customizationKey(loadout.customizationGroups[g]?.[i])}`),
+    ),
+  ]);
+  const items = new Set([...pItemIds, ...loadout.pItemIds]);
+  for (const memory of memories) {
+    (memory.skillCardIds || []).forEach((id, i) => {
+      const customizations = memory.customizations?.[i] || {};
+      const key = `${id}:${customizationKey(customizations)}`;
+      if (!id || seen.has(key) || !fitsIdol(SkillCards.getById(id), identity)) return;
+      seen.add(key);
+      cards.push({ id, customizations: { ...customizations } });
+    });
+    for (const id of memory.pItemIds || []) {
+      if (!id || items.has(id) || !fitsIdol(PItems.getById(id), identity)) continue;
+      items.add(id);
+      pItemIds.push(id);
+    }
+  }
+  return { cards, pItemIds };
+}

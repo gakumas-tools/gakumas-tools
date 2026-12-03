@@ -593,7 +593,9 @@
     "pairsHint": "{memories} saved memories, {pairs} pairs for this stage.",
     "startPairs": "Try {count} pairs",
     "noPairs": "No two of your memories share this stage's plan.",
-    "slot": "Memory {number}"
+    "slot": "Memory {number}",
+    "addFromMemories": "Add cards from my memories",
+    "removeAll": "Remove all"
   },
   "SimulatorLoadoutImporterModal": {
     "title": "Import loadout from screenshot",

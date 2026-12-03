@@ -593,7 +593,9 @@
     "pairsHint": "已保存 {memories} 张回忆卡，本关共 {pairs} 种组合。",
     "startPairs": "尝试 {count} 种组合",
     "noPairs": "没有两张符合本关培育方针的回忆卡。",
-    "slot": "回忆卡 {number}"
+    "slot": "回忆卡 {number}",
+    "addFromMemories": "添加我的回忆卡中的卡",
+    "removeAll": "全部移除"
   },
   "SimulatorLoadoutImporterModal": {
     "title": "从截图导入编组",
