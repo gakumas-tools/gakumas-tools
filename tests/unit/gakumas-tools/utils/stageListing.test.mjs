@@ -75,7 +75,13 @@ test("a contest season's board has its three stages, in stage order", () => {
 
 test("contest seasons come newest first, each once, and only numbered ones", () => {
   const seasons = contestSeasons();
-  assert.equal(seasons[0], 56);
+  const newest = Math.max(
+    ...Stages.getAll()
+      .filter((stage) => stage.type == "contest" && stage.season > 0)
+      .map((stage) => stage.season),
+  );
+  assert.ok(newest >= 56);
+  assert.equal(seasons[0], newest);
   assert.equal(seasons.at(-1), 1);
   assert.equal(new Set(seasons).size, seasons.length);
   assert.ok(seasons.every((season) => Number.isSafeInteger(season) && season > 0));
