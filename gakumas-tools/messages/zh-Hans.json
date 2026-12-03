@@ -554,7 +554,36 @@
     "share": "分享",
     "openLoadouts": "编组",
     "import": "导入",
-    "copyFailed": "无法复制 URL"
+    "copyFailed": "无法复制 URL",
+    "explore": "探索"
+  },
+  "LoadoutExplorerModal": {
+    "title": "探索替换",
+    "help": "选出你可以带上的技能卡和P道具，模拟器会把每一个放进每个未锁定的位置试一遍，再组合表现最好的，并在相同的随机数下与当前编成比较排名。",
+    "loadout": "当前编成",
+    "lockHint": "点击位置可锁定或解锁。锁定的位置不会被替换；P偶像专属的技能卡和P道具默认锁定。",
+    "candidates": "候选",
+    "candidateHint": "点击候选卡可设置或更改其自定义。",
+    "addCard": "添加技能卡",
+    "addPItem": "添加P道具",
+    "remove": "移除",
+    "locked": "已锁定",
+    "start": "尝试 {count} 种",
+    "cancel": "取消",
+    "phase": {
+      "singles": "正在尝试 {count} 种单项替换…",
+      "combos": "正在尝试 {count} 种最佳组合…",
+      "final": "正在用新的随机数确认前 {count} 名…"
+    },
+    "failed": "探索因错误而停止。",
+    "results": "结果",
+    "noSwaps": "没有候选能放进未锁定的位置。",
+    "currentMean": "当前编成：{runs} 次平均 {score}",
+    "interval": "95%：{low} 至 {high}",
+    "better": "更好",
+    "notClear": "未明显更好",
+    "apply": "应用",
+    "caveat": "按模拟器自动游玩排名；你的实际游玩可能不同。"
   },
   "SimulatorLoadoutImporterModal": {
     "title": "从截图导入编组",

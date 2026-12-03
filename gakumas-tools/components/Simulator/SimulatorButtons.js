@@ -6,6 +6,7 @@ import {
   FaCheck,
   FaCircleExclamation,
   FaFileImport,
+  FaFlask,
   FaRegCopy,
   FaRegFloppyDisk,
   FaRegTrashCan,
@@ -20,6 +21,11 @@ import LoadoutContext from "@/contexts/LoadoutContext";
 import ModalContext from "@/contexts/ModalContext";
 import styles from "./Simulator.module.scss";
 
+const LoadoutExplorerModal = dynamic(
+  () => import("@/components/LoadoutExplorerModal"),
+  { ssr: false, loading: ModalLoading },
+);
+
 const SimulatorLoadoutImporterModal = dynamic(
   () => import("@/components/SimulatorLoadoutImporterModal"),
   { ssr: false, loading: ModalLoading },
@@ -29,7 +35,7 @@ const SimulatorLoadoutImporterModal = dynamic(
 function SimulatorButtons({ run }) {
   const t = useTranslations("SimulatorButtons");
 
-  const { clear, loadout, setLoadout, simulatorUrl } =
+  const { clear, loadout, setLoadout, simulatorUrl, stage } =
     useContext(LoadoutContext);
   const { setModal } = useContext(ModalContext);
   const openShare = useSimulatorShare(run);
@@ -87,6 +93,18 @@ function SimulatorButtons({ run }) {
         <FaFileImport />
         <span className={styles.buttonText}>{t("import")}</span>
       </Button>
+
+      {/* Not for link stages yet: their phases share one deck. */}
+      {stage.type != "linkContest" && (
+        <Button
+          style="blue-secondary"
+          size="sm"
+          onClick={() => setModal(<LoadoutExplorerModal />)}
+        >
+          <FaFlask />
+          <span className={styles.buttonText}>{t("explore")}</span>
+        </Button>
+      )}
 
       {!!simulatorUrl && (
         <>
