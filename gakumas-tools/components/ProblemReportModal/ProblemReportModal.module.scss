@@ -1,0 +1,30 @@
+@use "../../styles/mixins";
+@use "../../styles/tokens";
+
+.help {
+  color: tokens.$surface-ink-muted;
+  font-size: tokens.$text-sm;
+}
+
+.text {
+  width: 100%;
+  min-height: 8em;
+  resize: vertical;
+  @include mixins.field;
+  @include mixins.no-focus-zoom;
+  font-family: inherit;
+  font-size: tokens.$text-sm;
+  padding: tokens.$space-2;
+  margin-bottom: tokens.$space-2;
+}
+
+.actionRow {
+  display: flex;
+  flex-direction: column;
+  gap: tokens.$space-2;
+}
+
+.error {
+  color: tokens.$danger;
+  font-size: tokens.$text-sm;
+}

@@ -1089,5 +1089,19 @@
       "plan": "sus cartas y objetos P no son todos de un plan.",
       "combination": "tiene una carta única o un objeto P dos veces, o firmas de demasiadas P-idols."
     }
+  },
+  "ProblemReport": {
+    "title": "Enviar comentarios",
+    "help": "Cuéntanos un problema que encontraste o algo que te gustaría. Leemos todos.",
+    "placeholder": "¿Qué pasó y qué esperabas? Para el simulador: lo que mostró el juego.",
+    "attached": "Se envía con la dirección de esta página, como {name}.",
+    "attachedLoadout": "Se envía con la dirección de esta página y tu configuración, como {name}.",
+    "send": "Enviar",
+    "thanks": "¡Gracias! Lo hemos recibido.",
+    "close": "Cerrar",
+    "signInHelp": "Inicia sesión con Discord para enviar comentarios, así podemos darte crédito y evitar el spam.",
+    "signIn": "Iniciar sesión con Discord",
+    "wait": "Enviaste comentarios hace un momento. Podrás enviar más en {minutes, plural, one {# minuto} other {# minutos}}.",
+    "failed": "No se pudo enviar. Inténtalo de nuevo."
   }
 }

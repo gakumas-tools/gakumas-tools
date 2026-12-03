@@ -3,7 +3,8 @@
 export const FEATURE_USE = "featureUse";
 
 // The steps of sharing a rehearsal comparison, then of adding a tier list to
-// the community tier list (goal: more shared), each in order.
+// the community tier list (goal: more shared), then of sending feedback,
+// each in order.
 export const FEATURE_EVENTS = [
   "rehearsalTabOpened",
   "rehearsalResultsAdded",
@@ -14,6 +15,9 @@ export const FEATURE_EVENTS = [
   "tierShareOpened",
   "tierPublishSignIn",
   "tierPublished",
+  "feedbackOpened",
+  "feedbackSignIn",
+  "feedbackSent",
 ];
 
 // Counted once a month per browser (utils/countUse.js countMonthly), so each

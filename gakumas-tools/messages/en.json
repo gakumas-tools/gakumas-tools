@@ -1115,5 +1115,19 @@
       "plan": "its cards and P-items aren't all one plan.",
       "combination": "it has a unique skill card or a P-item twice, or signatures of too many P-idols."
     }
+  },
+  "ProblemReport": {
+    "title": "Send feedback",
+    "help": "Tell us about a problem you hit or something you'd like. We read every one.",
+    "placeholder": "What happened, and what did you expect? For the simulator: what the game showed.",
+    "attached": "This page's address is sent with it, as {name}.",
+    "attachedLoadout": "This page's address and your loadout are sent with it, as {name}.",
+    "send": "Send",
+    "thanks": "Thanks! We've got it.",
+    "close": "Close",
+    "signInHelp": "Sign in with Discord to send feedback, so we can credit you and keep spam out.",
+    "signIn": "Sign in with Discord",
+    "wait": "You sent feedback a moment ago. You can send more in {minutes, plural, one {# minute} other {# minutes}}.",
+    "failed": "Couldn't send it. Please try again."
   }
 }

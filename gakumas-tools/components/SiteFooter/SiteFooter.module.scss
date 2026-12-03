@@ -1,0 +1,24 @@
+@use "../../styles/tokens";
+
+.footer {
+  display: flex;
+  justify-content: center;
+  padding: tokens.$space-3 tokens.$space-2 tokens.$space-4;
+
+  & > button {
+    padding: 2px tokens.$space-1;
+    border: none;
+    border-radius: tokens.$radius-sm;
+    background: none;
+    color: tokens.$link;
+    font: inherit;
+    font-size: tokens.$text-xs;
+    font-weight: tokens.$weight-semibold;
+    cursor: pointer;
+    transition: background-color tokens.$duration-fast;
+
+    &:hover {
+      background-color: tokens.$link-hover-bg;
+    }
+  }
+}
