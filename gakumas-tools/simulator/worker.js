@@ -1,4 +1,4 @@
-import { createSimulation, scorePDrinkOptions } from ".";
+import { createSimulation, scoreLoadoutRuns, scorePDrinkOptions } from ".";
 import { suggestPlays } from "@/utils/playSuggestions";
 import { WORKER_MESSAGE } from "./constants";
 
@@ -21,6 +21,15 @@ async function handle({ type, runId, ...data }) {
       share
     );
     postMessage({ type: WORKER_MESSAGE.P_DRINK_SCORES, runId, scores });
+  } else if (type === WORKER_MESSAGE.SCORE_LOADOUT) {
+    const { idolStageConfig, linkConfigs, strategyName, ...runs } = data;
+    const scores = await scoreLoadoutRuns(
+      idolStageConfig,
+      linkConfigs,
+      strategyName,
+      runs
+    );
+    postMessage({ type: WORKER_MESSAGE.LOADOUT_SCORES, runId, scores });
   } else if (type === WORKER_MESSAGE.SUGGEST_PLAYS) {
     const { idolStageConfig, linkConfigs, state } = data;
     const suggestions = suggestPlays(idolStageConfig, linkConfigs, state);
