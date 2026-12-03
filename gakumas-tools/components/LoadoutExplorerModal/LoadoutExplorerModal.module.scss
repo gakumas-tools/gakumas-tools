@@ -7,6 +7,21 @@
   margin: 0 0 tokens.$space-2;
 }
 
+.modes {
+  margin-bottom: tokens.$space-2;
+}
+
+.memoryName {
+  font-size: tokens.$text-sm;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.role {
+  color: tokens.$surface-ink-muted;
+  margin-right: tokens.$space-1;
+}
+
 .heading {
   margin: tokens.$space-3 0 tokens.$space-1;
 }

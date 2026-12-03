@@ -403,10 +403,41 @@ export function LoadoutContextProvider({ children }) {
     });
   }, []);
 
+  // Main and sub memories set together, as setting them one after the
+  // other does: two setMemory calls in one event would read stale refs.
+  const setMemoryPair = useCallback((main, sub) => {
+    const stage = stageRef.current;
+    const multiplier = stage.type !== "linkContest" ? 0.2 : 1;
+    let applied = setMemorySlot(
+      { params: paramsRef.current, slots: [null, null] },
+      0,
+      main.params,
+      1,
+    );
+    applied = setMemorySlot(applied, 1, sub.params, multiplier);
+
+    setMemorySlots(applied.slots);
+    setParams(applied.params);
+    setPItemIds(main.pItemIds);
+    setSkillCardIdGroups((cur) => {
+      const next = [...cur];
+      next[0] = getMemorySlotSkillCardIds(main);
+      next[1] = getMemorySlotSkillCardIds(sub);
+      return next;
+    });
+    setCustomizationGroups((cur) => {
+      const next = [...cur];
+      next[0] = getMemorySlotCustomizations(main);
+      next[1] = getMemorySlotCustomizations(sub);
+      return next;
+    });
+  }, []);
+
   const actions = useMemo(
     () => ({
       setLoadout,
       setMemory,
+      setMemoryPair,
       selectStage,
       setTurnType,
       setSupportBonus,
@@ -430,6 +461,7 @@ export function LoadoutContextProvider({ children }) {
     [
       setLoadout,
       setMemory,
+      setMemoryPair,
       selectStage,
       setTurnType,
       replacePItemId,
