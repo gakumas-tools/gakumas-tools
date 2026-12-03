@@ -595,7 +595,9 @@
     "noPairs": "没有两张符合本关培育方针的回忆卡。",
     "slot": "回忆卡 {number}",
     "addFromMemories": "添加我的回忆卡中的卡",
-    "removeAll": "全部移除"
+    "removeAll": "全部移除",
+    "addPlanCards": "添加该培育方针的所有SSR和SR卡",
+    "planHint": "已添加该培育方针的所有SSR和SR卡及P道具(强化后、无自定义),包括你可能没有的。"
   },
   "SimulatorLoadoutImporterModal": {
     "title": "从截图导入编组",

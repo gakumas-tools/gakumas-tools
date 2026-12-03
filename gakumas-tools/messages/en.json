@@ -595,7 +595,9 @@
     "noPairs": "No two of your memories share this stage's plan.",
     "slot": "Memory {number}",
     "addFromMemories": "Add cards from my memories",
-    "removeAll": "Remove all"
+    "removeAll": "Remove all",
+    "addPlanCards": "Add every SSR and SR card of the plan",
+    "planHint": "Every SSR and SR card and P-item of the plan, upgraded, with no customization, including ones you may not own."
   },
   "SimulatorLoadoutImporterModal": {
     "title": "Import loadout from screenshot",

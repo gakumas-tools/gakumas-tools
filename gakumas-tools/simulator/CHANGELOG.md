@@ -22,6 +22,7 @@ All notable changes to the contest simulator will be documented in this file.
 - Add Explore: try skill cards and P-items in your loadout's slots, ranked by the simulator's auto-play
 - Explore can also try every pair of your saved memories in the two memory slots (signed in)
 - Explore can add the skill cards and P-items of your saved memories as candidates (signed in)
+- Explore can add every SSR and SR card and P-item of the plan as candidates, and searches large candidate lists faster
 
 ## 2026-11-28
 

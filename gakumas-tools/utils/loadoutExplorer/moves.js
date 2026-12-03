@@ -144,11 +144,10 @@ function customizationKey(customizations) {
     .join(",");
 }
 
-// The candidates with the skill cards (each with its カスタム) and P-items of
-// the player's saved memories added: those that fit the loadout's P-idol and
-// plan, each once, leaving out what is already a candidate or already in the
-// loadout (a card with the same カスタム, a P-item).
-export function memoryCandidates(loadout, memories, candidates = {}) {
+// The candidates with more cards and P-items added: those that fit the
+// loadout's P-idol and plan, each once, leaving out what is already a
+// candidate or already in the loadout (a card with the same カスタム, a P-item).
+function addCandidates(loadout, candidates, newCards, newPItemIds) {
   const identity = loadoutIdentity(loadout);
   const cards = [...(candidates.cards || [])];
   const pItemIds = [...(candidates.pItemIds || [])];
@@ -159,19 +158,57 @@ export function memoryCandidates(loadout, memories, candidates = {}) {
     ),
   ]);
   const items = new Set([...pItemIds, ...loadout.pItemIds]);
-  for (const memory of memories) {
-    (memory.skillCardIds || []).forEach((id, i) => {
-      const customizations = memory.customizations?.[i] || {};
-      const key = `${id}:${customizationKey(customizations)}`;
-      if (!id || seen.has(key) || !fitsIdol(SkillCards.getById(id), identity)) return;
-      seen.add(key);
-      cards.push({ id, customizations: { ...customizations } });
-    });
-    for (const id of memory.pItemIds || []) {
-      if (!id || items.has(id) || !fitsIdol(PItems.getById(id), identity)) continue;
-      items.add(id);
-      pItemIds.push(id);
-    }
+  for (const { id, customizations = {} } of newCards) {
+    const key = `${id}:${customizationKey(customizations)}`;
+    if (!id || seen.has(key) || !fitsIdol(SkillCards.getById(id), identity)) continue;
+    seen.add(key);
+    cards.push({ id, customizations: { ...customizations } });
+  }
+  for (const id of newPItemIds) {
+    if (!id || items.has(id) || !fitsIdol(PItems.getById(id), identity)) continue;
+    items.add(id);
+    pItemIds.push(id);
   }
   return { cards, pItemIds };
+}
+
+// The candidates with the skill cards (each with its カスタム) and P-items of
+// the player's saved memories added.
+export function memoryCandidates(loadout, memories, candidates = {}) {
+  const cards = memories.flatMap((memory) =>
+    (memory.skillCardIds || []).map((id, i) => ({
+      id,
+      customizations: memory.customizations?.[i] || {},
+    })),
+  );
+  const pItemIds = memories.flatMap((memory) => memory.pItemIds || []);
+  return addCandidates(loadout, candidates, cards, pItemIds);
+}
+
+const PLAN_RARITIES = ["SSR", "SR"];
+
+// The candidates with every SSR and SR skill card of the loadout's plan in
+// its upgraded form, no カスタム, and every P-item of the plan that acts in an
+// exam, added. P-idols' own cards and P-items are left out: only their idol
+// holds them, and the loadout's own are in it. Produce P-items only in a
+// produce exam (pickablePItem).
+export function planCandidates(loadout, candidates = {}, { produceExam = false } = {}) {
+  const cards = SkillCards.getAll()
+    .filter(
+      (card) =>
+        PLAN_RARITIES.includes(card.rarity) &&
+        card.upgraded &&
+        card.type != "trouble" &&
+        card.sourceType != "pIdol",
+    )
+    .map(({ id }) => ({ id }));
+  const pItemIds = PItems.getAll()
+    .filter(
+      (item) =>
+        item.mode == "stage" &&
+        item.sourceType != "pIdol" &&
+        (produceExam || item.sourceType != "produce"),
+    )
+    .map(({ id }) => id);
+  return addCandidates(loadout, candidates, cards, pItemIds);
 }

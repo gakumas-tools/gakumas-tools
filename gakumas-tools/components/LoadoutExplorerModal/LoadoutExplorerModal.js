@@ -31,6 +31,7 @@ import {
   defaultLocks,
   loadoutIdentity,
   memoryCandidates,
+  planCandidates,
   singleMoves,
 } from "@/utils/loadoutExplorer/moves";
 import { pickablePItem } from "@/utils/pItemSlots";
@@ -80,6 +81,7 @@ function LoadoutExplorerModal() {
   const [locks, setLocks] = useState(() => defaultLocks(loadout));
   const [cards, setCards] = useState([]);
   const [pItemIds, setPItemIds] = useState([]);
+  const [planAdded, setPlanAdded] = useState(false);
   const [progress, setProgress] = useState(null);
   const [result, setResult] = useState(null);
   const [error, setError] = useState(null);
@@ -158,9 +160,22 @@ function LoadoutExplorerModal() {
     setPItemIds(next.pItemIds);
   };
 
+  const addPlanCards = () => {
+    countUse("explorerPlanCandidates");
+    const next = planCandidates(
+      loadout,
+      { cards, pItemIds },
+      { produceExam: !!stage.produceExamId },
+    );
+    setCards(next.cards);
+    setPItemIds(next.pItemIds);
+    setPlanAdded(true);
+  };
+
   const clearCandidates = () => {
     setCards([]);
     setPItemIds([]);
+    setPlanAdded(false);
   };
 
   async function run() {
@@ -314,6 +329,7 @@ function LoadoutExplorerModal() {
                 </div>
               ))}
             </div>
+            {planAdded && <p className={styles.hint}>{t("planHint")}</p>}
             <div className={styles.actions}>
               <Button size="sm" disabled={running} onClick={() => pickCard(cards.length)}>
                 {t("addCard")}
@@ -330,6 +346,9 @@ function LoadoutExplorerModal() {
                   {t("addFromMemories")}
                 </Button>
               )}
+              <Button size="sm" disabled={running || planAdded} onClick={addPlanCards}>
+                {t("addPlanCards")}
+              </Button>
               {cards.length + pItemIds.length > 1 && (
                 <Button size="sm" disabled={running} onClick={clearCandidates}>
                   {t("removeAll")}

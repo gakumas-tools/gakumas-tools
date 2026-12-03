@@ -5,6 +5,7 @@ import { IdolConfig, IdolStageConfig, StageConfig } from "gakumas-engine";
 import { loadSuite, loadoutFromQuery, silenceConsole } from "../../../../lib.mjs";
 import { scoreLoadoutRuns } from "../../../../../gakumas-tools/simulator/index.js";
 import {
+  bestOfEach,
   explore,
   finalRuns,
 } from "../../../../../gakumas-tools/utils/loadoutExplorer/explore.js";
@@ -90,4 +91,16 @@ test("the final rung's runs fit the time left, within 500..2000", () => {
   assert.equal(finalRuns(6000, 10, 6), 2000);
   assert.equal(finalRuns(600, 10, 6), 1000);
   assert.equal(finalRuns(100, 1, 6), 500);
+});
+
+test("bestOfEach keeps each candidate at its first (best) slot", () => {
+  const moves = [
+    { slot: "c0.1", id: 762, customizations: {} },
+    { slot: "c1.0", id: 762, customizations: {} },
+    { slot: "c0.4", id: 762, customizations: { 21: 1 } },
+    { slot: "i1", id: 762 },
+    { slot: "i2", id: 762 },
+    { slot: "c0.2", id: 293, customizations: {} },
+  ];
+  assert.deepEqual(bestOfEach(moves).map((m) => m.slot), ["c0.1", "c0.4", "i1", "c0.2"]);
 });

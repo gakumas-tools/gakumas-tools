@@ -14,6 +14,22 @@ const MAX_RUNS = 1024;
 const KEEP = 5;
 const FINAL_MIN = 500;
 const FINAL_MAX = 2000;
+// Above this many singles (a whole plan screened) rung 1 plays 16 runs, not
+// 64: the rungs after it double from there.
+const MANY_SINGLES = 300;
+const MANY_RUNG_RUNS = 16;
+const MANY_KEEP = 20;
+
+// The first move of each candidate (P-item or card with its カスタム), in order.
+export function bestOfEach(moves) {
+  const seen = new Set();
+  return moves.filter(({ slot, id, customizations }) => {
+    const key = `${slot[0]}${id}:${JSON.stringify(customizations || {})}`;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
 
 // The final rung's runs per config: as many as the time left allows, between
 // FINAL_MIN and FINAL_MAX.
@@ -50,12 +66,21 @@ export async function explore(loadout, candidates, {
   const singles = singleMoves(loadout, candidates, { locks }).map((m) => [m]);
   if (!singles.length) return { singles: 0, rows: [] };
 
+  // With many singles, one strong card can fill every place in a slot of
+  // its own; keep more and take each candidate once, at its best slot.
+  const many = singles.length > MANY_SINGLES;
   onPhase?.("singles", singles.length);
   const bestSingles = singles.length > KEEP
-    ? await halve(singles, score, { ...opts, seed: 1 })
+    ? await halve(singles, score, {
+        ...opts,
+        seed: 1,
+        runs: many ? MANY_RUNG_RUNS : RUNG_RUNS,
+        keep: many ? MANY_KEEP : KEEP,
+      })
     : singles.map((_, index) => ({ index }));
   if (!bestSingles) return null;
-  const ranked = bestSingles.map(({ index }) => singles[index][0]);
+  let ranked = bestSingles.map(({ index }) => singles[index][0]);
+  if (many) ranked = bestOfEach(ranked).slice(0, KEEP);
 
   const combos = depth > 1 ? combineMoves(loadout, ranked, { depth, top: KEEP }) : [];
   let finalists = ranked.map((m) => [m]);
