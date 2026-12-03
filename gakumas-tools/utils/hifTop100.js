@@ -28,8 +28,15 @@ function splitEither(name) {
 // Rows as the csv loader or parseCsvRecords gives them: checks each one and
 // returns { kind, name, count, plan } with name a string and count an
 // integer no more than players, the entries read for that idol.
-export function validateHifTop100Records(records, players = HIF_TOP100_PLAYERS) {
-  if (!Number.isInteger(players) || players < 1 || players > HIF_TOP100_PLAYERS) {
+export function validateHifTop100Records(
+  records,
+  players = HIF_TOP100_PLAYERS,
+) {
+  if (
+    !Number.isInteger(players) ||
+    players < 1 ||
+    players > HIF_TOP100_PLAYERS
+  ) {
     throw new Error(`hifTop100: players must be 1-${HIF_TOP100_PLAYERS}`);
   }
   return records.map((record, i) => {
@@ -45,11 +52,7 @@ export function validateHifTop100Records(records, players = HIF_TOP100_PLAYERS) 
       throw new Error(`hifTop100: line ${line} has unknown kind "${kind}"`);
     }
     if (!name) throw new Error(`hifTop100: line ${line} has no name`);
-    if (
-      !Number.isInteger(count) ||
-      count < 0 ||
-      count > players
-    ) {
+    if (!Number.isInteger(count) || count < 0 || count > players) {
       throw new Error(`hifTop100: line ${line} count must be 0-${players}`);
     }
     const planText = String(record.plan ?? "").trim();
@@ -91,7 +94,8 @@ function getIndex() {
 // The one entity with this name, or null when none or several have it (a few
 // P-item names are shared by items of different plans).
 function unique(candidates) {
-  if (candidates?.length == 1) return { entity: candidates[0], ambiguous: false };
+  if (candidates?.length == 1)
+    return { entity: candidates[0], ambiguous: false };
   return { entity: null, ambiguous: (candidates?.length || 0) > 1 };
 }
 
@@ -108,7 +112,9 @@ function resolvePItem(shown, plan) {
 function resolveSkillCard(shown) {
   const { name, either } = splitEither(shown);
   const { entity, ambiguous } = unique(getIndex().skillCards[name]);
-  return { skillCardId: entity?.id ?? null, ambiguous, either };
+  // A ++ card has its + card's id; level 2 tells them apart.
+  const level = entity?.upgradeLevel == 2 ? 2 : undefined;
+  return { skillCardId: entity?.id ?? null, level, ambiguous, either };
 }
 
 // "<card name>:<customization>": the card is the part before a colon that
@@ -121,11 +127,13 @@ function resolveCustomization(name) {
   }
   const known = splits.find(([cardName]) => getIndex().skillCards[cardName]);
   const [cardName, customizationName] = known || splits[0] || [name, null];
-  const { skillCardId, ambiguous } = resolveSkillCard(cardName);
+  const { skillCardId, level, ambiguous } = resolveSkillCard(cardName);
   let customizationId = null;
   if (skillCardId != null && customizationName) {
-    const matches = SkillCards.getById(skillCardId)
-      .availableCustomizations.map((id) => Customizations.getById(id))
+    const matches = (
+      SkillCards.getAtLevel(skillCardId, level) ?? {}
+    ).availableCustomizations
+      ?.map((id) => Customizations.getById(id))
       .filter((c11n) => c11n?.name == customizationName);
     if (matches.length == 1) customizationId = matches[0].id;
   }
@@ -133,6 +141,7 @@ function resolveCustomization(name) {
     cardName,
     customizationName,
     skillCardId,
+    level,
     customizationId,
     ambiguous,
   };

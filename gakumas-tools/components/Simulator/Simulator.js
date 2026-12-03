@@ -51,7 +51,7 @@ import {
   workerCount,
 } from "@/simulator/workerPool";
 import c from "@/utils/classNames";
-import { countMonthly } from "@/utils/countUse";
+import { countMonthly, countUse } from "@/utils/countUse";
 import { createProgressStore } from "@/utils/progressStore";
 import { reportShareUse } from "@/utils/shareUse";
 import { extractLoadoutFields } from "@/utils/simulationRun";
@@ -161,6 +161,7 @@ export default function Simulator() {
     ) {
       return;
     }
+    countUse("manualSuggestionsShown");
     const controller = new AbortController();
     suggestPlaysOnWorker(
       {
@@ -259,6 +260,7 @@ export default function Simulator() {
   async function startManualPlay() {
     reportUse();
     countMonthly("simulatorUser");
+    countUse("manualPlayStarted");
     abortRef.current?.abort();
     const controller = new AbortController();
     abortRef.current = controller;
@@ -548,7 +550,7 @@ export default function Simulator() {
             href="https://github.com/gakumas-tools/gakumas-tools/blob/master/gakumas-tools/simulator/CHANGELOG.md"
             target="_blank"
           >
-            {t("lastUpdated")}: 2026-11-27
+            {t("lastUpdated")}: {process.env.SIMULATOR_UPDATED}
           </a>
         </div>
       </div>

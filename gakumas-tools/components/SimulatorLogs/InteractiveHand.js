@@ -64,9 +64,9 @@ function InteractiveHand({
     best &&
     (best.card == null
       ? t("skip")
-      : SkillCards.getById(
-          handCards[pendingDecision.handCards.indexOf(best.card)].id
-        ).name);
+      : (({ id, level }) => SkillCards.getAtLevel(id, level).name)(
+          handCards[pendingDecision.handCards.indexOf(best.card)]
+        ));
 
   // The P-drinks still held: one may be drunk now, before the next card.
   const pDrinks = pendingDecision?.pDrinks || [];
@@ -108,13 +108,14 @@ function InteractiveHand({
               <EntityIcon
                 type={EntityTypes.SKILL_CARD}
                 id={card.id}
+                level={card.level}
                 customizations={card.c}
                 idolId={idolId}
                 size="fill"
               />
             </div>
             <span className={styles.cardName}>
-              {SkillCards.getById(card.id).name}
+              {SkillCards.getAtLevel(card.id, card.level).name}
             </span>
             {expectedFor(getCardIndex(i)) != null && (
               <span className={styles.cardScore}>
@@ -142,7 +143,7 @@ function InteractiveHand({
         </div>
       )}
       <div className={styles.skip}>
-        {pendingDecision?.state && (
+        {pendingDecision?.state && !pendingDecision.fixedDraws && (
           <>
             <Button onClick={() => setSettingHand(true)}>{t("setHand")}</Button>
             <Button onClick={() => setSettingValues(true)}>

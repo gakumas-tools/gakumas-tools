@@ -65,6 +65,10 @@
     "hifTop100": {
       "title": "Top 100 de H.I.F",
       "description": "Lo que usó el top 100 de la clasificación P de cada ídolo en el H.I.F 本戦"
+    },
+    "events": {
+      "title": "Eventos",
+      "description": "Nuestras propias etapas, las mismas cartas para todos, con clasificación semanal"
     }
   },
   "NavbarMenu": {
@@ -530,7 +534,50 @@
     "share": "Compartir",
     "openLoadouts": "Formaciones",
     "import": "Importar",
-    "copyFailed": "No se ha podido copiar la URL"
+    "copyFailed": "No se ha podido copiar la URL",
+    "explore": "Explorar"
+  },
+  "LoadoutExplorerModal": {
+    "title": "Explorar cambios",
+    "help": "Elige cartas de habilidad y P-items que podrías llevar. El simulador prueba cada uno en cada casilla sin bloquear, luego combina los mejores, y los compara con tu configuración con los mismos sorteos.",
+    "loadout": "Tu configuración",
+    "lockHint": "Toca una casilla para bloquearla o desbloquearla. Las casillas bloqueadas nunca se cambian; la carta y el P-item propios del P-idol empiezan bloqueados.",
+    "candidates": "Candidatos",
+    "candidateHint": "Toca una carta candidata para ajustar su personalización o cambiarla.",
+    "addCard": "Añadir carta",
+    "addPItem": "Añadir P-item",
+    "remove": "Quitar",
+    "locked": "Bloqueada",
+    "start": "Probar {count} cambios",
+    "cancel": "Cancelar",
+    "phase": {
+      "singles": "Probando {count} cambios sueltos…",
+      "combos": "Probando {count} combinaciones de los mejores…",
+      "final": "Comprobando los {count} mejores con sorteos nuevos…",
+      "pairs": "Probando {count} pares…"
+    },
+    "failed": "La búsqueda se detuvo por un error.",
+    "results": "Resultados",
+    "noSwaps": "Ningún candidato cabe en una casilla sin bloquear.",
+    "currentMean": "Tu configuración: {score} de media en {runs} partidas.",
+    "interval": "95%: {low} a {high}",
+    "better": "Mejor",
+    "notClear": "No claramente mejor",
+    "apply": "Aplicar",
+    "caveat": "Ordenado por el juego automático del simulador; tu juego puede ser distinto.",
+    "modeSwaps": "Cambios",
+    "modeMemories": "Mis memorias",
+    "pairsHelp": "El simulador prueba cada par de tus memorias guardadas del plan de esta fase en las dos casillas de memoria, y los compara con tu configuración con los mismos sorteos.",
+    "signIn": "Inicia sesión con Discord para usar tus memorias guardadas.",
+    "loadingMemories": "Cargando tus memorias…",
+    "pairsHint": "{memories} memorias guardadas, {pairs} pares para esta fase.",
+    "startPairs": "Probar {count} pares",
+    "noPairs": "No tienes dos memorias del plan de esta fase.",
+    "slot": "Memoria {number}",
+    "addFromMemories": "Añadir cartas de mis memorias",
+    "removeAll": "Quitar todo",
+    "addPlanCards": "Añadir todas las cartas SSR y SR del plan",
+    "planHint": "Todas las cartas SSR y SR y los P-items del plan, mejorados y sin personalización, incluidos los que quizá no tengas."
   },
   "SimulatorLoadoutImporterModal": {
     "title": "Importar formación desde captura",
@@ -1043,5 +1090,88 @@
     "trouble": "Problema",
     "pItem": "Objeto P",
     "stagePage": "Todos los efectos de esta etapa"
+  },
+  "Events": {
+    "title": "Eventos",
+    "hint": "Etapas que creamos, con reglas que el juego no tiene. Todos juegan las mismas cartas; gana la mejor jugada.",
+    "eventName": "Evento {id}",
+    "status": {
+      "upcoming": "Abre {opens}, hasta {closes}",
+      "open": "Abierto hasta {closes}",
+      "closed": "Cerró {closes}"
+    },
+    "open": "Jugar",
+    "seeBoard": "Ver la clasificación",
+    "allEvents": "Todos los eventos",
+    "rulesTitle": "Reglas",
+    "rules": {
+      "1": "Cada carta de habilidad usada en Full power suma 30 de puntuación.",
+      "2": "Cada carta de habilidad mental usada suma 20 de puntuación."
+    },
+    "ruleStage": "Puntuación de concurso de la temporada {season}, {turns} turnos.",
+    "ruleCriteria": "Criterios: Vo {vocal}% Da {dance}% Vi {visual}%.",
+    "ruleSameDraws": "Las mismas cartas para todos: cada partida usa la única semilla del evento, así que todo depende de tus decisiones.",
+    "ruleFixedLoadout": "Todos juegan el equipo de abajo.",
+    "ruleReplay": "Envías tus decisiones, no una puntuación: el sitio las repite con la semilla y clasifica la puntuación que obtiene.",
+    "ruleBest": "Cuenta tu mejor entrada. Participa cuanto quieras, hasta {max} veces al día.",
+    "ruleSignIn": "Inicia sesión con Discord para participar. La clasificación muestra tu nombre de Discord.",
+    "loadoutTitle": "Equipo",
+    "params": "Vo {vocal} / Da {dance} / Vi {visual}, resistencia {stamina}",
+    "play": "Jugar",
+    "playAgain": "Jugar de nuevo desde el inicio",
+    "practice": {
+      "upcoming": "Las entradas se abren cuando empiece el evento. Puedes practicar ya, con cartas distintas a las del evento.",
+      "closed": "Este evento ha terminado. Aún puedes jugarlo."
+    },
+    "yourScore": "Tu puntuación: {score}",
+    "enter": "Participar con esta partida",
+    "signInToEnter": "Inicia sesión para participar",
+    "enteredBest": "Registrada: {score}, tu mejor hasta ahora.",
+    "enteredNotBest": "Registrada: {score}. Tu mejor sigue siendo {best}.",
+    "tooMany": "Esta cuenta ya llegó al límite de hoy. Vuelve mañana (UTC).",
+    "tooManySteps": "Has llegado al límite de jugadas de hoy. Vuelve mañana (UTC), o inicia sesión para jugar más.",
+    "refused": "El sitio no pudo registrar esta partida ({reason}).",
+    "playFailed": "No se pudo ejecutar esta partida.",
+    "boardTitle": "Clasificación",
+    "boardEmpty": "Aún no hay entradas.",
+    "yourBest": "Tu mejor: {score} (#{rank}), {tries, plural, one {# partida enviada} other {# partidas enviadas}}",
+    "rank": "#",
+    "player": "Jugador",
+    "score": "Puntuación",
+    "noName": "(sin nombre)",
+    "ruleOwnLoadout": "Trae tu propia configuración: juegas la del simulador, de cualquier plan. Cada parámetro hasta {param}, resistencia hasta {stamina}; bonificación de apoyo del {bonus}% para todos.",
+    "ruleBoardLoadout": "La clasificación muestra la configuración con la que se jugó cada mejor resultado.",
+    "ruleRescore": "Si se corrige la puntuación del sitio durante el evento, cada mejor resultado se vuelve a reproducir con la corrección, y la clasificación indica qué puntuaciones cambiaron.",
+    "rescoredFrom": "era {score} antes de una actualización del sitio",
+    "rescoreError": "ya no se reproduce tras una actualización del sitio: vuelve a participar",
+    "yourLoadoutTitle": "Tu configuración",
+    "yourLoadoutHint": "La configuración del simulador. Cámbiala allí y vuelve.",
+    "loadoutProblem": "Esta configuración no puede participar: {reason}",
+    "editInSimulator": "Editar en el simulador",
+    "problems": {
+      "shape": "no es una configuración de concurso (2 memorias de hasta 6 cartas, hasta 4 objetos P, parámetros enteros).",
+      "param": "un parámetro supera el límite del evento.",
+      "stamina": "la resistencia está fuera del límite del evento.",
+      "noCards": "no tiene cartas de habilidad.",
+      "card": "tiene una carta de habilidad que un concurso no admite.",
+      "pItem": "tiene un objeto P que un concurso no admite.",
+      "customization": "una carta tiene una personalización que no ofrece.",
+      "plan": "sus cartas y objetos P no son todos de un plan.",
+      "combination": "tiene una carta única o un objeto P dos veces, o firmas de demasiadas P-idols."
+    }
+  },
+  "ProblemReport": {
+    "title": "Enviar comentarios",
+    "help": "Cuéntanos un problema que encontraste o algo que te gustaría. Leemos todos.",
+    "placeholder": "¿Qué pasó y qué esperabas? Para el simulador: lo que mostró el juego.",
+    "attached": "Se envía con la dirección de esta página, como {name}.",
+    "attachedLoadout": "Se envía con la dirección de esta página y tu configuración, como {name}.",
+    "send": "Enviar",
+    "thanks": "¡Gracias! Lo hemos recibido.",
+    "close": "Cerrar",
+    "signInHelp": "Inicia sesión con Discord para enviar comentarios, así podemos darte crédito y evitar el spam.",
+    "signIn": "Iniciar sesión con Discord",
+    "wait": "Enviaste comentarios hace un momento. Podrás enviar más en {minutes, plural, one {# minuto} other {# minutos}}.",
+    "failed": "No se pudo enviar. Inténtalo de nuevo."
   }
 }

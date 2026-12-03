@@ -65,6 +65,10 @@
     "hifTop100": {
       "title": "H.I.F Top 100",
       "description": "What each idol's P ranking top 100 ran in the H.I.F 本戦"
+    },
+    "events": {
+      "title": "Events",
+      "description": "Our own stages, the same draws for everyone, on a weekly board"
     }
   },
   "NavbarMenu": {
@@ -348,6 +352,10 @@
     "title": "Import draft pick from screenshot",
     "instructions": "Upload a screenshot of the in-game skill card draft screen. The 3 cards shown will be auto-detected and loaded.",
     "processing": "Processing screenshot...",
+    "readFromClipboard": "Paste from clipboard",
+    "pasteHint": "Or press Ctrl+V / ⌘V to paste a screenshot.",
+    "noImageInClipboard": "No image in clipboard",
+    "clipboardError": "Couldn't read the clipboard. Allow clipboard access, or paste with Ctrl+V / ⌘V.",
     "error": "Failed to import"
   },
   "MemorySummaryActionButtons": {
@@ -554,12 +562,59 @@
     "share": "Share",
     "openLoadouts": "Loadouts",
     "import": "Import",
-    "copyFailed": "Couldn't copy the URL"
+    "copyFailed": "Couldn't copy the URL",
+    "explore": "Explore"
+  },
+  "LoadoutExplorerModal": {
+    "title": "Explore swaps",
+    "help": "Pick skill cards and P-items you could bring. The simulator tries each in every unlocked slot, then the best together, and ranks them against your loadout on the same draws.",
+    "loadout": "Your loadout",
+    "lockHint": "Tap a slot to lock or unlock it. Locked slots are never swapped; the P-idol's own card and P-item start locked.",
+    "candidates": "Candidates",
+    "candidateHint": "Tap a candidate card to set its customization or change it.",
+    "addCard": "Add skill card",
+    "addPItem": "Add P-item",
+    "remove": "Remove",
+    "locked": "Locked",
+    "start": "Try {count} swaps",
+    "cancel": "Cancel",
+    "phase": {
+      "singles": "Trying {count} single swaps…",
+      "combos": "Trying {count} combinations of the best…",
+      "final": "Checking the best {count} on fresh draws…",
+      "pairs": "Trying {count} pairs…"
+    },
+    "failed": "The search stopped with an error.",
+    "results": "Results",
+    "noSwaps": "None of the candidates fits an unlocked slot.",
+    "currentMean": "Your loadout: {score} on average over {runs} runs.",
+    "interval": "95%: {low} to {high}",
+    "better": "Better",
+    "notClear": "Not clearly better",
+    "apply": "Apply",
+    "caveat": "Ranked by the simulator's auto-play; your play may differ.",
+    "modeSwaps": "Swaps",
+    "modeMemories": "My memories",
+    "pairsHelp": "The simulator tries every pair of your saved memories of this stage's plan in the two memory slots, and ranks them against your loadout on the same draws.",
+    "signIn": "Sign in with Discord to use your saved memories.",
+    "loadingMemories": "Loading your memories…",
+    "pairsHint": "{memories} saved memories, {pairs} pairs for this stage.",
+    "startPairs": "Try {count} pairs",
+    "noPairs": "No two of your memories share this stage's plan.",
+    "slot": "Memory {number}",
+    "addFromMemories": "Add cards from my memories",
+    "removeAll": "Remove all",
+    "addPlanCards": "Add every SSR and SR card of the plan",
+    "planHint": "Every SSR and SR card and P-item of the plan, upgraded, with no customization, including ones you may not own."
   },
   "SimulatorLoadoutImporterModal": {
     "title": "Import loadout from screenshot",
     "instructions": "Upload a screenshot of the in-game contest loadout screen. Parameters, P-items and skill cards will be loaded, and the stage and support bonus will be inferred from the type multipliers. The Idol Road 「スコア獲得編成確認」 screen works too: upload its top screenshot, and for a deck of 3 rows also one scrolled to the bottom.",
     "processing": "Processing screenshot...",
+    "readFromClipboard": "Paste from clipboard",
+    "pasteHint": "Or press Ctrl+V / ⌘V to paste a screenshot.",
+    "noImageInClipboard": "No image in clipboard",
+    "clipboardError": "Couldn't read the clipboard. Allow clipboard access, or paste with Ctrl+V / ⌘V.",
     "error": "Failed to import",
     "matchingStages": "Matching stages",
     "pickStage": "Best match selected. Pick another if it's wrong.",
@@ -1069,5 +1124,88 @@
     "trouble": "Trouble",
     "pItem": "P-item",
     "stagePage": "All of this stage's effects"
+  },
+  "Events": {
+    "title": "Events",
+    "hint": "Stages we make, with rules the game doesn't have. Everyone plays the same draws; the best play wins.",
+    "eventName": "Event {id}",
+    "status": {
+      "upcoming": "Opens {opens}, until {closes}",
+      "open": "Open until {closes}",
+      "closed": "Closed {closes}"
+    },
+    "open": "Play",
+    "seeBoard": "See the board",
+    "allEvents": "All events",
+    "rulesTitle": "Rules",
+    "rules": {
+      "1": "Every skill card used in Full power adds 30 score.",
+      "2": "Every mental skill card used adds 20 score."
+    },
+    "ruleStage": "Contest scoring of season {season}, {turns} turns.",
+    "ruleCriteria": "Criteria: Vo {vocal}% Da {dance}% Vi {visual}%.",
+    "ruleSameDraws": "Same draws for everyone: every play uses the event's one seed, so it comes down to your choices.",
+    "ruleFixedLoadout": "Everyone plays the loadout below.",
+    "ruleReplay": "You enter your choices, not a score: the site replays them on the seed and ranks the score it gets.",
+    "ruleBest": "Your best entry counts. Enter as often as you like, up to {max} a day.",
+    "ruleSignIn": "Sign in with Discord to enter. The board shows your Discord name.",
+    "loadoutTitle": "Loadout",
+    "params": "Vo {vocal} / Da {dance} / Vi {visual}, stamina {stamina}",
+    "play": "Play",
+    "playAgain": "Play again from the start",
+    "practice": {
+      "upcoming": "Entries open when the event opens. You can practice now, on other draws than the event's.",
+      "closed": "This event has closed. You can still play it."
+    },
+    "yourScore": "Your score: {score}",
+    "enter": "Enter this play",
+    "signInToEnter": "Sign in to enter",
+    "enteredBest": "Entered: {score}, your best so far.",
+    "enteredNotBest": "Entered: {score}. Your best stays {best}.",
+    "tooMany": "That's today's entries for this account. Try again tomorrow (UTC).",
+    "tooManySteps": "You've played as many steps as a day allows. Try again tomorrow (UTC), or sign in for more.",
+    "refused": "The site couldn't enter this play ({reason}).",
+    "playFailed": "This play couldn't be run.",
+    "boardTitle": "Board",
+    "boardEmpty": "No entries yet.",
+    "yourBest": "Your best: {score} (#{rank}), {tries, plural, one {# play entered} other {# plays entered}}",
+    "rank": "#",
+    "player": "Player",
+    "score": "Score",
+    "noName": "(no name)",
+    "ruleOwnLoadout": "Bring your own loadout: you play the one in the simulator, in any plan. Each param up to {param}, stamina up to {stamina}; support bonus {bonus}% for everyone.",
+    "ruleBoardLoadout": "The board shows the loadout each best was played with.",
+    "ruleRescore": "If the site's scoring is fixed during the event, every best is replayed again on the fix, and the board says whose score moved.",
+    "rescoredFrom": "was {score} before a site update",
+    "rescoreError": "no longer replays after a site update: enter again",
+    "yourLoadoutTitle": "Your loadout",
+    "yourLoadoutHint": "The loadout in the simulator. Change it there and come back.",
+    "loadoutProblem": "This loadout can't enter: {reason}",
+    "editInSimulator": "Edit in the simulator",
+    "problems": {
+      "shape": "it isn't a contest loadout (2 memories of up to 6 cards, up to 4 P-items, whole-number params).",
+      "param": "a param is above the event's limit.",
+      "stamina": "stamina is outside the event's limit.",
+      "noCards": "it has no skill cards.",
+      "card": "it has a skill card a contest doesn't take.",
+      "pItem": "it has a P-item a contest doesn't take.",
+      "customization": "a skill card has a customization it doesn't offer.",
+      "plan": "its cards and P-items aren't all one plan.",
+      "combination": "it has a unique skill card or a P-item twice, or signatures of too many P-idols."
+    }
+  },
+  "ProblemReport": {
+    "title": "Send feedback",
+    "help": "Tell us about a problem you hit or something you'd like. We read every one.",
+    "placeholder": "What happened, and what did you expect? For the simulator: what the game showed.",
+    "attached": "This page's address is sent with it, as {name}.",
+    "attachedLoadout": "This page's address and your loadout are sent with it, as {name}.",
+    "send": "Send",
+    "thanks": "Thanks! We've got it.",
+    "close": "Close",
+    "signInHelp": "Sign in with Discord to send feedback, so we can credit you and keep spam out.",
+    "signIn": "Sign in with Discord",
+    "wait": "You sent feedback a moment ago. You can send more in {minutes, plural, one {# minute} other {# minutes}}.",
+    "failed": "Couldn't send it. Please try again."
   }
 }

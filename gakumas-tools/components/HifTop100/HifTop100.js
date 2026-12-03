@@ -35,11 +35,19 @@ const SECTIONS = [
 
 function Row({ row, type, idKey, idolId, players, t, tPlans }) {
   const id = row[idKey];
-  const known = id != null && (row.customizationName == null || row.customizationId != null);
+  const known =
+    id != null &&
+    (row.customizationName == null || row.customizationId != null);
   return (
     <li className={styles.row}>
       <div className={styles.icon}>
-        <EntityIcon type={type} id={id} idolId={idolId} size="fill" />
+        <EntityIcon
+          type={type}
+          id={id}
+          level={row.level}
+          idolId={idolId}
+          size="fill"
+        />
       </div>
       <div className={styles.body}>
         <div className={styles.name}>
@@ -56,9 +64,7 @@ function Row({ row, type, idKey, idolId, players, t, tPlans }) {
                 {row.either ? row.name.replace(/ \(base\/\+\)$/, "") : row.name}
               </span>
               {row.plan && (
-                <span className={styles.customization}>
-                  {tPlans(row.plan)}
-                </span>
+                <span className={styles.customization}>{tPlans(row.plan)}</span>
               )}
               {row.either && (
                 <span className={styles.customization}>{t("either")}</span>
@@ -133,9 +139,9 @@ function HifTop100({ byIdol, meta, initialIdolId }) {
           )}
           {SECTIONS.filter(({ kind }) => data.groups[kind].length).map(
             ({ kind, label, type, key }) => (
-            <section key={kind} className={styles.section}>
-              <h3 className={styles.heading}>{t(label)}</h3>
-              <ul className={styles.rows}>
+              <section key={kind} className={styles.section}>
+                <h3 className={styles.heading}>{t(label)}</h3>
+                <ul className={styles.rows}>
                   {data.groups[kind].map((row, i) => (
                     <Row
                       key={`${row.name}-${i}`}
@@ -148,8 +154,8 @@ function HifTop100({ byIdol, meta, initialIdolId }) {
                       tPlans={tPlans}
                     />
                   ))}
-              </ul>
-            </section>
+                </ul>
+              </section>
             ),
           )}
         </>

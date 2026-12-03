@@ -3,7 +3,11 @@
 export const FEATURE_USE = "featureUse";
 
 // The steps of sharing a rehearsal comparison, then of adding a tier list to
-// the community tier list (goal: more shared), each in order.
+// the community tier list (goal: more shared), then of sending feedback,
+// each in order; then the loadout explorer's searches and what was applied
+// from them: swaps (and candidates added from saved memories or the whole
+// plan), then pairs of saved memories; then Manual play started, and a pick
+// of the simulator's shown in it (move advice).
 export const FEATURE_EVENTS = [
   "rehearsalTabOpened",
   "rehearsalResultsAdded",
@@ -14,6 +18,17 @@ export const FEATURE_EVENTS = [
   "tierShareOpened",
   "tierPublishSignIn",
   "tierPublished",
+  "feedbackOpened",
+  "feedbackSignIn",
+  "feedbackSent",
+  "explorerRun",
+  "explorerApplied",
+  "explorerMemoryCandidates",
+  "explorerPlanCandidates",
+  "explorerPairsRun",
+  "explorerPairsApplied",
+  "manualPlayStarted",
+  "manualSuggestionsShown",
 ];
 
 // Counted once a month per browser (utils/countUse.js countMonthly), so each

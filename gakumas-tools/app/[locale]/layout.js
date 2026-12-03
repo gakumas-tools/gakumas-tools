@@ -7,6 +7,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { getMessages, setRequestLocale } from "next-intl/server";
 import Navbar from "@/components/Navbar";
 import PinnedTools from "@/components/PinnedTools";
+import SiteFooter from "@/components/SiteFooter";
 import Tooltips from "@/components/Tooltips";
 import WebVitals from "@/components/WebVitals";
 import { DataContextProvider } from "@/contexts/DataContext";
@@ -83,7 +84,10 @@ export default async function RootLayout({ params, children }) {
                                   update={TOOL_SWITCH}
                                   default="none"
                                 >
-                                  <main>{children}</main>
+                                  <main>
+                                    {children}
+                                    <SiteFooter />
+                                  </main>
                                 </ViewTransition>
                               </div>
                               <Tooltips />

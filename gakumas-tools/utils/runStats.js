@@ -26,6 +26,16 @@ const YIELD_EVERY = 50;
 // take turns: one that starts while another runs waits for it to end.
 export const SERVER_SEED = 1;
 let simulating = Promise.resolve();
+
+/**
+ * Runs `work` once every simulation started before it here has ended, so
+ * nothing else draws from the engine's stream while it runs. Its result.
+ */
+export function takeTurn(work) {
+  const turn = simulating.then(work);
+  simulating = turn.catch(() => {});
+  return turn;
+}
 const yieldToServer = () => new Promise((resolve) => setImmediate(resolve));
 
 function stageConfigFor(doc) {
@@ -61,9 +71,7 @@ function idolStageConfig(loadout, stageConfig, enterPercents) {
  * stage, a loadout the engine refuses, or too few runs in the time allowed).
  */
 export function simulateRunStats(doc, options) {
-  const turn = simulating.then(() => simulateAlone(doc, options));
-  simulating = turn.catch(() => {});
-  return turn;
+  return takeTurn(() => simulateAlone(doc, options));
 }
 
 async function simulateAlone(

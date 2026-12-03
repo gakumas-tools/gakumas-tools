@@ -4,8 +4,8 @@
  * Evaluates target expressions to find matching cards.
  * Supports boolean operators (AND, OR, NOT) and various card filters.
  */
-import { SkillCards } from "gakumas-data";
 import { S } from "../../constants";
+import { hasCardId, skillCardOf } from "../../utils";
 
 /**
  * Get cards matching a target rule
@@ -114,7 +114,7 @@ function evaluateTargetAST(state, node, source, getCardEffects, getCardCosts, ge
         const wantId = args[0].type === "number" ? args[0].value : parseInt(args[0].name, 10);
         const result = new Set();
         for (let k = 0; k < state[S.cardMap].length; k++) {
-          if (state[S.cardMap][k].id == wantId) result.add(k);
+          if (hasCardId(state[S.cardMap][k], wantId)) result.add(k);
         }
         return result;
       }
@@ -182,19 +182,19 @@ function getTargetCards(state, target, source, getCardRarity) {
   // Type-based targets
   else if (["active", "mental", "trouble"].includes(target)) {
     for (let k = 0; k < state[S.cardMap].length; k++) {
-      if (SkillCards.getById(state[S.cardMap][k].id).type === target) {
+      if (skillCardOf(state[S.cardMap][k]).type === target) {
         targetCards.add(k);
       }
     }
   } else if (target === "basic") {
     for (let k = 0; k < state[S.cardMap].length; k++) {
-      if (SkillCards.getById(state[S.cardMap][k].id).name.includes("基本")) {
+      if (skillCardOf(state[S.cardMap][k]).name.includes("基本")) {
         targetCards.add(k);
       }
     }
   } else if (target === "pIdol") {
     for (let k = 0; k < state[S.cardMap].length; k++) {
-      if (SkillCards.getById(state[S.cardMap][k].id).sourceType === "pIdol") {
+      if (skillCardOf(state[S.cardMap][k]).sourceType === "pIdol") {
         targetCards.add(k);
       }
     }

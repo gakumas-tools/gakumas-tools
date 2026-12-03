@@ -1,0 +1,165 @@
+@use "../../styles/tokens";
+
+// The dialog's content below its title scrolls inside it: a long candidate
+// list or results would otherwise run past the screen.
+.body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.help,
+.hint {
+  color: tokens.$surface-ink-muted;
+  font-size: tokens.$text-sm;
+  margin: 0 0 tokens.$space-2;
+}
+
+.modes {
+  margin-bottom: tokens.$space-2;
+}
+
+.memoryName {
+  font-size: tokens.$text-sm;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.role {
+  color: tokens.$surface-ink-muted;
+  margin-right: tokens.$space-1;
+}
+
+.heading {
+  margin: tokens.$space-3 0 tokens.$space-1;
+}
+
+.slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: tokens.$space-1;
+  margin-bottom: tokens.$space-1;
+}
+
+.icon {
+  width: 44px;
+  flex-shrink: 0;
+}
+
+.slot {
+  position: relative;
+}
+
+.locked > :first-child {
+  opacity: 0.45;
+}
+
+.lockBadge {
+  position: absolute;
+  right: 3px;
+  top: 3px;
+  font-size: tokens.$text-sm;
+  color: tokens.$surface-ink;
+  pointer-events: none;
+}
+
+.candidate {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: tokens.$space-2;
+  margin: tokens.$space-2 0 tokens.$space-3;
+}
+
+.progress {
+  display: flex;
+  flex-direction: column;
+  gap: tokens.$space-2;
+
+  p {
+    margin: 0;
+    font-size: tokens.$text-sm;
+  }
+}
+
+.error {
+  color: tokens.$danger;
+  font-size: tokens.$text-sm;
+}
+
+.results {
+  margin-top: tokens.$space-3;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: tokens.$space-2;
+  padding: tokens.$space-2;
+  border: 1px solid tokens.$surface-border;
+  border-radius: tokens.$radius-md;
+  margin-bottom: tokens.$space-2;
+}
+
+.better {
+  border-color: tokens.$success-edge;
+  background: tokens.$success-tint;
+}
+
+.moves {
+  display: flex;
+  flex-direction: column;
+  gap: tokens.$space-1;
+  flex: 1;
+  min-width: 0;
+}
+
+.move {
+  display: flex;
+  align-items: center;
+  gap: tokens.$space-1;
+
+  .icon {
+    width: 36px;
+  }
+}
+
+.arrow {
+  color: tokens.$surface-ink-muted;
+  flex-shrink: 0;
+}
+
+.delta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+}
+
+.deltaValue {
+  font-weight: tokens.$weight-bold;
+  font-size: tokens.$text-md;
+}
+
+.interval,
+.verdict {
+  font-size: tokens.$text-xs;
+  color: tokens.$surface-ink-muted;
+}
+
+.better .verdict {
+  color: tokens.$success-ink;
+  font-weight: tokens.$weight-semibold;
+}
+
+.caveat {
+  color: tokens.$surface-ink-subtle;
+  font-size: tokens.$text-xs;
+  margin: tokens.$space-2 0 0;
+}

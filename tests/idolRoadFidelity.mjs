@@ -1,8 +1,21 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { IdolRoad, PIdols, SkillCards, Stages } from "gakumas-data";
-import { IdolConfig, StageConfig, StageEngine, S } from "gakumas-engine";
-import { hasIngameFixtures, loadIngameFixture } from "./ingameFixtures.mjs";
+import { IdolRoad, PIdols, Stages } from "gakumas-data";
+import {
+  IdolConfig,
+  StageConfig,
+  StageEngine,
+  S,
+  skillCardOf,
+} from "gakumas-engine";
+import {
+  compareFixtureCards,
+  fixtureCard,
+  fixtureCardOf,
+  hasIngameFixtures,
+  isFixtureCard,
+  loadIngameFixture,
+} from "./ingameFixtures.mjs";
 
 // Idol Road plays captured in game, replayed through the stage as the
 // simulator builds it: the stages.csv row, resolved for the P-idol by
@@ -166,7 +179,7 @@ function stackDeck(state, cardIds, playing) {
   for (const id of cardIds) {
     const card = state[S.cardMap].findIndex(
       (c, i) =>
-        c.id == id &&
+        isFixtureCard(c, id) &&
         !state[S.removedCards].includes(i) &&
         !state[S.heldCards].includes(i) &&
         i != playing &&
@@ -193,7 +206,7 @@ function supplyHand(state, cardIds, turn, stacked) {
   for (const cardId of cardIds) {
     const card = state[S.cardMap].findIndex(
       (c, index) =>
-        c.id == cardId &&
+        isFixtureCard(c, cardId) &&
         !state[S.removedCards].includes(index) &&
         !state[S.heldCards].includes(index) &&
         !hand.includes(index),
@@ -213,11 +226,10 @@ function supplyHand(state, cardIds, turn, stacked) {
 // the earlier turns left it: nothing is stacked for it, and the hand the
 // engine dealt must be the game's, as a multiset of card ids.
 function checkEngineDraw(state, cardIds, turn) {
-  const dealt = state[S.handCards].map((c) => state[S.cardMap][c].id);
-  const byId = (a, b) => a - b;
+  const dealt = state[S.handCards].map((c) => fixtureCardOf(state[S.cardMap][c]));
   assert.deepEqual(
-    [...dealt].sort(byId),
-    [...cardIds].sort(byId),
+    [...dealt].sort(compareFixtureCards),
+    [...cardIds].sort(compareFixtureCards),
     `turn ${turn}: engine draw`,
   );
   return state[S.handCards];
@@ -245,7 +257,7 @@ function replay(capture, play) {
     for (const cardId of [...(action.drawnCardIds ?? [])].reverse()) {
       const drawn = state[S.cardMap].findIndex(
         (c, index) =>
-          c.id == cardId &&
+          isFixtureCard(c, cardId) &&
           !state[S.removedCards].includes(index) &&
           !state[S.heldCards].includes(index) &&
           !hand.includes(index),
@@ -261,9 +273,9 @@ function replay(capture, play) {
     // ends the turn with a play left (スキルカード未使用).
     const plays = action.plays || (action.skip ? [] : [action]);
     for (const [j, { cardId, name }] of plays.entries()) {
-      assert.equal(SkillCards.getById(cardId).name, name);
-      const card = state[S.handCards].find(
-        (c) => state[S.cardMap][c].id == cardId,
+      assert.equal(skillCardOf(fixtureCard(cardId)).name, name);
+      const card = state[S.handCards].find((c) =>
+        isFixtureCard(state[S.cardMap][c], cardId),
       );
       assert.ok(engine.isCardUsable(state, card), `turn ${turn}: usable`);
       if (next && !next.engineDraws && !action.skip && j == plays.length - 1) {

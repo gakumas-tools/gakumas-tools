@@ -1,3 +1,4 @@
+import { SkillCards } from "gakumas-data";
 import { ALL_FIELDS, COPY_ON_WRITE_FIELDS, DEBUG } from "./constants";
 
 const seed = 610397104;
@@ -138,8 +139,51 @@ export function isUniqueCard(card) {
   return card.unique && !["L", "T"].includes(card.rarity);
 }
 
+// A ++ card's id is its + card's, so its base is id - 1 like any + card.
 export function getBaseId(entity) {
-  if (entity.upgradeLevel == 2) return entity.fromId - 1;
   if (entity.upgraded) return entity.id - 1;
   return entity.id;
+}
+
+// How the engine names a skill card: a card instance in state[S.cardMap], a
+// log entry's { type: "skillCard", id, level } or a hand log's { id, c,
+// level }. id is the card's own id (base or +). level 2 marks a ++ card,
+// which has no id of its own: the + card with this id raised one more level
+// (スキルカードサポート, only inside a stage). No level: the card the id names.
+
+// The skill card a card instance (or any { id, level }) is.
+export function skillCardOf(card) {
+  return SkillCards.getAtLevel(card.id, card.level);
+}
+
+// A log entry's entity for a card instance.
+export function skillCardLogEntity(card, type = "skillCard") {
+  return card.level == 2
+    ? { type, id: card.id, level: 2 }
+    : { type, id: card.id };
+}
+
+// A hand log's card ({ id, c, level }) for a card instance.
+export function handLogCard(card) {
+  const logged = { id: card.id, c: card.c11n };
+  if (card.level == 2) logged.level = 2;
+  return logged;
+}
+
+// An id check (usedCardId, movedCardId, id(n), an exact move): only the card
+// the id names matches, never a ++ card raised from it. That is how it worked
+// when ++ cards had ids of their own; the game hasn't shown either way.
+export function hasCardId(card, id) {
+  return card.level != 2 && card.id == id;
+}
+
+// The id an id check reads for a card (usedCardId, movedCardId): none for a
+// ++ card, as above.
+export function cardIdOf(card) {
+  return card.level == 2 ? null : card.id;
+}
+
+// Whether two { id, level } name the same card (a missing level is no level).
+export function isSameSkillCard(a, b) {
+  return a.id == b.id && (a.level == 2) == (b.level == 2);
 }
