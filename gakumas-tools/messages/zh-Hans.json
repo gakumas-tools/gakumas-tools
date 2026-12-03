@@ -344,6 +344,10 @@
     "title": "从截图导入",
     "instructions": "请上传技能卡抽取界面的截图。将自动识别 3 张卡并载入。",
     "processing": "处理中...",
+    "readFromClipboard": "从剪贴板粘贴",
+    "pasteHint": "也可以按 Ctrl+V / ⌘V 粘贴截图。",
+    "noImageInClipboard": "剪贴板中没有图像",
+    "clipboardError": "无法读取剪贴板。请允许访问剪贴板，或按 Ctrl+V / ⌘V 粘贴。",
     "error": "导入失败"
   },
   "MemorySummaryActionButtons": {
@@ -556,6 +560,10 @@
     "title": "从截图导入编组",
     "instructions": "请上传游戏内比赛编组画面的截图。将读取属性值、P道具和技能卡，并根据类型倍率推算关卡和支援加成。也支持 Idol Road 的「スコア獲得編成確認」画面：请上传其顶部截图；卡组有3行时，再一并选择一张滚动到底部的截图。",
     "processing": "正在处理截图...",
+    "readFromClipboard": "从剪贴板粘贴",
+    "pasteHint": "也可以按 Ctrl+V / ⌘V 粘贴截图。",
+    "noImageInClipboard": "剪贴板中没有图像",
+    "clipboardError": "无法读取剪贴板。请允许访问剪贴板，或按 Ctrl+V / ⌘V 粘贴。",
     "error": "导入失败",
     "matchingStages": "匹配的关卡",
     "pickStage": "已选中最匹配的关卡，如有误请重新选择。",
