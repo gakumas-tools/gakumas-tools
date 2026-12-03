@@ -1,4 +1,5 @@
 import path from "path";
+import { readFileSync } from "fs";
 import { createRequire } from "module";
 import createNextIntlPlugin from "next-intl/plugin";
 
@@ -18,6 +19,12 @@ const gkImgBaseUrl = process.env.NEXT_PUBLIC_GK_IMG_BASE_URL;
 const gkImgHostname = gkImgBaseUrl && new URL(gkImgBaseUrl).hostname;
 const gkImgOrigin = gkImgBaseUrl && new URL(gkImgBaseUrl).origin;
 const isDev = process.env.NODE_ENV !== "production";
+
+// The simulator's "Last updated" date: the newest entry of its changelog,
+// read at build time, so every release that adds an entry moves it.
+const SIMULATOR_UPDATED =
+  readFileSync(new URL("./simulator/CHANGELOG.md", import.meta.url), "utf8")
+    .match(/^## (\d{4}-\d{2}-\d{2})/m)?.[1] ?? "";
 
 const GOOGLE_ANALYTICS = [
   "https://*.googletagmanager.com",
@@ -141,6 +148,7 @@ const nextConfig = {
     }
     return config;
   },
+  env: { SIMULATOR_UPDATED },
   output: "standalone",
   // Fonts read at runtime by the opengraph-image routes (utils/og.js).
   outputFileTracingIncludes: {
