@@ -624,6 +624,12 @@ export default class CardManager extends EngineComponent {
       state[S.cardUsesRemaining]--;
     }
 
+    // Growth a card makes as this one is used (第一印象) reaches the copy in
+    // the deck, not this play: an H.I.F R1 replay plays アンダンテ+ with
+    // 羽もじゃ（黄）'s +12 only, then 第一印象 grows it. Other growth
+    // (P-items, stages) still reaches this play, as before.
+    const outerInPlay = this.inPlay;
+    this.inPlay = { card, entry: state[S.cardMap][card], cardGrown: false };
     this.engine.effectManager.triggerEffectsForPhase(
       state,
       "cardUsed",
@@ -643,6 +649,11 @@ export default class CardManager extends EngineComponent {
       );
     }
 
+    const inPlay = this.inPlay;
+    this.inPlay = outerInPlay;
+    const deckEntry = state[S.cardMap][card];
+    if (inPlay.cardGrown) state[S.cardMap][card] = inPlay.entry;
+
     if (!skipActions) {
       const actions = this.getLines(state, card, "actions");
       state[S.phase] = "processCard";
@@ -654,6 +665,10 @@ export default class CardManager extends EngineComponent {
       state[S.effectInstanceId]++;
       this.engine.effectManager.triggerEffects(state, actions, null, card);
       state[S.phase] = undefined;
+    }
+
+    if (inPlay.cardGrown && state[S.cardMap][card] === inPlay.entry) {
+      state[S.cardMap][card] = deckEntry;
     }
 
     state[S.cardsUsed]++;
@@ -740,7 +755,28 @@ export default class CardManager extends EngineComponent {
       state[S.cardMap][cards[i]] = card;
       this.engine.executor.executeGrowthActions(state, cards[i], actions);
       this.logger.log(state, "growth", skillCardLogEntity(card));
+      this.growInPlay(state, cards[i], actions);
     }
+  }
+
+  // While a card is being used, growth reaching it is kept apart for its
+  // play: a card's growth (from a skill card's effect) is left out of it.
+  growInPlay(state, card, actions) {
+    const inPlay = this.inPlay;
+    if (!inPlay || inPlay.card !== card) return;
+    const type = state[S.triggeredEffect]?.source?.type;
+    if (type === "skillCard" || type === "skillCardEffect") {
+      inPlay.cardGrown = true;
+      return;
+    }
+    const deckEntry = state[S.cardMap][card];
+    state[S.cardMap][card] = {
+      ...inPlay.entry,
+      growth: { ...inPlay.entry.growth },
+    };
+    this.engine.executor.executeGrowthActions(state, card, actions);
+    inPlay.entry = state[S.cardMap][card];
+    state[S.cardMap][card] = deckEntry;
   }
 
   drawCard(state) {
