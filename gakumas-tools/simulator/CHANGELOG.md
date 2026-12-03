@@ -20,6 +20,7 @@ All notable changes to the contest simulator will be documented in this file.
 
 - Add contest season 57 preview
 - Add Explore: try skill cards and P-items in your loadout's slots, ranked by the simulator's auto-play
+- Explore can also try every pair of your saved memories in the two memory slots (signed in)
 
 ## 2026-11-28
 

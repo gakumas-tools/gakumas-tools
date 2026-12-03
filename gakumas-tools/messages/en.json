@@ -573,7 +573,8 @@
     "phase": {
       "singles": "Trying {count} single swaps…",
       "combos": "Trying {count} combinations of the best…",
-      "final": "Checking the best {count} on fresh draws…"
+      "final": "Checking the best {count} on fresh draws…",
+      "pairs": "Trying {count} pairs…"
     },
     "failed": "The search stopped with an error.",
     "results": "Results",
@@ -583,7 +584,16 @@
     "better": "Better",
     "notClear": "Not clearly better",
     "apply": "Apply",
-    "caveat": "Ranked by the simulator's auto-play; your play may differ."
+    "caveat": "Ranked by the simulator's auto-play; your play may differ.",
+    "modeSwaps": "Swaps",
+    "modeMemories": "My memories",
+    "pairsHelp": "The simulator tries every pair of your saved memories of this stage's plan in the two memory slots, and ranks them against your loadout on the same draws.",
+    "signIn": "Sign in with Discord to use your saved memories.",
+    "loadingMemories": "Loading your memories…",
+    "pairsHint": "{memories} saved memories, {pairs} pairs for this stage.",
+    "startPairs": "Try {count} pairs",
+    "noPairs": "No two of your memories share this stage's plan.",
+    "slot": "Memory {number}"
   },
   "SimulatorLoadoutImporterModal": {
     "title": "Import loadout from screenshot",

@@ -4,8 +4,8 @@ export const FEATURE_USE = "featureUse";
 
 // The steps of sharing a rehearsal comparison, then of adding a tier list to
 // the community tier list (goal: more shared), then of sending feedback,
-// each in order; then the loadout explorer's searches and the swaps applied
-// from it.
+// each in order; then the loadout explorer's searches and what was applied
+// from them: swaps, then pairs of saved memories.
 export const FEATURE_EVENTS = [
   "rehearsalTabOpened",
   "rehearsalResultsAdded",
@@ -21,6 +21,8 @@ export const FEATURE_EVENTS = [
   "feedbackSent",
   "explorerRun",
   "explorerApplied",
+  "explorerPairsRun",
+  "explorerPairsApplied",
 ];
 
 // Counted once a month per browser (utils/countUse.js countMonthly), so each

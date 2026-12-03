@@ -545,7 +545,8 @@
     "phase": {
       "singles": "Probando {count} cambios sueltos…",
       "combos": "Probando {count} combinaciones de los mejores…",
-      "final": "Comprobando los {count} mejores con sorteos nuevos…"
+      "final": "Comprobando los {count} mejores con sorteos nuevos…",
+      "pairs": "Probando {count} pares…"
     },
     "failed": "La búsqueda se detuvo por un error.",
     "results": "Resultados",
@@ -555,7 +556,16 @@
     "better": "Mejor",
     "notClear": "No claramente mejor",
     "apply": "Aplicar",
-    "caveat": "Ordenado por el juego automático del simulador; tu juego puede ser distinto."
+    "caveat": "Ordenado por el juego automático del simulador; tu juego puede ser distinto.",
+    "modeSwaps": "Cambios",
+    "modeMemories": "Mis memorias",
+    "pairsHelp": "El simulador prueba cada par de tus memorias guardadas del plan de esta fase en las dos casillas de memoria, y los compara con tu configuración con los mismos sorteos.",
+    "signIn": "Inicia sesión con Discord para usar tus memorias guardadas.",
+    "loadingMemories": "Cargando tus memorias…",
+    "pairsHint": "{memories} memorias guardadas, {pairs} pares para esta fase.",
+    "startPairs": "Probar {count} pares",
+    "noPairs": "No tienes dos memorias del plan de esta fase.",
+    "slot": "Memoria {number}"
   },
   "SimulatorLoadoutImporterModal": {
     "title": "Importar formación desde captura",
