@@ -62,6 +62,10 @@
       "title": "大家的记录",
       "description": "浏览其他玩家在舞台页面展示的模拟器记录"
     },
+    "hifTop100": {
+      "title": "H.I.F 前100名",
+      "description": "按偶像查看P排行榜前100名在 H.I.F 本战中使用的内容"
+    },
     "events": {
       "title": "活动",
       "description": "我们自己的关卡，所有人抽牌相同，每周排行"
@@ -204,6 +208,10 @@
       "tierlist": {
         "title": "梯队表",
         "description": "为技能卡、P 道具、P 饮料或 P 偶像分梯队"
+      },
+      "hifTop100": {
+        "title": "H.I.F 前100名",
+        "description": "按偶像查看P排行榜前100名在 H.I.F 本战中使用的内容"
       }
     }
   },
@@ -769,6 +777,25 @@
     "metaStage": "玩家在{name}分享的 {count} 个编组，附网站模拟的分数，可与自己的编组并排比较。",
     "metaSeason": "第{season}赛季各比赛舞台上玩家分享的最佳记录 {count} 条，按网站模拟的分数排序。",
     "metaMore": "另有 {count} 个"
+  },
+  "HifTop100": {
+    "title": "H.I.F 前100名",
+    "hint": "各偶像P排行榜前100名玩家在详细履历（詳細履歴）所示的 H.I.F 本战（本戦）中使用各个P 道具、回忆技能卡和自定义的人数。仅统计人数。",
+    "sample": "示例数据：人数为虚构数值，仅用于展示页面效果。",
+    "ranking": "对象",
+    "hif": "H.I.F",
+    "readAt": "读取日期",
+    "notRead": "尚未读取",
+    "idol": "偶像",
+    "pItems": "P 道具",
+    "memory": "回忆技能卡",
+    "customizations": "自定义",
+    "count": "{count} / {players}人",
+    "noData": "该偶像暂无数据。",
+    "unknown": "网站数据中尚无此项",
+    "ambiguous": "有多个同名 P 道具",
+    "either": "不区分是否强化",
+    "partial": "统计的是前100名中能读取到的{players}人，人数为{players}人中的数量。"
   },
   "StageSharedRuns": {
     "title": "本舞台的分享记录",

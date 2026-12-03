@@ -1,0 +1,153 @@
+@use "../../styles/mixins";
+@use "../../styles/tokens";
+
+.page {
+  width: calc(100% - #{2 * tokens.$space-3});
+  max-width: 800px;
+  display: flex;
+  flex-direction: column;
+  gap: tokens.$space-3;
+  margin: tokens.$space-3 auto;
+  color: tokens.$surface-ink;
+
+  @media (max-width: 480px) {
+    width: calc(100% - #{2 * tokens.$space-2});
+    margin: tokens.$space-2 auto;
+  }
+}
+
+.header,
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: tokens.$space-2;
+  padding: tokens.$space-4;
+  @include mixins.card;
+
+  @media (max-width: 480px) {
+    padding: tokens.$space-3;
+  }
+}
+
+.title {
+  margin: 0;
+  @include mixins.title;
+}
+
+.hint {
+  margin: 0;
+  color: tokens.$surface-ink-muted;
+  font-size: tokens.$text-sm;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: tokens.$space-1 tokens.$space-4;
+  margin: 0;
+  font-size: tokens.$text-sm;
+
+  div {
+    display: flex;
+    gap: tokens.$space-2;
+  }
+
+  dt {
+    @include mixins.label;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  dd {
+    margin: 0;
+  }
+}
+
+.heading {
+  margin: 0;
+  @include mixins.heading;
+}
+
+.empty {
+  padding: tokens.$space-5 tokens.$space-3;
+  border-radius: tokens.$radius-md;
+  background: tokens.$surface-muted;
+  text-align: center;
+
+  p {
+    margin: 0;
+    color: tokens.$surface-ink-muted;
+    font-size: tokens.$text-sm;
+  }
+}
+
+.none {
+  margin: 0;
+  color: tokens.$surface-ink-muted;
+  font-size: tokens.$text-sm;
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: tokens.$space-2;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: tokens.$space-3;
+}
+
+.icon {
+  flex: none;
+  width: 44px;
+}
+
+.body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: tokens.$space-1;
+}
+
+.name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: tokens.$space-2;
+  font-size: tokens.$text-sm;
+  font-weight: tokens.$weight-semibold;
+}
+
+.customization {
+  @include mixins.tag;
+}
+
+.note {
+  color: tokens.$surface-ink-subtle;
+  font-size: tokens.$text-xs;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: tokens.$space-2;
+
+  > :first-child {
+    flex: 1;
+  }
+}
+
+.count {
+  flex: none;
+  min-width: 4.5em;
+  text-align: right;
+  font-size: tokens.$text-xs;
+  color: tokens.$surface-ink-muted;
+  @include mixins.numeric;
+}

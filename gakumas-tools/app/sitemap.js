@@ -25,6 +25,7 @@ const PATHS = [
   "/simulator",
   "/rehearsal",
   "/shared",
+  "/hif-top100",
   ...(EVENTS_RELEASED ? ["/events"] : []),
 ];
 

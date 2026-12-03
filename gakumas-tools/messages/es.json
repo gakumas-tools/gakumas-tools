@@ -62,6 +62,10 @@
       "title": "Simulaciones compartidas",
       "description": "Explora las simulaciones que otros jugadores muestran en sus etapas"
     },
+    "hifTop100": {
+      "title": "Top 100 de H.I.F",
+      "description": "Lo que usó el top 100 de la clasificación P de cada ídolo en el H.I.F 本戦"
+    },
     "events": {
       "title": "Eventos",
       "description": "Nuestras propias etapas, las mismas cartas para todos, con clasificación semanal"
@@ -204,6 +208,10 @@
       "tierlist": {
         "title": "Tier lists",
         "description": "Clasifica cartas de habilidad, objetos P, bebidas P o ídolos P por niveles"
+      },
+      "hifTop100": {
+        "title": "Top 100 de H.I.F",
+        "description": "Lo que usó el top 100 de la clasificación P de cada ídolo en el H.I.F 本戦"
       }
     }
   },
@@ -737,6 +745,25 @@
     "metaStage": "{count, plural, one {# simulación compartida} other {# simulaciones compartidas}} por jugadores en {name}, cada una simulada por el sitio. Abre una para compararla con la tuya.",
     "metaSeason": "Las etapas de concurso de la temporada {season}, con la mejor partida que cada jugador compartió en cada una ({count, plural, one {# partida} other {# partidas}}), simuladas por el sitio.",
     "metaMore": "y {count} más"
+  },
+  "HifTop100": {
+    "title": "Top 100 de H.I.F",
+    "hint": "Para el top 100 de la clasificación P de cada ídolo: cuántos usaron cada objeto P, carta de habilidad de memoria y personalización en la partida del H.I.F 本戦 que muestra su 詳細履歴. Solo recuentos.",
+    "sample": "Datos de ejemplo: estos recuentos son inventados y muestran cómo se verá la página.",
+    "ranking": "Origen",
+    "hif": "H.I.F",
+    "readAt": "Leído el",
+    "notRead": "Aún no leído",
+    "idol": "Ídolo",
+    "pItems": "Objetos P",
+    "memory": "Cartas de habilidad de memorias",
+    "customizations": "Personalizaciones",
+    "count": "{count} / {players}",
+    "noData": "Aún no hay datos de este ídolo.",
+    "unknown": "Aún no está en los datos del sitio",
+    "ambiguous": "Hay más de un objeto P con este nombre",
+    "either": "con o sin +",
+    "partial": "Datos de {players} de los 100 primeros: el resto no se pudo leer, así que cada cifra es sobre {players}."
   },
   "StageSharedRuns": {
     "title": "Simulaciones compartidas de esta etapa",
