@@ -63,6 +63,19 @@
   }
 }
 
+.paste {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: tokens.$space-2;
+  margin-top: tokens.$space-3;
+}
+
+.pasteHint {
+  color: tokens.$surface-ink-muted;
+  font-size: tokens.$text-sm;
+}
+
 .feedback {
   min-height: 28px;
   margin-top: tokens.$space-2;

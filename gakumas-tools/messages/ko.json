@@ -344,6 +344,10 @@
     "title": "스크린샷에서 가져오기",
     "instructions": "스킬 카드 획득 화면의 스크린샷을 업로드하세요. 3장의 카드를 자동으로 감지하여 불러옵니다.",
     "processing": "처리 중...",
+    "readFromClipboard": "클립보드에서 붙여넣기",
+    "pasteHint": "Ctrl+V / ⌘V로 스크린샷을 붙여넣을 수도 있습니다.",
+    "noImageInClipboard": "클립보드에 이미지가 없습니다",
+    "clipboardError": "클립보드를 읽을 수 없습니다. 클립보드 접근을 허용하거나 Ctrl+V / ⌘V로 붙여넣으세요.",
     "error": "가져오기에 실패했습니다"
   },
   "MemorySummaryActionButtons": {
@@ -556,6 +560,10 @@
     "title": "스크린샷에서 편성 불러오기",
     "instructions": "콘테스트 편성 화면의 스크린샷을 업로드하세요. 파라미터, P아이템, 스킬 카드를 불러오고, 타입 배율로 스테이지와 서포트 보너스를 추정합니다. Idol Road의 「スコア獲得編成確認」 화면도 지원합니다. 맨 위 스크린샷을 올리고, 덱이 3줄이면 맨 아래까지 스크롤한 스크린샷도 함께 선택하세요.",
     "processing": "처리 중...",
+    "readFromClipboard": "클립보드에서 붙여넣기",
+    "pasteHint": "Ctrl+V / ⌘V로 스크린샷을 붙여넣을 수도 있습니다.",
+    "noImageInClipboard": "클립보드에 이미지가 없습니다",
+    "clipboardError": "클립보드를 읽을 수 없습니다. 클립보드 접근을 허용하거나 Ctrl+V / ⌘V로 붙여넣으세요.",
     "error": "불러오기에 실패했습니다",
     "matchingStages": "일치하는 스테이지",
     "pickStage": "가장 잘 맞는 스테이지를 선택했습니다. 다르면 다시 선택하세요.",
