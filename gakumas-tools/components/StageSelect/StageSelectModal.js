@@ -72,6 +72,7 @@ export default function StageSelectModal() {
         selected={stageType}
         options={STAGE_TYPE_OPTIONS}
         onChange={setStageType}
+        wrap
       />
       {stageType == "custom" ? (
         <div className={styles.customizer}>

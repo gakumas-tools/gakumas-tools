@@ -17,14 +17,21 @@ function thumbTransition(direction) {
 
 // Options with an href render as links (crawlable navigation); options
 // without one render as buttons and report selection through onChange.
-function ButtonGroup({ className, selected, options, onChange }) {
+// wrap: labels keep their full width and the row breaks onto more lines
+// instead of squeezing them, for groups with many or long labels.
+function ButtonGroup({ className, selected, options, onChange, wrap }) {
   const ref = useRef(null);
   const thumb = useSelectedRect(ref, SELECTED, selected);
 
   return (
     <div
       ref={ref}
-      className={c(styles.buttonGroup, thumb && styles.measured, className)}
+      className={c(
+        styles.buttonGroup,
+        thumb && styles.measured,
+        wrap && styles.wrap,
+        className,
+      )}
     >
       {thumb && (
         <span

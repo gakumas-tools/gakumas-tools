@@ -46,6 +46,15 @@
     }
   }
 
+  &.wrap {
+    flex-wrap: wrap;
+    row-gap: 2px;
+
+    :is(button, a) {
+      flex: 1 0 auto;
+    }
+  }
+
   &:not(.measured) .selected {
     background-color: var(--segment, #{tokens.$thumb});
     box-shadow: 0 2px 0 var(--segment-edge, #{tokens.$thumb-edge-color});
