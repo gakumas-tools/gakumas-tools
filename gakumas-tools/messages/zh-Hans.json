@@ -978,6 +978,7 @@
   },
   "RehearsalComparison": {
     "addResults": "添加排练结果",
+    "intro": "将模拟器的分数与你在游戏内的排练结果进行比较：请添加排练结果画面的截图或录屏。",
     "pickCell": "点击该偶像的分数",
     "flaggedExcluded": "{count}个结果无法验证，已排除",
     "simulator": "模拟器",

@@ -978,6 +978,7 @@
   },
   "RehearsalComparison": {
     "addResults": "Añadir resultados de ensayo",
+    "intro": "Compara las puntuaciones del simulador con tus ensayos en el juego: añade capturas o una grabación de la pantalla de resultados del ensayo.",
     "pickCell": "Toca la puntuación de este ídolo",
     "flaggedExcluded": "{count} resultado(s) no se han podido verificar y se han excluido",
     "simulator": "Simulador",
