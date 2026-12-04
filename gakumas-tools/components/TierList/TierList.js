@@ -177,6 +177,18 @@ function TierList({ type }) {
     window.history.replaceState(null, "", url);
   }, [list, activeId]);
 
+  // Back from signing in to add the list to the community tier list
+  // (CommunityPublish): open the share dialog again once the saved list is
+  // loaded and in the URL, so the player lands where they left off.
+  useEffect(() => {
+    if (!loaded) return;
+    const url = new URL(window.location.href);
+    if (url.searchParams.get("share") != "1") return;
+    url.searchParams.delete("share");
+    window.history.replaceState(null, "", url);
+    setShareOpen(true);
+  }, [loaded]);
+
   const pickedById = useMemo(() => {
     const m = {};
     for (const tierKey of list.tiers) {

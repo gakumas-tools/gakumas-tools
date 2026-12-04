@@ -73,7 +73,11 @@ function CommunityPublish({ type }) {
           fill
           onClick={() => {
             countUse("tierPublishSignIn");
-            signIn("discord");
+            // Back to this page without the list in the URL (the saved
+            // one loads) and with the share dialog open again (TierList).
+            signIn("discord", {
+              callbackUrl: `${window.location.pathname}?share=1`,
+            });
           }}
         >
           {t("signIn")}
