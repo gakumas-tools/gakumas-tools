@@ -36,6 +36,7 @@ function TierShareModal({ type, onClose }) {
   const copy = useCallback(async () => {
     try {
       await navigator.clipboard.writeText(shareUrl);
+      countUse("tierLinkCopied");
       setCopied(true);
       clearTimeout(copyTimerRef.current);
       copyTimerRef.current = setTimeout(() => setCopied(false), 2000);
@@ -59,6 +60,7 @@ function TierShareModal({ type, onClose }) {
       a.download = `tier-list-${SLUG_BY_TYPE[type] || "list"}.png`;
       document.body.appendChild(a);
       a.click();
+      countUse("tierImageDownloaded");
       a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 0);
     } catch (e) {
@@ -76,6 +78,7 @@ function TierShareModal({ type, onClose }) {
     const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(
       text,
     )}&url=${encodeURIComponent(shareUrl)}`;
+    countUse("tierSharedToX");
     window.open(url, "_blank");
   }, [type, shareUrl, t, tDex]);
 
