@@ -352,6 +352,10 @@
     "title": "Importar elección de carta desde captura",
     "instructions": "Sube una captura de la pantalla de elección de cartas de habilidad del juego. Las 3 cartas que aparecen se detectarán y cargarán automáticamente.",
     "processing": "Procesando captura...",
+    "readFromClipboard": "Pegar desde el portapapeles",
+    "pasteHint": "O pulsa Ctrl+V / ⌘V para pegar una captura.",
+    "noImageInClipboard": "No hay ninguna imagen en el portapapeles",
+    "clipboardError": "No se ha podido leer el portapapeles. Permite el acceso al portapapeles o pega con Ctrl+V / ⌘V.",
     "error": "No se ha podido importar"
   },
   "MemorySummaryActionButtons": {
@@ -482,6 +486,7 @@
     "linkContest": "Concurso Link",
     "event": "Evento",
     "idolRoad": "Idol Road",
+    "produceExam": "Examen de producción",
     "idolRoadNone": "Todavía no hay etapas en el camino de esta idol.",
     "custom": "Personalizada"
   },
@@ -491,6 +496,29 @@
     "idolRoadStageName": "Idol Road {name}",
     "custom": "Personalizada",
     "activeSeason": "Temporada actual"
+  },
+  "TurnOrder": {
+    "label": "Orden de turnos (como en el juego)",
+    "turnLabel": "Turno {turn}: {type}",
+    "vocal": "Vocal",
+    "dance": "Dance",
+    "visual": "Visual",
+    "vocalShort": "Vo",
+    "danceShort": "Da",
+    "visualShort": "Vi"
+  },
+  "StagePDrinks": {
+    "label": "Bebidas P",
+    "auto": "Automático",
+    "turn": "Turno {turn}",
+    "turnLabel": "Turno para tomar la bebida P {slot}",
+    "planned": "Prevista: turno {turn}",
+    "plannedAnyTurn": "Prevista: cuando más puntúe",
+    "note": "Automático: antes de sus partidas, el simulador prueba cada turno para la bebida y se queda con el que más puntúa. Un turno elegido: se toma en ese turno, antes o después de una carta. En el juego puedes tomarlas en cualquier momento."
+  },
+  "StageStartStamina": {
+    "label": "Resistencia al empezar el examen",
+    "note": "La resistencia que tenía la producción al llegar al examen. En blanco, empieza con la resistencia máxima. La recuperación durante el examen sigue sin pasar del máximo."
   },
   "StageCustomizer": {
     "type": "Tipo",
@@ -583,6 +611,10 @@
     "title": "Importar formación desde captura",
     "instructions": "Sube una captura de la pantalla de formación de concurso del juego. Se cargarán los parámetros, los objetos P y las cartas de habilidad, y la etapa y la bonificación de apoyo se deducirán de los multiplicadores por tipo. También sirve la pantalla 「スコア獲得編成確認」 de Idol Road: sube su captura superior y, si el mazo tiene 3 filas, también una desplazada hasta abajo.",
     "processing": "Procesando captura...",
+    "readFromClipboard": "Pegar desde el portapapeles",
+    "pasteHint": "O pulsa Ctrl+V / ⌘V para pegar una captura.",
+    "noImageInClipboard": "No hay ninguna imagen en el portapapeles",
+    "clipboardError": "No se ha podido leer el portapapeles. Permite el acceso al portapapeles o pega con Ctrl+V / ⌘V.",
     "error": "No se ha podido importar",
     "matchingStages": "Etapas coincidentes",
     "pickStage": "Se ha seleccionado la mejor coincidencia. Elige otra si no es correcta.",
@@ -894,6 +926,7 @@
     "stageEffect": "Efecto de etapa",
     "skillCard": "Carta de habilidad",
     "pItem": "Objeto P",
+    "pDrink": "Bebida P",
     "numTurns": "{num} {num, plural, =1 {turno} other {turnos}}",
     "hand": "Mano",
     "turnN": "Turno {n}",
@@ -905,6 +938,7 @@
     "selectCardsToHold": "Selecciona {num} {num, plural, =1 {carta} other {cartas}} para reservar",
     "selectCardsToMoveToHand": "Selecciona {num} {num, plural, =1 {carta} other {cartas}} para mover a la mano",
     "selectCardsToMoveToTopOfDeck": "Selecciona {num} {num, plural, =1 {carta} other {cartas}} para mover a la parte superior del mazo",
+    "selectCardsToGrow": "Selecciona {num} {num, plural, =1 {carta} other {cartas}} para hacer crecer",
     "confirm": "Confirmar",
     "simulatorPick": "Jugada del simulador: {name}, puntuación esperada {score}",
     "setHand": "Igualar la mano del juego",
