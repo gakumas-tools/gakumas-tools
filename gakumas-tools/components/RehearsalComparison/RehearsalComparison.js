@@ -60,6 +60,7 @@ function RehearsalComparison({
   return (
     <div className={styles.tab}>
       <div className={styles.controls} data-export-hide="true">
+        {data.length == 0 && <p className={styles.intro}>{t("intro")}</p>}
         <FileDropzone
           title={t("addResults")}
           hint={tRehearsal("dropFiles")}

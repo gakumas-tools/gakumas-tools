@@ -978,6 +978,7 @@
   },
   "RehearsalComparison": {
     "addResults": "Add rehearsal results",
+    "intro": "See how the simulator's scores compare with your rehearsals in the game: add screenshots or a screen recording of the rehearsal result screen.",
     "pickCell": "Tap this idol's score",
     "flaggedExcluded": "{count} result(s) couldn't be verified and were left out",
     "simulator": "Simulator",
