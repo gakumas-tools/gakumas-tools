@@ -12,7 +12,7 @@ import { deserializeEffectSequence } from "gakumas-data";
 // Whether events are on the site. Off until ris has reviewed them (11-30):
 // with it off, /events, its pages and its API answer 404, and nothing links
 // to them.
-export const EVENTS_RELEASED = false;
+export const EVENTS_RELEASED = true;
 
 // How many entries each account may send an event a day (UTC).
 export const MAX_ENTRIES_PER_DAY = 100;
