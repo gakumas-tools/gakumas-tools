@@ -54,7 +54,12 @@ import c from "@/utils/classNames";
 import { countMonthly, countUse } from "@/utils/countUse";
 import { createProgressStore } from "@/utils/progressStore";
 import { FROM_DEX, reportShareUse } from "@/utils/shareUse";
-import { LIST_RETURN_PARAM } from "@/utils/pendingListing";
+import useSimulatorShare from "@/components/ShareModal/useSimulatorShare";
+import {
+  isSignInReturn,
+  SHARE_RETURN_PARAM,
+  takePendingShare,
+} from "@/utils/pendingListing";
 import { extractLoadoutFields } from "@/utils/simulationRun";
 import { bucketScores, getMedianScore, mergeResults } from "@/utils/simulator";
 import usePersistedState from "@/utils/usePersistedState";
@@ -119,12 +124,13 @@ export default function Simulator() {
 
   // A shared link this page was loaded with (cards or loadout in the URL at
   // mount): running it or changing it counts as someone using it. Coming back
-  // from signing in to list a run (list=1) is the player's own page, not one.
+  // from signing in to list or share a run (list=1, share=1) is the player's
+  // own page, not one.
   const searchParams = useSearchParams();
   const sharedQuery = useMemo(
     () =>
       searchParams?.get("from") != FROM_DEX &&
-      searchParams?.get(LIST_RETURN_PARAM) != "1" &&
+      !isSignInReturn(searchParams) &&
       (searchParams?.get("cards") || searchParams?.getAll("loadout").some(Boolean))
         ? searchParams.toString()
         : null,
@@ -141,6 +147,20 @@ export default function Simulator() {
   useEffect(() => {
     if (fromDex) countUse("dexSimulatorOpened");
   }, [fromDex]);
+  // Back from signing in to share a result (share=1): Share opens again with
+  // the run kept before sign-in, so the player can make its link.
+  const [returnedShareRun, setReturnedShareRun] = useState(null);
+  const openReturnedShare = useSimulatorShare(returnedShareRun);
+  useEffect(() => {
+    if (searchParams?.get(SHARE_RETURN_PARAM) != "1") return;
+    const run = takePendingShare(window.sessionStorage, stage.id);
+    if (run) setReturnedShareRun(run);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  useEffect(() => {
+    if (returnedShareRun) openReturnedShare("return");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [returnedShareRun]);
   const initialSimulatorUrl = useRef(simulatorUrl);
   const reportUse = useCallback(
     () => reportShareUse("simulator", sharedQuery),

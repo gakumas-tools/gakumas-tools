@@ -12,6 +12,7 @@ import Loader from "@/components/Loader";
 import Modal from "@/components/Modal";
 import ModalContext from "@/contexts/ModalContext";
 import c from "@/utils/classNames";
+import { countUse } from "@/utils/countUse";
 import { exportImage } from "@/utils/exportImage";
 import LinkRow, { tweet } from "./LinkRow";
 import ResultShare from "./ResultShare";
@@ -49,6 +50,7 @@ export default function ShareModal({ url, result }) {
         );
       });
       await Promise.race([exportImage(), timeout]);
+      countUse("shareImageSaved");
       closeModal();
     } catch (err) {
       console.error(err);

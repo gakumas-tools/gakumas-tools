@@ -4,9 +4,11 @@ import { useTranslations } from "next-intl";
 import { FaCheck, FaCopy } from "react-icons/fa6";
 import Button from "@/components/Button";
 import c from "@/utils/classNames";
+import { countUse } from "@/utils/countUse";
 import styles from "./ShareModal.module.scss";
 
 export function tweet(url) {
+  countUse("shareToX");
   window.open(
     `https://twitter.com/intent/tweet?url=${encodeURIComponent(url)}`,
     "_blank",
@@ -23,6 +25,7 @@ export default function LinkRow({ url }) {
   const copy = useCallback(async () => {
     try {
       await navigator.clipboard.writeText(url);
+      countUse("shareLinkCopied");
       setCopied(true);
       clearTimeout(timerRef.current);
       timerRef.current = setTimeout(() => setCopied(false), 2000);

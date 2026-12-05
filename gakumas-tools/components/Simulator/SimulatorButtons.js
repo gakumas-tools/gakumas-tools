@@ -19,6 +19,7 @@ import LoadoutsModal from "@/components/SimulationRuns/LoadoutsModal";
 import useSimulatorShare from "@/components/ShareModal/useSimulatorShare";
 import LoadoutContext from "@/contexts/LoadoutContext";
 import ModalContext from "@/contexts/ModalContext";
+import { countUse } from "@/utils/countUse";
 import styles from "./Simulator.module.scss";
 
 const LoadoutExplorerModal = dynamic(
@@ -117,6 +118,7 @@ function SimulatorButtons({ run }) {
               let status = "copied";
               try {
                 await navigator.clipboard.writeText(simulatorUrl);
+                countUse("simulatorUrlCopied");
               } catch (err) {
                 console.error(err);
                 status = "failed";

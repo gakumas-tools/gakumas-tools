@@ -95,3 +95,21 @@ test("the steps of listing a run on its stage's page are counted", () => {
     );
   }
 });
+
+test("the simulator's sharing steps are counted weekly", () => {
+  for (const event of [
+    "simulatorUrlCopied",
+    "simulatorShareOpened",
+    "shareLinkCopied",
+    "shareImageSaved",
+    "shareToX",
+    "shareResultSignIn",
+    "shareResultMade",
+  ]) {
+    assert.ok(FEATURE_EVENTS.includes(event));
+    assert.equal(
+      featureUseWrite(event, new Date("2026-12-07T00:00:00Z")).filter._id,
+      `2026-W50:${event}`,
+    );
+  }
+});
