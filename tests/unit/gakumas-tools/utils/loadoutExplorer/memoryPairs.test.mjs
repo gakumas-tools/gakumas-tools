@@ -95,12 +95,15 @@ test("on suite loadout seed1-003, the memory with a + card is in the best pair",
   };
   const ms = [fromGroup("g0", 0), fromGroup("g1", 1), fromGroup("g0plus", 0, [276, 277])];
   const stageConfig = new StageConfig(stage);
-  const scoreBatch = (loadouts, seed, runs) =>
-    Promise.all(
-      loadouts.map((l) =>
-        scoreLoadoutRuns(new IdolStageConfig(new IdolConfig(l), stageConfig, false), null, "HeuristicStrategy", { seed, from: 0, count: runs }),
-      ),
-    );
+  // One loadout at a time, as a worker plays them: the engine has one random
+  // stream, so loadouts played together would draw from each other's seeds.
+  const scoreBatch = async (loadouts, seed, runs) => {
+    const scores = [];
+    for (const l of loadouts) {
+      scores.push(await scoreLoadoutRuns(new IdolStageConfig(new IdolConfig(l), stageConfig, false), null, "HeuristicStrategy", { seed, from: 0, count: runs }));
+    }
+    return scores;
+  };
   const restore = silenceConsole();
   try {
     const result = await exploreMemoryPairs(loadout, ms, stage, { scoreBatch, budgetSeconds: 1e6 });
