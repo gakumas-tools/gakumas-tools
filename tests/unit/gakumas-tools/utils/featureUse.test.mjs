@@ -62,3 +62,16 @@ test("a monthly event counts in its month's document", () => {
     "2026-12:simulatorUser",
   );
 });
+
+test("a returning browser counts in its month's document", () => {
+  assert.deepEqual(
+    featureUseWrite("simulatorUserReturning", new Date("2026-12-05T00:00:00Z")),
+    {
+      filter: { _id: "2026-12:simulatorUserReturning" },
+      update: {
+        $inc: { n: 1 },
+        $setOnInsert: { month: "2026-12", event: "simulatorUserReturning" },
+      },
+    },
+  );
+});
