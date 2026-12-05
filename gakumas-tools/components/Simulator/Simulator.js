@@ -519,6 +519,15 @@ export default function Simulator() {
         </div>
 
         <div data-export-hide="true">
+          {/* Someone opened a shared link: say so, and what to do with it. */}
+          {sharedQuery &&
+            strategy === "HeuristicStrategy" &&
+            !simulatorData &&
+            !running && (
+              <Alert variant="info" className={styles.sharedNote}>
+                {t("sharedNote", { simulate: t("simulate") })}
+              </Alert>
+            )}
           {strategy === "HeuristicStrategy" && (
             <SimulateButton
               running={running}
