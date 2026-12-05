@@ -1205,9 +1205,12 @@
     "send": "Send",
     "thanks": "Thanks! We've got it.",
     "close": "Close",
-    "signInHelp": "Sign in with Discord to send feedback, so we can credit you and keep spam out.",
     "signIn": "Sign in with Discord",
     "wait": "You sent feedback a moment ago. You can send more in {minutes, plural, one {# minute} other {# minutes}}.",
-    "failed": "Couldn't send it. Please try again."
+    "failed": "Couldn't send it. Please try again.",
+    "attachedAnonymous": "This page's address is sent with it, without your name.",
+    "attachedLoadoutAnonymous": "This page's address and your loadout are sent with it, without your name.",
+    "creditHelp": "Want to be credited or answered? Sign in first.",
+    "full": "We've had a lot of feedback from signed-out players today. Sign in to send yours, or try again tomorrow."
   }
 }

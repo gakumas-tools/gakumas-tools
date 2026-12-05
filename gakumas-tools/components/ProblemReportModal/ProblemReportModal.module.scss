@@ -28,3 +28,11 @@
   color: tokens.$danger;
   font-size: tokens.$text-sm;
 }
+
+.credit {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: tokens.$space-2;
+  margin-top: tokens.$space-2;
+}

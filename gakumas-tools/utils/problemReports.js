@@ -1,7 +1,9 @@
 // What players tell us from the site's "Send feedback" dialog: a problem
 // they hit or something they'd like, with the page they were on and, from the
-// simulator, its loadout. Only signed-in players can send one (so each can be
-// credited and answered, and spam stays out), one every few minutes.
+// simulator, its loadout. A signed-in player's is kept with their name, so it
+// can be credited; anyone else's is kept with only a hash of their address.
+// Either way, one every few minutes and ten a day, and signed-out reports
+// share a daily cap, so spam stays small.
 
 export const PROBLEM_REPORTS = "problemReports";
 export const MAX_TEXT_LENGTH = 2000;
@@ -9,6 +11,7 @@ export const MAX_URL_LENGTH = 4000;
 export const MAX_CONTEXT_BYTES = 30_000;
 export const REPORT_INTERVAL_MS = 5 * 60 * 1000;
 export const REPORTS_PER_DAY = 10;
+export const SIGNED_OUT_PER_DAY = 100;
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 const isPlainObject = (value) =>
@@ -66,30 +69,44 @@ export function waitFor(times, now) {
 }
 
 /**
- * Keeps a signed-in user's report: { id } or { error, status, wait }.
- * `user` is the session's user; `extra` is what the server adds (commit,
- * ipHash).
+ * Keeps a report: { id } or { error, status, wait }. `user` is the session's
+ * user, or null when signed out; `extra` is what the server adds (commit,
+ * ipHash). A signed-out report needs the ipHash, which limits it as the
+ * user's id limits a signed-in one.
  */
 export async function submitReport(db, user, body, extra = {}, now = new Date()) {
-  if (!user?.id) return { error: "Unauthorized", status: 401 };
+  const signedIn = !!user?.id;
+  if (!signedIn && typeof extra.ipHash != "string") {
+    return { error: "Unauthorized", status: 401 };
+  }
   const { report, error } = validateReport(body);
   if (error) return { error, status: 400 };
   const collection = db.collection(PROBLEM_REPORTS);
+  const since = { $gte: new Date(now.getTime() - DAY_MS) };
+  const sender = signedIn
+    ? { userId: user.id }
+    : { userId: null, ipHash: extra.ipHash };
   const mine = await collection
-    .find(
-      { userId: user.id, createdAt: { $gte: new Date(now.getTime() - DAY_MS) } },
-      { projection: { createdAt: 1 } },
-    )
+    .find({ ...sender, createdAt: since }, { projection: { createdAt: 1 } })
     .toArray();
   const wait = waitFor(
     mine.map((doc) => doc.createdAt.getTime()),
     now.getTime(),
   );
   if (wait > 0) return { error: "Too many reports", status: 429, wait };
+  if (!signedIn) {
+    const signedOut = await collection
+      .find({ userId: null, createdAt: since }, { projection: { createdAt: 1 } })
+      .toArray();
+    if (signedOut.length >= SIGNED_OUT_PER_DAY) {
+      return { error: "Too many reports", status: 429, wait: null };
+    }
+  }
   const { insertedId } = await collection.insertOne({
     ...report,
-    userId: user.id,
-    name: typeof user.name == "string" ? user.name.slice(0, 100) : null,
+    userId: signedIn ? user.id : null,
+    name:
+      signedIn && typeof user.name == "string" ? user.name.slice(0, 100) : null,
     ...extra,
     createdAt: now,
   });

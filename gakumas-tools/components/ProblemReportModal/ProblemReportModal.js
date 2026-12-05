@@ -19,9 +19,10 @@ function fitContext(context) {
   return null;
 }
 
-// Tells us of a problem, or of something a player would like. Signed in
-// only, so the report can be credited and spam stays out. `context` is what
-// the page adds, such as the simulator's loadout.
+// Tells us of a problem, or of something a player would like. Signed in,
+// the report carries the player's name so it can be credited; signed out,
+// it's sent without one. `context` is what the page adds, such as the
+// simulator's loadout.
 function ProblemReportModal({ context, onClose }) {
   const t = useTranslations("ProblemReport");
   const locale = useLocale();
@@ -51,7 +52,11 @@ function ProblemReportModal({ context, onClose }) {
       });
       if (res.status == 429) {
         const { wait } = await res.json();
-        setError(t("wait", { minutes: Math.max(1, Math.ceil(wait / 60_000)) }));
+        setError(
+          wait == null
+            ? t("full")
+            : t("wait", { minutes: Math.max(1, Math.ceil(wait / 60_000)) }),
+        );
         return;
       }
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -65,21 +70,10 @@ function ProblemReportModal({ context, onClose }) {
     }
   }, [text, locale, context, t]);
 
+  const signedIn = status == "authenticated";
   let content;
   if (status == "loading") {
     content = null;
-  } else if (status != "authenticated") {
-    content = (
-      <>
-        <p className={styles.help}>{t("signInHelp")}</p>
-        <Button style="primary" fill onClick={() => {
-            countUse("feedbackSignIn");
-            signIn("discord");
-          }}>
-          {t("signIn")}
-        </Button>
-      </>
-    );
   } else if (sent) {
     content = (
       <>
@@ -102,9 +96,11 @@ function ProblemReportModal({ context, onClose }) {
           onChange={(e) => setText(e.target.value)}
         />
         <p className={styles.help}>
-          {t(context ? "attachedLoadout" : "attached", {
-            name: session.user.name || "",
-          })}
+          {signedIn
+            ? t(context ? "attachedLoadout" : "attached", {
+                name: session.user.name || "",
+              })
+            : t(context ? "attachedLoadoutAnonymous" : "attachedAnonymous")}
         </p>
         <div className={styles.actionRow}>
           <Button
@@ -116,6 +112,20 @@ function ProblemReportModal({ context, onClose }) {
             {t("send")}
           </Button>
         </div>
+        {!signedIn && (
+          <div className={styles.credit}>
+            <p className={styles.help}>{t("creditHelp")}</p>
+            <Button
+              size="sm"
+              onClick={() => {
+                countUse("feedbackSignIn");
+                signIn("discord");
+              }}
+            >
+              {t("signIn")}
+            </Button>
+          </div>
+        )}
       </>
     );
   }

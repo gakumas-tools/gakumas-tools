@@ -1205,9 +1205,12 @@
     "send": "Enviar",
     "thanks": "¡Gracias! Lo hemos recibido.",
     "close": "Cerrar",
-    "signInHelp": "Inicia sesión con Discord para enviar comentarios, así podemos darte crédito y evitar el spam.",
     "signIn": "Iniciar sesión con Discord",
     "wait": "Enviaste comentarios hace un momento. Podrás enviar más en {minutes, plural, one {# minuto} other {# minutos}}.",
-    "failed": "No se pudo enviar. Inténtalo de nuevo."
+    "failed": "No se pudo enviar. Inténtalo de nuevo.",
+    "attachedAnonymous": "Se envía con la dirección de esta página, sin tu nombre.",
+    "attachedLoadoutAnonymous": "Se envía con la dirección de esta página y tu configuración, sin tu nombre.",
+    "creditHelp": "¿Quieres aparecer en los créditos o recibir respuesta? Inicia sesión primero.",
+    "full": "Hoy hemos recibido muchos comentarios de usuarios sin sesión. Inicia sesión para enviar el tuyo o inténtalo mañana."
   }
 }
