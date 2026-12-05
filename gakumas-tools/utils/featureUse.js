@@ -8,7 +8,8 @@ export const FEATURE_USE = "featureUse";
 // each in order; then the loadout explorer's searches and what was applied
 // from them: swaps (and candidates added from saved memories or the whole
 // plan), then pairs of saved memories; then Manual play started, and a pick
-// of the simulator's shown in it (move advice).
+// of the simulator's shown in it (move advice); then the simulator opened from
+// a P-idol's or stage's page (a link with from=dex), and run after that.
 export const FEATURE_EVENTS = [
   "rehearsalTabOpened",
   "rehearsalResultsAdded",
@@ -33,6 +34,8 @@ export const FEATURE_EVENTS = [
   "explorerPairsApplied",
   "manualPlayStarted",
   "manualSuggestionsShown",
+  "dexSimulatorOpened",
+  "dexSimulatorRun",
 ];
 
 // Counted once a month per browser (utils/countUse.js countMonthly), so each
