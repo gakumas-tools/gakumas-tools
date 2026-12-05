@@ -1098,6 +1098,17 @@
     "open": "ページを開く",
     "customizations": "カスタマイズ"
   },
+  "PIdolPage": {
+    "category": "Pアイドル",
+    "back": "Pアイドル一覧",
+    "skillCards": "固有スキルカード",
+    "pItems": "固有Pアイテム",
+    "idolRoad": "アイドルへの道のステージ",
+    "top100": "H.I.F上位100人",
+    "top100Link": "{idol}のH.I.F上位100人の編成",
+    "others": "{idol}のほかのPアイドル",
+    "metaDescription": "{name}：{rarity}・{plan}のPアイドル。{effect}。固有スキルカードとPアイテム、アイドルへの道のステージ、ほかのPアイドル。"
+  },
   "StagePage": {
     "turnsTotal": "{n}ターン",
     "preview": "プレビュー",

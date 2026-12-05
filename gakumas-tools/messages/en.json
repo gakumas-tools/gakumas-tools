@@ -1090,6 +1090,17 @@
     "open": "Open page",
     "customizations": "Customizations"
   },
+  "PIdolPage": {
+    "category": "P-idols",
+    "back": "P-idol collection",
+    "skillCards": "Own skill card",
+    "pItems": "Own P-item",
+    "idolRoad": "Idol Road stages",
+    "top100": "H.I.F Top 100",
+    "top100Link": "What {idol}'s top 100 players use",
+    "others": "{idol}'s other P-idols",
+    "metaDescription": "{name}: {rarity} {plan} P-idol. {effect}. Its own skill card and P-item, its Idol Road stages, and the idol's other P-idols."
+  },
   "StagePage": {
     "turnsTotal": "{n} turns",
     "preview": "Preview",

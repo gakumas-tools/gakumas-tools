@@ -11,6 +11,7 @@ import { connect } from "@/utils/mongodb";
 import { withOpeners } from "@/utils/shareOpens";
 import { runPIdolId } from "@/utils/runStats";
 import { STAGE_RUNS_MAX, listStageRuns } from "@/utils/sharedRuns";
+import { getReferencePIdol, pIdolPath } from "@/utils/pIdolReference";
 import { pIdolLabel } from "@/utils/simulationRun";
 import { getReferenceStage, stageTurns } from "@/utils/stageReference";
 import {
@@ -279,7 +280,13 @@ export default async function StagePage({ params }) {
         ) : idolRoad ? (
           runs.map(({ pIdolId, runs: boardRuns }) => (
             <div key={pIdolId} className={styles.branch}>
-              <h3>{pIdolLabel(pIdolId)}</h3>
+              <h3>
+                {getReferencePIdol(pIdolId) ? (
+                  <Link href={pIdolPath(pIdolId)}>{pIdolLabel(pIdolId)}</Link>
+                ) : (
+                  pIdolLabel(pIdolId)
+                )}
+              </h3>
               <SharedRunsList
                 runs={boardRuns}
                 stageId={Number(stage.id)}

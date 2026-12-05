@@ -1090,6 +1090,17 @@
     "open": "페이지 열기",
     "customizations": "커스터마이즈"
   },
+  "PIdolPage": {
+    "category": "P아이돌",
+    "back": "P아이돌 목록",
+    "skillCards": "고유 스킬 카드",
+    "pItems": "고유 P아이템",
+    "idolRoad": "Idol Road 스테이지",
+    "top100": "H.I.F 상위 100명",
+    "top100Link": "{idol} H.I.F 상위 100명의 편성",
+    "others": "{idol}의 다른 P아이돌",
+    "metaDescription": "{name}: {rarity} {plan} P아이돌. {effect}. 고유 스킬 카드와 P아이템, Idol Road 스테이지, 다른 P아이돌."
+  },
   "StagePage": {
     "turnsTotal": "{n}턴",
     "preview": "프리뷰",

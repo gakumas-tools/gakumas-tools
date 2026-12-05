@@ -1090,6 +1090,17 @@
     "open": "打开页面",
     "customizations": "自定义"
   },
+  "PIdolPage": {
+    "category": "P 偶像",
+    "back": "全部P 偶像",
+    "skillCards": "专属技能卡",
+    "pItems": "专属P 道具",
+    "idolRoad": "Idol Road 舞台",
+    "top100": "H.I.F 前100名",
+    "top100Link": "{idol} H.I.F 前100名的配置",
+    "others": "{idol}的其他P 偶像",
+    "metaDescription": "{name}：{rarity} {plan} P 偶像。{effect}。专属技能卡与P 道具、Idol Road 舞台及其他P 偶像。"
+  },
   "StagePage": {
     "turnsTotal": "{n} 回合",
     "preview": "预览",

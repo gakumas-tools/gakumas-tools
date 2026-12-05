@@ -7,7 +7,9 @@ import Image from "@/components/Image";
 import { Link } from "@/i18n/routing";
 import c from "@/utils/classNames";
 import { generateMetadataForReference } from "@/utils/metadata";
+import { getReferencePIdol, pIdolPath } from "@/utils/pIdolReference";
 import { getReferenceEntity } from "@/utils/referenceEntities";
+import { pIdolLabel } from "@/utils/simulationRun";
 import styles from "./page.module.scss";
 
 export async function generateMetadata({ params }) {
@@ -30,6 +32,8 @@ export default async function EntityPage({ params }) {
   const category = t_dex(`tabs.${type}`);
   const { icon, details } = gkImg(entity);
   const description = Descriptions.get(entity);
+  const ownerPIdol =
+    entity.sourceType == "pIdol" ? getReferencePIdol(entity.pIdolId) : null;
   const customizations = (entity.availableCustomizations || []).map(
     Customizations.getById,
   );
@@ -63,6 +67,11 @@ export default async function EntityPage({ params }) {
                 />
                 {t_dex(`plans.${entity.plan}`)}
               </span>
+            )}
+            {ownerPIdol && (
+              <Link className={styles.tag} href={pIdolPath(ownerPIdol.id)}>
+                {pIdolLabel(ownerPIdol.id)}
+              </Link>
             )}
             {entity.unlockPlv > 1 && (
               <span className={styles.tag}>
