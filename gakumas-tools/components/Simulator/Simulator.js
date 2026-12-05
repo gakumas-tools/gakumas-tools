@@ -54,6 +54,7 @@ import c from "@/utils/classNames";
 import { countMonthly, countUse } from "@/utils/countUse";
 import { createProgressStore } from "@/utils/progressStore";
 import { FROM_DEX, reportShareUse } from "@/utils/shareUse";
+import { LIST_RETURN_PARAM } from "@/utils/pendingListing";
 import { extractLoadoutFields } from "@/utils/simulationRun";
 import { bucketScores, getMedianScore, mergeResults } from "@/utils/simulator";
 import usePersistedState from "@/utils/usePersistedState";
@@ -117,11 +118,13 @@ export default function Simulator() {
   const runSimulationRef = useRef(null);
 
   // A shared link this page was loaded with (cards or loadout in the URL at
-  // mount): running it or changing it counts as someone using it.
+  // mount): running it or changing it counts as someone using it. Coming back
+  // from signing in to list a run (list=1) is the player's own page, not one.
   const searchParams = useSearchParams();
   const sharedQuery = useMemo(
     () =>
       searchParams?.get("from") != FROM_DEX &&
+      searchParams?.get(LIST_RETURN_PARAM) != "1" &&
       (searchParams?.get("cards") || searchParams?.getAll("loadout").some(Boolean))
         ? searchParams.toString()
         : null,

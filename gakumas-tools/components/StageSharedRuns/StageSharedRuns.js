@@ -1,6 +1,7 @@
 "use client";
 import { memo, useContext, useEffect, useState } from "react";
 import { signIn, useSession } from "next-auth/react";
+import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { FaChevronDown } from "react-icons/fa6";
 import { PIdols, SkillCards } from "gakumas-data";
@@ -14,6 +15,13 @@ import SimulationRunsContext from "@/contexts/SimulationRunsContext";
 import { MAX_NAME_LENGTH } from "@/utils/apiValidation";
 import { Link } from "@/i18n/routing";
 import c from "@/utils/classNames";
+import { countUse } from "@/utils/countUse";
+import {
+  LIST_RETURN_PARAM,
+  keepPendingListing,
+  listReturnUrl,
+  takePendingListing,
+} from "@/utils/pendingListing";
 import { getIdolName, pIdolLabel } from "@/utils/simulationRun";
 import {
   isListableStageId,
@@ -26,7 +34,9 @@ import styles from "./StageSharedRuns.module.scss";
 // until opened, so it costs nothing unless someone looks. yourRun is the
 // result on screen, if it's for this loadout: it gets a row of its own at the
 // place its median would take, so a player sees where they stand, and can list
-// it there (save, share and show on the stage's page) in one step.
+// it there (save, share and show on the stage's page) in one step. Listing
+// signed out signs in first; the run is kept for the tab meanwhile, and on the
+// way back (?list=1) the panel opens on it, ready to name and list.
 // "Opened by N players", or nothing if no one else has opened it yet.
 function openedByText(tRun, run) {
   if (!(run.openedBy > 0)) return null;
@@ -38,7 +48,12 @@ function openedByText(tRun, run) {
 // An Idol Road stage is ranked per P-idol, as in the game: one board per
 // STAGE for each P-idol, so perPIdol shows only pIdolId's runs (and asks for
 // a P-idol when the loadout has none).
-function StageSharedRuns({ stageId, perPIdol = false, pIdolId = null, yourRun }) {
+function StageSharedRuns({
+  stageId,
+  perPIdol = false,
+  pIdolId = null,
+  yourRun: runOnScreen,
+}) {
   const t = useTranslations("StageSharedRuns");
   const tDex = useTranslations("Dex");
   const tRun = useTranslations("SharedRun");
@@ -50,6 +65,29 @@ function StageSharedRuns({ stageId, perPIdol = false, pIdolId = null, yourRun })
   const { listRun } = useContext(SimulationRunsContext);
   // { runId, step: "naming" | "busy" | "done" | "error", name }
   const [listing, setListing] = useState(null);
+  // Back from signing in to list a run: read at mount, before the simulator
+  // rewrites the URL. The run kept for it stands in for the result on screen
+  // (gone with the page) until there's a new one.
+  const searchParams = useSearchParams();
+  const [returning] = useState(
+    () => searchParams?.get(LIST_RETURN_PARAM) == "1",
+  );
+  const [pendingRun, setPendingRun] = useState(null);
+  useEffect(() => {
+    if (!returning) return;
+    let run = null;
+    try {
+      run = takePendingListing(window.sessionStorage, stageId);
+    } catch {
+      // Storage blocked: nothing was kept.
+    }
+    if (!run) return;
+    setPendingRun(run);
+    setOpen(true);
+    setListing({ runId: run.id, step: "naming", name: "" });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [returning]);
+  const yourRun = runOnScreen || pendingRun;
 
   const yourMedian = yourRun?.stats?.median;
   const yourListing = listing?.runId === yourRun?.id ? listing : null;
@@ -84,11 +122,23 @@ function StageSharedRuns({ stageId, perPIdol = false, pIdolId = null, yourRun })
   if (!isListableStageId(stageId)) return null;
 
   function startListing() {
+    countUse("stageListStarted");
     if (status !== "authenticated") {
+      const run = yourRun;
       setModal(
         <ConfirmModal
           message={t("signInToList")}
-          onConfirm={() => signIn("discord")}
+          onConfirm={() => {
+            countUse("stageListSignIn");
+            try {
+              keepPendingListing(window.sessionStorage, run, stageId);
+            } catch {
+              // Storage blocked: they come back to List again.
+            }
+            signIn("discord", {
+              callbackUrl: listReturnUrl(window.location.href),
+            });
+          }}
         />,
       );
       return;
@@ -103,6 +153,7 @@ function StageSharedRuns({ stageId, perPIdol = false, pIdolId = null, yourRun })
     setListing({ ...yourListing, step: "busy" });
     try {
       await listRun(run, name);
+      countUse("stageListed");
       setListing({ runId: run.id, step: "done" });
       // Fetch again, so the run shows with the stats the server simulated.
       setByStage(({ [key]: _, ...rest }) => rest);
