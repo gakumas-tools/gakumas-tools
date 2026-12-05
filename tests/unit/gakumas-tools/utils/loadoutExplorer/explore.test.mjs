@@ -12,17 +12,22 @@ import {
 
 function scorerFor(loadout) {
   const stage = new StageConfig(Stages.getById(loadout.stageId));
-  return (loadouts, seed, runs) =>
-    Promise.all(
-      loadouts.map((l) =>
-        scoreLoadoutRuns(
+  // One loadout at a time, as a worker plays them: the engine has one random
+  // stream, so loadouts played together would draw from each other's seeds.
+  return async (loadouts, seed, runs) => {
+    const scores = [];
+    for (const l of loadouts) {
+      scores.push(
+        await scoreLoadoutRuns(
           new IdolStageConfig(new IdolConfig(l), stage, l.enterPercents),
           null,
           "HeuristicStrategy",
           { seed, from: 0, count: runs },
         ),
-      ),
-    );
+      );
+    }
+    return scores;
+  };
 }
 
 // Suite loadouts and a card in each deck whose + version is a candidate,
