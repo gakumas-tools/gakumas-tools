@@ -1,0 +1,76 @@
+@use "../../../../../../styles/mixins";
+@use "../../../../../../styles/tokens";
+
+.entities,
+.links,
+.others {
+  display: flex;
+  flex-direction: column;
+  gap: tokens.$space-2;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.entity {
+  display: flex;
+  flex-direction: column;
+  gap: tokens.$space-2;
+  padding: tokens.$space-3;
+  border-radius: tokens.$radius-lg;
+  background-color: tokens.$surface-alt;
+}
+
+.entityLink,
+.other {
+  display: flex;
+  align-items: center;
+  gap: tokens.$space-2;
+  color: inherit;
+  text-decoration: none;
+}
+
+.entityIcon {
+  position: relative;
+  flex-shrink: 0;
+  width: 48px;
+  aspect-ratio: 1;
+  border-radius: tokens.$radius-icon;
+  box-shadow: tokens.$shadow-icon;
+  overflow: hidden;
+
+  img {
+    object-fit: cover;
+  }
+}
+
+.entityName {
+  font-weight: tokens.$weight-heavy;
+  text-decoration: underline;
+}
+
+.entityText {
+  font-size: tokens.$text-sm;
+  line-height: 1.6;
+}
+
+.link {
+  align-self: flex-start;
+  font-size: tokens.$text-sm;
+  @include mixins.link-pill;
+}
+
+.others {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+}
+
+.otherName {
+  display: flex;
+  gap: tokens.$space-1;
+  font-size: tokens.$text-sm;
+}
+
+.rarity {
+  color: tokens.$surface-ink-muted;
+}

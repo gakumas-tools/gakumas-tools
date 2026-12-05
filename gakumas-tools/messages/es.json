@@ -1090,6 +1090,17 @@
     "open": "Abrir página",
     "customizations": "Personalizaciones"
   },
+  "PIdolPage": {
+    "category": "Ídolos P",
+    "back": "Colección de ídolos P",
+    "skillCards": "Carta de habilidad propia",
+    "pItems": "Objeto P propio",
+    "idolRoad": "Etapas de Idol Road",
+    "top100": "Top 100 de H.I.F",
+    "top100Link": "Lo que usan los 100 mejores de {idol}",
+    "others": "Otros ídolos P de {idol}",
+    "metaDescription": "{name}: ídolo P {rarity} de {plan}. {effect}. Su carta de habilidad y objeto P propios, sus etapas de Idol Road y otros ídolos P."
+  },
   "StagePage": {
     "turnsTotal": "{n} turnos",
     "preview": "Vista previa",
