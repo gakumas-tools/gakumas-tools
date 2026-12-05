@@ -5,12 +5,13 @@ import {
   PROBLEM_REPORTS,
   REPORT_INTERVAL_MS,
   REPORTS_PER_DAY,
+  SIGNED_OUT_PER_DAY,
   submitReport,
   validateReport,
   waitFor,
 } from "../../../../gakumas-tools/utils/problemReports.js";
 
-// Just enough of a MongoDB collection: find on userId and createdAt $gte, insertOne.
+// Just enough of a MongoDB collection: find on equal fields and createdAt $gte, insertOne.
 function fakeDb() {
   const docs = [];
   return {
@@ -19,10 +20,10 @@ function fakeDb() {
       assert.equal(name, PROBLEM_REPORTS);
       return {
         find(filter) {
-          const found = docs.filter(
-            (doc) =>
-              doc.userId === filter.userId &&
-              doc.createdAt >= filter.createdAt.$gte,
+          const found = docs.filter((doc) =>
+            Object.entries(filter).every(([key, want]) =>
+              key == "createdAt" ? doc.createdAt >= want.$gte : doc[key] === want,
+            ),
           );
           return { toArray: async () => found };
         },
@@ -68,10 +69,9 @@ test("one report every five minutes, and ten a day", () => {
   assert.equal(waitFor(ten, now), 3_600_000);
 });
 
-test("only a signed-in player's report is kept, with their name, and a second one soon after waits", async () => {
+test("a signed-in player's report is kept with their name, and a second one soon after waits", async () => {
   const db = fakeDb();
   const now = new Date("2026-12-03T12:00:00Z");
-  assert.deepEqual(await submitReport(db, null, body, {}, now), { error: "Unauthorized", status: 401 });
   assert.deepEqual(await submitReport(db, user, body, { commit: "abc" }, now), { id: "id1" });
   assert.equal(db.docs[0].userId, "123");
   assert.equal(db.docs[0].name, "player");
@@ -82,4 +82,36 @@ test("only a signed-in player's report is kept, with their name, and a second on
   assert.equal(again.wait, REPORT_INTERVAL_MS - 60_000);
   assert.equal((await submitReport(db, { id: "456" }, body, {}, now)).id, "id2");
   assert.equal((await submitReport(db, user, { ...body, text: "" }, {}, now)).status, 400);
+});
+
+test("a signed-out report is kept with only the address's hash, and waits like a signed-in one", async () => {
+  const db = fakeDb();
+  const now = new Date("2026-12-05T12:00:00Z");
+  assert.deepEqual(await submitReport(db, null, body, {}, now), { error: "Unauthorized", status: 401 });
+  assert.deepEqual(await submitReport(db, null, body, { ipHash: "a" }, now), { id: "id1" });
+  assert.equal(db.docs[0].userId, null);
+  assert.equal(db.docs[0].name, null);
+  assert.equal(db.docs[0].ipHash, "a");
+  const again = await submitReport(db, null, body, { ipHash: "a" }, new Date(now.getTime() + 60_000));
+  assert.equal(again.status, 429);
+  assert.equal(again.wait, REPORT_INTERVAL_MS - 60_000);
+  // Another address, and a signed-in player on the same address, aren't held by it.
+  assert.equal((await submitReport(db, null, body, { ipHash: "b" }, now)).id, "id2");
+  assert.equal((await submitReport(db, user, body, { ipHash: "a" }, now)).id, "id3");
+});
+
+test("signed-out reports stop for the day at the cap; signed-in ones still go through", async () => {
+  const db = fakeDb();
+  const now = new Date("2026-12-05T12:00:00Z");
+  for (let i = 0; i < SIGNED_OUT_PER_DAY; i++) {
+    assert.ok((await submitReport(db, null, body, { ipHash: `ip${i}` }, now)).id);
+  }
+  assert.deepEqual(await submitReport(db, null, body, { ipHash: "new" }, now), {
+    error: "Too many reports",
+    status: 429,
+    wait: null,
+  });
+  assert.ok((await submitReport(db, user, body, { ipHash: "new" }, now)).id);
+  const tomorrow = new Date(now.getTime() + 24 * 3_600_000 + 1);
+  assert.ok((await submitReport(db, null, body, { ipHash: "new" }, tomorrow)).id);
 });
