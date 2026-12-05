@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { FROM_DEX } from "@/utils/shareUse";
 
 // What makes a link a shared one, per page: the params that carry what the
 // player made. Other params (tracking, display) don't change what's shared.
@@ -40,6 +41,7 @@ export function isCrawler(userAgent) {
  * in another order gets the same key.
  */
 export function shareKey(kind, searchParams) {
+  if (searchParams.get("from") == FROM_DEX) return null;
   const keys = CONTENT_PARAMS[kind];
   if (!keys || !REQUIRED_PARAMS[kind].some((key) => searchParams.get(key))) return null;
   const kept = keys

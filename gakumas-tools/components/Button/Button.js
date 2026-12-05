@@ -1,6 +1,7 @@
 import { memo } from "react";
 import { Link } from "@/i18n/routing";
 import c from "@/utils/classNames";
+import { localePath } from "@/utils/localeUrls";
 import styles from "./Button.module.scss";
 
 function Button({
@@ -17,6 +18,7 @@ function Button({
   fill,
   pill,
   locale,
+  reload,
 }) {
   const fullClassName = c(
     styles.button,
@@ -26,6 +28,22 @@ function Button({
     pill && styles.pill,
     className
   );
+
+  // reload: a full page load, for pages that read their state from the URL
+  // only when the site first loads (the simulator's loadout).
+  if (href && reload) {
+    return (
+      <a
+        className={fullClassName}
+        href={localePath(locale, href)}
+        target={target}
+        onClick={onClick}
+        aria-label={ariaLabel}
+      >
+        {children}
+      </a>
+    );
+  }
 
   return href ? (
     <Link

@@ -1093,6 +1093,7 @@
   "PIdolPage": {
     "category": "P 偶像",
     "back": "全部P 偶像",
+    "simulate": "用专属技能卡和专属P 道具打开模拟器",
     "skillCards": "专属技能卡",
     "pItems": "专属P 道具",
     "idolRoad": "Idol Road 舞台",

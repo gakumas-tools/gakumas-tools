@@ -1093,6 +1093,7 @@
   "PIdolPage": {
     "category": "P아이돌",
     "back": "P아이돌 목록",
+    "simulate": "고유 스킬 카드와 고유 P아이템으로 시뮬레이터 열기",
     "skillCards": "고유 스킬 카드",
     "pItems": "고유 P아이템",
     "idolRoad": "Idol Road 스테이지",

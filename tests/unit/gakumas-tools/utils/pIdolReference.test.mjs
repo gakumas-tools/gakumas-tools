@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { HIDDEN_P_IDOL_IDS, PIdols } from "gakumas-data";
+import { loadoutFromSearchParams } from "gakumas-loadout";
 import {
   getReferencePIdol,
   otherPIdols,
@@ -8,6 +9,7 @@ import {
   pIdolPath,
   pIdolPaths,
   pIdolRoadStages,
+  pIdolSimulatorQuery,
 } from "../../../../gakumas-tools/utils/pIdolReference.js";
 
 const shown = PIdols.getAll().filter((p) => !HIDDEN_P_IDOL_IDS.has(p.id));
@@ -52,5 +54,18 @@ test("otherPIdols are the same idol's, never the P-idol itself", () => {
 test("pIdolRoadStages are Idol Road stages with pages", () => {
   for (const pIdol of shown) {
     for (const stage of pIdolRoadStages(pIdol.id)) assert.equal(stage.type, "idolRoad");
+  }
+});
+
+test("the simulator link loads the P-idol's base own card and P-item, marked from=dex", () => {
+  for (const pIdol of PIdols.getAll().filter((p) => getReferencePIdol(p.id))) {
+    const query = pIdolSimulatorQuery(pIdol.id);
+    const { skillCards, pItems } = pIdolEntities(pIdol.id);
+    const searchParams = new URLSearchParams(query);
+    assert.equal(searchParams.get("from"), "dex");
+    const loadout = loadoutFromSearchParams(searchParams);
+    assert.equal(loadout.skillCardIdGroups[0][0], skillCards[0].id);
+    assert.equal(loadout.pItemIds[0], pItems[0].id);
+    assert.ok(!skillCards[0].upgraded && !pItems[0].upgraded);
   }
 });

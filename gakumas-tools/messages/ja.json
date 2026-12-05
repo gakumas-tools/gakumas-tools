@@ -1101,6 +1101,7 @@
   "PIdolPage": {
     "category": "Pアイドル",
     "back": "Pアイドル一覧",
+    "simulate": "固有スキルカードと固有Pアイテムでシミュレーターを開く",
     "skillCards": "固有スキルカード",
     "pItems": "固有Pアイテム",
     "idolRoad": "アイドルへの道のステージ",

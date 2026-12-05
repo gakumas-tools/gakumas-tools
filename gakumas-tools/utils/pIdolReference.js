@@ -1,5 +1,7 @@
 import { IdolRoad, PIdols, PItems, SkillCards } from "gakumas-data";
+import { loadoutFromSearchParams, loadoutToSearchParams } from "gakumas-loadout";
 import { EntityTypes, isEntityHidden } from "@/utils/entities";
+import { FROM_DEX } from "@/utils/shareUse";
 import { getReferenceStage } from "@/utils/stageReference";
 
 // The reference pages for P-idols (the idol cards): /dex/reference/p-idols/<id>
@@ -63,4 +65,20 @@ export function otherPIdols(pIdol) {
         (RARITY_ORDER[a.rarity] ?? 9) - (RARITY_ORDER[b.rarity] ?? 9) ||
         b.id - a.id,
     );
+}
+
+// The simulator's query with the P-idol's own skill card and P-item (base) in
+// the first slots and everything else as the simulator's defaults, or null if
+// it has neither. Marked from=dex, so it isn't counted as a shared link.
+export function pIdolSimulatorQuery(pIdolId) {
+  const { skillCards, pItems } = pIdolEntities(pIdolId);
+  const card = skillCards[0]?.id;
+  const item = pItems[0]?.id;
+  if (!card && !item) return null;
+  const query = new URLSearchParams();
+  if (card) query.set("cards", `${card}-0-0-0-0-0_0-0-0-0-0-0`);
+  if (item) query.set("items", `${item}-0-0-0`);
+  const params = loadoutToSearchParams(loadoutFromSearchParams(query));
+  params.set("from", FROM_DEX);
+  return params.toString();
 }

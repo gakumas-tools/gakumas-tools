@@ -207,3 +207,9 @@ test("shareUseWrites can count the first opener too (a shared run's opens skip i
   assert.deepEqual(count.updateOne.filter, { _id: "k" });
   assert.deepEqual(reuser.updateOne.filter, { _id: "k", [`reuserHashes.${MAX_IP_HASHES - 1}`]: { $exists: false } });
 });
+
+test("a link the site makes itself (from=dex) isn't a shared link", () => {
+  assert.equal(shareKey("simulator", params("stage=1&items=4&cards=5-6&from=dex")), null);
+  assert.equal(shareUseKey({ kind: "simulator", query: "stage=1&items=4&cards=5-6&from=dex" }), null);
+  assert.ok(shareKey("simulator", params("stage=1&items=4&cards=5-6&from=x")));
+});

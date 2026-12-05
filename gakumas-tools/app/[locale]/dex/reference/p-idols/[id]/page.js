@@ -7,11 +7,13 @@ import Image from "@/components/Image";
 import { HIF_TOP100_BY_IDOL } from "@/data/hifTop100";
 import { Link } from "@/i18n/routing";
 import { EntityTypes, resolveEntityIcon } from "@/utils/entities";
+import { localePath } from "@/utils/localeUrls";
 import { generateMetadataForPIdol } from "@/utils/metadata";
 import {
   getReferencePIdol,
   otherPIdols,
   pIdolEntities,
+  pIdolSimulatorQuery,
   pIdolPath,
   pIdolRoadStages,
 } from "@/utils/pIdolReference";
@@ -70,6 +72,7 @@ export default async function PIdolPage({ params }) {
   const { skillCards, pItems } = pIdolEntities(pIdol.id);
   const roadStages = pIdolRoadStages(pIdol.id);
   const others = otherPIdols(pIdol);
+  const simulatorQuery = pIdolSimulatorQuery(pIdol.id);
   const hasTop100 = !!HIF_TOP100_BY_IDOL[pIdol.idolId];
 
   return (
@@ -112,6 +115,17 @@ export default async function PIdolPage({ params }) {
           </div>
         </div>
       </header>
+
+      {simulatorQuery && (
+        // A full page load: the loadout is read from the URL only when the
+        // site first loads, so a client-side navigation would open it empty.
+        <a
+          className={styles.link}
+          href={localePath(locale, `/simulator?${simulatorQuery}`)}
+        >
+          {t("simulate")}
+        </a>
+      )}
 
       {skillCards.length > 0 && (
         <section className={entityStyles.section}>

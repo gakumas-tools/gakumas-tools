@@ -1093,6 +1093,7 @@
   "PIdolPage": {
     "category": "Ídolos P",
     "back": "Colección de ídolos P",
+    "simulate": "Abrir en el simulador con su carta de habilidad y objeto P propios",
     "skillCards": "Carta de habilidad propia",
     "pItems": "Objeto P propio",
     "idolRoad": "Etapas de Idol Road",
