@@ -9,6 +9,7 @@ import { Link } from "@/i18n/routing";
 import { generateMetadataForStage } from "@/utils/metadata";
 import { connect } from "@/utils/mongodb";
 import { withOpeners } from "@/utils/shareOpens";
+import { FROM_DEX } from "@/utils/shareUse";
 import { runPIdolId } from "@/utils/runStats";
 import { STAGE_RUNS_MAX, listStageRuns } from "@/utils/sharedRuns";
 import { getReferencePIdol, pIdolPath } from "@/utils/pIdolReference";
@@ -259,7 +260,7 @@ export default async function StagePage({ params }) {
       <div className={styles.links}>
         <Button
           style="primary"
-          href={`/simulator?stage=${stage.id}`}
+          href={`/simulator?stage=${stage.id}&from=${FROM_DEX}`}
           locale={locale}
           reload
         >

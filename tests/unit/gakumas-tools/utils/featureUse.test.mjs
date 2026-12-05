@@ -75,3 +75,13 @@ test("a returning browser counts in its month's document", () => {
     },
   );
 });
+
+test("the simulator opened from a dex page, and run after, are counted", () => {
+  for (const event of ["dexSimulatorOpened", "dexSimulatorRun"]) {
+    assert.ok(FEATURE_EVENTS.includes(event));
+    assert.equal(
+      featureUseWrite(event, new Date("2026-12-07T00:00:00Z")).filter._id,
+      `2026-W50:${event}`,
+    );
+  }
+});

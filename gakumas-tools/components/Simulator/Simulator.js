@@ -128,6 +128,16 @@ export default function Simulator() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [],
   );
+  // Opened from a P-idol's or stage's page (from=dex, read at mount, before
+  // the URL is rewritten): counts the open, and the first run after it.
+  const fromDex = useMemo(
+    () => searchParams?.get("from") == FROM_DEX,
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [],
+  );
+  useEffect(() => {
+    if (fromDex) countUse("dexSimulatorOpened");
+  }, [fromDex]);
   const initialSimulatorUrl = useRef(simulatorUrl);
   const reportUse = useCallback(
     () => reportShareUse("simulator", sharedQuery),
@@ -261,6 +271,7 @@ export default function Simulator() {
   async function startManualPlay() {
     reportUse();
     countMonthly("simulatorUser");
+    if (fromDex) countUse("dexSimulatorRun");
     countUse("manualPlayStarted");
     abortRef.current?.abort();
     const controller = new AbortController();
@@ -310,6 +321,7 @@ export default function Simulator() {
   async function runSimulation() {
     reportUse();
     countMonthly("simulatorUser");
+    if (fromDex) countUse("dexSimulatorRun");
     abortRef.current?.abort();
     const controller = new AbortController();
     abortRef.current = controller;
