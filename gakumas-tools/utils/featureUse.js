@@ -11,7 +11,9 @@ export const FEATURE_USE = "featureUse";
 // of the simulator's shown in it (move advice); then the simulator opened from
 // a P-idol's or stage's page (a link with from=dex), and run after that; then
 // listing a run on its stage's page from under the result: List pressed,
-// sign-in from it, and listed.
+// sign-in from it, and listed; then the simulator's sharing: its URL button,
+// Share opened, the loadout link copied (or a result's), image saved, posted
+// to X, and for the result: sign-in from it, and its link made.
 export const FEATURE_EVENTS = [
   "rehearsalTabOpened",
   "rehearsalResultsAdded",
@@ -41,6 +43,13 @@ export const FEATURE_EVENTS = [
   "stageListStarted",
   "stageListSignIn",
   "stageListed",
+  "simulatorUrlCopied",
+  "simulatorShareOpened",
+  "shareLinkCopied",
+  "shareImageSaved",
+  "shareToX",
+  "shareResultSignIn",
+  "shareResultMade",
 ];
 
 // Counted once a month per browser (utils/countUse.js countMonthly), so each

@@ -2,9 +2,14 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   PENDING_LISTING_KEY,
+  PENDING_SHARE_KEY,
+  isSignInReturn,
   keepPendingListing,
+  keepPendingShare,
   listReturnUrl,
+  shareReturnUrl,
   takePendingListing,
+  takePendingShare,
 } from "../../../../gakumas-tools/utils/pendingListing.js";
 
 function memoryStorage() {
@@ -68,4 +73,29 @@ test("the return URL keeps the loadout in the query and marks the return", () =>
     listReturnUrl("https://gktools.ris.moe/simulator"),
     "/simulator?list=1",
   );
+});
+
+test("a run kept for sharing is kept apart from one kept for listing", () => {
+  const storage = memoryStorage();
+  keepPendingShare(storage, run, 208, 1000);
+  assert.equal(takePendingListing(storage, 208, 2000), null);
+  assert.deepEqual(takePendingShare(storage, 208, 2000), run);
+  assert.equal(storage.map.has(PENDING_SHARE_KEY), false);
+  keepPendingShare(storage, run, 208, 0);
+  assert.equal(takePendingShare(storage, 208, 31 * 60 * 1000), null);
+});
+
+test("the share return URL marks a share return, and only one kind at a time", () => {
+  assert.equal(
+    shareReturnUrl("https://gktools.ris.moe/en/simulator?stage=208&list=1"),
+    "/en/simulator?stage=208&share=1",
+  );
+  assert.equal(
+    listReturnUrl("https://gktools.ris.moe/en/simulator?share=1&stage=208"),
+    "/en/simulator?stage=208&list=1",
+  );
+  assert.ok(isSignInReturn(new URLSearchParams("stage=1&share=1")));
+  assert.ok(isSignInReturn(new URLSearchParams("list=1")));
+  assert.equal(isSignInReturn(new URLSearchParams("cards=1-2")), false);
+  assert.equal(isSignInReturn(null), false);
 });
