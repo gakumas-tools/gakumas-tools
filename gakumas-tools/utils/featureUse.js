@@ -37,7 +37,8 @@ export const FEATURE_EVENTS = [
 
 // Counted once a month per browser (utils/countUse.js countMonthly), so each
 // month's count is how many browsers did it: overall use, still with no ids.
-export const MONTHLY_EVENTS = ["simulatorUser"];
+// simulatorUserReturning: those of them that also ran it the month before.
+export const MONTHLY_EVENTS = ["simulatorUser", "simulatorUserReturning"];
 
 /** The calendar month of a date (UTC), as "2026-11". */
 export function utcMonth(date) {
