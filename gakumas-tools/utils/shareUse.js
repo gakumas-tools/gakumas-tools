@@ -2,6 +2,10 @@
 // Once per page load per link, in the background: never throws, never waits.
 const sent = new Set();
 
+// A link the site makes itself (a P-idol's page opening the simulator) carries
+// from=dex: it isn't someone's shared link, so it isn't counted or noted.
+export const FROM_DEX = "dex";
+
 export function reportShareUse(kind, query) {
   if (!query) return;
   const id = `${kind}?${query}`;

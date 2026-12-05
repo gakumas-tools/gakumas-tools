@@ -53,7 +53,7 @@ import {
 import c from "@/utils/classNames";
 import { countMonthly, countUse } from "@/utils/countUse";
 import { createProgressStore } from "@/utils/progressStore";
-import { reportShareUse } from "@/utils/shareUse";
+import { FROM_DEX, reportShareUse } from "@/utils/shareUse";
 import { extractLoadoutFields } from "@/utils/simulationRun";
 import { bucketScores, getMedianScore, mergeResults } from "@/utils/simulator";
 import usePersistedState from "@/utils/usePersistedState";
@@ -121,7 +121,8 @@ export default function Simulator() {
   const searchParams = useSearchParams();
   const sharedQuery = useMemo(
     () =>
-      searchParams?.get("cards") || searchParams?.getAll("loadout").some(Boolean)
+      searchParams?.get("from") != FROM_DEX &&
+      (searchParams?.get("cards") || searchParams?.getAll("loadout").some(Boolean))
         ? searchParams.toString()
         : null,
     // eslint-disable-next-line react-hooks/exhaustive-deps

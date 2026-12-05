@@ -257,7 +257,12 @@ export default async function StagePage({ params }) {
       )}
 
       <div className={styles.links}>
-        <Button style="primary" href={`/simulator?stage=${stage.id}`}>
+        <Button
+          style="primary"
+          href={`/simulator?stage=${stage.id}`}
+          locale={locale}
+          reload
+        >
           {t("openSimulator")}
         </Button>
         <Button href={`/shared?stage=${stage.id}&sort=top`}>

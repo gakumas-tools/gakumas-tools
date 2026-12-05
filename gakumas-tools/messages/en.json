@@ -1093,6 +1093,7 @@
   "PIdolPage": {
     "category": "P-idols",
     "back": "P-idol collection",
+    "simulate": "Open in the simulator with its own skill card and P-item",
     "skillCards": "Own skill card",
     "pItems": "Own P-item",
     "idolRoad": "Idol Road stages",
