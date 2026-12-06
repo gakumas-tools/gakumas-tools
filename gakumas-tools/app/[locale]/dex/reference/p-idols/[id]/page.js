@@ -5,11 +5,13 @@ import { Descriptions, Idols } from "gakumas-data";
 import gkImg from "gakumas-images";
 import { CountOnView } from "@/components/CountUse";
 import Image from "@/components/Image";
+import StageUsage from "@/components/StageUsage";
 import { HIF_TOP100_BY_IDOL } from "@/data/hifTop100";
 import { Link } from "@/i18n/routing";
 import { EntityTypes, resolveEntityIcon } from "@/utils/entities";
 import { localePath } from "@/utils/localeUrls";
 import { generateMetadataForPIdol } from "@/utils/metadata";
+import { connect } from "@/utils/mongodb";
 import {
   getReferencePIdol,
   otherPIdols,
@@ -19,8 +21,10 @@ import {
   pIdolRoadStages,
 } from "@/utils/pIdolReference";
 import { referencePath } from "@/utils/referenceEntities";
+import { STAGE_RUNS_MAX, listPIdolRuns } from "@/utils/sharedRuns";
 import { pIdolLabel } from "@/utils/simulationRun";
 import { stagePath } from "@/utils/stageReference";
+import { tallyStageUsage } from "@/utils/stageUsage";
 import { formatStageNameText } from "@/utils/stages";
 import entityStyles from "../../[type]/[id]/page.module.scss";
 import styles from "./page.module.scss";
@@ -31,6 +35,18 @@ export async function generateMetadata({ params }) {
   if (!pIdol) notFound();
 
   return await generateMetadataForPIdol(pIdol, locale);
+}
+
+// What players' listed runs with this P-idol use besides its own card and
+// P-item, or null with too few runs or no database.
+async function pIdolUsage(pIdolId) {
+  try {
+    const { db } = await connect();
+    return tallyStageUsage(await listPIdolRuns(db, pIdolId, STAGE_RUNS_MAX));
+  } catch (error) {
+    console.error("P-idol usage:", error.message);
+    return null;
+  }
 }
 
 function EntityRow({ entity, type, idolId }) {
@@ -75,6 +91,7 @@ export default async function PIdolPage({ params }) {
   const others = otherPIdols(pIdol);
   const simulatorQuery = pIdolSimulatorQuery(pIdol.id);
   const hasTop100 = !!HIF_TOP100_BY_IDOL[pIdol.idolId];
+  const usage = await pIdolUsage(pIdol.id);
 
   return (
     <article className={entityStyles.page}>
@@ -158,6 +175,18 @@ export default async function PIdolPage({ params }) {
               />
             ))}
           </ul>
+        </section>
+      )}
+
+      {usage && (usage.skillCards.length > 0 || usage.pItems.length > 0) && (
+        <section className={entityStyles.section}>
+          <h2>{t("mostUsed")}</h2>
+          <StageUsage
+            usage={usage}
+            kinds={["skillCards", "pItems"]}
+            note="pIdolNote"
+            event="pIdolUsageClicked"
+          />
         </section>
       )}
 

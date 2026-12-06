@@ -33,16 +33,24 @@ const SECTIONS = [
   },
 ];
 
-const counted = () => countUse("stageUsageClicked");
-
-// What the stage's listed runs use, one list per kind, most used first, from
-// tallyStageUsage: { runs, pIdols, skillCards, pItems }.
-function StageUsage({ usage }) {
+// What listed runs use, one list per kind, most used first, from
+// tallyStageUsage: { runs, pIdols, skillCards, pItems }. A stage page shows
+// every kind; a P-idol page leaves its own P-idol out (kinds), with its own
+// note and count of taps (event).
+function StageUsage({
+  usage,
+  kinds = ["pIdols", "skillCards", "pItems"],
+  note = "note",
+  event = "stageUsageClicked",
+}) {
   const t = useTranslations("StageUsage");
+  const counted = () => countUse(event);
   return (
     <div className={styles.usage}>
-      <p className={styles.note}>{t("note", { runs: usage.runs })}</p>
-      {SECTIONS.filter(({ key }) => usage[key].length).map(
+      <p className={styles.note}>{t(note, { runs: usage.runs })}</p>
+      {SECTIONS.filter(
+        ({ key }) => kinds.includes(key) && usage[key]?.length,
+      ).map(
         ({ key, type, name, path }) => (
           <div key={key} className={styles.kind}>
             <h3>{t(key)}</h3>

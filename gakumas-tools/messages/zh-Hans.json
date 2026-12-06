@@ -1095,7 +1095,8 @@
     "top100": "H.I.F 前100名",
     "top100Link": "{idol} H.I.F 前100名的配置",
     "others": "{idol}的其他P 偶像",
-    "metaDescription": "{name}：{rarity} {plan} P 偶像。{effect}。专属技能卡与P 道具、Idol Road 舞台及其他P 偶像。"
+    "metaDescription": "{name}：{rarity} {plan} P 偶像。{effect}。专属技能卡与P 道具、Idol Road 舞台及其他P 偶像。",
+    "mostUsed": "这个P偶像最常搭配的"
   },
   "StagePage": {
     "turnsTotal": "{n} 回合",
@@ -1223,6 +1224,7 @@
   },
   "StageUsage": {
     "note": "统计自 {runs} 名玩家各自公开的最佳记录。P偶像专属的技能卡和P道具随P偶像而来，因此不列出。",
+    "pIdolNote": "统计 {runs} 名玩家共享的该P偶像最新一条记录（不限关卡）。专属卡和专属P道具不计入。",
     "pIdols": "P偶像",
     "skillCards": "技能卡",
     "pItems": "P道具",

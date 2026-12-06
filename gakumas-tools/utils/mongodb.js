@@ -23,6 +23,8 @@ const INDEXES = {
     { stageId: 1, listed: 1, "serverStats.median": -1 },
     // An Idol Road stage's listing for one P-idol (listStageRuns).
     { stageId: 1, listed: 1, pIdolId: 1, "serverStats.median": -1 },
+    // A P-idol page's most used list (listPIdolRuns).
+    { listed: 1, pIdolId: 1, createdAt: -1 },
     { listed: 1, createdAt: -1, _id: -1 },
     { listed: 1, stageId: 1, createdAt: -1, _id: -1 },
   ],
