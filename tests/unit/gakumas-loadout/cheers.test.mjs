@@ -80,6 +80,47 @@ test("an effect that isn't a cheer reads as none", () => {
   assert.equal(effectsCheers([effect]), null);
 });
 
+// 応援 with a condition in front, from the turn lists of 初 レギュラー 最終試験
+// (g1727 fin) and 初 プロ 最終試験 (秦谷美鈴, g1729 fin).
+const ROW_4 =
+  "at:startOfTurn { if:turnsElapsed==1 { halfCostTurns+=5 }; limit:1 } at:startOfTurn { if:turnsElapsed==4 { if:preservationTimes>=1 { genki+=10 } }; limit:1 } at:startOfTurn { if:turnsElapsed==6 { if:isStrength { score+=15 } }; limit:1 }";
+const ROW_5 =
+  "at:startOfTurn { if:turnsElapsed==1 { halfCostTurns+=3 }; limit:1 } at:startOfTurn { if:turnsElapsed==3 { if:preservationTimes>=1 { setScoreBuff(0.5,3) } }; limit:1 } at:startOfTurn { if:turnsElapsed==5 { if:strengthTimes>=2 { genki+=14 } }; limit:1 } at:startOfTurn { if:turnsElapsed==7 { if:preservationTimes>=2 { stamina+=10 } }; limit:1 } at:startOfTurn { if:turnsElapsed==10 { if:strengthTimes>=4 { setScoreBuff(0.25,2) } }; limit:1 }";
+const CHEERS_4 = [
+  { turn: 2, kind: "halfCost", amount: 5 },
+  { turn: 5, kind: "genki", amount: 10, cond: { on: "preservationTimes", min: 1 } },
+  { turn: 7, kind: "score", amount: 15, cond: { on: "strength" } },
+];
+const CHEERS_5 = [
+  { turn: 2, kind: "halfCost", amount: 3 },
+  { turn: 4, kind: "scoreBuff", amount: 50, turns: 3, cond: { on: "preservationTimes", min: 1 } },
+  { turn: 6, kind: "genki", amount: 14, cond: { on: "strengthTimes", min: 2 } },
+  { turn: 8, kind: "stamina", amount: 10, cond: { on: "preservationTimes", min: 2 } },
+  { turn: 11, kind: "scoreBuff", amount: 25, turns: 2, cond: { on: "strengthTimes", min: 4 } },
+];
+
+test("conditional 応援 read as cheers in full, and back", () => {
+  for (const [row, cheers] of [
+    [ROW_4, CHEERS_4],
+    [ROW_5, CHEERS_5],
+  ]) {
+    const effects = deserializeEffectSequence(row);
+    assert.deepEqual(effectsCheers(effects), cheers);
+    assert.deepEqual(cheers.map(cheerEffect), effects);
+  }
+});
+
+test("conditional cheers round-trip through the URL code", () => {
+  assert.equal(serializeCheers(CHEERS_4), "2h5-5g10p1-7r15k");
+  assert.equal(serializeCheers(CHEERS_5), "2h3-4s50x3p1-6g14q2-8t10p2-11s25x2q4");
+  assert.deepEqual(deserializeCheers("2h5-5g10p1-7r15k", 9), CHEERS_4);
+  assert.deepEqual(deserializeCheers("2h3-4s50x3p1-6g14q2-8t10p2-11s25x2q4", 12), CHEERS_5);
+  assert.equal(deserializeCheers("5g10p", 9), null); // count without its min
+  assert.equal(deserializeCheers("7r15k2", 9), null); // 強気の場合 has no min
+  assert.equal(deserializeCheers("5i8x3p1", 9), null); // 好印象 has its own
+  assert.equal(deserializeCheers("5g10p0", 9), null); // 0回以上 is no condition
+});
+
 test("cheers round-trip through the URL code", () => {
   const cheers = SEEN.slice(2, 7).map(([cheer]) => cheer);
   const code = serializeCheers(cheers);

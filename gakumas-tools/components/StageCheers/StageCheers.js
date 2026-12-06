@@ -2,6 +2,7 @@ import { memo, useContext, useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { FaPlus, FaXmark } from "react-icons/fa6";
 import {
+  CHEER_CONDITIONS,
   CHEER_KINDS,
   isValidCheer,
   serializeCheers,
@@ -49,10 +50,18 @@ function StageCheers() {
   }
 
   function changeKind(index, kind) {
-    const { turn, amount } = rows[index];
+    const { turn, amount, cond } = rows[index];
     const row = { turn, kind, amount };
     if (kind == "scoreBuff") row.turns = null;
     if (kind == "goodImpression") row.min = null;
+    else if (cond) row.cond = cond;
+    update(rows.map((cur, i) => (i == index ? row : cur)));
+  }
+
+  // A cheer's condition: none, or the one the game writes in front of it.
+  function changeCond(index, on) {
+    const { cond, ...row } = rows[index];
+    if (on != "always") row.cond = on == "strength" ? { on } : { on, min: null };
     update(rows.map((cur, i) => (i == index ? row : cur)));
   }
 
@@ -72,6 +81,10 @@ function StageCheers() {
     label: t("turn", { turn: i + 1 }),
   }));
   const kinds = CHEER_KINDS.map((kind) => ({ value: kind, label: t(kind) }));
+  const conds = ["always", ...CHEER_CONDITIONS].map((on) => ({
+    value: on,
+    label: t(on),
+  }));
 
   return (
     <div className={styles.stageCheers}>
@@ -100,6 +113,31 @@ function StageCheers() {
             onChange={(kind) => changeKind(i, kind)}
             aria-label={t("kindLabel", { index: i + 1 })}
           />
+          {row.kind != "goodImpression" && (
+            <span className={styles.values}>
+              <Select
+                size="sm"
+                value={row.cond?.on || "always"}
+                options={conds}
+                onChange={(on) => changeCond(i, on)}
+                aria-label={t("condLabel", { index: i + 1 })}
+              />
+              {row.cond && row.cond.on != "strength" && (
+                <>
+                  <Input
+                    className={styles.input}
+                    type="number"
+                    round
+                    min={1}
+                    value={row.cond.min}
+                    aria-label={t("condMinLabel", { index: i + 1 })}
+                    onChange={(min) => change(i, { cond: { ...row.cond, min } })}
+                  />
+                  <span className={styles.unit}>{t("condMinUnit")}</span>
+                </>
+              )}
+            </span>
+          )}
           <span className={styles.values}>
             {row.kind == "goodImpression" && (
               <>

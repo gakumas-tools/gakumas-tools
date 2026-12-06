@@ -7,13 +7,20 @@
 //   halfCost        消費体力減少 {amount}
 //   scoreBuff       スコア上昇量増加 {amount}% {turns}ターン
 //   goodImpression  好印象が{min}以上の場合 好印象+{amount}
-// A cheer is { turn, kind, amount, turns?, min? }, turn 1-based.
+//   score           スコア+{amount}
+// Any kind but goodImpression may also carry a condition the game writes in
+// front of it (cond.on):
+//   preservationTimes  温存になった回数が{min}回以上の場合
+//   strengthTimes      強気になった回数が{min}回以上の場合
+//   strength           強気の場合
+// A cheer is { turn, kind, amount, turns?, min?, cond? }, turn 1-based.
 
 const ADD_TARGETS = {
   genki: "genki",
   stamina: "stamina",
   halfCost: "halfCostTurns",
   goodImpression: "goodImpressionTurns",
+  score: "score",
 };
 
 export const CHEER_KINDS = [
@@ -22,7 +29,16 @@ export const CHEER_KINDS = [
   "halfCost",
   "scoreBuff",
   "goodImpression",
+  "score",
 ];
+
+export const CHEER_CONDITIONS = ["preservationTimes", "strengthTimes", "strength"];
+
+// Conditions with a count: the identifier they compare.
+const COUNTED = {
+  preservationTimes: "preservationTimes",
+  strengthTimes: "strengthTimes",
+};
 
 const CODES = {
   genki: "g",
@@ -30,6 +46,13 @@ const CODES = {
   halfCost: "h",
   scoreBuff: "s",
   goodImpression: "i",
+  score: "r",
+};
+
+const COND_CODES = {
+  preservationTimes: "p",
+  strengthTimes: "q",
+  strength: "k",
 };
 
 const num = (value) => ({ type: "number", value });
@@ -48,7 +71,14 @@ export function isValidCheer(cheer, turnCount) {
   if (!isCount(cheer.amount, 1)) return false;
   if (cheer.kind == "scoreBuff" && !isCount(cheer.turns, 1)) return false;
   if (cheer.kind == "goodImpression" && !isCount(cheer.min, 0)) return false;
-  return true;
+  return cheer.cond == null || isValidCond(cheer.cond, cheer.kind);
+}
+
+function isValidCond(cond, kind) {
+  if (kind == "goodImpression") return false;
+  if (!CHEER_CONDITIONS.includes(cond.on)) return false;
+  if (COUNTED[cond.on]) return isCount(cond.min, 1);
+  return cond.min == null;
 }
 
 // The stage effect a cheer is: at the start of its turn, once.
@@ -56,6 +86,12 @@ export function cheerEffect(cheer) {
   const conditions = [compare("turnsElapsed", "==", cheer.turn - 1)];
   if (cheer.kind == "goodImpression") {
     conditions.push(compare("goodImpressionTurns", ">=", cheer.min));
+  } else if (cheer.cond) {
+    conditions.push(
+      COUNTED[cheer.cond.on]
+        ? compare(COUNTED[cheer.cond.on], ">=", cheer.cond.min)
+        : { type: "identifier", name: "isStrength" },
+    );
   }
   const action =
     cheer.kind == "scoreBuff"
@@ -123,9 +159,22 @@ export function effectCheer(effect) {
     cheer.min = numberOf(second.right);
     if (cheer.min == null) return null;
   } else if (second) {
-    return null;
+    cheer.cond = condOf(second);
+    if (!cheer.cond) return null;
   }
   return cheer;
+}
+
+function condOf(condition) {
+  if (condition?.type == "identifier" && condition.name == "isStrength") {
+    return { on: "strength" };
+  }
+  if (condition?.type != "comparison" || condition.op != ">=") return null;
+  const on = CHEER_CONDITIONS.find(
+    (c) => COUNTED[c] && COUNTED[c] == condition.left?.name,
+  );
+  const min = numberOf(condition.right);
+  return on && min != null ? { on, min } : null;
 }
 
 // The cheers a list of stage effects is, or null when one isn't a cheer.
@@ -142,7 +191,9 @@ export function sortCheers(cheers) {
 }
 
 // In the URL: "cheers=2h3-4s50x3-5i8x3" (turn, kind code, amount, then the
-// turns of a scoreBuff or the min of a goodImpression). "0" is no cheers.
+// turns of a scoreBuff or the min of a goodImpression, then a condition:
+// p{min} 温存になった回数, q{min} 強気になった回数, k 強気の場合, as in
+// "5g14q2-6r15k"). "0" is no cheers.
 export function serializeCheers(cheers) {
   if (!cheers.length) return "0";
   return cheers
@@ -153,7 +204,10 @@ export function serializeCheers(cheers) {
           : cheer.kind == "goodImpression"
             ? `x${cheer.min}`
             : "";
-      return `${cheer.turn}${CODES[cheer.kind]}${cheer.amount}${extra}`;
+      const cond = cheer.cond
+        ? `${COND_CODES[cheer.cond.on]}${cheer.cond.min ?? ""}`
+        : "";
+      return `${cheer.turn}${CODES[cheer.kind]}${cheer.amount}${extra}${cond}`;
     })
     .join("-");
 }
@@ -162,7 +216,7 @@ export function deserializeCheers(value, turnCount) {
   if (value == null || value === "") return null;
   if (value == "0") return [];
   const cheers = value.split("-").map((part) => {
-    const match = part.match(/^(\d+)([a-z])(\d+)(?:x(\d+))?$/);
+    const match = part.match(/^(\d+)([a-z])(\d+)(?:x(\d+))?(?:([pqk])(\d+)?)?$/);
     if (!match) return null;
     const kind = CHEER_KINDS.find((k) => CODES[k] == match[2]);
     const cheer = {
@@ -174,6 +228,12 @@ export function deserializeCheers(value, turnCount) {
     if (kind == "scoreBuff") cheer.turns = extra;
     else if (kind == "goodImpression") cheer.min = extra;
     else if (extra != null) return null;
+    if (match[5]) {
+      cheer.cond = {
+        on: CHEER_CONDITIONS.find((c) => COND_CODES[c] == match[5]),
+      };
+      if (match[6] != null) cheer.cond.min = parseInt(match[6], 10);
+    }
     return isValidCheer(cheer, turnCount) ? cheer : null;
   });
   return cheers.every(Boolean) ? cheers : null;
