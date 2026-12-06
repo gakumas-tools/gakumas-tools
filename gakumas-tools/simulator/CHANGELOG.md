@@ -16,6 +16,10 @@ All notable changes to the contest simulator will be documented in this file.
 
 
 
+## 2026-12-07
+
+- Manual play now asks which card a random effect took (a random card upgraded, moved, held, removed or used), so you can match the game; pick none to leave it random
+
 ## 2026-12-06
 
 - Fix Manual play stopping with an error when 恩に報いる一番星 asks which cards to grow: it now asks you to pick them

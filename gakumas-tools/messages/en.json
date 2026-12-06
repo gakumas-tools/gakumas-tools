@@ -970,6 +970,7 @@
     "selectCardsToMoveToHand": "Select {num} {num, plural, =1 {card} other {cards}} to move to hand",
     "selectCardsToMoveToTopOfDeck": "Select {num} {num, plural, =1 {card} other {cards}} to move to the top of the deck",
     "selectCardsToGrow": "Select {num} {num, plural, =1 {card} other {cards}} to grow",
+    "selectRandomCard": "Select the card the game picked (none: random)",
     "confirm": "Confirm",
     "simulatorPick": "Simulator's pick: {name}, expected {score}",
     "setHand": "Match the game's hand",
