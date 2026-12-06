@@ -909,8 +909,10 @@ export default class CardManager extends EngineComponent {
   // Which of `cards` (cardMap indices) a random effect takes. The strategy
   // may name it (Manual play mirrors the card the game showed); otherwise,
   // or when it names none, a random one, as before.
-  pickRandomIndex(state, cards) {
-    const picked = this.engine.strategy?.pickRandomCard?.(state, cards);
+  // `ask` names the strategy's hook: pickRandomCard for cards already in the
+  // run, pickRandomNewCard for skill card ids an effect adds.
+  pickRandomIndex(state, cards, ask = "pickRandomCard") {
+    const picked = this.engine.strategy?.[ask]?.(state, cards);
     if (Number.isInteger(picked) && picked >= 0 && picked < cards.length) {
       return picked;
     }
@@ -940,7 +942,13 @@ export default class CardManager extends EngineComponent {
       sourceTypes: ["produce"],
     }).filter((card) => card.upgraded);
     const skillCard =
-      validSkillCards[Math.floor(getRand() * validSkillCards.length)];
+      validSkillCards[
+        this.pickRandomIndex(
+          state,
+          validSkillCards.map((card) => card.id),
+          "pickRandomNewCard",
+        )
+      ];
     state[S.cardMap].push({
       id: skillCard.id,
       baseId: getBaseId(skillCard),

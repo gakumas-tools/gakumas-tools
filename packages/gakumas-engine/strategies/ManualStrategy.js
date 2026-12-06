@@ -72,6 +72,19 @@ export class RandomSelectionRequest extends Error {
   }
 }
 
+// Which skill card a random effect added (its id), as the game showed it
+// (none: random). `cards` are skill card ids, not cards in the run.
+export class NewCardSelectionRequest extends Error {
+  constructor(state, cards, num, optional = true) {
+    super("New card selection required");
+    this.name = "NewCardSelectionRequest";
+    this.state = state;
+    this.cards = cards;
+    this.num = num;
+    this.optional = optional;
+  }
+}
+
 const REQUEST_TYPES = [
   [HoldSelectionRequest, "HOLD_SELECTION"],
   [MoveToHandSelectionRequest, "MOVE_TO_HAND_SELECTION"],
@@ -79,6 +92,7 @@ const REQUEST_TYPES = [
   [UseCardFreeSelectionRequest, "USE_CARD_FREE_SELECTION"],
   [GrowSelectionRequest, "GROW_SELECTION"],
   [RandomSelectionRequest, "RANDOM_SELECTION"],
+  [NewCardSelectionRequest, "NEW_CARD_SELECTION"],
 ];
 
 export default class ManualStrategy extends BaseStrategy {
@@ -88,11 +102,15 @@ export default class ManualStrategy extends BaseStrategy {
     super(engine);
     this.inputCallback = inputCallback;
     this.pickRandom = !!options.pickRandom;
+    // Random picks before the first decision (start of stage, turn 1's
+    // start) can't be asked: nothing replays them. They stay random.
+    this.deciding = false;
     this.answers = [];
     this.answerCursor = 0;
   }
 
   async evaluate(state) {
+    this.deciding = true;
     stopRecordingRand();
     this.answers = [];
     this.answerCursor = 0;
@@ -178,8 +196,18 @@ export default class ManualStrategy extends BaseStrategy {
   // The card a random effect takes: the player's pick, or null (random) when
   // they pick none, aren't asked, or there's only one card it could take.
   pickRandomCard(state, cards) {
-    if (!this.pickRandom || cards.length < 2) return null;
-    const [picked] = this.nextAnswer(RandomSelectionRequest, state, cards, 1, true) ?? [];
+    return this.askRandom(RandomSelectionRequest, state, cards);
+  }
+
+  // The skill card (index into `ids`) a random effect adds: the player's
+  // pick, or null (random), as pickRandomCard.
+  pickRandomNewCard(state, ids) {
+    return this.askRandom(NewCardSelectionRequest, state, ids);
+  }
+
+  askRandom(RequestType, state, cards) {
+    if (!this.pickRandom || !this.deciding || cards.length < 2) return null;
+    const [picked] = this.nextAnswer(RequestType, state, cards, 1, true) ?? [];
     return picked ?? null;
   }
 

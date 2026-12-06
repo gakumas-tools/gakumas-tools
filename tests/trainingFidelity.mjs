@@ -380,20 +380,27 @@ function putInHand(state, hand, wholeHand) {
 }
 
 // A P-drink, as the game used it. One that puts a random card in the hand
-// (初星スペシャル青汁) puts the card the game showed: a new copy, so nothing
-// that grew the deck's cards has grown it.
+// (初星スペシャル青汁) puts the card the game showed, picked through the
+// strategy's pickRandomNewCard as Manual play picks it: the card must be one
+// the effect can add.
 function drinkAsCaptured(engine, state, drink) {
   const pDrink = PDrinks.getById(drink.id);
   assert.equal(pDrink.name, drink.name);
-  const cardManager = engine.cardManager;
+  const strategy = engine.strategy;
+  let picks = 0;
   if (drink.addsCardId) {
-    cardManager.addRandomUpgradedCardToHand = (s) =>
-      cardManager.addCardToHand(s, drink.addsCardId);
+    strategy.pickRandomNewCard = (s, ids) => {
+      picks++;
+      const index = ids.indexOf(drink.addsCardId);
+      assert.ok(index >= 0, `${drink.addsCardId} can't be added by ${drink.name}`);
+      return index;
+    };
   }
   try {
     engine.effectManager.triggerEffects(state, pDrink.actions);
+    if (drink.addsCardId) assert.equal(picks, 1, `${drink.name} added no card`);
   } finally {
-    delete cardManager.addRandomUpgradedCardToHand;
+    delete strategy.pickRandomNewCard;
   }
 }
 
