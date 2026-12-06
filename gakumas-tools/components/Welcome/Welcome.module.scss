@@ -146,3 +146,28 @@
   font-size: tokens.$text-sm;
   line-height: 1.4;
 }
+
+.newest {
+  h3 {
+    margin: 0 0 tokens.$space-3;
+    text-align: center;
+    font-size: tokens.$text-base;
+    color: tokens.$surface-ink-muted;
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: tokens.$space-2;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    display: block;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+}

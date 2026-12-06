@@ -1,5 +1,6 @@
 import { memo } from "react";
 import { useTranslations } from "next-intl";
+import NewestPIdols from "./NewestPIdols";
 import ToolsList from "./ToolsList";
 import styles from "./Welcome.module.scss";
 
@@ -21,6 +22,7 @@ function Welcome() {
         <p>{t("introduction")}</p>
         <p className={styles.disclaimer}>{t("disclaimer")}</p>
       </div>
+      <NewestPIdols />
       <ToolsList />
     </div>
   );
