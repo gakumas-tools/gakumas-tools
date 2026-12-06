@@ -1083,7 +1083,8 @@
     "metaDescription": "{category} 도감의 {name}",
     "back": "{category} 목록",
     "open": "페이지 열기",
-    "customizations": "커스터마이즈"
+    "customizations": "커스터마이즈",
+    "usedWith": "함께 쓰이는 것"
   },
   "PIdolPage": {
     "category": "P아이돌",
@@ -1228,6 +1229,8 @@
     "pIdols": "P아이돌",
     "skillCards": "스킬 카드",
     "pItems": "P아이템",
-    "count": "{count} / {runs}"
+    "count": "{count} / {runs}",
+    "entityNote": "최근 공개된 런의 플레이어 {total}명 중 {runs}명이 사용합니다(+ 포함). 아래는 각 플레이어가 이것을 사용한 가장 최근 런에서 집계했습니다.",
+    "stages": "스테이지"
   }
 }

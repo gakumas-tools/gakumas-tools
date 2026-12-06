@@ -1083,7 +1083,8 @@
     "metaDescription": "{name} in the {category} reference",
     "back": "All {category}",
     "open": "Open page",
-    "customizations": "Customizations"
+    "customizations": "Customizations",
+    "usedWith": "Used with"
   },
   "PIdolPage": {
     "category": "P-idols",
@@ -1228,6 +1229,8 @@
     "pIdols": "P-idols",
     "skillCards": "Skill cards",
     "pItems": "P-items",
-    "count": "{count} / {runs}"
+    "count": "{count} / {runs}",
+    "entityNote": "Used by {runs} of the {total} players in the newest listed runs, counting its + form. Below, where each of them used it last.",
+    "stages": "Stages"
   }
 }
