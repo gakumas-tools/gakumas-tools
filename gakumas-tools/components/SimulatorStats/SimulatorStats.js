@@ -2,6 +2,7 @@ import { memo, useCallback, useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { DEFAULT_SORT, SORTABLE_COLS } from "./constants";
 import {
+  applyRunScores,
   combineTotal,
   combineTurn,
   runVariantUses,
@@ -58,8 +59,14 @@ function SimulatorStats({ cardUsage, scoreStats }) {
     const totalMeta = sumTurnMeta(perTurn);
     return {
       numRuns,
+      // Every run's final score summed, for the "when used" column (absent
+      // in results saved before it).
+      runTotalScore: cardUsage?.totalScore,
       perTurn,
-      total: { byCard: combineTotal(perTurn), ...totalMeta },
+      total: {
+        byCard: applyRunScores(combineTotal(perTurn), cardUsage?.byRun),
+        ...totalMeta,
+      },
     };
   }, [cardUsage, scoreStats]);
 
@@ -71,6 +78,8 @@ function SimulatorStats({ cardUsage, scoreStats }) {
         title={t("total")}
         byCard={data.total.byCard}
         numRuns={data.numRuns}
+        runTotalScore={data.runTotalScore}
+        note
         turnTypeCounts={data.total.turnTypeCounts}
         totalScoreByType={data.total.totalScoreByType}
         sort={sort}
@@ -82,6 +91,8 @@ function SimulatorStats({ cardUsage, scoreStats }) {
           title={t("turn", { turn: i + 1 })}
           byCard={turn.byCard}
           numRuns={data.numRuns}
+          runTotalScore={data.runTotalScore}
+        runTotalScore={data.runTotalScore}
           turnTypeCounts={turn.turnTypeCounts}
           totalScoreByType={turn.totalScoreByType}
           sort={sort}

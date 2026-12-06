@@ -819,7 +819,9 @@
     "card": "항목",
     "uses": "사용",
     "usePct": "사용률",
-    "score": "스코어"
+    "score": "스코어",
+    "whenUsed": "사용 시",
+    "whenUsedNote": "사용한 런과 사용하지 않은 런의 평균 점수 차이. 사용한 런은 다른 점에서도 다를 수 있으니 참고용으로 봐 주세요."
   },
   "SimulatorResultGraphs": {
     "score": "스코어"

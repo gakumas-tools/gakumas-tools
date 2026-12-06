@@ -121,7 +121,7 @@ export function createSimulation(
       // Accumulate per-turn stats from this run's log stream. Logs for
       // non-representative runs are dropped after this line, so we must
       // extract stats now.
-      accumulateCardUsage(result.logs, cardUsage);
+      accumulateCardUsage(result.logs, cardUsage, result.score);
       accumulateScoreStats(result.logs, scoreStats);
 
       if (onProgress && ((i + 1) % progressStep === 0 || i === numRuns - 1)) {

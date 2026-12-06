@@ -3,6 +3,8 @@ import assert from "node:assert/strict";
 import {
   combineTotal,
   combineTurn,
+  formatDelta,
+  whenUsedDelta,
   runVariantUses,
 } from "../../../../../gakumas-tools/components/SimulatorStats/helpers.js";
 
@@ -84,4 +86,17 @@ test("a ++ card (its + card's id at level 2) keeps a row and its score apart fro
     { id: 87, level: undefined, use: 1, score: 100 },
     { id: 87, level: 2, use: 2, score: 500 },
   ]);
+});
+
+test("when used compares the mean score of runs that used a card with runs that didn't", () => {
+  // 10 runs, total 1000; 4 used the card scoring 480 (mean 120), the other 6 scored 520 (mean 86.67).
+  const d = whenUsedDelta({ runs: 4, runScore: 480 }, 10, 1000);
+  assert.ok(Math.abs(d - (120 / (520 / 6) - 1)) < 1e-12);
+  assert.equal(formatDelta(d), "+38.5%");
+  assert.equal(formatDelta(whenUsedDelta({ runs: 5, runScore: 400 }, 10, 1000)), "-33.3%");
+  // Used in every run, in none, or no scores: nothing to compare.
+  assert.equal(whenUsedDelta({ runs: 10, runScore: 1000 }, 10, 1000), null);
+  assert.equal(whenUsedDelta({ runs: 0, runScore: 0 }, 10, 1000), null);
+  assert.equal(whenUsedDelta({ runs: 4, runScore: 480 }, 10, undefined), null);
+  assert.equal(formatDelta(null), "—");
 });

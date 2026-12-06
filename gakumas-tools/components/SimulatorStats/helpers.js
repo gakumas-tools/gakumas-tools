@@ -48,6 +48,10 @@ export function combineTurn(usageTurn, scoreTurn, runUses = {}) {
     const row = ensure("skillCard", e.id, e.c, e.level);
     row.use += e.use;
     row.draw += e.draw;
+    if (e.runs) {
+      row.runs = (row.runs || 0) + e.runs;
+      row.runScore = (row.runScore || 0) + e.runScore;
+    }
   }
 
   const skillCardUseById = {};
@@ -156,6 +160,39 @@ export function combineTotal(perTurn) {
   return byCard;
 }
 
+// The totals' runs that used each card (on any turn) come from
+// cardUsage.byRun, not from summing turns: a run that used a card on two
+// turns is one run.
+export function applyRunScores(byCard, byRun) {
+  for (const key in byRun || {}) {
+    const r = byRun[key];
+    const k = `skillCard|${cardStatId(r.id, r.level)}|${JSON.stringify(r.c || null)}`;
+    if (!byCard[k]) continue;
+    byCard[k].runs = r.runs;
+    byCard[k].runScore = r.runScore;
+  }
+  return byCard;
+}
+
+// How much higher (or lower) the mean score is over the runs that used the
+// card than over the runs that didn't, as a fraction (0.031 = 3.1% higher).
+// Null when it can't be said: no run scores, or the card was used in every
+// run or in none.
+export function whenUsedDelta(row, numRuns, totalScore) {
+  if (typeof totalScore !== "number" || !row.runs) return null;
+  const without = numRuns - row.runs;
+  if (without <= 0) return null;
+  const meanWithout = (totalScore - row.runScore) / without;
+  if (!meanWithout) return null;
+  return row.runScore / row.runs / meanWithout - 1;
+}
+
+export function formatDelta(delta) {
+  if (delta == null) return "—";
+  const pct = delta * 100;
+  return `${pct > 0 ? "+" : ""}${pct.toFixed(1)}%`;
+}
+
 export function sumTurnMeta(perTurn) {
   const turnTypeCounts = { vocal: 0, dance: 0, visual: 0 };
   const totalScoreByType = { vocal: 0, dance: 0, visual: 0 };
@@ -179,7 +216,7 @@ export function formatScore(score) {
   return score.toFixed(1);
 }
 
-function extractSortValue(row, by) {
+function extractSortValue(row, by, ctx) {
   if (by === "card") {
     if (row.type === "pItem") return PItems.getById(row.id)?.name || "";
     return SkillCards.getAtLevel(row.id, row.level)?.name || "";
@@ -187,16 +224,24 @@ function extractSortValue(row, by) {
   if (by === "use") return row.use;
   if (by === "usePct") return row.draw ? row.use / row.draw : 0;
   if (by === "score") return row.score;
+  if (by === "whenUsed") {
+    const d = whenUsedDelta(row, ctx.numRuns, ctx.totalScore);
+    return d == null ? -Infinity : d;
+  }
   return 0;
 }
 
-export function sortRows(byCard, sort) {
+export function sortRows(byCard, sort, ctx = {}) {
   const rows = Object.values(byCard);
   const dirMul = sort.dir === "asc" ? 1 : -1;
   rows.sort((a, b) => {
-    const av = extractSortValue(a, sort.by);
-    const bv = extractSortValue(b, sort.by);
+    const av = extractSortValue(a, sort.by, ctx);
+    const bv = extractSortValue(b, sort.by, ctx);
     if (typeof av === "string") return av.localeCompare(bv) * dirMul;
+    // Rows with no value (-Infinity) go last whichever way it's sorted.
+    if (av === -Infinity || bv === -Infinity) {
+      return (av === -Infinity) - (bv === -Infinity);
+    }
     return (av - bv) * dirMul;
   });
   return rows;

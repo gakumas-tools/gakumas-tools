@@ -827,7 +827,9 @@
     "card": "項目",
     "uses": "使用",
     "usePct": "使用率",
-    "score": "スコア"
+    "score": "スコア",
+    "whenUsed": "使用時",
+    "whenUsedNote": "そのカードを使ったランと使わなかったランの平均スコアの差。使ったランは他の点でも違うことがあるため、目安としてご覧ください。"
   },
   "SimulatorResultGraphs": {
     "score": "スコア"

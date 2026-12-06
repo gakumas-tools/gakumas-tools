@@ -197,3 +197,9 @@
   white-space: nowrap;
   font-weight: tokens.$weight-semibold;
 }
+
+.note {
+  margin: 0;
+  font-size: tokens.$text-xs;
+  color: tokens.$surface-ink-muted;
+}
