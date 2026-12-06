@@ -16,7 +16,7 @@ export const FEATURE_USE = "featureUse";
 // to X, and for the result: sign-in from it, and its link made; then the
 // pages for players: a P-idol's page opened, the H.I.F top 100 opened, and a
 // P-idol picked from the home page's newest, then a tap in the home page's
-// current contest season.
+// current contest season, and a tap on a stage page's most used list.
 export const FEATURE_EVENTS = [
   "rehearsalTabOpened",
   "rehearsalResultsAdded",
@@ -56,6 +56,7 @@ export const FEATURE_EVENTS = [
   "hifTop100Opened",
   "homeNewestClicked",
   "homeSeasonClicked",
+  "stageUsageClicked",
 ];
 
 // Counted once a month per browser (utils/countUse.js countMonthly), so each

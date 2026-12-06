@@ -1124,7 +1124,8 @@
     "turnN": "第{n}回合",
     "support": "应援",
     "trouble": "麻烦",
-    "pItem": "P 道具"
+    "pItem": "P 道具",
+    "mostUsed": "共享记录中最常用的"
   },
   "IdolRoadStageLines": {
     "title": "该P偶像的应援・麻烦（{effect, select, goodConditionTurns {好调} concentration {集中} goodImpressionTurns {好印象} motivation {干劲} strength {强气} fullPower {全力} other {{effect}}}）",
@@ -1219,5 +1220,12 @@
     "attachedLoadoutAnonymous": "将一并发送此页面的地址和你的配置，不附带你的名字。",
     "creditHelp": "想被署名或收到回复？请先登录。",
     "full": "今天未登录用户的反馈已达上限。请登录后发送，或明天再试。"
+  },
+  "StageUsage": {
+    "note": "统计自 {runs} 名玩家各自公开的最佳记录。P偶像专属的技能卡和P道具随P偶像而来，因此不列出。",
+    "pIdols": "P偶像",
+    "skillCards": "技能卡",
+    "pItems": "P道具",
+    "count": "{count} / {runs}"
   }
 }

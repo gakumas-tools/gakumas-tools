@@ -1124,7 +1124,8 @@
     "turnN": "Turn {n}",
     "support": "Support",
     "trouble": "Trouble",
-    "pItem": "P-item"
+    "pItem": "P-item",
+    "mostUsed": "Most used in shared runs"
   },
   "IdolRoadStageLines": {
     "title": "This P-idol's support and trouble effects ({effect, select, goodConditionTurns {Good condition} concentration {Concentration} goodImpressionTurns {Good impression} motivation {Motivation} strength {Strength} fullPower {Full power} other {{effect}}})",
@@ -1219,5 +1220,12 @@
     "attachedLoadoutAnonymous": "This page's address and your loadout are sent with it, without your name.",
     "creditHelp": "Want to be credited or answered? Sign in first.",
     "full": "We've had a lot of feedback from signed-out players today. Sign in to send yours, or try again tomorrow."
+  },
+  "StageUsage": {
+    "note": "From the best listed run of each of {runs} players. A P-idol's own cards and P-item come with it, so they aren't listed.",
+    "pIdols": "P-idols",
+    "skillCards": "Skill cards",
+    "pItems": "P-items",
+    "count": "{count} / {runs}"
   }
 }
