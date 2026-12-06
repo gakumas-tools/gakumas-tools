@@ -395,6 +395,7 @@ async function upgradeRandom(options, answer, handIds = [19, 21]) {
     options,
   );
   engine.strategy = strategy;
+  strategy.deciding = true; // as once play reaches its first decision
   resetRand(7);
   state = await play(strategy, strategy.engine, state, { card: null });
   const upgraded = hand.filter((c, i) => state[S.cardMap][c].id !== before[i]);
@@ -424,4 +425,69 @@ test("manual play doesn't ask about random effects unless asked to, or with one 
   assert.equal(off.upgraded.length, 1);
   const one = await upgradeRandom({ pickRandom: true }, () => assert.fail("asked"), [19]);
   assert.deepEqual(one.upgraded, [one.idx(19)]);
+});
+
+test("before the first decision a random effect stays random, unasked", async () => {
+  const engine = createEngine({ skillCardIds: [19, 21, 23, 25] });
+  const state = engine.startStage(engine.getInitialState());
+  const strategy = new ManualStrategy(engine, () => assert.fail("asked"), {
+    pickRandom: true,
+  });
+  assert.equal(strategy.pickRandomCard(state, [0, 1]), null);
+  assert.equal(strategy.pickRandomNewCard(state, [19, 21]), null);
+});
+
+// A random upgraded card added to the hand (花萌ゆ季節, 初星スペシャル青汁).
+async function addRandomNew(options, answer) {
+  const engine = createEngine({ skillCardIds: [19, 21, 23, 25] });
+  let state = engine.startStage(engine.getInitialState());
+  state[S.handCards] = state[S.handCards].slice(0, 2);
+  const prompts = [];
+  const strategy = new ManualStrategy(
+    {
+      executeDecision(prev) {
+        const next = structuredClone(prev);
+        engine.cardManager.addRandomUpgradedCardToHand(next);
+        return next;
+      },
+    },
+    async (request) => {
+      prompts.push(request);
+      return answer(request);
+    },
+    options,
+  );
+  engine.strategy = strategy;
+  strategy.deciding = true;
+  resetRand(7);
+  const before = state[S.cardMap].length;
+  state = await play(strategy, strategy.engine, state, { card: null });
+  const added = state[S.cardMap].slice(before).map((c) => c.id);
+  return { prompts, added, hand: state[S.handCards] };
+}
+
+test("manual play asks which card a random effect added, and adds it", async () => {
+  let pool;
+  const { prompts, added, hand } = await addRandomNew(
+    { pickRandom: true },
+    (request) => {
+      pool = request.cards;
+      return [3];
+    },
+  );
+  assert.deepEqual(
+    prompts.map((p) => [p.type, p.num, p.optional]),
+    [["NEW_CARD_SELECTION", 1, true]],
+  );
+  assert.ok(pool.length > 3);
+  assert.deepEqual(added, [pool[3]]);
+  assert.equal(hand.length, 3);
+});
+
+test("picking none adds a random card", async () => {
+  const { prompts, added } = await addRandomNew({ pickRandom: true }, () => []);
+  assert.equal(prompts.length, 1);
+  assert.equal(added.length, 1);
+  const off = await addRandomNew(undefined, () => assert.fail("asked"));
+  assert.equal(off.added.length, 1);
 });
