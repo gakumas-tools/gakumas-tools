@@ -19,6 +19,7 @@ All notable changes to the contest simulator will be documented in this file.
 ## 2026-12-07
 
 - Manual play now asks which card a random effect took (a random card upgraded, moved, held, removed or used), so you can match the game; pick none to leave it random
+- Manual play now also asks which card 花萌ゆ季節 or 初星スペシャル青汁 added to the hand; leave it blank for random
 
 ## 2026-12-06
 
