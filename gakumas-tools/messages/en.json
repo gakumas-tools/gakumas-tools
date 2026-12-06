@@ -476,7 +476,8 @@
     "restart": "Restart",
     "simulationFailed": "The simulation stopped with an error. Try again, or change the loadout.",
     "showSuggestions": "Show the simulator's pick",
-    "undo": "Undo"
+    "undo": "Undo",
+    "otherExam": "Other exam"
   },
   "StrategyPicker": {
     "auto": "Auto",
@@ -499,7 +500,8 @@
     "eventStageName": "{name} - Stage {stage} - Round {round}",
     "idolRoadStageName": "Idol Road {name}",
     "custom": "Custom",
-    "activeSeason": "Current season"
+    "activeSeason": "Current season",
+    "otherExam": "Other exam"
   },
   "TurnOrder": {
     "label": "Turn order (as shown in game)",
@@ -509,7 +511,10 @@
     "visual": "Visual",
     "vocalShort": "Vo",
     "danceShort": "Da",
-    "visualShort": "Vi"
+    "visualShort": "Vi",
+    "otherExamNote": "Pick this for an exam not listed. Set its turns as your exam shows them, then its cheers, and enter your percentages.",
+    "addTurn": "Add a turn",
+    "removeTurn": "Remove the last turn"
   },
   "StageCheers": {
     "label": "Cheers (応援, as shown in game)",

@@ -1,16 +1,19 @@
 import { memo, useContext } from "react";
 import { useTranslations } from "next-intl";
-import { TURN_TYPES } from "gakumas-loadout";
+import { FaMinus, FaPlus } from "react-icons/fa6";
+import { OTHER_EXAM_MAX_TURNS, TURN_TYPES } from "gakumas-loadout";
+import IconButton from "@/components/IconButton";
 import LoadoutContext, { LoadoutActionsContext } from "@/contexts/LoadoutContext";
 import c from "@/utils/classNames";
 import styles from "./TurnOrder.module.scss";
 
 // A produce exam shows its turn order before it starts, and it changes
-// between runs. Each tap cycles one turn through Vo, Da and Vi.
+// between runs. Each tap cycles one turn through Vo, Da and Vi. An exam
+// with no row also takes its number of turns from the player.
 function TurnOrder() {
   const t = useTranslations("TurnOrder");
   const { stage } = useContext(LoadoutContext);
-  const { setTurnType } = useContext(LoadoutActionsContext);
+  const { setTurnType, setTurnTypes } = useContext(LoadoutActionsContext);
 
   if (!stage.turnTypes) return null;
 
@@ -19,9 +22,20 @@ function TurnOrder() {
     setTurnType(turnIndex, TURN_TYPES[(current + 1) % TURN_TYPES.length]);
   }
 
+  const turnCount = stage.turnTypes.length;
+
+  function addTurn() {
+    setTurnTypes([...stage.turnTypes, stage.turnTypes[turnCount - 1]]);
+  }
+
+  function removeTurn() {
+    setTurnTypes(stage.turnTypes.slice(0, -1));
+  }
+
   return (
     <div className={styles.turnOrder}>
       <label>{t("label")}</label>
+      {stage.otherExam && <p className={styles.note}>{t("otherExamNote")}</p>}
       <div className={styles.turns}>
         {stage.turnTypes.map((type, i) => (
           <button
@@ -34,6 +48,24 @@ function TurnOrder() {
             {t(`${type}Short`)}
           </button>
         ))}
+        {stage.otherExam && (
+          <span className={styles.count}>
+            <IconButton
+              icon={FaMinus}
+              size="small"
+              ariaLabel={t("removeTurn")}
+              disabled={turnCount <= 1}
+              onClick={removeTurn}
+            />
+            <IconButton
+              icon={FaPlus}
+              size="small"
+              ariaLabel={t("addTurn")}
+              disabled={turnCount >= OTHER_EXAM_MAX_TURNS}
+              onClick={addTurn}
+            />
+          </span>
+        )}
       </div>
     </div>
   );

@@ -476,7 +476,8 @@
     "restart": "재시작",
     "simulationFailed": "시뮬레이션 중 오류가 발생했습니다. 다시 실행하거나 편성을 변경해 주세요.",
     "showSuggestions": "시뮬레이터 추천 표시",
-    "undo": "취소"
+    "undo": "취소",
+    "otherExam": "기타 시험"
   },
   "StrategyPicker": {
     "auto": "자동",
@@ -499,7 +500,8 @@
     "eventStageName": "{name} - 스테이지 {stage} - 라운드 {round}",
     "idolRoadStageName": "Idol Road {name}",
     "custom": "커스텀",
-    "activeSeason": "현재 시즌"
+    "activeSeason": "현재 시즌",
+    "otherExam": "기타 시험"
   },
   "TurnOrder": {
     "label": "턴 순서 (게임 화면 그대로)",
@@ -509,7 +511,10 @@
     "visual": "비주얼",
     "vocalShort": "Vo",
     "danceShort": "Da",
-    "visualShort": "Vi"
+    "visualShort": "Vi",
+    "otherExamNote": "목록에 없는 시험용입니다. 시험 화면대로 턴과 응원(応援)을 입력하고 %를 입력하세요.",
+    "addTurn": "턴 추가",
+    "removeTurn": "마지막 턴 삭제"
   },
   "StageCheers": {
     "label": "응원 (게임 화면 그대로)",

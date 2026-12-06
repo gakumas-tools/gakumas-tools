@@ -10,7 +10,7 @@ import {
   getDefaultParams,
   getStage,
   knownStageId,
-  produceExamIdOf,
+  isProduceExamStageId,
   TURN_TYPES,
 } from "./stages";
 
@@ -111,7 +111,7 @@ export function loadoutFromSearchParams(searchParams) {
   skillCardIdGroups = skillCardIdGroups || DEFAULTS.skillCardIdGroups;
   customizationGroups = customizationGroups || DEFAULTS.customizationGroups;
 
-  const isProduceExam = !!produceExamIdOf(stageId);
+  const isProduceExam = isProduceExamStageId(stageId);
   stageId = knownStageId(isProduceExam ? stageId : parseInt(stageId, 10));
   const turnTypes = isProduceExam
     ? deserializeTurnTypes(searchParams.get("turns"))
@@ -120,7 +120,7 @@ export function loadoutFromSearchParams(searchParams) {
   if (isProduceExam && stageId) {
     const cheers = deserializeCheers(
       searchParams.get("cheers"),
-      getStage(stageId).turnTypes.length,
+      getStage(stageId, customStage).turnTypes.length,
     );
     if (cheers) customStage.cheers = cheers;
   }
@@ -187,7 +187,7 @@ export function loadoutToSearchParams(loadout) {
   } = loadout;
   const searchParams = new URLSearchParams();
   searchParams.set("stage", stageId);
-  if (produceExamIdOf(stageId)) {
+  if (isProduceExamStageId(stageId)) {
     const { turnTypes, cheers, cheersEntered } = getStage(
       stageId,
       customStage,

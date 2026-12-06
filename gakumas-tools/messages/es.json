@@ -476,7 +476,8 @@
     "restart": "Reiniciar",
     "simulationFailed": "La simulación se ha detenido por un error. Vuelve a intentarlo o cambia la formación.",
     "showSuggestions": "Mostrar la jugada del simulador",
-    "undo": "Deshacer"
+    "undo": "Deshacer",
+    "otherExam": "Otro examen"
   },
   "StrategyPicker": {
     "auto": "Automática",
@@ -499,7 +500,8 @@
     "eventStageName": "{name} - Etapa {stage} - Ronda {round}",
     "idolRoadStageName": "Idol Road {name}",
     "custom": "Personalizada",
-    "activeSeason": "Temporada actual"
+    "activeSeason": "Temporada actual",
+    "otherExam": "Otro examen"
   },
   "TurnOrder": {
     "label": "Orden de turnos (como en el juego)",
@@ -509,7 +511,10 @@
     "visual": "Visual",
     "vocalShort": "Vo",
     "danceShort": "Da",
-    "visualShort": "Vi"
+    "visualShort": "Vi",
+    "otherExamNote": "Para un examen que no está en la lista. Indica sus turnos como los muestra tu examen, luego sus ánimos (応援), e introduce tus porcentajes.",
+    "addTurn": "Añadir un turno",
+    "removeTurn": "Quitar el último turno"
   },
   "StageCheers": {
     "label": "Ánimos (応援, como en el juego)",
