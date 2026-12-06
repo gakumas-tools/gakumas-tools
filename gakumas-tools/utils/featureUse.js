@@ -59,6 +59,7 @@ export const FEATURE_EVENTS = [
   "homeSeasonClicked",
   "stageUsageClicked",
   "pIdolUsageClicked",
+  "entityUsageClicked",
 ];
 
 // Counted once a month per browser (utils/countUse.js countMonthly), so each

@@ -1083,7 +1083,8 @@
     "metaDescription": "{name} en la referencia de {category}",
     "back": "Volver a {category}",
     "open": "Abrir página",
-    "customizations": "Personalizaciones"
+    "customizations": "Personalizaciones",
+    "usedWith": "Se usa con"
   },
   "PIdolPage": {
     "category": "Ídolos P",
@@ -1228,6 +1229,8 @@
     "pIdols": "P-idols",
     "skillCards": "Cartas de habilidad",
     "pItems": "P-ítems",
-    "count": "{count} / {runs}"
+    "count": "{count} / {runs}",
+    "entityNote": "Lo usan {runs} de los {total} jugadores de las partidas publicadas más recientes, contando su forma +. Abajo, dónde lo usó cada uno por última vez.",
+    "stages": "Etapas"
   }
 }

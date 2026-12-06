@@ -1091,7 +1091,8 @@
     "metaDescription": "{category}図鑑の「{name}」",
     "back": "{category}一覧",
     "open": "ページを開く",
-    "customizations": "カスタマイズ"
+    "customizations": "カスタマイズ",
+    "usedWith": "一緒に使われているもの"
   },
   "PIdolPage": {
     "category": "Pアイドル",
@@ -1236,6 +1237,8 @@
     "pIdols": "Pアイドル",
     "skillCards": "スキルカード",
     "pItems": "Pアイテム",
-    "count": "{count} / {runs}"
+    "count": "{count} / {runs}",
+    "entityNote": "最新の公開ランを共有した{total}人のうち{runs}人が使用しています（+も含む）。以下は各プレイヤーがこれを使った最新のランから集計しています。",
+    "stages": "ステージ"
   }
 }

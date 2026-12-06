@@ -1083,7 +1083,8 @@
     "metaDescription": "{category}图鉴中的{name}",
     "back": "全部{category}",
     "open": "打开页面",
-    "customizations": "自定义"
+    "customizations": "自定义",
+    "usedWith": "搭配使用"
   },
   "PIdolPage": {
     "category": "P 偶像",
@@ -1228,6 +1229,8 @@
     "pIdols": "P偶像",
     "skillCards": "技能卡",
     "pItems": "P道具",
-    "count": "{count} / {runs}"
+    "count": "{count} / {runs}",
+    "entityNote": "最新公开记录的 {total} 名玩家中有 {runs} 名使用（含+）。以下统计自每名玩家使用它的最新一条记录。",
+    "stages": "关卡"
   }
 }
