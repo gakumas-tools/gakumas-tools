@@ -96,6 +96,11 @@ export async function generateMetadataForPIdol(pIdol, locale) {
     description,
     ogDescription: description,
     twitterCard: "summary_large_image",
+    image: {
+      url: `/api/reference-preview?type=p-idols&id=${pIdol.id}`,
+      width: 1200,
+      height: 630,
+    },
   });
 }
 
