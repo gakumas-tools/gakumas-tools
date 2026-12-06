@@ -473,7 +473,8 @@
     "start": "Start",
     "restart": "Restart",
     "simulationFailed": "The simulation stopped with an error. Try again, or change the loadout.",
-    "showSuggestions": "Show the simulator's pick"
+    "showSuggestions": "Show the simulator's pick",
+    "undo": "Undo"
   },
   "StrategyPicker": {
     "auto": "Auto",

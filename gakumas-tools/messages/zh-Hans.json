@@ -473,7 +473,8 @@
     "start": "开始",
     "restart": "重新开始",
     "simulationFailed": "模拟过程中出错。请重试或修改编组。",
-    "showSuggestions": "显示模拟器推荐"
+    "showSuggestions": "显示模拟器推荐",
+    "undo": "撤销"
   },
   "StrategyPicker": {
     "auto": "自动",

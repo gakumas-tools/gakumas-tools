@@ -473,7 +473,8 @@
     "start": "Iniciar",
     "restart": "Reiniciar",
     "simulationFailed": "La simulación se ha detenido por un error. Vuelve a intentarlo o cambia la formación.",
-    "showSuggestions": "Mostrar la jugada del simulador"
+    "showSuggestions": "Mostrar la jugada del simulador",
+    "undo": "Deshacer"
   },
   "StrategyPicker": {
     "auto": "Automática",

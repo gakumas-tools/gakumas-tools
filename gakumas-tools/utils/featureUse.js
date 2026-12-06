@@ -38,6 +38,7 @@ export const FEATURE_EVENTS = [
   "explorerPairsApplied",
   "manualPlayStarted",
   "manualSuggestionsShown",
+  "manualPlayUndo",
   "dexSimulatorOpened",
   "dexSimulatorRun",
   "stageListStarted",
