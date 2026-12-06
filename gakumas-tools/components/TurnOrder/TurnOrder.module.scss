@@ -11,6 +11,18 @@
   }
 }
 
+.note {
+  margin: 0;
+  font-size: 12px;
+  color: tokens.$surface-ink-muted;
+}
+
+.count {
+  display: flex;
+  align-items: center;
+  gap: tokens.$space-1;
+}
+
 .turns {
   display: flex;
   flex-wrap: wrap;

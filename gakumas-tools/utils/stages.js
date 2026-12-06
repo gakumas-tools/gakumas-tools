@@ -27,7 +27,7 @@ export function formatStageName(stage, t) {
     // name so it reads as an Idol Road stage wherever it's listed.
     stageName = t("idolRoadStageName", { name: stage.name });
   } else if (stage.type == "produceExam") {
-    stageName = stage.name;
+    stageName = stage.otherExam ? t("otherExam") : stage.name;
   }
   if (stage.preview) {
     stageName += "*";
@@ -70,7 +70,7 @@ export function formatStageShortName(stage, t) {
   } else if (stage.type == "idolRoad") {
     stageName = `${stage.stage}`;
   } else if (stage.type == "produceExam") {
-    stageName = stage.name;
+    stageName = stage.otherExam ? t("otherExam") : stage.name;
   }
   return stageName;
 }

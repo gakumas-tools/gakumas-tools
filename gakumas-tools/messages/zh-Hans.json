@@ -476,7 +476,8 @@
     "restart": "重新开始",
     "simulationFailed": "模拟过程中出错。请重试或修改编组。",
     "showSuggestions": "显示模拟器推荐",
-    "undo": "撤销"
+    "undo": "撤销",
+    "otherExam": "其他考试"
   },
   "StrategyPicker": {
     "auto": "自动",
@@ -499,7 +500,8 @@
     "eventStageName": "{name} - 第 {stage} 舞台 - {round} 回合",
     "idolRoadStageName": "Idol Road {name}",
     "custom": "自定义",
-    "activeSeason": "当前赛季"
+    "activeSeason": "当前赛季",
+    "otherExam": "其他考试"
   },
   "TurnOrder": {
     "label": "回合顺序（按游戏内显示）",
@@ -509,7 +511,10 @@
     "visual": "形象",
     "vocalShort": "Vo",
     "danceShort": "Da",
-    "visualShort": "Vi"
+    "visualShort": "Vi",
+    "otherExamNote": "用于列表中没有的考试。请按考试画面输入回合和应援（応援），再输入百分比。",
+    "addTurn": "添加回合",
+    "removeTurn": "删除最后一回合"
   },
   "StageCheers": {
     "label": "应援（按游戏内显示）",

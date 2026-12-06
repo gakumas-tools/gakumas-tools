@@ -128,7 +128,7 @@ function LoadoutExplorerModal() {
     const next = planCandidates(
       loadout,
       { cards, pItemIds },
-      { produceExam: !!stage.produceExamId },
+      { produceExam: stage.type == "produceExam" },
     );
     setCards(next.cards);
     setPItemIds(next.pItemIds);

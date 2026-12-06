@@ -76,3 +76,70 @@ test("a produce exam adds no default cards", () => {
   assert.deepEqual(config.defaultCardIds, []);
   assert.deepEqual(config.stage.turnTypes, ORDER);
 });
+
+test("exam-other is a produce exam the player fills in, with nothing from data", () => {
+  const stage = getStage("exam-other");
+  assert.equal(stage.type, "produceExam");
+  assert.equal(stage.otherExam, true);
+  assert.equal(stage.turnTypes.length, 12);
+  assert.deepEqual(stage.effects, []);
+  assert.deepEqual(stage.cheers, []);
+  assert.equal(knownStageId("exam-other"), "exam-other");
+  assert.equal(produceExamIdOf("exam-other"), null);
+});
+
+test("exam-other takes any number of turns from the player", () => {
+  const turns = ["vocal", "visual", "dance", "vocal", "vocal"];
+  const cheers = [{ turn: 5, kind: "genki", amount: 10 }];
+  const stage = getStage("exam-other", { turnTypes: turns, cheers });
+  assert.deepEqual(stage.turnTypes, turns);
+  assert.deepEqual(new StageConfig(stage).turnCounts, {
+    vocal: 3,
+    dance: 1,
+    visual: 1,
+  });
+  assert.equal(stage.cheersEntered, true);
+  assert.equal(stage.effects.length, 1);
+  // A cheer past the last turn makes the list invalid; the stage drops it.
+  const past = getStage("exam-other", {
+    turnTypes: turns.slice(0, 3),
+    cheers,
+  });
+  assert.equal(past.cheersEntered, false);
+  assert.deepEqual(past.effects, []);
+});
+
+test("exam-other round-trips through the URL with its turns and cheers", () => {
+  const base = loadoutFromSearchParams(new URLSearchParams());
+  const turns = ["dance", "dance", "vocal", "visual", "vocal", "dance", "vocal"];
+  const cheers = [{ turn: 2, kind: "halfCost", amount: 5 }];
+  const loadout = {
+    ...base,
+    stageId: "exam-other",
+    customStage: { turnTypes: turns, cheers },
+  };
+  const params = loadoutToSearchParams(loadout);
+  assert.equal(params.get("stage"), "exam-other");
+  const back = loadoutFromSearchParams(new URLSearchParams(params.toString()));
+  assert.equal(back.stageId, "exam-other");
+  assert.deepEqual(back.customStage.turnTypes, turns);
+  assert.deepEqual(back.customStage.cheers, cheers);
+  const config = new IdolStageConfig(
+    new IdolConfig(back),
+    new StageConfig(getStage(back.stageId, back.customStage)),
+  );
+  assert.equal(config.stage.turnCount, 7);
+});
+
+test("exam-other with a row's turns and cheers builds the same engine stage", () => {
+  const row = getStage("exam-1", { turnTypes: ORDER });
+  const other = getStage("exam-other", {
+    turnTypes: ORDER,
+    cheers: row.cheers,
+  });
+  const a = new StageConfig(row);
+  const b = new StageConfig(other);
+  assert.deepEqual(b.turnCounts, a.turnCounts);
+  assert.deepEqual(b.turnTypes, a.turnTypes);
+  assert.deepEqual(other.effects, row.effects);
+});

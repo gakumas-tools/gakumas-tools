@@ -139,7 +139,7 @@ function LoadoutEditor({ config, idolId }) {
               swapPItemIds={swapPItemIds}
               indications={pItemIndications}
               size="medium"
-              produceExam={!!stage.produceExamId}
+              produceExam={stage.type == "produceExam"}
             />
           </div>
           <span className={styles.stageTag}>

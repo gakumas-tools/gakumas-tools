@@ -484,7 +484,8 @@
     "restart": "再開",
     "simulationFailed": "シミュレーション中にエラーが発生しました。もう一度実行するか、編成を変更してください。",
     "showSuggestions": "シミュレーターのおすすめを表示",
-    "undo": "取り消す"
+    "undo": "取り消す",
+    "otherExam": "その他の試験"
   },
   "StrategyPicker": {
     "auto": "自動",
@@ -507,7 +508,8 @@
     "eventStageName": "{name} ステージ{stage} {round}周目",
     "idolRoadStageName": "アイドルへの道 {name}",
     "custom": "カスタム",
-    "activeSeason": "開催中のシーズン"
+    "activeSeason": "開催中のシーズン",
+    "otherExam": "その他の試験"
   },
   "TurnOrder": {
     "label": "ターン順（ゲーム内の表示どおり）",
@@ -517,7 +519,10 @@
     "visual": "ビジュアル",
     "vocalShort": "Vo",
     "danceShort": "Da",
-    "visualShort": "Vi"
+    "visualShort": "Vi",
+    "otherExamNote": "一覧にない試験用です。試験画面のとおりにターンと応援を入力し、%を入力してください。",
+    "addTurn": "ターンを追加",
+    "removeTurn": "最後のターンを削除"
   },
   "StageCheers": {
     "label": "応援（ゲーム内の表示どおり）",

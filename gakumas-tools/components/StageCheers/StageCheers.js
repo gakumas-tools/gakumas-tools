@@ -76,7 +76,9 @@ function StageCheers() {
   return (
     <div className={styles.stageCheers}>
       <label>{t("label")}</label>
-      {!stage.cheersEntered && <p className={styles.note}>{t("examNote")}</p>}
+      {!stage.cheersEntered && !stage.otherExam && (
+        <p className={styles.note}>{t("examNote")}</p>
+      )}
       {rows.length == 0 && <p className={styles.note}>{t("none")}</p>}
       {rows.map((row, i) => (
         <div
@@ -152,7 +154,7 @@ function StageCheers() {
         <Button size="sm" onClick={add}>
           <FaPlus /> {t("add")}
         </Button>
-        {stage.cheersEntered && (
+        {stage.cheersEntered && !stage.otherExam && (
           <Button size="sm" style="secondary" onClick={reset}>
             {t("reset")}
           </Button>

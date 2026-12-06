@@ -16,6 +16,10 @@ All notable changes to the contest simulator will be documented in this file.
 
 
 
+## 2026-12-06
+
+- Add Other exam to the Produce exam tab, for exams not listed: enter the turns and cheers your exam shows, and your percentages
+
 ## 2026-12-03
 
 - Add contest season 57 preview
