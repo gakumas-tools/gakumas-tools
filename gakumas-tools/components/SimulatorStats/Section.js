@@ -10,13 +10,19 @@ function Section({
   title,
   byCard,
   numRuns,
+  runTotalScore,
+  note,
   turnTypeCounts,
   totalScoreByType,
   sort,
   onSort,
 }) {
   const t = useTranslations("SimulatorStats");
-  const rows = useMemo(() => sortRows(byCard, sort), [byCard, sort]);
+  const rows = useMemo(
+    () => sortRows(byCard, sort, { numRuns, totalScore: runTotalScore }),
+    [byCard, sort, numRuns, runTotalScore],
+  );
+  const showWhenUsed = typeof runTotalScore === "number";
 
   return (
     <div className={styles.section}>
@@ -58,14 +64,31 @@ function Section({
                 onSort={onSort}
                 className={styles.numericCell}
               />
+              {showWhenUsed && (
+                <SortHeader
+                  label={t("whenUsed")}
+                  col="whenUsed"
+                  sort={sort}
+                  onSort={onSort}
+                  className={styles.numericCell}
+                />
+              )}
             </tr>
           </thead>
           <tbody>
             {rows.map((row, i) => (
-              <Row key={`${row.id}_${i}`} row={row} numRuns={numRuns} />
+              <Row
+                key={`${row.id}_${i}`}
+                row={row}
+                numRuns={numRuns}
+                runTotalScore={showWhenUsed ? runTotalScore : undefined}
+              />
             ))}
           </tbody>
         </table>
+      )}
+      {rows.length > 0 && showWhenUsed && note && (
+        <p className={styles.note}>{t("whenUsedNote")}</p>
       )}
     </div>
   );

@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { GRAPHED_FIELDS } from "gakumas-engine";
 import {
   accumulateCardUsage,
+  mergeCardUsage,
   bucketScores,
   createGraphAverage,
   mergeGraphDatas,
@@ -141,4 +142,64 @@ test("a ++ card (its + card's id at level 2) counts apart from the + card", () =
     { level: undefined, use: 0, draw: 1 },
     { level: 2, use: 1, draw: 1 },
   ]);
+});
+
+test("each card counts the runs that used it and their scores, per turn and per run", () => {
+  const hand = (ids, selectedIndex) => ({
+    logType: "hand",
+    data: { handCards: ids.map((id) => ({ id })), selectedIndex },
+  });
+  const cardUsage = {};
+  // Run 1 (score 100): card 1 on both turns. Run 2 (score 40): card 2 only.
+  accumulateCardUsage(
+    [
+      { logType: "startTurn" },
+      hand([1, 2], 0),
+      { logType: "startTurn" },
+      hand([1, 2], 0),
+    ],
+    cardUsage,
+    100,
+  );
+  accumulateCardUsage(
+    [{ logType: "startTurn" }, hand([1, 2], 1)],
+    cardUsage,
+    40,
+  );
+  const key1 = JSON.stringify({ id: 1, c: null });
+  const key2 = JSON.stringify({ id: 2, c: null });
+  assert.equal(cardUsage.totalScore, 140);
+  assert.deepEqual(
+    [cardUsage.turns[0][key1].runs, cardUsage.turns[0][key1].runScore],
+    [1, 100],
+  );
+  assert.deepEqual(
+    [cardUsage.turns[1][key1].runs, cardUsage.turns[1][key1].runScore],
+    [1, 100],
+  );
+  // A run that used card 1 on two turns is one run.
+  assert.deepEqual(cardUsage.byRun[key1], { id: 1, c: null, runs: 1, runScore: 100 });
+  assert.deepEqual(cardUsage.byRun[key2], { id: 2, c: null, runs: 1, runScore: 40 });
+  // Drawn but not used: no runs.
+  assert.equal(cardUsage.turns[0][key2].runs, 1);
+  assert.equal(cardUsage.turns[1][key2].runs, undefined);
+});
+
+test("workers' card run scores add up when merged", () => {
+  const hand = (ids, selectedIndex) => ({
+    logType: "hand",
+    data: { handCards: ids.map((id) => ({ id })), selectedIndex },
+  });
+  const a = {};
+  const b = {};
+  accumulateCardUsage([{ logType: "startTurn" }, hand([1], 0)], a, 10);
+  accumulateCardUsage([{ logType: "startTurn" }, hand([1], 0)], b, 30);
+  accumulateCardUsage([{ logType: "startTurn" }, hand([1], null)], b, 5);
+  const merged = mergeCardUsage(mergeCardUsage({}, a), b);
+  const key = JSON.stringify({ id: 1, c: null });
+  assert.equal(merged.numRuns, 3);
+  assert.equal(merged.totalScore, 45);
+  assert.deepEqual([merged.turns[0][key].runs, merged.turns[0][key].runScore], [2, 40]);
+  assert.deepEqual([merged.byRun[key].runs, merged.byRun[key].runScore], [2, 40]);
+  assert.deepEqual([merged.turns[0][key].use, merged.turns[0][key].draw], [2, 3]);
 });

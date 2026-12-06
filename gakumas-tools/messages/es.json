@@ -819,7 +819,9 @@
     "card": "Carta / objeto",
     "uses": "Usos",
     "usePct": "% de uso",
-    "score": "Puntuación"
+    "score": "Puntuación",
+    "whenUsed": "Al usarla",
+    "whenUsedNote": "Partidas que la usaron frente a las que no: cuánto más alta es su puntuación media. Esas partidas pueden diferir en otras cosas, así que tómalo como una pista, no como la causa."
   },
   "SimulatorResultGraphs": {
     "score": "Puntuación"

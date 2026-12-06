@@ -819,7 +819,9 @@
     "card": "项目",
     "uses": "使用",
     "usePct": "使用率",
-    "score": "分数"
+    "score": "分数",
+    "whenUsed": "使用时",
+    "whenUsedNote": "使用了该卡的轮次与未使用的轮次的平均分差。使用它的轮次在其他方面也可能不同，请仅作参考。"
   },
   "SimulatorResultGraphs": {
     "score": "分数"

@@ -819,7 +819,9 @@
     "card": "Card / Item",
     "uses": "Uses",
     "usePct": "Use %",
-    "score": "Score"
+    "score": "Score",
+    "whenUsed": "When used",
+    "whenUsedNote": "Runs that used it vs runs without it: how much higher their average score is. Runs that use a card can differ in other ways too, so read it as a lead, not a cause."
   },
   "SimulatorResultGraphs": {
     "score": "Score"
