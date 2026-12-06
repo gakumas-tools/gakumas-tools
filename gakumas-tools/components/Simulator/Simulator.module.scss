@@ -259,6 +259,13 @@
       background-color: tokens.$link-hover-bg;
     }
   }
+
+  // On a phone the buttons take the full width, so the date goes under them.
+  @media (max-width: 480px) {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    row-gap: tokens.$space-2;
+  }
 }
 
 .buttons {
@@ -266,6 +273,14 @@
   flex-wrap: wrap;
   align-items: stretch;
   gap: tokens.$space-2;
+
+  // Labelled on a phone too (players there didn't find Share or Explore as
+  // bare icons): three to a row, each icon beside its label.
+  @media (max-width: 480px) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+  }
 }
 
 .copied {
@@ -280,7 +295,11 @@
 
 .buttonText {
   @media (max-width: 480px) {
-    display: none;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: tokens.$text-xs;
   }
 }
 
