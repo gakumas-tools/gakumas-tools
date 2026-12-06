@@ -87,7 +87,8 @@
   "Welcome": {
     "title": "Gakumas Tools",
     "introduction": "Herramientas para jugar a Gakuen Idolmaster. Calcula la puntuación necesaria en el examen final para cada rango de producción, consulta información de objetos P y cartas de habilidad, importa y busca memorias, simula formaciones de concurso ¡y mucho más!",
-    "disclaimer": "Este es un sitio no oficial hecho por fans. No está afiliado a los creadores de Gakuen Idolmaster ni cuenta con su respaldo."
+    "disclaimer": "Este es un sitio no oficial hecho por fans. No está afiliado a los creadores de Gakuen Idolmaster ni cuenta con su respaldo.",
+    "newest": "P-idols más recientes"
   },
   "Calculator": {
     "scenarios": {
