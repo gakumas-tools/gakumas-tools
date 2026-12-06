@@ -66,3 +66,15 @@ export function stageSeason(stageId) {
   const id = Number(stageId);
   return contestStages().find((stage) => Number(stage.id) === id)?.season ?? null;
 }
+
+/**
+ * The newest contest season in the data and its stages in stage order, so a
+ * player opening the site mid-season is one tap from its stages. Null if
+ * there's no contest season.
+ */
+export function currentSeason() {
+  const season = contestSeasons()[0];
+  if (season == null) return null;
+  const stages = seasonStageIds(season).map((id) => Stages.getById(id));
+  return stages.length ? { season, stages } : null;
+}

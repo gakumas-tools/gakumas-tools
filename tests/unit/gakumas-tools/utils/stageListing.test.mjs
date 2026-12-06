@@ -4,6 +4,7 @@ import { Stages } from "gakumas-data";
 import {
   STAGE_RUNS_LIMIT,
   contestSeasons,
+  currentSeason,
   parseSeason,
   placeAmongRuns,
   seasonStageIds,
@@ -102,4 +103,18 @@ test("stageSeason: a contest stage's season, null otherwise", () => {
   const other = Stages.getAll().find((stage) => stage.type != "contest");
   assert.equal(stageSeason(other.id), null);
   assert.equal(stageSeason("nope"), null);
+});
+
+test("currentSeason is the newest contest season with its stages in order", () => {
+  const current = currentSeason();
+  assert.ok(current);
+  assert.equal(current.season, contestSeasons()[0]);
+  assert.deepEqual(
+    current.stages.map((stage) => stage.id),
+    seasonStageIds(current.season)
+  );
+  for (const stage of current.stages) {
+    assert.equal(stage.type, "contest");
+    assert.equal(stageSeason(stage.id), current.season);
+  }
 });
