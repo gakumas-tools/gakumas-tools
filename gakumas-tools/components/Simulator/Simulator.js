@@ -38,6 +38,7 @@ import StageSharedRuns from "@/components/StageSharedRuns";
 import StrategyPicker from "@/components/StrategyPicker";
 import StagePDrinks from "@/components/StagePDrinks";
 import StageStartStamina from "@/components/StageStartStamina";
+import StageCheers from "@/components/StageCheers";
 import TurnOrder from "@/components/TurnOrder";
 import LoadoutContext from "@/contexts/LoadoutContext";
 import SimulationRunsContext from "@/contexts/SimulationRunsContext";
@@ -453,6 +454,7 @@ export default function Simulator() {
         {stage.type == "produceExam" && (
           <>
             <TurnOrder />
+            <StageCheers />
             <StagePDrinks
               plannedTurns={
                 simulatorData?.input.config === config

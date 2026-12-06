@@ -511,6 +511,28 @@
     "danceShort": "Da",
     "visualShort": "Vi"
   },
+  "StageCheers": {
+    "label": "Cheers (応援, as shown in game)",
+    "examNote": "These are the cheers this exam was captured with. They change between runs: enter the ones your exam's turn bar shows.",
+    "none": "No cheers.",
+    "turn": "Turn {turn}",
+    "turnLabel": "Cheer {index}: turn",
+    "kindLabel": "Cheer {index}: kind",
+    "amountLabel": "Cheer {index}: amount",
+    "minLabel": "Cheer {index}: good impression needed",
+    "buffTurnsLabel": "Cheer {index}: turns",
+    "minPlaceholder": "0",
+    "minUnit": "or more:",
+    "turnsUnit": "turns",
+    "genki": "Genki",
+    "stamina": "Stamina",
+    "halfCost": "Half cost turns",
+    "scoreBuff": "Score increase",
+    "goodImpression": "Good impression (if good impression ≥ ○)",
+    "remove": "Remove cheer {index}",
+    "add": "Add cheer",
+    "reset": "Use the exam's cheers"
+  },
   "StagePDrinks": {
     "label": "P-drinks",
     "auto": "Auto",

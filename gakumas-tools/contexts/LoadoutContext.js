@@ -47,7 +47,8 @@ export function LoadoutContextProvider({ children }) {
   const [enterPercents, setEnterPercents] = useState(
     !!initialLoadout.enterPercents
   );
-  // A custom stage, or a produce exam's turn order ({ turnTypes }).
+  // A custom stage, or a produce exam's turn order and 応援
+  // ({ turnTypes, cheers }; cheers only once the player enters them).
   const [customStage, setCustomStage] = useState(
     produceExamIdOf(initialLoadout.stageId) ? initialLoadout.customStage : null,
   );
@@ -91,7 +92,9 @@ export function LoadoutContextProvider({ children }) {
         stageId == "custom"
           ? customStage
           : produceExamIdOf(stageId)
-            ? { turnTypes: stage.turnTypes }
+            ? stage.cheersEntered
+              ? { turnTypes: stage.turnTypes, cheers: stage.cheers }
+              : { turnTypes: stage.turnTypes }
             : {},
       supportBonus,
       params,
@@ -144,7 +147,10 @@ export function LoadoutContextProvider({ children }) {
       }
       setCustomStage(custom);
     } else if (produceExamIdOf(loadout.stageId)) {
-      setCustomStage({ turnTypes: loadout.customStage?.turnTypes });
+      setCustomStage({
+        turnTypes: loadout.customStage?.turnTypes,
+        cheers: loadout.customStage?.cheers,
+      });
     }
     setSupportBonus(loadout.supportBonus);
     setMemorySlots([null, null]);
@@ -371,9 +377,18 @@ export function LoadoutContextProvider({ children }) {
 
   // The turn order a produce exam shows in game, one entry per turn.
   const setTurnType = useCallback((turnIndex, type) => {
-    const turnTypes = [...stageRef.current.turnTypes];
-    turnTypes[turnIndex] = type;
-    setCustomStage({ turnTypes });
+    const { turnTypes, cheers, cheersEntered } = stageRef.current;
+    const next = [...turnTypes];
+    next[turnIndex] = type;
+    setCustomStage(
+      cheersEntered ? { turnTypes: next, cheers } : { turnTypes: next },
+    );
+  }, []);
+
+  // The 応援 a produce exam shows in game; null goes back to the exam's own.
+  const setCheers = useCallback((cheers) => {
+    const { turnTypes } = stageRef.current;
+    setCustomStage(cheers ? { turnTypes, cheers } : { turnTypes });
   }, []);
 
   const setMemory = useCallback((memory, index) => {
@@ -409,6 +424,7 @@ export function LoadoutContextProvider({ children }) {
       setMemory,
       selectStage,
       setTurnType,
+      setCheers,
       setSupportBonus,
       setEnterPercents,
       setParams,
@@ -432,6 +448,7 @@ export function LoadoutContextProvider({ children }) {
       setMemory,
       selectStage,
       setTurnType,
+      setCheers,
       replacePItemId,
       replacePDrinkId,
       setPDrinkTurn,

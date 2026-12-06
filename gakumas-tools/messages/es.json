@@ -511,6 +511,28 @@
     "danceShort": "Da",
     "visualShort": "Vi"
   },
+  "StageCheers": {
+    "label": "Ánimos (応援, como en el juego)",
+    "examNote": "Estos son los ánimos con los que se registró este examen. Cambian en cada producción: introduce los que muestra la barra de turnos de tu examen.",
+    "none": "Sin ánimos.",
+    "turn": "Turno {turn}",
+    "turnLabel": "Ánimo {index}: turno",
+    "kindLabel": "Ánimo {index}: tipo",
+    "amountLabel": "Ánimo {index}: cantidad",
+    "minLabel": "Ánimo {index}: buena impresión necesaria",
+    "buffTurnsLabel": "Ánimo {index}: turnos",
+    "minPlaceholder": "0",
+    "minUnit": "o más:",
+    "turnsUnit": "turnos",
+    "genki": "Genki",
+    "stamina": "Resistencia",
+    "halfCost": "Turnos de coste a la mitad",
+    "scoreBuff": "Aumento de puntuación",
+    "goodImpression": "Buena impresión (si buena impresión ≥ ○)",
+    "remove": "Quitar ánimo {index}",
+    "add": "Añadir ánimo",
+    "reset": "Usar los ánimos del examen"
+  },
   "StagePDrinks": {
     "label": "Bebidas P",
     "auto": "Automático",

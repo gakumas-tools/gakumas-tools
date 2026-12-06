@@ -511,6 +511,28 @@
     "danceShort": "Da",
     "visualShort": "Vi"
   },
+  "StageCheers": {
+    "label": "应援（按游戏内显示）",
+    "examNote": "这是记录本考试时的应援。应援每次培育都会变化，请输入考试回合栏中显示的应援。",
+    "none": "无应援",
+    "turn": "第{turn}回合",
+    "turnLabel": "应援{index}：回合",
+    "kindLabel": "应援{index}：种类",
+    "amountLabel": "应援{index}：数值",
+    "minLabel": "应援{index}：所需好印象",
+    "buffTurnsLabel": "应援{index}：回合数",
+    "minPlaceholder": "0",
+    "minUnit": "以上时",
+    "turnsUnit": "回合",
+    "genki": "元气",
+    "stamina": "体力",
+    "halfCost": "体力消耗减半",
+    "scoreBuff": "得分提升量增加",
+    "goodImpression": "好印象（好印象○以上时）",
+    "remove": "删除应援{index}",
+    "add": "添加应援",
+    "reset": "恢复考试的应援"
+  },
   "StagePDrinks": {
     "label": "P 饮料",
     "auto": "自动",

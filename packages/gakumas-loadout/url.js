@@ -4,6 +4,7 @@ import {
   fixCustomizationGroups,
   serializeCustomizations,
 } from "./customizations";
+import { deserializeCheers, serializeCheers } from "./cheers";
 import { deserializeIds, serializeIds } from "./ids";
 import {
   getDefaultParams,
@@ -116,6 +117,13 @@ export function loadoutFromSearchParams(searchParams) {
     ? deserializeTurnTypes(searchParams.get("turns"))
     : null;
   const customStage = turnTypes ? { turnTypes } : {};
+  if (isProduceExam && stageId) {
+    const cheers = deserializeCheers(
+      searchParams.get("cheers"),
+      getStage(stageId).turnTypes.length,
+    );
+    if (cheers) customStage.cheers = cheers;
+  }
   const pDrinkIds = deserializePDrinkIds(
     isProduceExam ? searchParams.get("drinks") : null
   );
@@ -180,8 +188,12 @@ export function loadoutToSearchParams(loadout) {
   const searchParams = new URLSearchParams();
   searchParams.set("stage", stageId);
   if (produceExamIdOf(stageId)) {
-    const { turnTypes } = getStage(stageId, customStage);
+    const { turnTypes, cheers, cheersEntered } = getStage(
+      stageId,
+      customStage,
+    );
     searchParams.set("turns", serializeTurnTypes(turnTypes));
+    if (cheersEntered) searchParams.set("cheers", serializeCheers(cheers));
     if (pDrinkIds?.some((id) => id)) {
       searchParams.set("drinks", serializeIds(pDrinkIds));
       if (pDrinkTurns?.some((turn, i) => pDrinkIds[i] && turn > 0)) {

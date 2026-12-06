@@ -519,6 +519,28 @@
     "danceShort": "Da",
     "visualShort": "Vi"
   },
+  "StageCheers": {
+    "label": "応援（ゲーム内の表示どおり）",
+    "examNote": "この試験を記録したときの応援です。応援はプロデュースごとに変わるので、試験のターン表示にある応援を入力してください。",
+    "none": "応援なし",
+    "turn": "{turn}ターン目",
+    "turnLabel": "応援{index}: ターン",
+    "kindLabel": "応援{index}: 種類",
+    "amountLabel": "応援{index}: 量",
+    "minLabel": "応援{index}: 必要な好印象",
+    "buffTurnsLabel": "応援{index}: ターン数",
+    "minPlaceholder": "0",
+    "minUnit": "以上の場合",
+    "turnsUnit": "ターン",
+    "genki": "元気",
+    "stamina": "体力",
+    "halfCost": "消費体力減少",
+    "scoreBuff": "スコア上昇量増加",
+    "goodImpression": "好印象（好印象が○以上の場合）",
+    "remove": "応援{index}を削除",
+    "add": "応援を追加",
+    "reset": "試験の応援に戻す"
+  },
   "StagePDrinks": {
     "label": "Pドリンク",
     "auto": "自動",
