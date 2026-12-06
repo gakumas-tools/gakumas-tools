@@ -94,6 +94,26 @@
   td.numericCell {
     font-weight: tokens.$weight-semibold;
   }
+
+  // On a phone the four number columns leave the name a few characters;
+  // tighter cells and a two-line name keep it readable.
+  @media (max-width: 480px) {
+    td {
+      padding: 5px 4px;
+
+      &:first-child {
+        padding-left: 6px;
+      }
+
+      &:last-child {
+        padding-right: 6px;
+      }
+    }
+
+    td.numericCell {
+      font-size: tokens.$text-sm;
+    }
+  }
 }
 
 .sortButton {
@@ -126,6 +146,18 @@
 
   th:last-child > & {
     padding-right: 8px;
+  }
+
+  @media (max-width: 480px) {
+    padding: 7px 4px;
+
+    th:first-child > & {
+      padding-left: 6px;
+    }
+
+    th:last-child > & {
+      padding-right: 6px;
+    }
   }
 
   &:hover {
@@ -196,6 +228,17 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   font-weight: tokens.$weight-semibold;
+
+  @media (max-width: 480px) {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    font-size: tokens.$text-xs;
+    line-height: 1.25;
+  }
 }
 
 .note {
