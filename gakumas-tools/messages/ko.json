@@ -1095,7 +1095,8 @@
     "top100": "H.I.F 상위 100명",
     "top100Link": "{idol} H.I.F 상위 100명의 편성",
     "others": "{idol}의 다른 P아이돌",
-    "metaDescription": "{name}: {rarity} {plan} P아이돌. {effect}. 고유 스킬 카드와 P아이템, Idol Road 스테이지, 다른 P아이돌."
+    "metaDescription": "{name}: {rarity} {plan} P아이돌. {effect}. 고유 스킬 카드와 P아이템, Idol Road 스테이지, 다른 P아이돌.",
+    "mostUsed": "이 P아이돌과 많이 쓰인 것"
   },
   "StagePage": {
     "turnsTotal": "{n}턴",
@@ -1223,6 +1224,7 @@
   },
   "StageUsage": {
     "note": "플레이어 {runs}명이 공개한 각자의 최고 런에서 집계했습니다. P아이돌 고유 카드와 P아이템은 P아이돌에 포함되므로 표시하지 않습니다.",
+    "pIdolNote": "플레이어 {runs}명이 공유한 이 P아이돌의 가장 최근 런에서 집계했습니다(스테이지 무관). 전용 카드와 P아이템은 제외했습니다.",
     "pIdols": "P아이돌",
     "skillCards": "스킬 카드",
     "pItems": "P아이템",

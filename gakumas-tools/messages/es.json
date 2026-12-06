@@ -1095,7 +1095,8 @@
     "top100": "Top 100 de H.I.F",
     "top100Link": "Lo que usan los 100 mejores de {idol}",
     "others": "Otros ídolos P de {idol}",
-    "metaDescription": "{name}: ídolo P {rarity} de {plan}. {effect}. Su carta de habilidad y objeto P propios, sus etapas de Idol Road y otros ídolos P."
+    "metaDescription": "{name}: ídolo P {rarity} de {plan}. {effect}. Su carta de habilidad y objeto P propios, sus etapas de Idol Road y otros ídolos P.",
+    "mostUsed": "Lo más usado con este P-idol"
   },
   "StagePage": {
     "turnsTotal": "{n} turnos",
@@ -1223,6 +1224,7 @@
   },
   "StageUsage": {
     "note": "De la mejor partida publicada de cada uno de {runs} jugadores. Las cartas y el P-ítem propios de un P-idol vienen con él, así que no se muestran.",
+    "pIdolNote": "De la partida compartida más reciente con este P-idol de cada uno de {runs} jugadores, en cualquier escenario. Sus propias cartas y su P-item vienen con él, así que no se listan.",
     "pIdols": "P-idols",
     "skillCards": "Cartas de habilidad",
     "pItems": "P-ítems",

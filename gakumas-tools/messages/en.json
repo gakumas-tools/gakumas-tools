@@ -1095,7 +1095,8 @@
     "top100": "H.I.F Top 100",
     "top100Link": "What {idol}'s top 100 players use",
     "others": "{idol}'s other P-idols",
-    "metaDescription": "{name}: {rarity} {plan} P-idol. {effect}. Its own skill card and P-item, its Idol Road stages, and the idol's other P-idols."
+    "metaDescription": "{name}: {rarity} {plan} P-idol. {effect}. Its own skill card and P-item, its Idol Road stages, and the idol's other P-idols.",
+    "mostUsed": "Most used with this P-idol"
   },
   "StagePage": {
     "turnsTotal": "{n} turns",
@@ -1223,6 +1224,7 @@
   },
   "StageUsage": {
     "note": "From the best listed run of each of {runs} players. A P-idol's own cards and P-item come with it, so they aren't listed.",
+    "pIdolNote": "From the newest listed run with this P-idol of each of {runs} players, on any stage. Its own cards and P-item come with it, so they aren't listed.",
     "pIdols": "P-idols",
     "skillCards": "Skill cards",
     "pItems": "P-items",

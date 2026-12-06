@@ -380,6 +380,38 @@ export async function listBestRunPerAccount(db, stageId, limit = STAGE_RUNS_LIMI
   }));
 }
 
+/**
+ * The newest listed run from each account that uses this P-idol, on any
+ * stage, newest first, as anyone may see them: never their owners. Scores
+ * on different stages don't compare, so each account's newest run stands for
+ * it. Uses the { listed: 1, pIdolId: 1, createdAt: -1 } index.
+ */
+export async function listPIdolRuns(db, pIdolId, limit = STAGE_RUNS_MAX) {
+  if (!(Number.isSafeInteger(pIdolId) && pIdolId > 0)) return [];
+  const count = Math.min(Math.max(1, Math.floor(limit) || 1), STAGE_RUNS_MAX);
+  const newest = { createdAt: -1 };
+  const project = { _id: 1, createdAt: 1, serverStats: 1 };
+  for (const field of PUBLIC_FIELDS) project[field] = 1;
+  const docs = await db
+    .collection(SHARED_RUNS)
+    .aggregate([
+      { $match: { listed: true, pIdolId } },
+      { $sort: newest },
+      { $group: { _id: "$userId", run: { $first: "$$ROOT" } } },
+      { $replaceRoot: { newRoot: "$run" } },
+      { $sort: newest },
+      { $limit: count },
+      { $project: project },
+    ])
+    .toArray();
+  return docs.map((doc) => ({
+    id: doc._id,
+    ...publicFields(doc),
+    stats: withoutVersion(doc.serverStats),
+    createdAt: doc.createdAt,
+  }));
+}
+
 /** A season's board: [{ stageId, runs }] for each of its stages, in order. */
 export async function listSeasonBoard(db, season, limit = STAGE_RUNS_LIMIT) {
   return Promise.all(

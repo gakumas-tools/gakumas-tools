@@ -12,6 +12,7 @@ import {
   listSharedRuns,
   listStageRuns,
   listBestRunPerAccount,
+  listPIdolRuns,
   listSeasonBoard,
   listedRunStages,
   newShareId,
@@ -860,4 +861,37 @@ test("a season board has each of the season's stages, in order", async () => {
     [195, 0],
   ]);
   assert.deepEqual(await listSeasonBoard(db, 99999), []);
+});
+
+// A P-idol page's most used list.
+test("a P-idol's runs keep each account's newest listed run, on any stage", async () => {
+  const db = listingDb();
+  const mine = await shareRuns(db, [3000, 5000], { stageId: 193 });
+  const mineLater = await shareRuns(db, [1000], { stageId: 194 });
+  const theirs = await shareRuns(db, [4500], { stageId: 193, userId: "other" });
+  const unlisted = await shareRuns(db, [9000], { stageId: 193, userId: "third" });
+  for (const id of [...mine, ...mineLater]) await list(db, "owner", id);
+  await list(db, "other", theirs[0]);
+  const docs = db.collection("sharedRuns").docs;
+  const at = (id, day, pIdolId = 7) =>
+    Object.assign(docs.find((doc) => doc._id == id), {
+      createdAt: new Date(`2026-12-0${day}`),
+      pIdolId,
+    });
+  at(mine[0], 1);
+  at(mine[1], 2);
+  at(mineLater[0], 3);
+  at(theirs[0], 2);
+  at(unlisted[0], 4);
+
+  const runs = await listPIdolRuns(db, 7);
+  assert.deepEqual(
+    runs.map((run) => run.name),
+    ["run 1000", "run 4500"],
+  );
+  assert.equal("userId" in runs[0], false);
+  assert.deepEqual(await listPIdolRuns(db, 8), []);
+  assert.deepEqual(await listPIdolRuns(db, "7"), []);
+  assert.deepEqual(await listPIdolRuns(db, 0), []);
+  assert.equal((await listPIdolRuns(db, 7, 1)).length, 1);
 });

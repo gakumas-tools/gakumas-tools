@@ -1103,7 +1103,8 @@
     "top100": "H.I.F上位100人",
     "top100Link": "{idol}のH.I.F上位100人の編成",
     "others": "{idol}のほかのPアイドル",
-    "metaDescription": "{name}：{rarity}・{plan}のPアイドル。{effect}。固有スキルカードとPアイテム、アイドルへの道のステージ、ほかのPアイドル。"
+    "metaDescription": "{name}：{rarity}・{plan}のPアイドル。{effect}。固有スキルカードとPアイテム、アイドルへの道のステージ、ほかのPアイドル。",
+    "mostUsed": "このPアイドルでよく使われているもの"
   },
   "StagePage": {
     "turnsTotal": "{n}ターン",
@@ -1231,6 +1232,7 @@
   },
   "StageUsage": {
     "note": "{runs}人のプレイヤーが公開した、それぞれのベストランから集計しています。Pアイドル固有のスキルカードとPアイテムはPアイドルに含まれるため、表示していません。",
+    "pIdolNote": "{runs}人のプレイヤーが共有したこのPアイドルの最新のランから集計しています（ステージは問いません）。固有スキルカードと固有Pアイテムは除いています。",
     "pIdols": "Pアイドル",
     "skillCards": "スキルカード",
     "pItems": "Pアイテム",
