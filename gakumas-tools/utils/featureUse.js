@@ -34,8 +34,6 @@ export const FEATURE_EVENTS = [
   "explorerApplied",
   "explorerMemoryCandidates",
   "explorerPlanCandidates",
-  "explorerPairsRun",
-  "explorerPairsApplied",
   "manualPlayStarted",
   "manualSuggestionsShown",
   "manualPlayUndo",

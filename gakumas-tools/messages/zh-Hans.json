@@ -583,8 +583,7 @@
     "phase": {
       "singles": "正在尝试 {count} 种单项替换…",
       "combos": "正在尝试 {count} 种最佳组合…",
-      "final": "正在用新的随机数确认前 {count} 名…",
-      "pairs": "正在尝试 {count} 种组合…"
+      "final": "正在用新的随机数确认前 {count} 名…"
     },
     "failed": "探索因错误而停止。",
     "results": "结果",
@@ -595,15 +594,6 @@
     "notClear": "未明显更好",
     "apply": "应用",
     "caveat": "按模拟器自动游玩排名；你的实际游玩可能不同。",
-    "modeSwaps": "替换",
-    "modeMemories": "我的回忆卡",
-    "pairsHelp": "模拟器会把你保存的、符合本关培育方针的回忆卡两两放进两个回忆卡位置逐一尝试，并在相同的随机数下与当前编成比较排名。",
-    "signIn": "登入 Discord 即可使用你保存的回忆卡。",
-    "loadingMemories": "正在读取回忆卡…",
-    "pairsHint": "已保存 {memories} 张回忆卡，本关共 {pairs} 种组合。",
-    "startPairs": "尝试 {count} 种组合",
-    "noPairs": "没有两张符合本关培育方针的回忆卡。",
-    "slot": "回忆卡 {number}",
     "addFromMemories": "添加我的回忆卡中的卡",
     "removeAll": "全部移除",
     "addPlanCards": "添加该培育方针的所有SSR和SR卡",
