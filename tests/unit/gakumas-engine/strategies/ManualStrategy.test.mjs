@@ -365,3 +365,63 @@ test("恩に報いる一番星 asks which cards to grow when 全力 starts", asy
   assert.notDeepEqual(state[S.cardMap][idx(19)].growth ?? {}, {});
   assert.deepEqual(state[S.cardMap][idx(20)].growth ?? {}, {});
 });
+
+// A random effect (ランダムな手札1枚を強化) in Manual play, from a hand of
+// unupgraded cards 19 and 21.
+async function upgradeRandom(options, answer, handIds = [19, 21]) {
+  const engine = createEngine({ skillCardIds: [19, 21, 23, 25] });
+  let state = engine.startStage(engine.getInitialState());
+  const start = state[S.cardMap];
+  const idx = (id) => start.findIndex((c) => c.id === id);
+  const hand = handIds.map(idx);
+  const all = [...state[S.handCards], ...state[S.deckCards]];
+  state[S.handCards] = hand;
+  state[S.deckCards] = all.filter((c) => !hand.includes(c));
+  const before = hand.map((c) => state[S.cardMap][c].id);
+
+  const prompts = [];
+  const strategy = new ManualStrategy(
+    {
+      executeDecision(prev) {
+        const next = structuredClone(prev);
+        engine.cardManager.upgradeRandomCardInHand(next);
+        return next;
+      },
+    },
+    async (request) => {
+      prompts.push(request);
+      return answer(request, idx);
+    },
+    options,
+  );
+  engine.strategy = strategy;
+  resetRand(7);
+  state = await play(strategy, strategy.engine, state, { card: null });
+  const upgraded = hand.filter((c, i) => state[S.cardMap][c].id !== before[i]);
+  return { prompts, upgraded, idx };
+}
+
+test("manual play asks which card a random effect takes, and takes it", async () => {
+  const { prompts, upgraded, idx } = await upgradeRandom(
+    { pickRandom: true },
+    (request, idx) => [request.cards.indexOf(idx(21))],
+  );
+  assert.deepEqual(
+    prompts.map((p) => [p.type, p.num, p.optional, p.cards.length]),
+    [["RANDOM_SELECTION", 1, true, 2]],
+  );
+  assert.deepEqual(upgraded, [idx(21)]);
+});
+
+test("picking none leaves a random effect random", async () => {
+  const { prompts, upgraded } = await upgradeRandom({ pickRandom: true }, () => []);
+  assert.equal(prompts.length, 1);
+  assert.equal(upgraded.length, 1);
+});
+
+test("manual play doesn't ask about random effects unless asked to, or with one card", async () => {
+  const off = await upgradeRandom(undefined, () => assert.fail("asked"));
+  assert.equal(off.upgraded.length, 1);
+  const one = await upgradeRandom({ pickRandom: true }, () => assert.fail("asked"), [19]);
+  assert.deepEqual(one.upgraded, [one.idx(19)]);
+});
