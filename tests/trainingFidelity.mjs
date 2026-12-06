@@ -149,6 +149,7 @@ const FIXTURES = [
 // Captures of a produce exam that has a ProduceExams row replay through
 // that row (its gifts) and the turn order the game showed, the way the
 // simulator would run them, instead of a stage built from the capture.
+// A fixture names its row with examId; these older ones are listed here.
 const PRODUCE_EXAM_IDS = {
   "produce-exam-impression-final-r9": 1,
   "produce-exam-impression-final-r9b": 1,
@@ -183,7 +184,7 @@ const PRODUCE_EXAM_IDS = {
 };
 
 function getStage(capture) {
-  const examId = PRODUCE_EXAM_IDS[capture.fixture];
+  const examId = capture.examId ?? PRODUCE_EXAM_IDS[capture.fixture];
   if (!examId) {
     return {
       type: "capturedTraining",
@@ -195,6 +196,7 @@ function getStage(capture) {
     };
   }
   const exam = ProduceExams.getById(examId);
+  assert.ok(exam, `no produce exam row ${examId}`);
   return new StageConfig({ ...exam, turnTypes: capture.turnTypes });
 }
 
