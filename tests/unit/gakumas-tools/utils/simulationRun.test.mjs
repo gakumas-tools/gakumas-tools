@@ -42,6 +42,11 @@ test("custom stages take the caller's label", () => {
   assert.equal(stageLabelOf(run, "カスタム"), "カスタム");
 });
 
+test("Other exam runs take the caller's label", () => {
+  const run = { loadout: { stageId: "exam-other" } };
+  assert.equal(stageLabelOf(run, "カスタム", "その他の試験"), "その他の試験");
+});
+
 test("an unnamed custom stage stores no English name", () => {
   assert.equal(deriveRunMeta({ stageId: "custom" }).stageName, null);
   assert.equal(

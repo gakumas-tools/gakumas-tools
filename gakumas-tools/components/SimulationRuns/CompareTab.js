@@ -140,7 +140,8 @@ function CompareTab({ currentRun, onAfterLoad }) {
     for (const r of allPools) {
       const key = stageKeyOf(r);
       if (!key || map.has(key)) continue;
-      map.set(key, stageLabelOf(r, tStage("custom")) || key);
+      const label = stageLabelOf(r, tStage("custom"), tStage("otherExam"));
+      map.set(key, label || key);
     }
     return [...map.entries()].sort((a, b) => a[1].localeCompare(b[1]));
   }, [allPools, tStage]);
