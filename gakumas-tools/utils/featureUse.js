@@ -15,7 +15,8 @@ export const FEATURE_USE = "featureUse";
 // Share opened, the loadout link copied (or a result's), image saved, posted
 // to X, and for the result: sign-in from it, and its link made; then the
 // pages for players: a P-idol's page opened, the H.I.F top 100 opened, and a
-// P-idol picked from the home page's newest.
+// P-idol picked from the home page's newest, then a tap in the home page's
+// current contest season.
 export const FEATURE_EVENTS = [
   "rehearsalTabOpened",
   "rehearsalResultsAdded",
@@ -54,6 +55,7 @@ export const FEATURE_EVENTS = [
   "pIdolPageOpened",
   "hifTop100Opened",
   "homeNewestClicked",
+  "homeSeasonClicked",
 ];
 
 // Counted once a month per browser (utils/countUse.js countMonthly), so each
