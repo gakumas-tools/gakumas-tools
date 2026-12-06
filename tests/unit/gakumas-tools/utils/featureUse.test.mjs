@@ -113,3 +113,17 @@ test("the simulator's sharing steps are counted weekly", () => {
     );
   }
 });
+
+test("the player pages' use is counted weekly", () => {
+  for (const event of [
+    "pIdolPageOpened",
+    "hifTop100Opened",
+    "homeNewestClicked",
+  ]) {
+    assert.ok(FEATURE_EVENTS.includes(event));
+    assert.equal(
+      featureUseWrite(event, new Date("2026-12-07T00:00:00Z")).filter._id,
+      `2026-W50:${event}`,
+    );
+  }
+});

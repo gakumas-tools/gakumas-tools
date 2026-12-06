@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { FaChevronLeft } from "react-icons/fa6";
 import { Descriptions, Idols } from "gakumas-data";
 import gkImg from "gakumas-images";
+import { CountOnView } from "@/components/CountUse";
 import Image from "@/components/Image";
 import { HIF_TOP100_BY_IDOL } from "@/data/hifTop100";
 import { Link } from "@/i18n/routing";
@@ -77,6 +78,7 @@ export default async function PIdolPage({ params }) {
 
   return (
     <article className={entityStyles.page}>
+      <CountOnView event="pIdolPageOpened" />
       <Link className={entityStyles.back} href="/dex/collection/p-idols">
         <FaChevronLeft aria-hidden="true" />
         {t("back")}
