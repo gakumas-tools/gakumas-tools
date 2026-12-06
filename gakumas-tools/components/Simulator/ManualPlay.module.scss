@@ -62,8 +62,18 @@
   max-width: 100%;
 }
 
+.footer {
+  display: flex;
+  align-items: center;
+  gap: tokens.$space-2;
+
+  button {
+    gap: 5px;
+  }
+}
+
 .toTop {
-  align-self: flex-end;
+  margin-left: auto;
   display: inline-flex;
   align-items: center;
   gap: 5px;

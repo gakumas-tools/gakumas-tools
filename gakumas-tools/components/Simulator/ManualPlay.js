@@ -1,5 +1,6 @@
 import { useMemo } from "react";
-import { FaCircleArrowUp } from "react-icons/fa6";
+import { FaCircleArrowUp, FaRotateLeft } from "react-icons/fa6";
+import Button from "@/components/Button";
 import Logs from "@/components/SimulatorLogs/Logs";
 import { structureLogs } from "@/utils/simulator";
 import HoldModal from "./HoldModal";
@@ -9,6 +10,8 @@ export default function ManualPlay({
   logs,
   pendingDecision,
   onDecision,
+  onUndo,
+  undoLabel,
   idolId,
   topHref = "#simulator_loadout",
 }) {
@@ -25,10 +28,18 @@ export default function ManualPlay({
             onDecision={onDecision}
           />
 
-          <a className={styles.toTop} href={topHref}>
-            Top
-            <FaCircleArrowUp />
-          </a>
+          <div className={styles.footer}>
+            {onUndo && (
+              <Button style="blue-secondary" size="sm" onClick={onUndo}>
+                <FaRotateLeft />
+                {undoLabel}
+              </Button>
+            )}
+            <a className={styles.toTop} href={topHref}>
+              Top
+              <FaCircleArrowUp />
+            </a>
+          </div>
         </>
       )}
       {[

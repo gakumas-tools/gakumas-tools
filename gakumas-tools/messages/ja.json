@@ -481,7 +481,8 @@
     "start": "開始",
     "restart": "再開",
     "simulationFailed": "シミュレーション中にエラーが発生しました。もう一度実行するか、編成を変更してください。",
-    "showSuggestions": "シミュレーターのおすすめを表示"
+    "showSuggestions": "シミュレーターのおすすめを表示",
+    "undo": "取り消す"
   },
   "StrategyPicker": {
     "auto": "自動",

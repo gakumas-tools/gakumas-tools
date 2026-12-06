@@ -19,6 +19,7 @@ import {
   STRATEGIES,
   StageEngine,
   StagePlayer,
+  resetRand,
 } from "gakumas-engine";
 import { PDrinks } from "gakumas-data";
 import Alert from "@/components/Alert";
@@ -60,6 +61,7 @@ import {
   SHARE_RETURN_PARAM,
   takePendingShare,
 } from "@/utils/pendingListing";
+import { newManualSeed, replayingCallback } from "@/utils/manualReplay";
 import { extractLoadoutFields } from "@/utils/simulationRun";
 import { bucketScores, getMedianScore, mergeResults } from "@/utils/simulator";
 import usePersistedState from "@/utils/usePersistedState";
@@ -118,6 +120,10 @@ export default function Simulator() {
   // worked out for (suggestPlays), shown only while that choice is pending.
   const [suggestions, setSuggestions] = useState(null);
   const resolveDecisionRef = useRef(null);
+  // The manual play in hand: its input, its seed and the answers given so
+  // far, so Undo can play it again to the prompt before.
+  const manualPlayRef = useRef(null);
+  const [canUndo, setCanUndo] = useState(false);
   const [progress] = useState(createProgressStore);
   const abortRef = useRef(null);
   const runSimulationRef = useRef(null);
@@ -291,25 +297,41 @@ export default function Simulator() {
     setSimError(t("simulationFailed"));
   }
 
-  async function startManualPlay() {
+  function startManualPlay() {
     reportUse();
     countMonthly("simulatorUser");
     if (fromDex) countUse("dexSimulatorRun");
     countUse("manualPlayStarted");
-    abortRef.current?.abort();
-    const controller = new AbortController();
-    abortRef.current = controller;
     const input = getInput();
-    setRunning(true);
-    setSimError(null);
-    setSimulatorData(null);
-    setPendingDecision(null);
-
     pushRun({
       loadout: input.loadout,
       loadouts: input.loadouts,
       scores: null,
     });
+    runManualPlay(input, newManualSeed(), []);
+  }
+
+  // Undo: the same play from the start on its seed, with every answer but
+  // the last given back without asking, so it stops at the prompt before
+  // with the same draws (ported from unoeins' contest player).
+  function undoManualPlay() {
+    const play = manualPlayRef.current;
+    if (!play?.answers.length) return;
+    countUse("manualPlayUndo");
+    runManualPlay(play.input, play.seed, play.answers.slice(0, -1));
+  }
+
+  async function runManualPlay(input, seed, replay) {
+    abortRef.current?.abort();
+    const controller = new AbortController();
+    abortRef.current = controller;
+    const answers = [];
+    manualPlayRef.current = { input, seed, answers };
+    setRunning(true);
+    setSimError(null);
+    setPendingDecision(null);
+    setCanUndo(false);
+    if (!replay.length) setSimulatorData(null);
 
     try {
       const engine = new StageEngine(input.config, input.linkConfigs);
@@ -321,16 +343,22 @@ export default function Simulator() {
           isPending: true,
         };
         setSimulatorData({ logs: currentLogs, input });
+        setCanUndo(answers.length > 0);
         return await manualInputCallback(decision, controller.signal);
       };
 
       const ManualStrategy = STRATEGIES["ManualStrategy"];
-      const strategy = new ManualStrategy(engine, wrappedInputCallback);
+      const strategy = new ManualStrategy(
+        engine,
+        replayingCallback(wrappedInputCallback, replay, answers),
+      );
       engine.strategy = strategy;
 
+      resetRand(seed);
       const player = new StagePlayer(engine, strategy);
       const result = await player.play();
       setSimulatorData({ logs: result.logs, input });
+      setCanUndo(answers.length > 0);
     } catch (err) {
       if (controller.signal.aborted) return;
       setPendingDecision(null);
@@ -614,6 +642,8 @@ export default function Simulator() {
                 : pendingDecision
             }
             onDecision={handleDecision}
+            onUndo={canUndo ? undoManualPlay : null}
+            undoLabel={t("undo")}
             idolId={simulatorData.input.idolId}
           />
         )}
