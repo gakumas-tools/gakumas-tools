@@ -66,6 +66,11 @@ export async function generateMetadataForReference(entity, slug, locale) {
     description,
     ogDescription: description,
     twitterCard: "summary_large_image",
+    image: {
+      url: `/api/reference-preview?type=${slug}&id=${entity.id}`,
+      width: 1200,
+      height: 630,
+    },
   });
 }
 
@@ -195,6 +200,7 @@ function buildMetadata({
   ogDescription,
   twitterCard,
   ownImage = false,
+  image = SITE_IMAGE,
 }) {
   // Only emit canonical/hreflang/og:url when the page's path is known.
   const url =
@@ -216,7 +222,7 @@ function buildMetadata({
       siteName: SITE_NAME,
       locale,
       type: "website",
-      ...(!ownImage && { images: [SITE_IMAGE] }),
+      ...(!ownImage && { images: [image] }),
     },
     twitter: {
       card: twitterCard,
