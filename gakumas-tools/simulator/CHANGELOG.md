@@ -18,6 +18,7 @@ All notable changes to the contest simulator will be documented in this file.
 
 ## 2026-12-06
 
+- Cheers can now hold the conditions exams show (温存になった回数, 強気になった回数, 強気の場合) and Score+
 - Add Other exam to the Produce exam tab, for exams not listed: enter the turns and cheers your exam shows, and your percentages
 
 ## 2026-12-03
