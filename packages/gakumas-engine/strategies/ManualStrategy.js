@@ -49,11 +49,23 @@ export class UseCardFreeSelectionRequest extends Error {
   }
 }
 
+export class GrowSelectionRequest extends Error {
+  constructor(state, cards, num, optional = false) {
+    super("Grow selection required");
+    this.name = "GrowSelectionRequest";
+    this.state = state;
+    this.cards = cards;
+    this.num = num;
+    this.optional = optional;
+  }
+}
+
 const REQUEST_TYPES = [
   [HoldSelectionRequest, "HOLD_SELECTION"],
   [MoveToHandSelectionRequest, "MOVE_TO_HAND_SELECTION"],
   [MoveToTopOfDeckSelectionRequest, "MOVE_TO_TOP_OF_DECK_SELECTION"],
   [UseCardFreeSelectionRequest, "USE_CARD_FREE_SELECTION"],
+  [GrowSelectionRequest, "GROW_SELECTION"],
 ];
 
 export default class ManualStrategy extends BaseStrategy {
@@ -141,6 +153,10 @@ export default class ManualStrategy extends BaseStrategy {
 
   pickCardsToUseFree(state, cards, num = 1) {
     return this.nextAnswer(UseCardFreeSelectionRequest, state, cards, num);
+  }
+
+  pickCardsToGrow(state, cards, num = 1, optional = false) {
+    return this.nextAnswer(GrowSelectionRequest, state, cards, num, optional);
   }
 
   async handleException(exception, state, decision) {

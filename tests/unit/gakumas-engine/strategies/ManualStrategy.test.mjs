@@ -327,3 +327,41 @@ test("manual play sets the values it's given and asks again with them", async ()
   assert.equal(state[S.stamina], 40);
   assert.deepEqual(decision, { card: 0 });
 });
+
+test("恩に報いる一番星 asks which cards to grow when 全力 starts", async () => {
+  // 935 grows up to 2 chosen cards when the stance changes to 全力 with
+  // 全力値 10 or more. Manual play asks the player which.
+  const engine = createEngine({ skillCardIds: [935, 19, 20, 21, 22] });
+  let state = engine.startStage(engine.getInitialState());
+  const idx = (id) => state[S.cardMap].findIndex((c) => c.id === id);
+  const all = [...state[S.handCards], ...state[S.deckCards]];
+  state[S.handCards] = [idx(935), idx(19), idx(20)];
+  state[S.deckCards] = all.filter((c) => !state[S.handCards].includes(c));
+
+  const prompts = [];
+  const strategy = new ManualStrategy(
+    {
+      executeDecision(prev) {
+        const next = structuredClone(prev);
+        next[S.fullPowerCharge] = 10;
+        engine.buffManager.setStance(next, "fullPower");
+        return next;
+      },
+    },
+    async (request) => {
+      prompts.push(request);
+      return [request.cards.indexOf(idx(19))];
+    },
+  );
+  engine.strategy = strategy;
+
+  state = await play(strategy, engine, state, { card: idx(935) });
+  state = await play(strategy, strategy.engine, state, { card: null });
+  assert.deepEqual(
+    prompts.map((p) => [p.type, p.num, p.optional]),
+    [["GROW_SELECTION", 2, true]],
+  );
+  // Only the picked card grew.
+  assert.notDeepEqual(state[S.cardMap][idx(19)].growth ?? {}, {});
+  assert.deepEqual(state[S.cardMap][idx(20)].growth ?? {}, {});
+});
