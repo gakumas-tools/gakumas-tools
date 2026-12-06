@@ -47,6 +47,8 @@ const FIXTURES = [
   "training-lesson-logic",
   "produce-exam-impression",
   "produce-exam-good-condition",
+  "produce-exam-good-condition-on-midterm-row",
+  "produce-exam-impression-on-midterm-row",
   "produce-exam-impression-final",
   "produce-exam-impression-final-r9",
   "produce-exam-impression-final-r9b",
