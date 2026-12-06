@@ -1132,7 +1132,8 @@
     "turnN": "{n}ターン目",
     "support": "応援",
     "trouble": "トラブル",
-    "pItem": "Pアイテム"
+    "pItem": "Pアイテム",
+    "mostUsed": "共有ランでよく使われているもの"
   },
   "IdolRoadStageLines": {
     "title": "このPアイドルの応援・トラブル（{effect, select, goodConditionTurns {好調} concentration {集中} goodImpressionTurns {好印象} motivation {やる気} strength {強気} fullPower {全力} other {{effect}}}）",
@@ -1227,5 +1228,12 @@
     "attachedLoadoutAnonymous": "このページのURLと編成が名前なしで一緒に送信されます。",
     "creditHelp": "クレジット表記や返信をご希望の場合は、先にログインしてください。",
     "full": "本日はログインしていない方からのフィードバックが上限に達しました。ログインして送信するか、明日もう一度お試しください。"
+  },
+  "StageUsage": {
+    "note": "{runs}人のプレイヤーが公開した、それぞれのベストランから集計しています。Pアイドル固有のスキルカードとPアイテムはPアイドルに含まれるため、表示していません。",
+    "pIdols": "Pアイドル",
+    "skillCards": "スキルカード",
+    "pItems": "Pアイテム",
+    "count": "{count} / {runs}"
   }
 }

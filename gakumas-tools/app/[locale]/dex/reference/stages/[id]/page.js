@@ -5,13 +5,18 @@ import { FaChevronLeft } from "react-icons/fa6";
 import Button from "@/components/Button";
 import Image from "@/components/Image";
 import SharedRunsList from "@/components/SharedRunsList";
+import StageUsage from "@/components/StageUsage";
 import { Link } from "@/i18n/routing";
 import { generateMetadataForStage } from "@/utils/metadata";
 import { connect } from "@/utils/mongodb";
 import { withOpeners } from "@/utils/shareOpens";
 import { FROM_DEX } from "@/utils/shareUse";
 import { runPIdolId } from "@/utils/runStats";
-import { STAGE_RUNS_MAX, listStageRuns } from "@/utils/sharedRuns";
+import {
+  STAGE_RUNS_MAX,
+  listBestRunPerAccount,
+  listStageRuns,
+} from "@/utils/sharedRuns";
 import { getReferencePIdol, pIdolPath } from "@/utils/pIdolReference";
 import { pIdolLabel } from "@/utils/simulationRun";
 import { getReferenceStage, stageTurns } from "@/utils/stageReference";
@@ -21,6 +26,7 @@ import {
   stageRehearsalGap,
 } from "@/utils/stageRehearsals";
 import { stageSeason } from "@/utils/stageListing";
+import { tallyStageUsage } from "@/utils/stageUsage";
 import { formatStageName } from "@/utils/stages";
 import CriteriaBar from "../CriteriaBar";
 import styles from "../page.module.scss";
@@ -82,6 +88,20 @@ async function topBoards(stageId) {
   }
 }
 
+// What the stage's listed runs use, from each player's best run, or null when
+// too few players have listed one.
+async function stageUsage(stageId) {
+  try {
+    const { db } = await connect();
+    return tallyStageUsage(
+      await listBestRunPerAccount(db, stageId, STAGE_RUNS_MAX),
+    );
+  } catch (e) {
+    console.error(e);
+    return null;
+  }
+}
+
 // The deployed commit stands for the engine version, as for listed runs.
 const ENGINE_VERSION = process.env.RENDER_GIT_COMMIT || null;
 
@@ -131,9 +151,10 @@ export default async function StagePage({ params }) {
   const tPage = await getTranslations({ locale, namespace: "EntityPage" });
   const { counts, total } = stageTurns(stage);
   const idolRoad = stage.type == "idolRoad";
-  const [runs, gap] = await Promise.all([
+  const [runs, gap, usage] = await Promise.all([
     idolRoad ? topBoards(Number(stage.id)) : topRuns(Number(stage.id)),
     rehearsalGap(Number(stage.id)),
+    stageUsage(Number(stage.id)),
   ]);
   // The 応援/トラブル lines stay in the game's own wording in every locale.
   const stageTexts = idolRoad ? IdolRoad.getStageTexts(Number(stage.id)) : [];
@@ -317,6 +338,13 @@ export default async function StagePage({ params }) {
           <SharedRunsList runs={runs} stageId={Number(stage.id)} ranked />
         )}
       </section>
+
+      {usage && (
+        <section className={styles.section}>
+          <h2>{t("mostUsed")}</h2>
+          <StageUsage usage={usage} />
+        </section>
+      )}
     </article>
   );
 }

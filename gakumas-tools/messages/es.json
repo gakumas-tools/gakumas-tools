@@ -1124,7 +1124,8 @@
     "turnN": "Turno {n}",
     "support": "Apoyo",
     "trouble": "Problema",
-    "pItem": "Objeto P"
+    "pItem": "Objeto P",
+    "mostUsed": "Lo más usado en las partidas compartidas"
   },
   "IdolRoadStageLines": {
     "title": "Efectos de apoyo y problemas de esta P-idol ({effect, select, goodConditionTurns {Buen estado} concentration {Concentración} goodImpressionTurns {Buena impresión} motivation {Motivación} strength {Fuerza} fullPower {Máxima potencia} other {{effect}}})",
@@ -1219,5 +1220,12 @@
     "attachedLoadoutAnonymous": "Se envía con la dirección de esta página y tu configuración, sin tu nombre.",
     "creditHelp": "¿Quieres aparecer en los créditos o recibir respuesta? Inicia sesión primero.",
     "full": "Hoy hemos recibido muchos comentarios de usuarios sin sesión. Inicia sesión para enviar el tuyo o inténtalo mañana."
+  },
+  "StageUsage": {
+    "note": "De la mejor partida publicada de cada uno de {runs} jugadores. Las cartas y el P-ítem propios de un P-idol vienen con él, así que no se muestran.",
+    "pIdols": "P-idols",
+    "skillCards": "Cartas de habilidad",
+    "pItems": "P-ítems",
+    "count": "{count} / {runs}"
   }
 }
