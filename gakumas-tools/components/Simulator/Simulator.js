@@ -352,6 +352,8 @@ export default function Simulator() {
       const strategy = new ManualStrategy(
         engine,
         replayingCallback(wrappedInputCallback, replay, answers),
+        // Ask which card each random effect takes, to follow the game's.
+        { pickRandom: true },
       );
       engine.strategy = strategy;
 

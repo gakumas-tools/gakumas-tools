@@ -970,6 +970,7 @@
     "selectCardsToMoveToHand": "{num}장의 카드 선택",
     "selectCardsToMoveToTopOfDeck": "덱 맨 위로 이동할 카드 {num}장 선택",
     "selectCardsToGrow": "{num}장의 카드 선택",
+    "selectRandomCard": "게임에서 선택된 카드를 선택 (선택하지 않으면 무작위)",
     "confirm": "확인",
     "simulatorPick": "추천: {name} (예상 점수 {score})",
     "setHand": "게임의 패에 맞추기",

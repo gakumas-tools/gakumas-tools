@@ -970,6 +970,7 @@
     "selectCardsToMoveToHand": "Selecciona {num} {num, plural, =1 {carta} other {cartas}} para mover a la mano",
     "selectCardsToMoveToTopOfDeck": "Selecciona {num} {num, plural, =1 {carta} other {cartas}} para mover a la parte superior del mazo",
     "selectCardsToGrow": "Selecciona {num} {num, plural, =1 {carta} other {cartas}} para hacer crecer",
+    "selectRandomCard": "Selecciona la carta que eligió el juego (ninguna: al azar)",
     "confirm": "Confirmar",
     "simulatorPick": "Jugada del simulador: {name}, puntuación esperada {score}",
     "setHand": "Igualar la mano del juego",
