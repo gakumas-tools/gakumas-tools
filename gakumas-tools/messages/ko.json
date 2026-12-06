@@ -511,6 +511,28 @@
     "danceShort": "Da",
     "visualShort": "Vi"
   },
+  "StageCheers": {
+    "label": "응원 (게임 화면 그대로)",
+    "examNote": "이 시험을 기록했을 때의 응원입니다. 응원은 프로듀스마다 바뀌므로, 시험의 턴 표시에 나온 응원을 입력하세요.",
+    "none": "응원 없음",
+    "turn": "{turn}턴",
+    "turnLabel": "응원 {index}: 턴",
+    "kindLabel": "응원 {index}: 종류",
+    "amountLabel": "응원 {index}: 양",
+    "minLabel": "응원 {index}: 필요한 호인상",
+    "buffTurnsLabel": "응원 {index}: 턴 수",
+    "minPlaceholder": "0",
+    "minUnit": "이상일 때",
+    "turnsUnit": "턴",
+    "genki": "원기",
+    "stamina": "체력",
+    "halfCost": "소비 체력 반감",
+    "scoreBuff": "점수 상승량 증가",
+    "goodImpression": "호인상 (호인상 ○ 이상일 때)",
+    "remove": "응원 {index} 삭제",
+    "add": "응원 추가",
+    "reset": "시험의 응원으로 되돌리기"
+  },
   "StagePDrinks": {
     "label": "P드링크",
     "auto": "자동",

@@ -1,0 +1,51 @@
+@use "../../styles/tokens";
+
+.stageCheers {
+  display: flex;
+  flex-direction: column;
+  gap: tokens.$space-1;
+
+  label {
+    font-size: 14px;
+    font-weight: tokens.$weight-bold;
+  }
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: tokens.$space-1;
+}
+
+// The values and their units wrap as one, so "+" stays by its amount.
+.values {
+  display: flex;
+  align-items: center;
+  gap: tokens.$space-1;
+}
+
+.row[aria-invalid] .input {
+  border-color: tokens.$surface-ink-muted;
+}
+
+.input {
+  width: 64px;
+}
+
+.unit {
+  font-size: 12px;
+  color: tokens.$surface-ink-muted;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: tokens.$space-1;
+}
+
+.note {
+  margin: 0;
+  font-size: 12px;
+  color: tokens.$surface-ink-muted;
+}
