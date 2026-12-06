@@ -1,6 +1,7 @@
 import { memo } from "react";
 import { useTranslations } from "next-intl";
 import { Idols, PIdols } from "gakumas-data";
+import { CountOnClick } from "@/components/CountUse";
 import PIdol from "@/components/PIdol";
 import { Link } from "@/i18n/routing";
 import { EntityTypes, isEntityHidden } from "@/utils/entities";
@@ -26,18 +27,20 @@ function NewestPIdols() {
   return (
     <section className={styles.newest}>
       <h3>{t("newest")}</h3>
-      <ul>
-        {pIdols.map((p) => (
-          <li key={p.id}>
-            <Link
-              href={pIdolPath(p.id)}
-              aria-label={`${Idols.getById(p.idolId)?.name ?? ""} ${p.title}`}
-            >
-              <PIdol pIdolId={p.id} />
-            </Link>
-          </li>
-        ))}
-      </ul>
+      <CountOnClick event="homeNewestClicked">
+        <ul>
+          {pIdols.map((p) => (
+            <li key={p.id}>
+              <Link
+                href={pIdolPath(p.id)}
+                aria-label={`${Idols.getById(p.idolId)?.name ?? ""} ${p.title}`}
+              >
+                <PIdol pIdolId={p.id} />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </CountOnClick>
     </section>
   );
 }

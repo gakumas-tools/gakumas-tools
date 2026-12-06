@@ -1,5 +1,5 @@
 "use client";
-import { memo, useState } from "react";
+import { memo, useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Idols } from "gakumas-data";
 import gkImg from "gakumas-images";
@@ -8,6 +8,7 @@ import Alert from "@/components/Alert";
 import EntityIcon from "@/components/EntityIcon";
 import IconSelect from "@/components/IconSelect";
 import ProgressBar from "@/components/ProgressBar";
+import { countUse } from "@/utils/countUse";
 import { EntityTypes } from "@/utils/entities";
 import styles from "./HifTop100.module.scss";
 
@@ -94,6 +95,7 @@ function HifTop100({ byIdol, meta, initialIdolId }) {
   const t = useTranslations("HifTop100");
   const tPlans = useTranslations("Dex.plans");
   const [idolId, setIdolId] = useState(initialIdolId);
+  useEffect(() => countUse("hifTop100Opened"), []);
   const data = byIdol[idolId];
 
   return (
