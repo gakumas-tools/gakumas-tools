@@ -69,6 +69,10 @@
     "events": {
       "title": "이벤트",
       "description": "자체 스테이지를 모두 같은 덱 순서로, 주간 랭킹"
+    },
+    "whatsNew": {
+      "title": "새로 추가",
+      "description": "날짜별로 사이트에 추가된 스킬 카드・P아이템・P아이돌・스테이지"
     }
   },
   "NavbarMenu": {
@@ -214,6 +218,10 @@
       "hifTop100": {
         "title": "H.I.F 상위 100명",
         "description": "아이돌별 P랭킹 상위 100명이 H.I.F 본전에서 사용한 것"
+      },
+      "whatsNew": {
+        "title": "새로 추가",
+        "description": "날짜별로 사이트에 추가된 스킬 카드・P아이템・P아이돌・스테이지"
       }
     }
   },
@@ -1269,5 +1277,15 @@
     "count": "{count} / {runs}",
     "entityNote": "최근 공개된 런의 플레이어 {total}명 중 {runs}명이 사용합니다(+ 포함). 아래는 각 플레이어가 이것을 사용한 가장 최근 런에서 집계했습니다.",
     "stages": "스테이지"
+  },
+  "WhatsNew": {
+    "title": "새로 추가",
+    "intro": "Gakumas Tools에 추가된 항목을 최신 날짜부터 보여줍니다. 예고된 카드와 P아이돌은 예고 시점에 추가되므로 게임 실장보다 날짜가 앞설 수 있습니다.",
+    "justAdded": "방금 추가됨",
+    "newer": "최신",
+    "older": "이전",
+    "pageOf": "{page} / {pages} 페이지",
+    "pages": "페이지",
+    "firstDay": "사이트 데이터 기록이 시작될 때 이미 게임에 있던 항목은 첫날에 모아 두었습니다."
   }
 }

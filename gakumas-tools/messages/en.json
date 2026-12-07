@@ -69,6 +69,10 @@
     "events": {
       "title": "Events",
       "description": "Our own stages, the same draws for everyone, on a weekly board"
+    },
+    "whatsNew": {
+      "title": "What's new",
+      "description": "The skill cards, P-items, P-idols and stages added to the site on each day"
     }
   },
   "NavbarMenu": {
@@ -214,6 +218,10 @@
       "hifTop100": {
         "title": "H.I.F Top 100",
         "description": "What each idol's P ranking top 100 ran in the H.I.F 本戦"
+      },
+      "whatsNew": {
+        "title": "What's new",
+        "description": "The skill cards, P-items, P-idols and stages added to the site on each day"
       }
     }
   },
@@ -1269,5 +1277,15 @@
     "count": "{count} / {runs}",
     "entityNote": "Used by {runs} of the {total} players in the newest listed runs, counting its + form. Below, where each of them used it last.",
     "stages": "Stages"
+  },
+  "WhatsNew": {
+    "title": "What's new",
+    "intro": "Each day's additions to Gakumas Tools, newest first. Announced cards and P-idols are added when they're announced, so their day can come before they're in the game.",
+    "justAdded": "Just added",
+    "newer": "Newer",
+    "older": "Older",
+    "pageOf": "Page {page} of {pages}",
+    "pages": "Pages",
+    "firstDay": "Everything already in the game when the site's data history begins is under its first day."
   }
 }

@@ -69,6 +69,10 @@
     "events": {
       "title": "Eventos",
       "description": "Nuestras propias etapas, las mismas cartas para todos, con clasificación semanal"
+    },
+    "whatsNew": {
+      "title": "Novedades",
+      "description": "Las cartas de habilidad, objetos P, ídolos P y escenarios añadidos al sitio cada día"
     }
   },
   "NavbarMenu": {
@@ -214,6 +218,10 @@
       "hifTop100": {
         "title": "Top 100 de H.I.F",
         "description": "Lo que usó el top 100 de la clasificación P de cada ídolo en el H.I.F 本戦"
+      },
+      "whatsNew": {
+        "title": "Novedades",
+        "description": "Las cartas de habilidad, objetos P, ídolos P y escenarios añadidos al sitio cada día"
       }
     }
   },
@@ -1269,5 +1277,15 @@
     "count": "{count} / {runs}",
     "entityNote": "Lo usan {runs} de los {total} jugadores de las partidas publicadas más recientes, contando su forma +. Abajo, dónde lo usó cada uno por última vez.",
     "stages": "Etapas"
+  },
+  "WhatsNew": {
+    "title": "Novedades",
+    "intro": "Lo añadido a Gakumas Tools cada día, de lo más nuevo a lo más antiguo. Las cartas e ídolos P anunciados se añaden al anunciarse, así que su día puede ser anterior a su llegada al juego.",
+    "justAdded": "Recién añadido",
+    "newer": "Más recientes",
+    "older": "Más antiguos",
+    "pageOf": "Página {page} de {pages}",
+    "pages": "Páginas",
+    "firstDay": "Todo lo que ya estaba en el juego cuando empieza el historial de datos del sitio aparece en su primer día."
   }
 }
