@@ -127,3 +127,33 @@ test("the player pages' use is counted weekly", () => {
     );
   }
 });
+
+test("each stage type's simulator users count once a month", async () => {
+  const { MONTHLY_EVENTS, simulatorStageEvent } =
+    await import("../../../../gakumas-tools/utils/featureUse.js");
+  assert.equal(simulatorStageEvent("idolRoad"), "simulatorStageIdolRoad");
+  assert.equal(simulatorStageEvent("produceExam"), "simulatorStageProduceExam");
+  assert.equal(simulatorStageEvent("linkContest"), "simulatorStageLinkContest");
+  assert.equal(simulatorStageEvent("nope"), null);
+  assert.equal(simulatorStageEvent(undefined), null);
+  const now = new Date("2026-12-07T01:00:00Z");
+  for (const type of [
+    "contest",
+    "linkContest",
+    "idolRoad",
+    "produceExam",
+    "event",
+    "custom",
+  ]) {
+    for (const event of [
+      simulatorStageEvent(type),
+      `${simulatorStageEvent(type)}Returning`,
+    ]) {
+      assert.ok(MONTHLY_EVENTS.includes(event), event);
+      assert.deepEqual(featureUseWrite(event, now).filter, {
+        _id: `2026-12:${event}`,
+      });
+    }
+  }
+  assert.equal(MONTHLY_EVENTS.length, new Set(MONTHLY_EVENTS).size);
+});
