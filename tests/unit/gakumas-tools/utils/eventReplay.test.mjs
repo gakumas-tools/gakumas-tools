@@ -167,7 +167,16 @@ test("selections take exactly the number asked, or up to it when optional", () =
   assert.equal(answerProblem(decision, [0, 3]), "notASelection");
   assert.equal(answerProblem({ ...decision, optional: true }, []), null);
   assert.equal(answerProblem({ ...decision, optional: true }, [0, 1, 2]), "wrongSelectionCount");
-  assert.equal(answerProblem({ type: "GROW_SELECTION" }, []), "unknownPrompt");
+  assert.equal(answerProblem({ type: "RANDOM_SELECTION" }, []), "unknownPrompt");
+  assert.equal(answerProblem({ type: "NEW_CARD_SELECTION" }, []), "unknownPrompt");
+});
+
+test("the cards to grow (恩に報いる一番星: up to 2) are a selection like the others", () => {
+  const decision = { type: "GROW_SELECTION", cards: [3, 4, 5], num: 2, optional: true };
+  assert.equal(answerProblem(decision, [0, 2]), null);
+  assert.equal(answerProblem(decision, []), null);
+  assert.equal(answerProblem(decision, [0, 1, 2]), "wrongSelectionCount");
+  assert.equal(answerProblem(decision, [3]), "notASelection");
 });
 
 test("recording leaves out setting the hand or values and asks again", async () => {

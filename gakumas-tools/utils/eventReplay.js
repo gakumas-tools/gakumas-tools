@@ -21,10 +21,11 @@ import { takeTurn } from "./runStats";
 // - a card choice: the hand card's index into the play's cards (one of the
 //   usable ones), null to end the turn, or { pDrink: i } to drink held
 //   P-drink i;
-// - a selection (hold, move to hand, move to top of deck, use free): the
-//   indices picked from the cards it offered.
+// - a selection (hold, move to hand, move to top of deck, use free, grow):
+//   the indices picked from the cards it offered.
 // Setting the hand or values to the game's ({ setHand }, { setValues })
-// isn't a choice the stage gives, so an entry with one is refused.
+// isn't a choice the stage gives, so an entry with one is refused. Nor is
+// which card a random effect took: events don't ask it, the seed decides.
 
 // More answers than any stage's turns could take.
 export const MAX_ANSWERS = 2000;
@@ -34,6 +35,7 @@ const SELECTION_TYPES = new Set([
   "MOVE_TO_HAND_SELECTION",
   "MOVE_TO_TOP_OF_DECK_SELECTION",
   "USE_CARD_FREE_SELECTION",
+  "GROW_SELECTION",
 ]);
 
 class RefusedPlay extends Error {
