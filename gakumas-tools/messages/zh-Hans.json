@@ -69,6 +69,10 @@
     "events": {
       "title": "活动",
       "description": "我们自己的关卡，所有人抽牌相同，每周排行"
+    },
+    "whatsNew": {
+      "title": "新增内容",
+      "description": "按日期查看本站新增的技能卡、P 道具、P 偶像与舞台"
     }
   },
   "NavbarMenu": {
@@ -214,6 +218,10 @@
       "hifTop100": {
         "title": "H.I.F 前100名",
         "description": "按偶像查看P排行榜前100名在 H.I.F 本战中使用的内容"
+      },
+      "whatsNew": {
+        "title": "新增内容",
+        "description": "按日期查看本站新增的技能卡、P 道具、P 偶像与舞台"
       }
     }
   },
@@ -1269,5 +1277,15 @@
     "count": "{count} / {runs}",
     "entityNote": "最新公开记录的 {total} 名玩家中有 {runs} 名使用（含+）。以下统计自每名玩家使用它的最新一条记录。",
     "stages": "关卡"
+  },
+  "WhatsNew": {
+    "title": "新增内容",
+    "intro": "按日期从新到旧显示 Gakumas Tools 新增的内容。已预告的卡牌和 P 偶像在预告时加入，因此日期可能早于游戏实装。",
+    "justAdded": "刚刚新增",
+    "newer": "较新",
+    "older": "较早",
+    "pageOf": "第 {page} / {pages} 页",
+    "pages": "页面",
+    "firstDay": "本站数据记录开始时游戏中已有的内容，都归在第一天。"
   }
 }

@@ -13,6 +13,7 @@ const PATHS = [
   "/calculator/hif",
   "/memory-calculator",
   "/dex",
+  "/dex/new",
   "/dex/reference/skill-cards",
   "/dex/reference/p-items",
   "/dex/reference/p-drinks",

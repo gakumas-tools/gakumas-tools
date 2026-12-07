@@ -1,6 +1,7 @@
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import {
   FaBook,
+  FaCalendarPlus,
   FaListCheck,
   FaRankingStar,
   FaTableList,
@@ -20,6 +21,11 @@ const CATEGORIES = [
     key: "reference",
     href: "/dex/reference/skill-cards",
     icon: <FaBook />,
+  },
+  {
+    key: "whatsNew",
+    href: "/dex/new",
+    icon: <FaCalendarPlus />,
   },
   {
     key: "collection",
