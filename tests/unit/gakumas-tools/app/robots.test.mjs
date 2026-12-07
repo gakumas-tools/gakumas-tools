@@ -1,5 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readdirSync } from "node:fs";
 import robots from "../../../../gakumas-tools/app/robots.js";
 
 // Google's robots.txt precedence (which Twitterbot follows): the longest
@@ -29,4 +30,15 @@ test("crawlers may fetch share images but not other API routes", () => {
   assert.equal(allowed(rules, "/api/memory"), false);
   assert.equal(allowed(rules, "/api/loadout"), false);
   assert.equal(allowed(rules, "/ja/simulator"), true);
+});
+
+// Every image route a page names as og:image lives under app/api/*preview.
+test("crawlers may fetch every preview route", () => {
+  const { rules } = robots();
+  const dir = new URL("../../../../gakumas-tools/app/api/", import.meta.url);
+  const previews = readdirSync(dir).filter((name) => name.endsWith("preview"));
+  assert.ok(previews.length >= 4);
+  for (const name of previews) {
+    assert.equal(allowed(rules, `/api/${name}?id=1`), true, name);
+  }
 });
