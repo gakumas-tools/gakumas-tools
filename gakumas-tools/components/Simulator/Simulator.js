@@ -54,6 +54,7 @@ import {
 } from "@/simulator/workerPool";
 import c from "@/utils/classNames";
 import { countMonthly, countUse } from "@/utils/countUse";
+import { simulatorStageEvent } from "@/utils/featureUse";
 import { createProgressStore } from "@/utils/progressStore";
 import { FROM_DEX, reportShareUse } from "@/utils/shareUse";
 import useSimulatorShare from "@/components/ShareModal/useSimulatorShare";
@@ -298,9 +299,16 @@ export default function Simulator() {
     setSimError(t("simulationFailed"));
   }
 
+  // This browser ran the simulator this month, and on this kind of stage.
+  function countSimulatorUser() {
+    countMonthly("simulatorUser");
+    const stageEvent = simulatorStageEvent(stage.type);
+    if (stageEvent) countMonthly(stageEvent);
+  }
+
   function startManualPlay() {
     reportUse();
-    countMonthly("simulatorUser");
+    countSimulatorUser();
     if (fromDex) countUse("dexSimulatorRun");
     countUse("manualPlayStarted");
     const input = getInput();
@@ -374,7 +382,7 @@ export default function Simulator() {
 
   async function runSimulation() {
     reportUse();
-    countMonthly("simulatorUser");
+    countSimulatorUser();
     if (fromDex) countUse("dexSimulatorRun");
     abortRef.current?.abort();
     const controller = new AbortController();

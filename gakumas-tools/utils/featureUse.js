@@ -65,7 +65,34 @@ export const FEATURE_EVENTS = [
 // Counted once a month per browser (utils/countUse.js countMonthly), so each
 // month's count is how many browsers did it: overall use, still with no ids.
 // simulatorUserReturning: those of them that also ran it the month before.
-export const MONTHLY_EVENTS = ["simulatorUser", "simulatorUserReturning"];
+// simulatorStage<Type> (and its Returning): those that ran it on a stage of
+// that type, so a month's counts say which kinds of stage players simulate.
+export const SIMULATOR_STAGE_TYPES = [
+  "contest",
+  "linkContest",
+  "idolRoad",
+  "produceExam",
+  "event",
+  "custom",
+];
+
+const stageEvent = (type) =>
+  `simulatorStage${type[0].toUpperCase()}${type.slice(1)}`;
+
+export const MONTHLY_EVENTS = [
+  "simulatorUser",
+  "simulatorUserReturning",
+  ...SIMULATOR_STAGE_TYPES.flatMap((type) => [
+    stageEvent(type),
+    `${stageEvent(type)}Returning`,
+  ]),
+];
+
+/** The monthly event for running the simulator on a stage of `type`
+ * ("idolRoad" → "simulatorStageIdolRoad"), or null for a type not counted. */
+export function simulatorStageEvent(type) {
+  return SIMULATOR_STAGE_TYPES.includes(type) ? stageEvent(type) : null;
+}
 
 /** The calendar month of a date (UTC), as "2026-11". */
 export function utcMonth(date) {
