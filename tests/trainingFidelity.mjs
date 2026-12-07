@@ -105,6 +105,7 @@ const FIXTURES = [
   "produce-exam-chinami-g1738-final-exam7",
   "produce-exam-sumika-g1738-final-exam8",
   "produce-exam-hiro-g1738-final-exam9",
+  "produce-exam-hiro-g1757-final-exam9-t11",
   "produce-exam-misuzu-g1731-midterm-exam3",
   "produce-exam-saki-hif-r2-ranked-to-turn2",
   "produce-exam-saki-hif-r2-ranked-to-turn10",
