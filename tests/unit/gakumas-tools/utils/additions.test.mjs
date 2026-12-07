@@ -6,7 +6,7 @@ import {
   additionsPage,
   resolveAdditions,
 } from "../../../../gakumas-tools/utils/additions.js";
-import ADDITIONS from "../../../../gakumas-tools/data/additions.json" with { type: "json" };
+import ADDITIONS from "../../../../packages/gakumas-data/json/additions.json" with { type: "json" };
 
 const baseCard = SkillCards.getAll().find(
   (c) => !c.upgraded && !HIDDEN_CARD_IDS.has(c.id),

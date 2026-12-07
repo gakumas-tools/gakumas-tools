@@ -2,9 +2,10 @@ import { PIdols, PItems, SkillCards, Stages } from "gakumas-data";
 import { EntityTypes, isEntityHidden } from "@/utils/entities";
 import { getReferenceStage } from "@/utils/stageReference";
 
-// What the site added on each day: data/additions.json lists, newest day
-// first, the ids first added to gakumas-tools that day (JST). Base cards and
-// P-items only; their upgraded forms come with them.
+// What the site added on each day: gakumas-data/json/additions.json lists,
+// newest day first, the ids first added to gakumas-tools that day (JST). Base
+// cards and P-items only; their upgraded forms come with them.
+// `pnpm date:additions` dates new rows under today.
 
 export const ADDITIONS_PER_PAGE = 20;
 
