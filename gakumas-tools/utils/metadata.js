@@ -129,6 +129,11 @@ export async function generateMetadataForStage(stage, locale) {
     description,
     ogDescription: description,
     twitterCard: "summary_large_image",
+    image: {
+      url: `/api/reference-preview?type=stages&id=${stage.id}&locale=${locale}`,
+      width: 1200,
+      height: 630,
+    },
   });
 }
 

@@ -1,9 +1,12 @@
+import { getTranslations } from "next-intl/server";
 import gkImg from "gakumas-images";
 import EntityCard, { DETAIL_WIDTH } from "@/components/OgImage/EntityCard";
 import PIdolCard, {
   ICON_HEIGHT,
   PANEL_WIDTH,
 } from "@/components/OgImage/PIdolCard";
+import StageCard from "@/components/OgImage/StageCard";
+import { routing } from "@/i18n/routing";
 import {
   loadFonts,
   OG_SIZE,
@@ -14,6 +17,8 @@ import { createPngCache, fetchAsPng } from "@/utils/pngCache";
 import { SITE_URL } from "@/utils/localeUrls";
 import { getReferencePIdol, pIdolEntities } from "@/utils/pIdolReference";
 import { getReferenceEntity } from "@/utils/referenceEntities";
+import { getReferenceStage, stageTurns } from "@/utils/stageReference";
+import { formatStageNameText } from "@/utils/stages";
 
 const cachedPng = createPngCache(200);
 
@@ -44,14 +49,58 @@ async function entityPreview(entity, origin) {
   return src ? <EntityCard src={src} /> : null;
 }
 
-// /api/reference-preview?type=<skill-cards|p-items|p-drinks|p-idols>&id=<id>:
-// the link preview of a reference page, built from the game's own images.
+// A stage's name and kind with its criteria and turns, as its page's table
+// shows them, in the page's locale.
+async function stagePreview(stage, locale) {
+  const [t, tStage, tType, tDex] = await Promise.all(
+    ["StagePage", "StageSummary", "StageSelectModal", "Dex"].map((namespace) =>
+      getTranslations({ locale, namespace }),
+    ),
+  );
+  const { counts, total } = stageTurns(stage);
+  const labels = {
+    type: tType(stage.type),
+    plan:
+      stage.type != "idolRoad" && stage.plan
+        ? tDex(`plans.${stage.plan}`)
+        : null,
+    turns: t("turns"),
+    total: t("total"),
+    vocal: t("vocal"),
+    dance: t("dance"),
+    visual: t("visual"),
+  };
+  return (
+    <StageCard
+      name={formatStageNameText(stage, tStage)}
+      labels={labels}
+      criteria={stage.criteria}
+      turns={counts}
+      total={total}
+    />
+  );
+}
+
+// /api/reference-preview?type=<skill-cards|p-items|p-drinks|p-idols|stages>
+// &id=<id>[&locale=<locale>]: the link preview of a reference page, built
+// from the game's own images (a stage's from its name, criteria and turns).
 export async function GET(request) {
   const url = new URL(request.url);
   const type = url.searchParams.get("type");
   const id = url.searchParams.get("id");
+  const locale = routing.locales.includes(url.searchParams.get("locale"))
+    ? url.searchParams.get("locale")
+    : routing.defaultLocale;
   let preview;
-  if (type == "p-idols") {
+  // Only a stage's card is text in the page's language, so only it needs the
+  // locale's CJK font.
+  let fontLocale;
+  if (type == "stages") {
+    const stage = getReferenceStage(id);
+    if (!stage) return new Response("Not found", { status: 404 });
+    preview = await stagePreview(stage, locale);
+    fontLocale = locale;
+  } else if (type == "p-idols") {
     const pIdol = getReferencePIdol(id);
     if (!pIdol) return new Response("Not found", { status: 404 });
     preview = await pIdolPreview(pIdol, url.origin);
@@ -65,7 +114,7 @@ export async function GET(request) {
 
   return renderImage(preview, {
     ...OG_SIZE,
-    fonts: await loadFonts(),
+    fonts: await loadFonts(fontLocale),
     headers: { "Cache-Control": PREVIEW_CACHE_CONTROL },
   });
 }
