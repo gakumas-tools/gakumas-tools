@@ -31,13 +31,19 @@ test("pIdolPaths lists every shown P-idol once and no hidden one", () => {
   for (const id of HIDDEN_P_IDOL_IDS) assert.ok(!paths.includes(pIdolPath(id)));
 });
 
-test("every shown P-idol has its own skill card and P-item, base first", () => {
+// A P-idol in preview shows only the upgraded card and P-item the game
+// announced; its base rows stay hidden until the release.
+const baseFirst = (entities) =>
+  entities.every((e) => e.upgraded) || !entities[0].upgraded;
+
+test("every shown P-idol has its own skill card and P-item, base first when shown", () => {
   for (const pIdol of shown) {
     const { skillCards, pItems } = pIdolEntities(pIdol.id);
     assert.ok(skillCards.length > 0, `card for ${pIdol.id}`);
     assert.ok(pItems.length > 0, `item for ${pIdol.id}`);
     for (const e of [...skillCards, ...pItems]) assert.equal(e.pIdolId, pIdol.id);
-    assert.equal(!!skillCards[0].upgraded, false);
+    assert.ok(baseFirst(skillCards), `base card first for ${pIdol.id}`);
+    assert.ok(baseFirst(pItems), `base item first for ${pIdol.id}`);
   }
 });
 
@@ -57,7 +63,7 @@ test("pIdolRoadStages are Idol Road stages with pages", () => {
   }
 });
 
-test("the simulator link loads the P-idol's base own card and P-item, marked from=dex", () => {
+test("the simulator link loads the P-idol's first own card and P-item (base when shown), marked from=dex", () => {
   for (const pIdol of PIdols.getAll().filter((p) => getReferencePIdol(p.id))) {
     const query = pIdolSimulatorQuery(pIdol.id);
     const { skillCards, pItems } = pIdolEntities(pIdol.id);
@@ -66,6 +72,6 @@ test("the simulator link loads the P-idol's base own card and P-item, marked fro
     const loadout = loadoutFromSearchParams(searchParams);
     assert.equal(loadout.skillCardIdGroups[0][0], skillCards[0].id);
     assert.equal(loadout.pItemIds[0], pItems[0].id);
-    assert.ok(!skillCards[0].upgraded && !pItems[0].upgraded);
+    assert.ok(baseFirst(skillCards) && baseFirst(pItems));
   }
 });
