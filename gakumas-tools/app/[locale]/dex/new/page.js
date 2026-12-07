@@ -2,7 +2,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Idols } from "gakumas-data";
 import gkImg from "gakumas-images";
 import Image from "@/components/Image";
-import ADDITIONS from "@/data/additions.json";
+import ADDITIONS from "gakumas-data/json/additions.json";
 import { Link } from "@/i18n/routing";
 import { additionsPage, resolveAdditions } from "@/utils/additions";
 import { EntityTypes, resolveEntityIcon } from "@/utils/entities";
