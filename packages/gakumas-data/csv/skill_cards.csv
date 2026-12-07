@@ -934,3 +934,7 @@ id,name,availableCustomizations,rarity,type,plan,unlockPlv,upgraded,unique,sourc
 933,勝たしてもらうで！,,SSR,mental,sense,1,FALSE,TRUE,support,,FALSE,,cost-=3,"concentration+=5; at:mentalCardUsed { effectCounter+=1; if:effectCounter%2==1 { setConcentrationBuff(0.1,2); limit:3 } }",1,
 934,勝たしてもらうで！+,"38,17",SSR,mental,sense,1,TRUE,TRUE,support,,FALSE,,cost-=1,"concentration+=5; at:mentalCardUsed { effectCounter+=1; if:effectCounter%2==1 { setConcentrationBuff(0.1,2); limit:3 } }",1,
 935,恩に報いる一番星,,L,mental,anomaly,1,FALSE,TRUE,pIdol,147,FALSE,,cost-=0,cardUsesRemaining+=1; at:stanceChanged { if:isFullPower & fullPowerCharge>=10 { target:selectUpto[!removed](2) { g.scoreTimes+=1; g.score+=10; g.staminaCost-=5 } }; limit:1 },1,
+936,スーパースターの光,,SSR,mental,sense,1,FALSE,TRUE,pIdol,169,FALSE,,,,,
+937,スーパースターの光+,,SSR,mental,sense,1,TRUE,TRUE,pIdol,169,FALSE,if:concentration>=6,cost-=2,concentration+=7; fixedStamina+=7,1,
+938,私のなりたい姿,,SSR,active,sense,1,FALSE,TRUE,pIdol,170,FALSE,,,,,
+939,私のなりたい姿+,,SSR,active,sense,1,TRUE,TRUE,pIdol,170,FALSE,,cost-=3,score+=10; score+=10; if:concentration>=10 { concentrationMultiplier=2; score+=6 },1,
