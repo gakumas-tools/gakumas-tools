@@ -706,7 +706,10 @@
     "optimizeNeedsSimulation": "Simula primero la formación actual",
     "staleResults": "Estos resultados son de una formación anterior",
     "rehearsal": "Ensayo",
-    "shareRun": "Compartir"
+    "shareRun": "Compartir",
+    "targetScore": "Puntuación objetivo",
+    "targetChance": "El {chance} de las simulaciones la alcanza ({reached}/{runs})",
+    "targetHint": "Introduce una puntuación para ver con qué frecuencia se alcanza"
   },
   "CompareTab": {
     "saved": "Guardadas",

@@ -18,6 +18,7 @@ All notable changes to the contest simulator will be documented in this file.
 
 ## 2026-12-08
 
+- Add Target score under the results: enter a score (a lesson's Perfect line, an exam's pass line, a rank border) to see how many runs reach it; it is remembered per stage
 - Update shirube temari
 - Update shirube rinami
 - Add shirube temari portrait

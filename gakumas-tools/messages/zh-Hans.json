@@ -706,7 +706,10 @@
     "optimizeNeedsSimulation": "请先模拟当前编成",
     "staleResults": "这些结果来自修改前的编成",
     "rehearsal": "排练",
-    "shareRun": "分享"
+    "shareRun": "分享",
+    "targetScore": "目标分数",
+    "targetChance": "{chance}的模拟达到目标（{reached}/{runs}）",
+    "targetHint": "输入分数以查看达到的概率"
   },
   "CompareTab": {
     "saved": "已保存",

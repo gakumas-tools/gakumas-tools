@@ -706,7 +706,10 @@
     "optimizeNeedsSimulation": "Simulate the current loadout first",
     "staleResults": "These results are from an earlier loadout",
     "rehearsal": "Rehearsal",
-    "shareRun": "Share"
+    "shareRun": "Share",
+    "targetScore": "Target score",
+    "targetChance": "{chance} of runs reach it ({reached}/{runs})",
+    "targetHint": "Enter a score to see how often runs reach it"
   },
   "CompareTab": {
     "saved": "Saved",

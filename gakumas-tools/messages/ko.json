@@ -706,7 +706,10 @@
     "optimizeNeedsSimulation": "현재 편성으로 시뮬레이션한 후 최적화하세요",
     "staleResults": "변경 전 편성의 결과입니다",
     "rehearsal": "리허설",
-    "shareRun": "공유"
+    "shareRun": "공유",
+    "targetScore": "목표 점수",
+    "targetChance": "{chance}의 시행이 도달 ({reached}/{runs})",
+    "targetHint": "점수를 입력하면 도달 확률을 표시합니다"
   },
   "CompareTab": {
     "saved": "저장됨",

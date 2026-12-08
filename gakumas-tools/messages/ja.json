@@ -714,7 +714,10 @@
     "optimizeNeedsSimulation": "現在の編成でシミュレーションしてから最適化してください",
     "staleResults": "この結果は変更前の編成のものです",
     "rehearsal": "リハーサル",
-    "shareRun": "共有"
+    "shareRun": "共有",
+    "targetScore": "目標スコア",
+    "targetChance": "{chance}の試行が到達（{reached}/{runs}）",
+    "targetHint": "スコアを入力すると到達率を表示します"
   },
   "CompareTab": {
     "saved": "保存済み",
