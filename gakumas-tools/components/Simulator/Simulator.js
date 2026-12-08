@@ -39,6 +39,7 @@ import StrategyPicker from "@/components/StrategyPicker";
 import StagePDrinks from "@/components/StagePDrinks";
 import StageStartStamina from "@/components/StageStartStamina";
 import StageCheers from "@/components/StageCheers";
+import StageLesson from "@/components/StageLesson";
 import TurnOrder from "@/components/TurnOrder";
 import LoadoutContext from "@/contexts/LoadoutContext";
 import SimulationRunsContext from "@/contexts/SimulationRunsContext";
@@ -179,7 +180,12 @@ export default function Simulator() {
   }, [simulatorUrl, reportUse]);
 
   const config = useMemo(() => {
-    const idolConfig = new IdolConfig(loadout);
+    // A lesson's score isn't multiplied by Vo/Da/Vi: only 体力 carries in.
+    const idolConfig = new IdolConfig(
+      stage.lesson
+        ? { ...loadout, params: [100, 100, 100, loadout.params[3]] }
+        : loadout,
+    );
     const stageConfig = new StageConfig(stage);
     return new IdolStageConfig(idolConfig, stageConfig, enterPercents);
   }, [loadout, stage, enterPercents]);
@@ -288,6 +294,8 @@ export default function Simulator() {
       config,
       linkConfigs,
       enterPercents,
+      // A lesson's lines and stat %, for its result.
+      lesson: stage.lesson ? stage : null,
       idolId: config.idol.idolId || idolId,
       plan: config.idol.plan || plan,
     };
@@ -464,7 +472,8 @@ export default function Simulator() {
         {stage.type == "produceExam" && (
           <>
             <TurnOrder />
-            <StageCheers />
+            <StageLesson />
+            {!stage.lesson && <StageCheers />}
             <StagePDrinks
               plannedTurns={
                 simulatorData?.input.config === config
@@ -475,7 +484,9 @@ export default function Simulator() {
             <StageStartStamina />
           </>
         )}
-        {stage.type !== "contest" ? (
+        {stage.lesson ? (
+          <Alert>{t("lessonParams")}</Alert>
+        ) : stage.type !== "contest" ? (
           <Alert>{t("enterPercents")}</Alert>
         ) : (
           <div className={styles.percentRow}>

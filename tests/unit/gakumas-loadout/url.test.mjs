@@ -229,3 +229,39 @@ test("a produce exam's start 体力 round-trips; other stages drop it", () => {
     false,
   );
 });
+
+test("a lesson round-trips its turns, lines, % and start 体力", () => {
+  const loadout = loadoutFromSearchParams(
+    new URLSearchParams(
+      "stage=lesson&turns=da-da-da-da-da-da&clear=165&bonus=17&start_stamina=20&params=100-100-100-30",
+    ),
+  );
+  assert.equal(loadout.stageId, "lesson");
+  assert.deepEqual(loadout.customStage, {
+    turnTypes: Array(6).fill("dance"),
+    clearScore: 165,
+    bonusPercent: 17,
+  });
+  assert.equal(loadout.startStamina, 20);
+  const stage = getStage(loadout.stageId, loadout.customStage);
+  // No Perfect shown: the lesson stops at CLEAR.
+  assert.equal(stage.passScore, 165);
+  const params = loadoutToSearchParams(loadout);
+  assert.equal(params.get("turns"), "da-da-da-da-da-da");
+  assert.equal(params.get("clear"), "165");
+  assert.equal(params.get("perfect"), null);
+  assert.equal(params.get("bonus"), "17");
+});
+
+test("a lesson drops lines it can't use and stops at Perfect when shown", () => {
+  const loadout = loadoutFromSearchParams(
+    new URLSearchParams("stage=lesson&clear=abc&perfect=80&bonus=-3"),
+  );
+  assert.deepEqual(loadout.customStage, {
+    turnTypes: Array(12).fill("vocal"),
+    perfectScore: 80,
+  });
+  assert.equal(getStage("lesson", loadout.customStage).passScore, 80);
+  assert.equal(getStage("lesson", { clearScore: 40, perfectScore: 80 }).passScore, 80);
+  assert.equal(getStage("lesson", {}).passScore, undefined);
+});

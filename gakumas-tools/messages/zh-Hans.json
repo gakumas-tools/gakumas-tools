@@ -485,7 +485,9 @@
     "simulationFailed": "模拟过程中出错。请重试或修改编组。",
     "showSuggestions": "显示模拟器推荐",
     "undo": "撤销",
-    "otherExam": "其他考试"
+    "otherExam": "其他考试",
+    "lesson": "课程",
+    "lessonParams": "课程得分不受Vo/Da/Vi倍率影响，这里只使用体力。"
   },
   "StrategyPicker": {
     "auto": "自动",
@@ -509,7 +511,8 @@
     "idolRoadStageName": "Idol Road {name}",
     "custom": "自定义",
     "activeSeason": "当前赛季",
-    "otherExam": "其他考试"
+    "otherExam": "其他考试",
+    "lesson": "课程"
   },
   "TurnOrder": {
     "label": "回合顺序（按游戏内显示）",
@@ -522,7 +525,8 @@
     "visualShort": "Vi",
     "otherExamNote": "用于列表中没有的考试。请按考试画面输入回合和应援（応援），再输入百分比。",
     "addTurn": "添加回合",
-    "removeTurn": "删除最后一回合"
+    "removeTurn": "删除最后一回合",
+    "lessonNote": "设置课程的回合数。点击任一回合可切换整个课程的类型。"
   },
   "StageCheers": {
     "label": "应援（按游戏内显示）",
@@ -709,7 +713,15 @@
     "shareRun": "分享",
     "targetScore": "目标分数",
     "targetChance": "{chance}的模拟达到目标（{reached}/{runs}）",
-    "targetHint": "输入分数以查看达到的概率"
+    "targetHint": "输入分数以查看达到的概率",
+    "lesson_clear": "CLEAR",
+    "lesson_perfect": "PERFECT",
+    "lessonChance": "{chance} ({reached}/{runs})",
+    "lessonTurns": "回合",
+    "lessonTurnsValue": "平均 {turns} / {count}",
+    "lessonGain": "属性提升",
+    "lessonGainValue": "平均 +{gain}（得分 + {percent}%）",
+    "lessonHint": "输入CLEAR和PERFECT后显示达到的比例。"
   },
   "CompareTab": {
     "saved": "已保存",
@@ -1291,5 +1303,11 @@
     "pageOf": "第 {page} / {pages} 页",
     "pages": "页面",
     "firstDay": "本站数据记录开始时游戏中已有的内容，都归在第一天。"
+  },
+  "StageLesson": {
+    "clearScore": "CLEAR",
+    "perfectScore": "PERFECT",
+    "bonusPercent": "属性加成(%)",
+    "note": "按课程画面输入CLEAR和PERFECT（没有PERFECT则留空），达到最后一个目标时课程结束。属性加成为培育画面上该属性的%。"
   }
 }

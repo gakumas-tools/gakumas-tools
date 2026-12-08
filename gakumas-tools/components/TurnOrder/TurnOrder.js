@@ -9,7 +9,8 @@ import styles from "./TurnOrder.module.scss";
 
 // A produce exam shows its turn order before it starts, and it changes
 // between runs. Each tap cycles one turn through Vo, Da and Vi. An exam
-// with no row also takes its number of turns from the player.
+// with no row also takes its number of turns from the player, and so does a
+// lesson, whose turns are all one type: a tap there turns them all.
 function TurnOrder() {
   const t = useTranslations("TurnOrder");
   const { stage } = useContext(LoadoutContext);
@@ -19,7 +20,12 @@ function TurnOrder() {
 
   function cycle(turnIndex) {
     const current = TURN_TYPES.indexOf(stage.turnTypes[turnIndex]);
-    setTurnType(turnIndex, TURN_TYPES[(current + 1) % TURN_TYPES.length]);
+    const next = TURN_TYPES[(current + 1) % TURN_TYPES.length];
+    if (stage.lesson) {
+      setTurnTypes(stage.turnTypes.map(() => next));
+    } else {
+      setTurnType(turnIndex, next);
+    }
   }
 
   const turnCount = stage.turnTypes.length;
@@ -36,6 +42,7 @@ function TurnOrder() {
     <div className={styles.turnOrder}>
       <label>{t("label")}</label>
       {stage.otherExam && <p className={styles.note}>{t("otherExamNote")}</p>}
+      {stage.lesson && <p className={styles.note}>{t("lessonNote")}</p>}
       <div className={styles.turns}>
         {stage.turnTypes.map((type, i) => (
           <button
@@ -48,7 +55,7 @@ function TurnOrder() {
             {t(`${type}Short`)}
           </button>
         ))}
-        {stage.otherExam && (
+        {(stage.otherExam || stage.lesson) && (
           <span className={styles.count}>
             <IconButton
               icon={FaMinus}

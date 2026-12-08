@@ -36,6 +36,7 @@ import { findOptimalParams } from "@/utils/paramOptimizer";
 import { cellScores } from "@/utils/rehearsalComparison";
 import { takeRehearsalHandoff } from "@/utils/rehearsalHandoff";
 import ScoreStats from "./ScoreStats";
+import LessonResult from "./LessonResult";
 import TargetChance from "./TargetChance";
 import SimulatorResultGraphs from "./SimulatorResultGraphs";
 import styles from "./SimulatorResult.module.scss";
@@ -259,10 +260,18 @@ function SimulatorResult({
       {stale && <Alert>{t("staleResults")}</Alert>}
       <div className={styles.contents} data-comparison-export-hide="true">
         <ScoreStats data={data} />
-        <TargetChance
-          scores={data.scores}
-          stageId={data.input?.config?.stage?.id ?? config?.stage?.id}
-        />
+        {data.input?.lesson ? (
+          <LessonResult
+            scores={data.scores}
+            scoreStats={data.scoreStats}
+            stage={data.input.lesson}
+          />
+        ) : (
+          <TargetChance
+            scores={data.scores}
+            stageId={data.input?.config?.stage?.id ?? config?.stage?.id}
+          />
+        )}
 
         <SimulatorResultGraphs data={data} plan={plan} />
       </div>
