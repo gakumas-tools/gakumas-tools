@@ -488,7 +488,9 @@
     "simulationFailed": "La simulación se ha detenido por un error. Vuelve a intentarlo o cambia la formación.",
     "showSuggestions": "Mostrar la jugada del simulador",
     "undo": "Deshacer",
-    "otherExam": "Otro examen"
+    "otherExam": "Otro examen",
+    "lesson": "Lección",
+    "lessonParams": "En una lección la puntuación no se multiplica por Vo/Da/Vi, así que aquí solo se usa la resistencia."
   },
   "StrategyPicker": {
     "auto": "Automática",
@@ -512,7 +514,8 @@
     "idolRoadStageName": "Idol Road {name}",
     "custom": "Personalizada",
     "activeSeason": "Temporada actual",
-    "otherExam": "Otro examen"
+    "otherExam": "Otro examen",
+    "lesson": "Lección"
   },
   "TurnOrder": {
     "label": "Orden de turnos (como en el juego)",
@@ -525,7 +528,8 @@
     "visualShort": "Vi",
     "otherExamNote": "Para un examen que no está en la lista. Indica sus turnos como los muestra tu examen, luego sus ánimos (応援), e introduce tus porcentajes.",
     "addTurn": "Añadir un turno",
-    "removeTurn": "Quitar el último turno"
+    "removeTurn": "Quitar el último turno",
+    "lessonNote": "Indica los turnos de la lección. Toca un turno para cambiar el tipo de toda la lección."
   },
   "StageCheers": {
     "label": "Ánimos (応援, como en el juego)",
@@ -712,7 +716,15 @@
     "shareRun": "Compartir",
     "targetScore": "Puntuación objetivo",
     "targetChance": "El {chance} de las simulaciones la alcanza ({reached}/{runs})",
-    "targetHint": "Introduce una puntuación para ver con qué frecuencia se alcanza"
+    "targetHint": "Introduce una puntuación para ver con qué frecuencia se alcanza",
+    "lesson_clear": "CLEAR",
+    "lesson_perfect": "PERFECT",
+    "lessonChance": "{chance} ({reached}/{runs})",
+    "lessonTurns": "Turnos",
+    "lessonTurnsValue": "{turns} de {count} de media",
+    "lessonGain": "Subida de parámetro",
+    "lessonGainValue": "+{gain} de media (puntuación + {percent}%)",
+    "lessonHint": "Introduce CLEAR y PERFECT de la lección para ver con qué frecuencia se alcanzan."
   },
   "CompareTab": {
     "saved": "Guardadas",
@@ -1294,5 +1306,11 @@
     "pageOf": "Página {page} de {pages}",
     "pages": "Páginas",
     "firstDay": "Todo lo que ya estaba en el juego cuando empieza el historial de datos del sitio aparece en su primer día."
+  },
+  "StageLesson": {
+    "clearScore": "CLEAR",
+    "perfectScore": "PERFECT",
+    "bonusPercent": "Bonus de parámetro (%)",
+    "note": "Introduce CLEAR y PERFECT como los muestra la lección (deja PERFECT vacío si no aparece); la lección termina al alcanzar el último. El bonus de parámetro es el % de ese parámetro en la pantalla de producción."
   }
 }

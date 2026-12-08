@@ -1,5 +1,5 @@
 import { Idols, PIdols, SkillCards, Stages } from "gakumas-data";
-import { getStage, OTHER_EXAM_STAGE_ID } from "gakumas-loadout";
+import { getStage, LESSON_STAGE_ID, OTHER_EXAM_STAGE_ID } from "gakumas-loadout";
 
 export const MAX_HISTORY = 20;
 
@@ -197,11 +197,12 @@ export function stageKeyOf(run) {
   return String(id);
 }
 
-export function stageLabelOf(run, customLabel, otherExamLabel) {
+export function stageLabelOf(run, customLabel, otherExamLabel, lessonLabel) {
   const id = run?.loadout?.stageId;
   if (id == null) return null;
   if (id === "custom") return customLabel;
   if (id === OTHER_EXAM_STAGE_ID) return otherExamLabel || null;
+  if (id === LESSON_STAGE_ID) return lessonLabel || null;
   const s = Stages.getById(id);
   if (s?.season != null && s?.stage != null) {
     return `S${s.season}-${s.stage}`;

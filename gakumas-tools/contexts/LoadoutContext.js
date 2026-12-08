@@ -18,6 +18,7 @@ import {
   deserializeStartStamina,
   knownStageId,
   isProduceExamStageId,
+  customStageOf,
 } from "gakumas-loadout";
 import { usePathname } from "@/i18n/routing";
 import LoadoutUrlContext from "@/contexts/LoadoutUrlContext";
@@ -94,9 +95,7 @@ export function LoadoutContextProvider({ children }) {
         stageId == "custom"
           ? customStage
           : isProduceExamStageId(stageId)
-            ? stage.cheersEntered
-              ? { turnTypes: stage.turnTypes, cheers: stage.cheers }
-              : { turnTypes: stage.turnTypes }
+            ? customStageOf(stage)
             : {},
       supportBonus,
       params,
@@ -149,9 +148,14 @@ export function LoadoutContextProvider({ children }) {
       }
       setCustomStage(custom);
     } else if (isProduceExamStageId(loadout.stageId)) {
+      const { turnTypes, cheers, clearScore, perfectScore, bonusPercent } =
+        loadout.customStage || {};
       setCustomStage({
-        turnTypes: loadout.customStage?.turnTypes,
-        cheers: loadout.customStage?.cheers,
+        turnTypes,
+        cheers,
+        clearScore,
+        perfectScore,
+        bonusPercent,
       });
     }
     setSupportBonus(loadout.supportBonus);
@@ -379,28 +383,35 @@ export function LoadoutContextProvider({ children }) {
 
   // The turn order a produce exam shows in game, one entry per turn.
   const setTurnType = useCallback((turnIndex, type) => {
-    const { turnTypes, cheers, cheersEntered } = stageRef.current;
-    const next = [...turnTypes];
+    const stage = stageRef.current;
+    const next = [...stage.turnTypes];
     next[turnIndex] = type;
-    setCustomStage(
-      cheersEntered ? { turnTypes: next, cheers } : { turnTypes: next },
-    );
+    setCustomStage({ ...customStageOf(stage), turnTypes: next });
   }, []);
 
   // The turns of an exam with no row, as the player's exam shows them.
   // 応援 past the last turn go with it.
   const setTurnTypes = useCallback((turnTypes) => {
-    const { cheers, cheersEntered } = stageRef.current;
-    const kept = cheersEntered
-      ? cheers.filter((cheer) => cheer.turn <= turnTypes.length)
-      : null;
-    setCustomStage(kept ? { turnTypes, cheers: kept } : { turnTypes });
+    const stage = stageRef.current;
+    const custom = { ...customStageOf(stage), turnTypes };
+    if (custom.cheers) {
+      custom.cheers = custom.cheers.filter(
+        (cheer) => cheer.turn <= turnTypes.length,
+      );
+    }
+    setCustomStage(custom);
   }, []);
 
   // The 応援 a produce exam shows in game; null goes back to the exam's own.
   const setCheers = useCallback((cheers) => {
-    const { turnTypes } = stageRef.current;
-    setCustomStage(cheers ? { turnTypes, cheers } : { turnTypes });
+    const { cheers: _, ...custom } = customStageOf(stageRef.current);
+    setCustomStage(cheers ? { ...custom, cheers } : custom);
+  }, []);
+
+  // A lesson's CLEAR and Perfect lines and its stat % (clearScore,
+  // perfectScore, bonusPercent); null clears one.
+  const setLessonField = useCallback((key, value) => {
+    setCustomStage({ ...customStageOf(stageRef.current), [key]: value });
   }, []);
 
   const setMemory = useCallback((memory, index) => {
@@ -438,6 +449,7 @@ export function LoadoutContextProvider({ children }) {
       setTurnType,
       setCheers,
       setTurnTypes,
+      setLessonField,
       setSupportBonus,
       setEnterPercents,
       setParams,
@@ -463,6 +475,7 @@ export function LoadoutContextProvider({ children }) {
       setTurnType,
       setCheers,
       setTurnTypes,
+      setLessonField,
       replacePItemId,
       replacePDrinkId,
       setPDrinkTurn,

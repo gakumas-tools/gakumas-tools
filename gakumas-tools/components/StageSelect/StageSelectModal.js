@@ -1,7 +1,11 @@
 import { useContext, useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { IdolRoad, ProduceExams, Stages } from "gakumas-data";
-import { getOtherExamStage, getProduceExamStage } from "gakumas-loadout";
+import {
+  getLessonStage,
+  getOtherExamStage,
+  getProduceExamStage,
+} from "gakumas-loadout";
 import { IdolConfig } from "gakumas-engine";
 import Alert from "@/components/Alert";
 import ButtonGroup from "@/components/ButtonGroup";
@@ -23,10 +27,11 @@ const stagesByType = allStages.reduce((acc, stage) => {
   return acc;
 }, {});
 // Produce exams live outside Stages; list them under their own tab, then
-// one for an exam with no row, entered by the player.
+// one for an exam with no row, entered by the player, and a lesson.
 stagesByType.produceExam = [
   ...ProduceExams.getAll().map((exam) => getProduceExamStage(exam.id)),
   getOtherExamStage(),
+  getLessonStage(),
 ];
 
 export default function StageSelectModal() {

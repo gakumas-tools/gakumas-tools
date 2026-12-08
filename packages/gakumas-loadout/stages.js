@@ -63,8 +63,22 @@ export const OTHER_EXAM_STAGE_ID = "exam-other";
 export const OTHER_EXAM_MAX_TURNS = 30;
 const OTHER_EXAM_DEFAULT_TURN_COUNTS = { vocal: 4, dance: 4, visual: 4 };
 
+// A lesson: its turns (all one type), the CLEAR and Perfect lines it shows
+// and the stat's % that the gain adds. In a lesson the score is the raw sum
+// (no Vo/Da/Vi %), it stops at Perfect (or at CLEAR when the lesson shows
+// none), and the stat gained is score + floor(score × %): 54 → 63 at 16%,
+// 165 → 193 at 17%. Played like an exam: P-drinks and 体力 carry in.
+export const LESSON_STAGE_ID = "lesson";
+export const LESSON_MAX_SCORE = 99999;
+const LESSON_DEFAULT_TURN_COUNTS = { vocal: 12, dance: 0, visual: 0 };
+
+// Stages played with a produce's kit: P-drinks, start 体力, a turn order.
 export function isProduceExamStageId(stageId) {
-  return stageId == OTHER_EXAM_STAGE_ID || !!produceExamIdOf(stageId);
+  return (
+    stageId == OTHER_EXAM_STAGE_ID ||
+    stageId == LESSON_STAGE_ID ||
+    !!produceExamIdOf(stageId)
+  );
 }
 
 export function defaultTurnTypes(turnCounts) {
@@ -142,8 +156,66 @@ export function getOtherExamStage(turnTypes, cheers) {
   };
 }
 
+function lessonScore(value) {
+  const score = Math.floor(Number(value));
+  return score > 0 && score <= LESSON_MAX_SCORE ? score : null;
+}
+
+function lessonPercent(value) {
+  const percent = Number(value);
+  return percent >= 0 && percent <= 1000 ? percent : 0;
+}
+
+export function getLessonStage(turnTypes, lesson = {}) {
+  const types =
+    Array.isArray(turnTypes) &&
+    turnTypes.length >= 1 &&
+    turnTypes.length <= OTHER_EXAM_MAX_TURNS &&
+    isValidTurnTypes(turnTypes, turnTypes.length)
+      ? [...turnTypes]
+      : defaultTurnTypes(LESSON_DEFAULT_TURN_COUNTS);
+  const clearScore = lessonScore(lesson.clearScore);
+  const perfectScore = lessonScore(lesson.perfectScore);
+  return {
+    id: LESSON_STAGE_ID,
+    type: "produceExam",
+    lesson: true,
+    name: null,
+    plan: "free",
+    turnCounts: countTurnTypes(types),
+    firstTurns: { vocal: 1 / 3, dance: 1 / 3, visual: 1 / 3 },
+    criteria: { vocal: 0, dance: 0, visual: 0 },
+    linkTurnCounts: [],
+    turnTypes: types,
+    cheers: [],
+    cheersEntered: false,
+    effects: [],
+    clearScore,
+    perfectScore,
+    bonusPercent: lessonPercent(lesson.bonusPercent),
+    // The lesson ends here: at Perfect, or at CLEAR when it shows none.
+    passScore: perfectScore || clearScore || undefined,
+  };
+}
+
+// What a produce exam or lesson keeps of the player's input: the turn
+// order, the 応援 once entered, and a lesson's lines and %.
+export function customStageOf(stage) {
+  const custom = { turnTypes: stage.turnTypes };
+  if (stage.cheersEntered) custom.cheers = stage.cheers;
+  if (stage.lesson) {
+    if (stage.clearScore) custom.clearScore = stage.clearScore;
+    if (stage.perfectScore) custom.perfectScore = stage.perfectScore;
+    if (stage.bonusPercent) custom.bonusPercent = stage.bonusPercent;
+  }
+  return custom;
+}
+
 export function getStage(stageId, customStage) {
   if (stageId == "custom") return customStage;
+  if (stageId == LESSON_STAGE_ID) {
+    return getLessonStage(customStage?.turnTypes, customStage || {});
+  }
   if (stageId == OTHER_EXAM_STAGE_ID) {
     return getOtherExamStage(customStage?.turnTypes, customStage?.cheers);
   }

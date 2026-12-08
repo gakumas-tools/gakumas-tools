@@ -485,7 +485,9 @@
     "simulationFailed": "시뮬레이션 중 오류가 발생했습니다. 다시 실행하거나 편성을 변경해 주세요.",
     "showSuggestions": "시뮬레이터 추천 표시",
     "undo": "취소",
-    "otherExam": "기타 시험"
+    "otherExam": "기타 시험",
+    "lesson": "레슨",
+    "lessonParams": "레슨 점수에는 Vo/Da/Vi 배율이 적용되지 않으므로 여기서는 체력만 사용합니다."
   },
   "StrategyPicker": {
     "auto": "자동",
@@ -509,7 +511,8 @@
     "idolRoadStageName": "Idol Road {name}",
     "custom": "커스텀",
     "activeSeason": "현재 시즌",
-    "otherExam": "기타 시험"
+    "otherExam": "기타 시험",
+    "lesson": "레슨"
   },
   "TurnOrder": {
     "label": "턴 순서 (게임 화면 그대로)",
@@ -522,7 +525,8 @@
     "visualShort": "Vi",
     "otherExamNote": "목록에 없는 시험용입니다. 시험 화면대로 턴과 응원(応援)을 입력하고 %를 입력하세요.",
     "addTurn": "턴 추가",
-    "removeTurn": "마지막 턴 삭제"
+    "removeTurn": "마지막 턴 삭제",
+    "lessonNote": "레슨의 턴 수를 설정하세요. 턴을 탭하면 레슨 전체의 타입이 바뀝니다."
   },
   "StageCheers": {
     "label": "응원 (게임 화면 그대로)",
@@ -709,7 +713,15 @@
     "shareRun": "공유",
     "targetScore": "목표 점수",
     "targetChance": "{chance}의 시행이 도달 ({reached}/{runs})",
-    "targetHint": "점수를 입력하면 도달 확률을 표시합니다"
+    "targetHint": "점수를 입력하면 도달 확률을 표시합니다",
+    "lesson_clear": "CLEAR",
+    "lesson_perfect": "PERFECT",
+    "lessonChance": "{chance} ({reached}/{runs})",
+    "lessonTurns": "턴",
+    "lessonTurnsValue": "평균 {turns} / {count}",
+    "lessonGain": "파라미터 상승",
+    "lessonGainValue": "평균 +{gain} (점수 + {percent}%)",
+    "lessonHint": "CLEAR와 PERFECT를 입력하면 도달하는 비율을 표시합니다."
   },
   "CompareTab": {
     "saved": "저장됨",
@@ -1291,5 +1303,11 @@
     "pageOf": "{page} / {pages} 페이지",
     "pages": "페이지",
     "firstDay": "사이트 데이터 기록이 시작될 때 이미 게임에 있던 항목은 첫날에 모아 두었습니다."
+  },
+  "StageLesson": {
+    "clearScore": "CLEAR",
+    "perfectScore": "PERFECT",
+    "bonusPercent": "파라미터 보너스(%)",
+    "note": "레슨 화면대로 CLEAR와 PERFECT를 입력하세요(PERFECT가 없으면 비워 두세요). 마지막 목표에 도달하면 레슨이 끝납니다. 파라미터 보너스는 프로듀스 화면의 해당 파라미터 %입니다."
   }
 }

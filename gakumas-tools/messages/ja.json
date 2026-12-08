@@ -493,7 +493,9 @@
     "simulationFailed": "シミュレーション中にエラーが発生しました。もう一度実行するか、編成を変更してください。",
     "showSuggestions": "シミュレーターのおすすめを表示",
     "undo": "取り消す",
-    "otherExam": "その他の試験"
+    "otherExam": "その他の試験",
+    "lesson": "レッスン",
+    "lessonParams": "レッスンのスコアにはVo/Da/Viの倍率がかからないため、ここでは体力のみ使います。"
   },
   "StrategyPicker": {
     "auto": "自動",
@@ -517,7 +519,8 @@
     "idolRoadStageName": "アイドルへの道 {name}",
     "custom": "カスタム",
     "activeSeason": "開催中のシーズン",
-    "otherExam": "その他の試験"
+    "otherExam": "その他の試験",
+    "lesson": "レッスン"
   },
   "TurnOrder": {
     "label": "ターン順（ゲーム内の表示どおり）",
@@ -530,7 +533,8 @@
     "visualShort": "Vi",
     "otherExamNote": "一覧にない試験用です。試験画面のとおりにターンと応援を入力し、%を入力してください。",
     "addTurn": "ターンを追加",
-    "removeTurn": "最後のターンを削除"
+    "removeTurn": "最後のターンを削除",
+    "lessonNote": "レッスンのターン数を設定してください。ターンをタップするとレッスン全体のタイプが変わります。"
   },
   "StageCheers": {
     "label": "応援（ゲーム内の表示どおり）",
@@ -717,7 +721,15 @@
     "shareRun": "共有",
     "targetScore": "目標スコア",
     "targetChance": "{chance}の試行が到達（{reached}/{runs}）",
-    "targetHint": "スコアを入力すると到達率を表示します"
+    "targetHint": "スコアを入力すると到達率を表示します",
+    "lesson_clear": "CLEAR",
+    "lesson_perfect": "PERFECT",
+    "lessonChance": "{chance} ({reached}/{runs})",
+    "lessonTurns": "ターン",
+    "lessonTurnsValue": "平均 {turns} / {count}",
+    "lessonGain": "パラメータ上昇",
+    "lessonGainValue": "平均 +{gain}（スコア + {percent}%）",
+    "lessonHint": "CLEARとPERFECTを入力すると、到達する割合を表示します。"
   },
   "CompareTab": {
     "saved": "保存済み",
@@ -1299,5 +1311,11 @@
     "pageOf": "{page} / {pages} ページ",
     "pages": "ページ",
     "firstDay": "サイトのデータ履歴が始まった時点でゲームにあったものは、最初の日にまとめています。"
+  },
+  "StageLesson": {
+    "clearScore": "CLEAR",
+    "perfectScore": "PERFECT",
+    "bonusPercent": "パラメータボーナス(%)",
+    "note": "レッスン画面のとおりにCLEARとPERFECTを入力してください（PERFECTがなければ空欄）。最後の目標に届くとレッスンは終わります。パラメータボーナスはプロデュース画面のそのパラメータの%です。"
   }
 }

@@ -7,12 +7,20 @@ import {
 import { deserializeCheers, serializeCheers } from "./cheers";
 import { deserializeIds, serializeIds } from "./ids";
 import {
+  customStageOf,
   getDefaultParams,
   getStage,
   knownStageId,
   isProduceExamStageId,
+  LESSON_STAGE_ID,
   TURN_TYPES,
 } from "./stages";
+
+const LESSON_PARAMS = [
+  ["clearScore", "clear"],
+  ["perfectScore", "perfect"],
+  ["bonusPercent", "bonus"],
+];
 
 const SIMULATOR_BASE_URL = "https://gktools.ris.moe/simulator";
 
@@ -124,6 +132,16 @@ export function loadoutFromSearchParams(searchParams) {
     );
     if (cheers) customStage.cheers = cheers;
   }
+  // A lesson's lines and stat %: "clear=40&perfect=80&bonus=16.5".
+  if (stageId == LESSON_STAGE_ID) {
+    const entered = { ...customStage };
+    for (const [key, param] of LESSON_PARAMS) {
+      const value = searchParams.get(param);
+      if (value != null && value !== "") entered[key] = Number(value);
+    }
+    // Only what the lesson keeps (valid lines, a % in range).
+    Object.assign(customStage, customStageOf(getStage(stageId, entered)));
+  }
   const pDrinkIds = deserializePDrinkIds(
     isProduceExam ? searchParams.get("drinks") : null
   );
@@ -194,6 +212,12 @@ export function loadoutToSearchParams(loadout) {
     );
     searchParams.set("turns", serializeTurnTypes(turnTypes));
     if (cheersEntered) searchParams.set("cheers", serializeCheers(cheers));
+    if (stageId == LESSON_STAGE_ID) {
+      const lesson = getStage(stageId, customStage);
+      for (const [key, param] of LESSON_PARAMS) {
+        if (lesson[key]) searchParams.set(param, lesson[key]);
+      }
+    }
     if (pDrinkIds?.some((id) => id)) {
       searchParams.set("drinks", serializeIds(pDrinkIds));
       if (pDrinkTurns?.some((turn, i) => pDrinkIds[i] && turn > 0)) {

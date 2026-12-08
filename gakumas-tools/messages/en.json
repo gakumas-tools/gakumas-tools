@@ -485,7 +485,9 @@
     "simulationFailed": "The simulation stopped with an error. Try again, or change the loadout.",
     "showSuggestions": "Show the simulator's pick",
     "undo": "Undo",
-    "otherExam": "Other exam"
+    "otherExam": "Other exam",
+    "lesson": "Lesson",
+    "lessonParams": "In a lesson the score isn't multiplied by Vo/Da/Vi, so only stamina is used here."
   },
   "StrategyPicker": {
     "auto": "Auto",
@@ -509,7 +511,8 @@
     "idolRoadStageName": "Idol Road {name}",
     "custom": "Custom",
     "activeSeason": "Current season",
-    "otherExam": "Other exam"
+    "otherExam": "Other exam",
+    "lesson": "Lesson"
   },
   "TurnOrder": {
     "label": "Turn order (as shown in game)",
@@ -522,7 +525,8 @@
     "visualShort": "Vi",
     "otherExamNote": "Pick this for an exam not listed. Set its turns as your exam shows them, then its cheers, and enter your percentages.",
     "addTurn": "Add a turn",
-    "removeTurn": "Remove the last turn"
+    "removeTurn": "Remove the last turn",
+    "lessonNote": "Set the lesson's turns. Tap a turn to change the type of the whole lesson."
   },
   "StageCheers": {
     "label": "Cheers (応援, as shown in game)",
@@ -709,7 +713,15 @@
     "shareRun": "Share",
     "targetScore": "Target score",
     "targetChance": "{chance} of runs reach it ({reached}/{runs})",
-    "targetHint": "Enter a score to see how often runs reach it"
+    "targetHint": "Enter a score to see how often runs reach it",
+    "lesson_clear": "CLEAR",
+    "lesson_perfect": "PERFECT",
+    "lessonChance": "{chance} ({reached}/{runs})",
+    "lessonTurns": "Turns",
+    "lessonTurnsValue": "{turns} of {count} on average",
+    "lessonGain": "Stat gain",
+    "lessonGainValue": "+{gain} on average (score + {percent}%)",
+    "lessonHint": "Enter the lesson's CLEAR and PERFECT to see how often it reaches them."
   },
   "CompareTab": {
     "saved": "Saved",
@@ -1291,5 +1303,11 @@
     "pageOf": "Page {page} of {pages}",
     "pages": "Pages",
     "firstDay": "Everything already in the game when the site's data history begins is under its first day."
+  },
+  "StageLesson": {
+    "clearScore": "CLEAR",
+    "perfectScore": "PERFECT",
+    "bonusPercent": "Parameter bonus (%)",
+    "note": "Enter CLEAR and PERFECT as the lesson shows them (leave PERFECT empty if it shows none); the lesson ends at the last one. The parameter bonus is the lesson stat's % from the produce screen."
   }
 }
