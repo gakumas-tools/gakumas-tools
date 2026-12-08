@@ -179,6 +179,18 @@ export function computeTicks(min, max) {
   return ticks;
 }
 
+// Every how many ticks to label so the labels fit side by side in widthPx:
+// 1 labels them all, 2 every other one, and so on. Each label is taken as
+// charPx per character plus gapPx between neighbours. Without a width yet
+// (before layout) all are labelled.
+export function tickLabelStep(labels, widthPx, charPx = 8, gapPx = 8) {
+  if (!labels?.length || !(widthPx > 0)) return 1;
+  const longest = Math.max(...labels.map((l) => String(l).length));
+  const each = longest * charPx + gapPx;
+  const fit = Math.max(1, Math.floor(widthPx / each));
+  return Math.max(1, Math.ceil(labels.length / fit));
+}
+
 export function stageKeyOf(run) {
   const id = run?.loadout?.stageId;
   if (id == null || id === "") return null;

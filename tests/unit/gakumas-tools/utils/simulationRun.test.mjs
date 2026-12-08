@@ -8,6 +8,7 @@ import {
   pIdolLabel,
   sameRunInputs,
   stageLabelOf,
+  tickLabelStep,
 } from "../../../../gakumas-tools/utils/simulationRun.js";
 
 const NOW = Date.parse("2026-10-30T12:00:00Z");
@@ -93,4 +94,19 @@ test("pIdolLabel reads 【<title>】<idol>, and nothing for an unknown P-idol", 
   assert.equal(pIdolLabel(1), "【学園生活】花海 咲季");
   assert.equal(pIdolLabel(null), null);
   assert.equal(pIdolLabel(999999), null);
+});
+
+test("tickLabelStep thins axis labels to what fits", () => {
+  const four = ["2000", "4000", "6000", "8000"];
+  // 4 chars * 8 + 8 = 40 px each: 4 fit in 160 px; 3 in the 134 px a
+  // phone's plot has, so every other one.
+  assert.equal(tickLabelStep(four, 160), 1);
+  assert.equal(tickLabelStep(four, 134), 2);
+  assert.equal(tickLabelStep(four, 40), 4);
+  assert.equal(tickLabelStep(four, 10), 4);
+  // Short labels (2K) all fit where long ones don't.
+  assert.equal(tickLabelStep(["2K", "4K", "6K", "8K"], 134), 1);
+  // No width yet, or nothing to label: label all.
+  assert.equal(tickLabelStep(four, 0), 1);
+  assert.equal(tickLabelStep([], 300), 1);
 });
