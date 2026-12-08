@@ -1311,6 +1311,6 @@
     "clearScore": "CLEAR",
     "perfectScore": "PERFECT",
     "bonusPercent": "Bonus de parámetro (%)",
-    "note": "Introduce CLEAR y PERFECT como los muestra la lección (deja PERFECT vacío si no aparece); la lección termina al alcanzar el último. El bonus de parámetro es el % de ese parámetro en la pantalla de producción."
+    "note": "Introduce CLEAR y PERFECT como los muestra la lección (deja PERFECT vacío si no aparece); la lección termina al alcanzar el último (visto en el juego con CLEAR; con PERFECT aún sin confirmar). El bonus de parámetro es el % de ese parámetro en la pantalla de producción."
   }
 }
