@@ -1,16 +1,20 @@
 import { memo, useMemo } from "react";
 import { useTranslations } from "next-intl";
-import { lessonResult } from "@/utils/lessonResult";
+import { lessonResult, storedLessonResult } from "@/utils/lessonResult";
 import { formatChance } from "@/utils/targetChance";
 import styles from "./SimulatorResult.module.scss";
 
 // A lesson's runs: how many reach CLEAR and Perfect, the turns they take
 // (a lesson ends at its last line) and the stat they give on average.
-function LessonResult({ scores, scoreStats, stage }) {
+// A saved or shared run passes the readout it kept as `stored`.
+function LessonResult({ scores, scoreStats, stage, stored }) {
   const t = useTranslations("SimulatorResult");
   const result = useMemo(
-    () => lessonResult(scores, scoreStats, stage),
-    [scores, scoreStats, stage],
+    () =>
+      stored !== undefined
+        ? storedLessonResult(stored)
+        : lessonResult(scores, scoreStats, stage),
+    [stored, scores, scoreStats, stage],
   );
   if (!result) return null;
 
@@ -40,7 +44,7 @@ function LessonResult({ scores, scoreStats, stage }) {
     t("lessonGain"),
     t("lessonGainValue", {
       gain: Math.round(result.gain).toLocaleString(),
-      percent: stage.bonusPercent || 0,
+      percent: result.bonusPercent,
     }),
   ]);
 

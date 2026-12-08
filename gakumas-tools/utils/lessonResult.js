@@ -37,5 +37,34 @@ export function lessonResult(scores, scoreStats, stage) {
     turnsUsed,
     turnCount: turnTypes?.length ?? null,
     gain: gain / scores.length,
+    bonusPercent: bonusPercent || 0,
+  };
+}
+
+function chanceOrNull(chance) {
+  if (!chance || typeof chance != "object") return null;
+  const { reached, runs, rate } = chance;
+  if (![reached, runs, rate].every(Number.isFinite)) return null;
+  return { reached, runs, rate };
+}
+
+function numberOrNull(value) {
+  return Number.isFinite(value) ? value : null;
+}
+
+// A lesson readout kept with a run (its stats.lesson), as it comes back from
+// a saved or shared copy: only the numbers LessonResult shows, each checked,
+// as anyone may have written them. Null when there's no gain to show.
+export function storedLessonResult(value) {
+  if (!value || typeof value != "object") return null;
+  const gain = numberOrNull(value.gain);
+  if (gain == null) return null;
+  return {
+    clear: chanceOrNull(value.clear),
+    perfect: chanceOrNull(value.perfect),
+    turnsUsed: numberOrNull(value.turnsUsed),
+    turnCount: numberOrNull(value.turnCount),
+    gain,
+    bonusPercent: numberOrNull(value.bonusPercent) ?? 0,
   };
 }
