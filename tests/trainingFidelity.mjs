@@ -197,7 +197,7 @@ const PRODUCE_EXAM_IDS = {
 function getStage(capture) {
   const examId = capture.examId ?? PRODUCE_EXAM_IDS[capture.fixture];
   if (!examId) {
-    return {
+    const stage = {
       type: "capturedTraining",
       turnCount: capture.turnTypes.length,
       passScore: capture.passScore,
@@ -205,6 +205,12 @@ function getStage(capture) {
         deserializeEffectSequence(e.effect),
       ),
     };
+    // A stage that ends at a score goes through StageConfig, as the
+    // simulator builds it, so the score it stops at reaches the engine
+    // the same way.
+    return capture.passScore
+      ? new StageConfig({ ...stage, turnTypes: capture.turnTypes })
+      : stage;
   }
   const exam = ProduceExams.getById(examId);
   assert.ok(exam, `no produce exam row ${examId}`);
