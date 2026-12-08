@@ -8,6 +8,7 @@ import Button from "@/components/Button";
 import ConfirmModal from "@/components/ConfirmModal";
 import LoadoutSummary from "@/components/LoadoutHistory/LoadoutSummary";
 import MiniBoxPlot from "@/components/SimulationRuns/MiniBoxPlot";
+import LessonResult from "@/components/SimulatorResult/LessonResult";
 import { LoadoutActionsContext } from "@/contexts/LoadoutContext";
 import ModalContext from "@/contexts/ModalContext";
 import SimulationRunsContext from "@/contexts/SimulationRunsContext";
@@ -144,6 +145,7 @@ function SharedRun({ run: shared, ownRun = false }) {
               </div>
             ))}
           </dl>
+          {stats.lesson && <LessonResult stored={stats.lesson} />}
         </div>
       ) : (
         <div className={styles.noScores}>{t("noScores")}</div>

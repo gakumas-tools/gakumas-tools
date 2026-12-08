@@ -152,12 +152,15 @@ export function SimulationRunsContextProvider({ children }) {
     }
   }, [status, savedWanted, fetchSaved]);
 
-  const pushRun = useCallback(({ loadout, loadouts, scores }) => {
+  const pushRun = useCallback(({ loadout, loadouts, scores, lesson }) => {
     const base = extractLoadoutFields(loadout);
     const linkLoadouts = Array.isArray(loadouts)
       ? loadouts.map(extractLoadoutFields)
       : null;
-    const stats = scores ? summarizeScores(scores) : null;
+    let stats = scores ? summarizeScores(scores) : null;
+    // A lesson's readout goes with the run, so a saved or shared copy shows
+    // its CLEAR/PERFECT rates exactly (its scores aren't kept).
+    if (stats && lesson) stats = { ...stats, lesson };
     const run = {
       id: newRunId(),
       createdAt: new Date().toISOString(),

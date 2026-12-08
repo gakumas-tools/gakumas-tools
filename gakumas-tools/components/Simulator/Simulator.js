@@ -56,6 +56,7 @@ import {
 import c from "@/utils/classNames";
 import { countMonthly, countUse } from "@/utils/countUse";
 import { simulatorStageEvent } from "@/utils/featureUse";
+import { lessonResult } from "@/utils/lessonResult";
 import { createProgressStore } from "@/utils/progressStore";
 import { FROM_DEX, reportShareUse } from "@/utils/shareUse";
 import useSimulatorShare from "@/components/ShareModal/useSimulatorShare";
@@ -269,6 +270,9 @@ export default function Simulator() {
         loadout: input.loadout,
         loadouts: input.loadouts,
         scores: result.scores,
+        lesson: input.lesson
+          ? lessonResult(result.scores, result.scoreStats, input.lesson)
+          : null,
       });
       setSimulatorData({
         bucketedScores,
