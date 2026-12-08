@@ -121,3 +121,11 @@
     display: none;
   }
 }
+
+// Seven 44px links and the menu don't fit inside the padding below 380px,
+// which pushed the menu against the screen edge.
+@media only screen and (max-width: 380px) {
+  .link {
+    min-width: 40px;
+  }
+}

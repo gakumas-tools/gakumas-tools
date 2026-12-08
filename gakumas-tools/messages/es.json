@@ -202,6 +202,9 @@
       "support-cards": "Cartas de apoyo",
       "stages": "Etapas"
     },
+    "tabShort": {
+      "skill-cards": "Cartas"
+    },
     "categories": {
       "reference": {
         "title": "Referencia",
