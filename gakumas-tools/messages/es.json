@@ -760,7 +760,8 @@
     "listOnStage": "Mostrar en la página de la etapa",
     "unlistFromStage": "Ocultar de la página de la etapa",
     "listed": "Visible",
-    "listFailed": "No se ha podido cambiar dónde se muestra"
+    "listFailed": "No se ha podido cambiar dónde se muestra",
+    "reachTitle": "Parte de las simulaciones que alcanzan la puntuación objetivo {target}"
   },
   "SharedRun": {
     "untitled": "Simulación compartida",

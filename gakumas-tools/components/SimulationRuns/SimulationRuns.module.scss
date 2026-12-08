@@ -617,3 +617,24 @@
     pointer-events: auto;
   }
 }
+
+// The target score the player set for the stage (SimulatorResult's Target
+// score), across the plot, and the share of runs at or above it.
+.targetLine {
+  stroke: tokens.$accent-ink;
+  stroke-width: 1.5;
+  stroke-dasharray: 3 2;
+}
+
+.reachMobile {
+  display: none;
+  color: tokens.$surface-ink-muted;
+  font-size: tokens.$text-xs;
+  font-weight: tokens.$weight-bold;
+  line-height: 1.2;
+  @include mixins.numeric;
+
+  @media (max-width: 640px) {
+    display: block;
+  }
+}

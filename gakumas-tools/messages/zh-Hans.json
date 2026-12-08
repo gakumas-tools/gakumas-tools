@@ -760,7 +760,8 @@
     "listOnStage": "在舞台页面展示",
     "unlistFromStage": "从舞台页面移除",
     "listed": "展示中",
-    "listFailed": "无法更改展示设置"
+    "listFailed": "无法更改展示设置",
+    "reachTitle": "达到目标分数{target}的模拟比例"
   },
   "SharedRun": {
     "untitled": "分享的编组",

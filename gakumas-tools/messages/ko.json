@@ -760,7 +760,8 @@
     "listOnStage": "스테이지 페이지에 표시",
     "unlistFromStage": "스테이지 페이지에서 숨기기",
     "listed": "게시 중",
-    "listFailed": "게시 설정을 바꾸지 못했습니다"
+    "listFailed": "게시 설정을 바꾸지 못했습니다",
+    "reachTitle": "목표 점수 {target}에 도달한 시행의 비율"
   },
   "SharedRun": {
     "untitled": "공유된 편성",

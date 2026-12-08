@@ -30,6 +30,7 @@ export function sameRunInputs(a, b) {
 }
 
 const NUM_BUCKETS = 40;
+const PERCENTILE_STEP = 2;
 
 export function summarizeScores(scores) {
   if (!scores || !scores.length) return null;
@@ -72,6 +73,11 @@ export function summarizeScores(scores) {
     bucketMin: min,
     bucketSize,
     buckets,
+    // Every PERCENTILE_STEPth percentile, so a saved run can still say how
+    // many of its runs reached a target score (utils/targetChance).
+    percentiles: Array.from({ length: 100 / PERCENTILE_STEP + 1 }, (_, i) =>
+      Math.round(q((i * PERCENTILE_STEP) / 100)),
+    ),
   };
 }
 
