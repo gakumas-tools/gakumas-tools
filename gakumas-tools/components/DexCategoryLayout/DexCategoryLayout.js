@@ -25,7 +25,14 @@ function DexCategoryLayoutInner({
     tabs.find((tab) => pathname.startsWith(`${basePath}/${tab}`)) || null;
 
   const options = useMemo(
-    () => tabs.map((tab) => ({ value: tab, label: t(`tabs.${tab}`) })),
+    () =>
+      tabs.map((tab) => ({
+        value: tab,
+        // A locale whose name doesn't fit a phone-width tab sets a shorter one.
+        label: t.has(`tabShort.${tab}`)
+          ? t(`tabShort.${tab}`)
+          : t(`tabs.${tab}`),
+      })),
     [tabs, t],
   );
 
