@@ -21,6 +21,7 @@ export default class StageConfig {
       effects,
       linkTurnCounts = [],
       turnTypes,
+      passScore,
     } = stage;
     this.id = id;
     this.type = type;
@@ -39,6 +40,9 @@ export default class StageConfig {
     this.turnCount =
       this.turnCounts.vocal + this.turnCounts.dance + this.turnCounts.visual;
     this.linkTurnCounts = linkTurnCounts;
+    // The score the stage stops and ends at (a produce exam's 合格条件,
+    // a lesson's CLEAR or Perfect), or none.
+    this.passScore = passScore;
     this.linkPhaseChangeTurns = this.calculateLinkPhaseChangeTurns();
   }
 
