@@ -419,6 +419,8 @@
   font-weight: tokens.$weight-heavy;
   line-height: 1.2;
   text-wrap: balance;
+  overflow-wrap: break-word;
+  hyphens: auto;
 }
 
 .tile:not(.tileCollected) .tileText {
