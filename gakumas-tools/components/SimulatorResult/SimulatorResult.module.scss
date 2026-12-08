@@ -456,3 +456,24 @@
     background-color: tokens.$link-hover-bg;
   }
 }
+
+.targetChance {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: tokens.$space-2;
+  margin-top: tokens.$space-2;
+  font-size: 14px;
+
+  label {
+    font-weight: tokens.$weight-bold;
+  }
+}
+
+.targetInput {
+  width: 100px;
+}
+
+.targetResult {
+  color: tokens.$surface-ink-muted;
+}
