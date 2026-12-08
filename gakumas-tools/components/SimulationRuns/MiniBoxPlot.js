@@ -3,7 +3,7 @@ import { createPortal } from "react-dom";
 import { useTranslations } from "next-intl";
 import styles from "./SimulationRuns.module.scss";
 
-function MiniBoxPlot({ stats, xMin, xMax, highlight, ticks }) {
+function MiniBoxPlot({ stats, xMin, xMax, highlight, ticks, target, reach }) {
   const t = useTranslations("BoxPlot");
   const [tipOpen, setTipOpen] = useState(false);
   const [tipPos, setTipPos] = useState(null);
@@ -68,6 +68,12 @@ function MiniBoxPlot({ stats, xMin, xMax, highlight, ticks }) {
             transform: "translate(-50%, calc(-100% - 6px))",
           }}
         >
+          {reach != null && (
+            <div>
+              <span className={styles.tipLabel}>≥{fmt(target)}</span>
+              <span>{Math.round(reach * 100)}%</span>
+            </div>
+          )}
           <div>
             <span className={styles.tipLabel}>{t("max")}</span>
             <span>{fmt(stats.max)}</span>
@@ -170,6 +176,16 @@ function MiniBoxPlot({ stats, xMin, xMax, highlight, ticks }) {
           y2={8.5}
           vectorEffect="non-scaling-stroke"
         />
+        {reach != null && pct(target) >= 0 && pct(target) <= 100 && (
+          <line
+            className={styles.targetLine}
+            x1={pct(target)}
+            y1={0}
+            x2={pct(target)}
+            y2={10}
+            vectorEffect="non-scaling-stroke"
+          />
+        )}
       </svg>
       <div
         className={styles.mean}

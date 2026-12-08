@@ -23,6 +23,8 @@ import { MAX_NAME_LENGTH } from "@/utils/apiValidation";
 import c from "@/utils/classNames";
 import { formatRelative } from "@/utils/simulationRun";
 import { formatStageName } from "@/utils/stages";
+import { chanceFromStats } from "@/utils/targetChance";
+import useStoredTarget from "@/components/SimulatorResult/useStoredTarget";
 import ActionIconList from "./ActionIconList";
 import ActionsCell from "./ActionsCell";
 import MiniBoxPlot from "./MiniBoxPlot";
@@ -55,6 +57,8 @@ function CompareRow({
   const locale = useLocale();
 
   const { loadout, derived, stats, name, createdAt } = run;
+  const [target] = useStoredTarget(loadout?.stageId);
+  const reach = target ? chanceFromStats(stats, target) : null;
 
   const [editMode, setEditMode] = useState(null);
   const [draft, setDraft] = useState("");
@@ -339,9 +343,16 @@ function CompareRow({
             xMax={xMax}
             ticks={ticks}
             highlight={current}
+            target={target}
+            reach={reach}
           />
         ) : (
           <div className={styles.noScores}>{t("noScores")}</div>
+        )}
+        {reach != null && (
+          <div className={styles.reachMobile}>
+            ≥{target.toLocaleString()} {Math.round(reach * 100)}%
+          </div>
         )}
         <div className={styles.mobileActionsInline} aria-hidden={!menuOpen}>
           <ActionIconList items={items} />
@@ -359,6 +370,16 @@ function CompareRow({
               <span className={styles.label}>{t("median")}</span>{" "}
               {Math.round(stats.median).toLocaleString()}
             </div>
+            {reach != null && (
+              <div
+                title={t("reachTitle", { target: target.toLocaleString() })}
+              >
+                <span className={styles.label}>
+                  ≥{target.toLocaleString()}
+                </span>{" "}
+                {Math.round(reach * 100)}%
+              </div>
+            )}
           </>
         ) : (
           <div>—</div>

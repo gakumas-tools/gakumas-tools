@@ -768,7 +768,8 @@
     "listOnStage": "ステージのページに載せる",
     "unlistFromStage": "ステージのページから外す",
     "listed": "掲載中",
-    "listFailed": "掲載の変更に失敗しました"
+    "listFailed": "掲載の変更に失敗しました",
+    "reachTitle": "目標スコア{target}に到達した試行の割合"
   },
   "SharedRun": {
     "untitled": "共有された編成",
