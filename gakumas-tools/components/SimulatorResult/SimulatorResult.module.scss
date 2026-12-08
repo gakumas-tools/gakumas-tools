@@ -102,7 +102,10 @@
   align-items: center;
   gap: 6px;
   max-width: 100%;
-  white-space: nowrap;
+  // Longer labels (es "Optimizar parámetros") wrap instead of clipping on phones.
+  line-height: 1.15;
+  text-align: center;
+  text-wrap: balance;
   transition:
     opacity tokens.$duration-base,
     translate 0.4s tokens.$ease-spring;
