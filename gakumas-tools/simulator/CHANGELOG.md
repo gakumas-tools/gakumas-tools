@@ -20,6 +20,8 @@ All notable changes to the contest simulator will be documented in this file.
 
 - Update shirube temari
 - Update shirube rinami
+- Add shirube temari portrait
+- Add shirube rinami portrait
 
 ## 2026-12-07
 
