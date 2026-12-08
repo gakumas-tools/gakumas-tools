@@ -522,9 +522,9 @@ id,name,rarity,upgraded,plan,mode,sourceType,pIdolId,welfare,effects
 521,乖離する美学+,SSR,TRUE,sense,stage,pIdol,167,FALSE,"at:mentalCardUsed { if:concentration>=13 { effectCounter+=1; if:effectCounter%3==2 { concentration+=6; genki+=5; limit:3 } } }"
 522,轟く名前,SSR,FALSE,anomaly,stage,pIdol,168,FALSE,"at:afterCardUsed { if:fullPowerTimes>=1 & cardHasEffect(strength) { effectCounter+=1; if:effectCounter%3==2 { setStance(preservation2); setStrengthEffectBuff(0.3); genki+=6; limit:2 } } }"
 523,轟く名前+,SSR,TRUE,anomaly,stage,pIdol,168,FALSE,"at:afterCardUsed { if:fullPowerTimes>=1 & cardHasEffect(strength) { effectCounter+=1; if:effectCounter%3==2 { setStance(preservation2); setStrengthEffectBuff(0.3); genki+=14; limit:2 } } }"
-526,飛翔の標,SSR,FALSE,sense,stage,pIdol,169,FALSE,
+526,飛翔の標,SSR,FALSE,sense,stage,pIdol,169,FALSE,"at:afterStartOfTurn { if:turnsRemaining<=2 { score+=9; fixedStamina-=1 }; limit:2 }"
 527,飛翔の標+,SSR,TRUE,sense,stage,pIdol,169,FALSE,"at:afterStartOfTurn { if:turnsRemaining<=3 { score+=9; fixedStamina-=1 }; limit:3 }"
-528,幸せの標,SSR,FALSE,sense,stage,pIdol,170,FALSE,
+528,幸せの標,SSR,FALSE,sense,stage,pIdol,170,FALSE,"at:startOfTurn { if:concentration>=8 { concentration+=7; fixedStamina-=1 }; limit:1 }"
 529,幸せの標+,SSR,TRUE,sense,stage,pIdol,170,FALSE,"at:startOfTurn { if:concentration>=8 { concentration+=9; fixedStamina-=1 }; limit:1 }"
 524,変身ヒーローズ,SR,FALSE,anomaly,produce,support,,FALSE,
 525,協力シューティング,SSR,FALSE,anomaly,produce,support,,TRUE,

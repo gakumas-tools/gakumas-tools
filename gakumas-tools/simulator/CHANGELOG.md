@@ -16,6 +16,11 @@ All notable changes to the contest simulator will be documented in this file.
 
 
 
+## 2026-12-08
+
+- Update shirube temari
+- Update shirube rinami
+
 ## 2026-12-07
 
 - Add preview of shirube temari
