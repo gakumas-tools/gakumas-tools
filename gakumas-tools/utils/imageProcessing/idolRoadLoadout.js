@@ -13,7 +13,8 @@ import {
   CONTEST_LAYOUT,
   hasDot,
   isGreyedOut,
-  readCustomizations,
+  guessedCardIds,
+  readCustomizationCandidates,
 } from "./cardBadges";
 import { samePlanFilter } from "./entityClassifier";
 import {
@@ -305,12 +306,13 @@ export function readIdolRoadCards(images, slots, ids) {
     if (card && !card.upgraded && hasDot(image, entry.box, CONTEST_LAYOUT)) {
       entry.id = getOtherVersionId(SkillCards, card) ?? entry.id;
     }
-    entry.customizations = readCustomizations(
+    entry.candidates = readCustomizationCandidates(
       image,
       entry.box,
       CONTEST_LAYOUT,
       entry.id,
     );
+    entry.customizations = entry.candidates[0];
   }
   for (const entry of flat) {
     if (!entry.greyed) continue;
@@ -321,5 +323,6 @@ export function readIdolRoadCards(images, slots, ids) {
     skillCards: rows.map((row) => row.map((e) => e?.id ?? 0)),
     duplicates: rows.map((row) => row.map((e) => !!e?.greyed)),
     customizations: rows.map((row) => row.map((e) => e?.customizations ?? {})),
+    guessedCardIds: guessedCardIds(flat.filter((e) => !e.greyed)),
   };
 }

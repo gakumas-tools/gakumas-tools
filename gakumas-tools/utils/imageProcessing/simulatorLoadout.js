@@ -141,7 +141,8 @@ async function readContestLoadout(img, imageData, currentStageId, modelsPromise)
     pItemClasses,
     firstPItemFilter(skillCardIds.slice(0, mainBoxes.length)),
   );
-  const { skillCardIdGroups, customizationGroups } = readLoadoutCards(
+  const { skillCardIdGroups, customizationGroups, guessedCardIds } =
+    readLoadoutCards(
     imageData,
     [mainBoxes, subBoxes],
     [
@@ -184,6 +185,7 @@ async function readContestLoadout(img, imageData, currentStageId, modelsPromise)
     pItemIds,
     skillCardIdGroups,
     customizationGroups,
+    guessedCardIds,
   };
 }
 

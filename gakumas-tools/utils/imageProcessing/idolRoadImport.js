@@ -108,5 +108,6 @@ export function idolRoadLoadout(found, cards, chosenPItemIds) {
     pItemIds: chosenPItemIds,
     skillCardIdGroups,
     customizationGroups,
+    guessedCardIds: cards.guessedCardIds ?? [],
   };
 }
