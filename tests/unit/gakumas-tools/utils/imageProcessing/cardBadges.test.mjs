@@ -6,6 +6,7 @@ import {
   readBadge,
   readBadges,
   readLoadoutCards,
+  guessedCardIds,
 } from "../../../../../gakumas-tools/utils/imageProcessing/cardBadges.js";
 import { detectLoadoutBoxes } from "../../../../../gakumas-tools/utils/imageProcessing/contestLoadoutGeometry.js";
 import { closestIcon, loadImage } from "../../../../badges.mjs";
@@ -93,4 +94,20 @@ test("a basic card's orange corner is not read as an icon", async () => {
 test("好印象 at memory scale reads as goodImpression, not fullPower", async () => {
   const box = { x: 78.39, y: 1587.74, width: 215.76, height: 215.76 };
   assert.equal(await memoryIcon("m17.webp", box), "goodImpression");
+});
+
+test("guessedCardIds lists each card read with more than one fitting customization once", () => {
+  const entries = [
+    { id: 1, candidates: [{}] },
+    { id: 2, candidates: [{ a: 1 }, { b: 1 }] },
+    { id: 3, candidates: [{ c: 1 }] },
+    { id: 2, candidates: [{ a: 1 }, { b: 1 }] },
+    { id: 4, candidates: [{ a: 1 }, { b: 1 }, { c: 1 }] },
+  ];
+  assert.deepEqual(guessedCardIds(entries), [2, 4]);
+});
+
+test("guessedCardIds is empty when every read is certain", () => {
+  assert.deepEqual(guessedCardIds([{ id: 1, candidates: [{}] }]), []);
+  assert.deepEqual(guessedCardIds([]), []);
 });

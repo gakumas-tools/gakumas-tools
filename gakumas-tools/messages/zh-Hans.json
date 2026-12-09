@@ -465,7 +465,8 @@
     "selectScreenshots": "选择截图",
     "dropHint": "点击选择，或将截图拖放到此处",
     "covered": "被菜单栏遮住的技能卡留空了，请手动选择：",
-    "coveredSlots": "{name}：第{slots}张"
+    "coveredSlots": "{name}：第{slots}张",
+    "guessed": "部分技能卡的自定义在截图中无法区分，已按推测读取。请确认："
   },
   "Simulator": {
     "supportBonus": "支援加成 %",
@@ -660,7 +661,8 @@
     "matchingStages": "匹配的关卡",
     "pickStage": "已选中最匹配的关卡，如有误请重新选择。",
     "noStage": "没有关卡与截图中的类型倍率一致，因此关卡和支援加成保持不变。",
-    "noIdolRoadStage": "该偶像的偶像之路 STAGE{stage} 尚未加入模拟器，因此关卡保持不变。读取的参数是画面上的百分比数值，仅适用于偶像之路关卡。"
+    "noIdolRoadStage": "该偶像的偶像之路 STAGE{stage} 尚未加入模拟器，因此关卡保持不变。读取的参数是画面上的百分比数值，仅适用于偶像之路关卡。",
+    "guessedCustomizations": "部分技能卡的自定义在截图中无法区分，已按推测读取。请在编成中确认：{cards}"
   },
   "ShareModal": {
     "title": "分享",
