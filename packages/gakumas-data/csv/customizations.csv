@@ -48,7 +48,7 @@ id,alias,name,type,price,max,forceInitialHand,conditions,cost,actions,limit,effe
 111,senkouhanabiEffect1,効果変更,effect,100,1,,,,@base at:afterCardUsed { if:cardHasEffect(genki) { goodImpressionTurns+=2 } },,
 96,goodImpressionTurnsEffectBuffAdd1_50_5,効果追加,effect,100,1,,,,"setGoodImpressionTurnsEffectBuff(0.5,5)",,
 95,lsmEffectAdd1,効果追加,effect,100,1,,,,at:endOfTurn { score+=5; fixedStamina-=1; limit:4 },,
-94,turnAdd1,効果追加,effect,100,1,,,,turnsRemaining+=1,,
+94,turnAdd1,効果追加,effect,120,1,,,,turnsRemaining+=1,,
 109,nyuudougumoAdd1,効果追加,effect,100,1,,,,moveRandomToTopOfDeck[SSR & (deck | discarded)](3);,,
 40,strength1,強気+,effect,70,1,,,,,,at:prestage { target:this { g.stanceLevel+=1 } }
 93,strengthAdd1,強気追加,effect,70,1,,,,setStance(strength),,
@@ -98,7 +98,7 @@ id,alias,name,type,price,max,forceInitialHand,conditions,cost,actions,limit,effe
 8,scoreByMotivation1,やる気分パラメータ+,score,70,1,,,,,,at:prestage { target:this { g.scoreByMotivation+=1.4 } }
 84,scoreByMotivation2,やる気分パラメータ+,score,"40,70",2,,,,,,level:1 { at:prestage { target:this { g.scoreByMotivation+=0.7 } } } level:2 { at:prestage { target:this { g.scoreByMotivation+=2.1 } } }
 9,scoreByMotivationAdd1,やる気分パラメータ追加,score,70,1,,,,score+=motivation*1.1,,
-11,scoreByGenki1_100,元気分パラメータ+,score,70,1,,,,,,at:prestage { target:this { g.scoreByGenki+=1 } }
+11,scoreByGenki1_100,元気分パラメータ+,score,100,1,,,,,,at:prestage { target:this { g.scoreByGenki+=1 } }
 10,scoreByGenki1_40,元気分パラメータ+,score,70,1,,,,,,at:prestage { target:this { g.scoreByGenki+=0.4 } }
 98,scoreByGenki1_60,元気分パラメータ+,score,100,1,,,,,,at:prestage { target:this { g.scoreByGenki+=0.6 } }
 50,scoreByGenki2_20,元気分パラメータ+,score,"40,70",2,,,,,,level:1 { at:prestage { target:this { g.scoreByGenki+=0.2 } } } level:2 { at:prestage { target:this { g.scoreByGenki+=0.6 } } }
