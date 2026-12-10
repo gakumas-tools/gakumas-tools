@@ -562,11 +562,7 @@ at 31,081. This time ティーパーティ+ is played on turn 2. It draws カウ
 which `hand` lists as a fourth card, and turn 2 then plays カウントダウン+. The
 flag fires on turn 3's はげしく (491, 全力値 0 → 5) and turn 5's せーのっ！
 (全力値 6 → 11). The 19-card deck is proven by two reshuffles: turn 7 draws
-again from a fresh pass, and so does turn 11's third card. The fixture checks
-turns 1–7, 12 actions, through アッチェレランド at 21,672. It stops there because
-turn 8's frame (U-h08) shows two アピールの基本+ in hand, upgraded by turn 2's
-ティーパーティ+. The harness puts only the played card in hand before that card
-is used, so the replay upgrades only the drawn カウントダウン, and those two
-copies stay in base form. Turn 8's hand can't name the + form the frame shows.
-With base ids in that hand, the whole play (turns 1–12, 19 actions)
-replays to 31,081, so this is a harness limit, not an engine one.
+again from a fresh pass, and so does turn 11's third card. Turn 8's frame
+(U-h08) shows two アピールの基本+ in hand, upgraded by turn 2's ティーパーティ+,
+so turn 2 names them in `inHand` and turn 8's `hand` gives the + form. The
+fixture checks the whole play (turns 1–12, 19 actions) to 31,081.
