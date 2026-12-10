@@ -14,6 +14,7 @@ import StageCustomizer from "@/components/StageCustomizer";
 import LoadoutContext from "@/contexts/LoadoutContext";
 import ModalContext from "@/contexts/ModalContext";
 import c from "@/utils/classNames";
+import { examsForPIdolFirst } from "@/utils/examOrder";
 import { compareStages } from "@/utils/sort";
 import StageSummary from "./StageSummary";
 import styles from "./StageSelect.module.scss";
@@ -62,14 +63,19 @@ export default function StageSelectModal() {
 
   // An Idol Road lists only the stages of the loadout P-idol's road. With
   // no P-idol, or one whose road isn't known yet, every stage is listed.
+  const pIdolId = useMemo(() => new IdolConfig(loadout).pIdolId, [loadout]);
   const roadStageIds = useMemo(
-    () => IdolRoad.getStageIds(new IdolConfig(loadout).pIdolId),
-    [loadout],
+    () => IdolRoad.getStageIds(pIdolId),
+    [pIdolId],
   );
 
   let stages = stagesByType[stageType] || [];
   if (stageType == "idolRoad" && roadStageIds) {
     stages = stages.filter((s) => roadStageIds.includes(s.id));
+  }
+  // Produce exams for the loadout P-idol's idol come first.
+  if (stageType == "produceExam") {
+    stages = examsForPIdolFirst(stages, pIdolId);
   }
 
   return (
