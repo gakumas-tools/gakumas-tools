@@ -1192,7 +1192,10 @@
     "pItem": "P아이템",
     "stagePItem": "스테이지 P아이템",
     "stagePItemNote": "이 스테이지에서 모든 아이돌이 받는 P아이템을 게임 속 표기 그대로 싣습니다.",
-    "mostUsed": "공유된 런에서 많이 쓰인 것"
+    "mostUsed": "공유된 런에서 많이 쓰인 것",
+    "examNote": "턴 순서와 응원은 프로듀스마다 달라집니다. 여기 있는 것은 이 시험을 기록했을 때의 것입니다. 시뮬레이터에서 자신의 시험에 표시된 응원을 입력할 수 있습니다.",
+    "examNoCheers": "이 시험을 기록했을 때는 응원이 없었습니다.",
+    "examMetaDescription": "{name}({type}): {turns}턴, Vo {vocal} Da {dance} Vi {visual}, 턴별 응원. 시뮬레이터에서 열 수 있습니다."
   },
   "IdolRoadStageLines": {
     "contestTitle": "이 스테이지의 P아이템",

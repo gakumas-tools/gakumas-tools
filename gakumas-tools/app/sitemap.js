@@ -1,6 +1,7 @@
 import { routing } from "@/i18n/routing";
 import { EVENTS, EVENTS_RELEASED } from "@/utils/events";
 import { alternateLanguages, localePath } from "@/utils/localeUrls";
+import { examPaths } from "@/utils/examReference";
 import { pIdolPaths } from "@/utils/pIdolReference";
 import { referencePaths } from "@/utils/referenceEntities";
 import { stagePaths } from "@/utils/stageReference";
@@ -38,6 +39,7 @@ export default function sitemap() {
     ...referencePaths(),
     ...pIdolPaths(),
     ...stagePaths(),
+    ...examPaths(),
   ].flatMap((path) =>
     routing.locales.map((locale) => ({
       url: localePath(locale, path, { absolute: true }),

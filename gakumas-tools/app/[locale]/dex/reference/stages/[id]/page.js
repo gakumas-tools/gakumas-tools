@@ -7,7 +7,11 @@ import Image from "@/components/Image";
 import SharedRunsList from "@/components/SharedRunsList";
 import StageUsage from "@/components/StageUsage";
 import { Link } from "@/i18n/routing";
-import { generateMetadataForStage } from "@/utils/metadata";
+import { getReferenceExam } from "@/utils/examReference";
+import {
+  generateMetadataForExam,
+  generateMetadataForStage,
+} from "@/utils/metadata";
 import { connect } from "@/utils/mongodb";
 import { withOpeners } from "@/utils/shareOpens";
 import { FROM_DEX } from "@/utils/shareUse";
@@ -30,6 +34,7 @@ import { tallyStageUsage } from "@/utils/stageUsage";
 import { formatStageName } from "@/utils/stages";
 import CriteriaBar from "../CriteriaBar";
 import styles from "../page.module.scss";
+import ExamView from "./ExamView";
 
 const PARAMS = ["vocal", "dance", "visual"];
 // How many of the stage's best shared runs its page shows.
@@ -132,6 +137,8 @@ const percent = (v) => `${Math.round((Number(v) || 0) * 1000) / 10}%`;
 
 export async function generateMetadata({ params }) {
   const { locale, id } = await params;
+  const exam = getReferenceExam(id);
+  if (exam) return await generateMetadataForExam(exam, locale);
   const stage = getReferenceStage(id);
   if (!stage) notFound();
   return await generateMetadataForStage(stage, locale);
@@ -140,6 +147,9 @@ export async function generateMetadata({ params }) {
 export default async function StagePage({ params }) {
   const { locale, id } = await params;
   setRequestLocale(locale);
+
+  const exam = getReferenceExam(id);
+  if (exam) return <ExamView exam={exam} locale={locale} />;
 
   const stage = getReferenceStage(id);
   if (!stage) notFound();
