@@ -1,6 +1,6 @@
 import { PItems, SkillCards } from "gakumas-data";
 import * as ort from "onnxruntime-web/wasm";
-import { MEMORY_LAYOUT, readCustomizations } from "./cardBadges";
+import { MEMORY_LAYOUT, readCustomizationCandidates } from "./cardBadges";
 import {
   DEBUG,
   getBlackCanvas,
@@ -113,9 +113,15 @@ export async function getMemoryFromFile(
   const covered = coveredSlots.length > 0;
   const skillCards = reads.map((id) => (id == COVERED_ENTITY_ID ? 0 : id));
 
-  const customizations = skillCards.map((id, i) =>
-    readCustomizations(imageData, skillCardBoxes[i], MEMORY_LAYOUT, id)
+  const candidates = skillCards.map((id, i) =>
+    readCustomizationCandidates(imageData, skillCardBoxes[i], MEMORY_LAYOUT, id)
   );
+  const customizations = candidates.map((fits) => fits[0]);
+  // 1-based slots whose customizations the badges can't tell apart: the
+  // importer asks the player to check them.
+  const guessedSlots = candidates
+    .map((fits, i) => (fits.length > 1 ? i + 1 : null))
+    .filter(Boolean);
 
   console.log(
     "Extracted p-items:",
@@ -156,6 +162,7 @@ export async function getMemoryFromFile(
     skillCardIds: skillCards,
     customizations,
     coveredSlots,
+    guessedSlots,
   };
 }
 

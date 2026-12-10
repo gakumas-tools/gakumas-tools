@@ -1,6 +1,6 @@
 import { SkillCards } from "gakumas-data";
 import BADGE_TEMPLATES from "./cardBadgeDigits.json";
-import { inferCustomizations } from "../inferCustomizations";
+import { customizationCandidates } from "../inferCustomizations";
 import { getOtherVersionId } from "../upgrades";
 import { readBottomIcon } from "./effectIcons";
 import {
@@ -289,9 +289,24 @@ export function hasDot(imageData, box, layout) {
   return !!findDot(imageData, box, layout);
 }
 
+// The customizations a card's badges fit, best first. More than one: the
+// badges look the same for each, so the first is only a guess.
+export function readCustomizationCandidates(imageData, box, layout, cardId) {
+  if (!box || !cardId || !findDot(imageData, box, layout)) return [{}];
+  return customizationCandidates(cardId, readBadges(imageData, box, layout));
+}
+
 export function readCustomizations(imageData, box, layout, cardId) {
-  if (!box || !cardId || !findDot(imageData, box, layout)) return {};
-  return inferCustomizations(cardId, readBadges(imageData, box, layout));
+  return readCustomizationCandidates(imageData, box, layout, cardId)[0];
+}
+
+// The ids of the cards whose customizations are a guess, each once.
+export function guessedCardIds(entries) {
+  return [
+    ...new Set(
+      entries.filter(({ candidates }) => candidates.length > 1).map(({ id }) => id),
+    ),
+  ];
 }
 
 // 重複 greys out the main row's first card shared into the sub row; anything
@@ -313,14 +328,27 @@ export function readLoadoutCards(imageData, boxGroups, idGroups) {
       return getOtherVersionId(SkillCards, card) ?? id;
     }),
   );
-  const customizationGroups = skillCardIdGroups.map((ids, row) =>
+  const candidateGroups = skillCardIdGroups.map((ids, row) =>
     ids.map((id, i) =>
-      readCustomizations(imageData, boxGroups[row][i], CONTEST_LAYOUT, id),
+      readCustomizationCandidates(
+        imageData,
+        boxGroups[row][i],
+        CONTEST_LAYOUT,
+        id,
+      ),
     ),
+  );
+  const customizationGroups = candidateGroups.map((row) =>
+    row.map((candidates) => candidates[0]),
   );
   if (shared) {
     skillCardIdGroups[1][0] = skillCardIdGroups[0][0];
     customizationGroups[1][0] = { ...customizationGroups[0][0] };
   }
-  return { skillCardIdGroups, customizationGroups };
+  const guessed = guessedCardIds(
+    skillCardIdGroups.flatMap((ids, row) =>
+      ids.map((id, i) => ({ id, candidates: candidateGroups[row][i] })),
+    ),
+  );
+  return { skillCardIdGroups, customizationGroups, guessedCardIds: guessed };
 }
