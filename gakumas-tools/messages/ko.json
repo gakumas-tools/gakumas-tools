@@ -501,7 +501,7 @@
     "contest": "콘테스트",
     "linkContest": "링크 콘테스트",
     "event": "이벤트",
-    "idolRoad": "Idol Road",
+    "idolRoad": "아이돌 로드",
     "produceExam": "프로듀스 시험",
     "idolRoadNone": "이 아이돌의 길 스테이지는 아직 없습니다.",
     "custom": "커스텀"
@@ -509,7 +509,7 @@
   "StageSummary": {
     "contestStageName": "시즌 {season} - 스테이지 {stage}",
     "eventStageName": "{name} - 스테이지 {stage} - 라운드 {round}",
-    "idolRoadStageName": "Idol Road {name}",
+    "idolRoadStageName": "아이돌 로드 {name}",
     "custom": "커스텀",
     "activeSeason": "현재 시즌",
     "otherExam": "기타 시험",
