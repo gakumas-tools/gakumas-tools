@@ -456,7 +456,7 @@
   },
   "MemoryImporterModal": {
     "importMemories": "从截图中导入回忆卡",
-    "instructions": "<p>>每张截图中必须清晰显示总合力、属性、P 物品和技能卡图标。</p><p>记忆卡导入耗时取决于导入数量及设备处理器性能与内存容量，可能需要数秒至数分钟。单次导入过多记忆卡可能导致浏览器崩溃，建议每批次最多导入50张记忆卡。不建议在移动端使用。</p><p> 部分记忆卡可能解析失败，需导入后手动修复，此类条目将在名称中标记为 \"(FIXME)\" </p>",
+    "instructions": "<p>每张截图中必须清晰显示总合力、属性、P 物品和技能卡图标。</p><p>记忆卡导入耗时取决于导入数量及设备处理器性能与内存容量，可能需要数秒至数分钟。单次导入过多记忆卡可能导致浏览器崩溃，建议每批次最多导入50张记忆卡。不建议在移动端使用。</p><p> 部分记忆卡可能解析失败，需导入后手动修复，此类条目将在名称中标记为 \"(FIXME)\" </p>",
     "progress": "进度: {progress}/{total}",
     "preparing": "正在准备识别…（首次使用需下载数MB）",
     "saving": "保存中…",
@@ -499,9 +499,9 @@
   },
   "StageSelectModal": {
     "contest": "竞技场",
-    "linkContest": "Link Contest",
+    "linkContest": "联动竞技场",
     "event": "活动",
-    "idolRoad": "Idol Road",
+    "idolRoad": "偶像之路",
     "produceExam": "培育考试",
     "idolRoadNone": "这位偶像之路还没有关卡。",
     "custom": "自定义"
@@ -509,7 +509,7 @@
   "StageSummary": {
     "contestStageName": "第 {season} 赛季 - 第 {stage} 舞台",
     "eventStageName": "{name} - 第 {stage} 舞台 - {round} 回合",
-    "idolRoadStageName": "Idol Road {name}",
+    "idolRoadStageName": "偶像之路 {name}",
     "custom": "自定义",
     "activeSeason": "当前赛季",
     "otherExam": "其他考试",
@@ -947,7 +947,7 @@
     "scoreDebuff": "分数上升量减小",
     "goodImpressionTurnsBuff": "好印象上升量增加",
     "goodImpressionTurnsEffectBuff": "好印象强化",
-    "goodImpressionTurnsTimesBuff": "Good impression effect times",
+    "goodImpressionTurnsTimesBuff": "好印象追加发动",
     "motivationBuff": "干劲上升量增加",
     "motivationAdditionBuff": "干劲上升量追加",
     "goodConditionTurnsBuff": "好调上升量增加",

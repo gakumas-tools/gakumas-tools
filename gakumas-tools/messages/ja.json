@@ -463,9 +463,9 @@
     "retry": "再試行"
   },
   "MemoryImporterModal": {
-    "importMemories": "Import memories from screenshots",
-    "instructions": "<p>Parameters, p-items, and skill card icons must be visible in each screenshot.</p><p>Importing may take several seconds or minutes depending on the number of memories imported and your device's processor and memory. Your browser may crash if you try to import too many memories at once.</p><p>Some memories may fail to parse correctly, and require fixing after import. In such cases, they will be marked with \"(FIXME)\" in the name.</p>",
-    "progress": "Progress: {progress}/{total}",
+    "importMemories": "スクリーンショットからメモリーを読み込む",
+    "instructions": "<p>各スクリーンショットに、パラメータ・Pアイテム・スキルカードのアイコンが写っている必要があります。</p><p>読み込みには、メモリーの数や端末の性能によって数秒から数分かかります。一度に多くのメモリーを読み込むと、ブラウザが落ちることがあります。</p><p>正しく読み取れないメモリーもあり、その場合は読み込み後に修正が必要です。そのメモリーは名前に「(FIXME)」が付きます。</p>",
+    "progress": "進捗: {progress}/{total}",
     "preparing": "読み取りの準備中…（初回は数MBをダウンロードします）",
     "saving": "保存中…",
     "failed": "読み込みに失敗しました。スクショを確認してもう一度お試しください。",
