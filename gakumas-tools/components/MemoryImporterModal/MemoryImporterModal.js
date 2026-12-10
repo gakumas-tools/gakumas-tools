@@ -28,6 +28,7 @@ function MemoryImporterModal({ onSuccess, multiple = true }) {
   const [total, setTotal] = useState(0);
   const [failedFiles, setFailedFiles] = useState([]);
   const [coveredMemories, setCoveredMemories] = useState([]);
+  const [guessedMemories, setGuessedMemories] = useState([]);
   const ocrPoolRef = useRef(null);
   const busy = BUSY_STATUSES.includes(status);
 
@@ -45,6 +46,7 @@ function MemoryImporterModal({ onSuccess, multiple = true }) {
       setProgress(0);
       setFailedFiles([]);
       setCoveredMemories([]);
+      setGuessedMemories([]);
       setStatus("preparing");
 
       try {
@@ -79,15 +81,21 @@ function MemoryImporterModal({ onSuccess, multiple = true }) {
           })
         );
         console.timeEnd("All memories parsed");
-        // coveredSlots is only for this message: it isn't saved with the memory.
+        // coveredSlots and guessedSlots are only for these messages: they
+        // aren't saved with the memory.
         const read = parsed.filter(Boolean);
-        const results = read.map(({ coveredSlots, ...memory }) => memory);
-        const covered = read
-          .filter((memory) => memory.coveredSlots?.length)
-          .map((memory) => ({
-            name: memory.name,
-            slots: memory.coveredSlots.join(", "),
-          }));
+        const results = read.map(
+          ({ coveredSlots, guessedSlots, ...memory }) => memory
+        );
+        const slotsOf = (key) =>
+          read
+            .filter((memory) => memory[key]?.length)
+            .map((memory) => ({
+              name: memory.name,
+              slots: memory[key].join(", "),
+            }));
+        const covered = slotsOf("coveredSlots");
+        const guessed = slotsOf("guessedSlots");
         const failed = files
           .filter((_, i) => !parsed[i])
           .map((file) => file.name);
@@ -103,6 +111,7 @@ function MemoryImporterModal({ onSuccess, multiple = true }) {
           throw new Error("Couldn't save imported memories");
         }
         setCoveredMemories(covered);
+        setGuessedMemories(guessed);
         setStatus("done");
       } catch (err) {
         console.error(err);
@@ -170,6 +179,16 @@ function MemoryImporterModal({ onSuccess, multiple = true }) {
             <p>{t("covered")}</p>
             <ul>
               {coveredMemories.map(({ name, slots }, i) => (
+                <li key={i}>{t("coveredSlots", { name, slots })}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+        {status == "done" && guessedMemories.length > 0 && (
+          <div className={styles.covered}>
+            <p>{t("guessed")}</p>
+            <ul>
+              {guessedMemories.map(({ name, slots }, i) => (
                 <li key={i}>{t("coveredSlots", { name, slots })}</li>
               ))}
             </ul>

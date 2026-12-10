@@ -1,8 +1,9 @@
 "use client";
 import { useCallback, useContext, useState } from "react";
 import { useTranslations } from "next-intl";
-import { IdolRoad, Stages } from "gakumas-data";
+import { IdolRoad, SkillCards, Stages } from "gakumas-data";
 import { IdolConfig } from "gakumas-engine";
+import Alert from "@/components/Alert";
 import IdolRoadDataNotice from "@/components/IdolRoadDataNotice";
 import Modal from "@/components/Modal";
 import ScreenshotImporterModal from "@/components/ScreenshotImporterModal";
@@ -26,6 +27,7 @@ function SimulatorLoadoutImporterModal({ stageId, onImport }) {
   const [candidates, setCandidates] = useState(null);
   const [idolRoadStage, setIdolRoadStage] = useState(null);
   const [pIdolId, setPIdolId] = useState(null);
+  const [guessedCardIds, setGuessedCardIds] = useState([]);
 
   const importFn = useCallback(
     (files) => getSimulatorLoadoutFromFiles(files, stageId),
@@ -33,9 +35,10 @@ function SimulatorLoadoutImporterModal({ stageId, onImport }) {
   );
 
   const handleImport = useCallback(
-    ({ stageCandidates, idolRoadStage, ...imported }) => {
+    ({ stageCandidates, idolRoadStage, guessedCardIds, ...imported }) => {
       onImport(imported);
       setIdolRoadStage(idolRoadStage ?? null);
+      setGuessedCardIds(guessedCardIds ?? []);
       // The P-idol as the engine reads it from the loadout.
       setPIdolId(new IdolConfig(imported).pIdolId);
       setCandidates(stageCandidates);
@@ -77,6 +80,17 @@ function SimulatorLoadoutImporterModal({ stageId, onImport }) {
       </p>
       {/* The candidates are one P-idol's, so one notice covers them. */}
       <IdolRoadDataNotice stage={missingStage} pIdolId={pIdolId} />
+      {/* Customizations the card badges can't tell apart were guessed. */}
+      {guessedCardIds.length > 0 && (
+        <Alert variant="info">
+          {t("guessedCustomizations", {
+            cards: guessedCardIds
+              .map((id) => SkillCards.getById(id)?.name)
+              .filter(Boolean)
+              .join("、"),
+          })}
+        </Alert>
+      )}
       <div className={stageStyles.stageList}>
         {candidates.map((candidate, i) => (
           <button

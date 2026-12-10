@@ -465,7 +465,8 @@
     "selectScreenshots": "Select screenshots",
     "dropHint": "Tap to select, or drop screenshots here",
     "covered": "The menu bar covered some cards, so they were left empty. Pick them yourself:",
-    "coveredSlots": "{name}: card {slots}"
+    "coveredSlots": "{name}: card {slots}",
+    "guessed": "Some cards' customizations look the same in the screenshot, so they were guessed. Check them:"
   },
   "Simulator": {
     "supportBonus": "Support bonus %",
@@ -660,7 +661,8 @@
     "matchingStages": "Matching stages",
     "pickStage": "Best match selected. Pick another if it's wrong.",
     "noStage": "No stage matches the screenshot's type multipliers, so the stage and support bonus were left unchanged.",
-    "noIdolRoadStage": "This idol's Idol Road STAGE{stage} isn't in the simulator yet, so the stage was left unchanged. The parameters loaded are the screen's percentages, which only fit an Idol Road stage."
+    "noIdolRoadStage": "This idol's Idol Road STAGE{stage} isn't in the simulator yet, so the stage was left unchanged. The parameters loaded are the screen's percentages, which only fit an Idol Road stage.",
+    "guessedCustomizations": "Some cards' customizations look the same in the screenshot, so they were guessed. Check them in the loadout: {cards}"
   },
   "ShareModal": {
     "title": "Share",
