@@ -74,7 +74,7 @@ test("the exam row's 応援 read as cheers", () => {
 
 test("an effect that isn't a cheer reads as none", () => {
   const [effect] = deserializeEffectSequence(
-    "at:startOfTurn { if:turnsElapsed==1 { concentration+=3 }; limit:1 }",
+    "at:startOfTurn { if:turnsElapsed==1 { concentration+=3 }; limit:2 }",
   );
   assert.equal(effectCheer(effect), null);
   assert.equal(effectsCheers([effect]), null);
@@ -192,4 +192,53 @@ test("entered cheers ride in the simulator URL; the row's don't", () => {
   const none = loadoutToSearchParams({ ...base, customStage: { cheers: [] } });
   assert.equal(none.get("cheers"), "0");
   assert.deepEqual(loadoutFromSearchParams(none).customStage.cheers, []);
+});
+
+// 応援 of the 初 レギュラー 最終試験 rows from 2026-12-07 (g1738), as their
+// turn lists word them.
+const CHEERS_6_TO_9 = {
+  6: [
+    { turn: 2, kind: "fullPower", amount: 5 },
+    { turn: 5, kind: "genki", amount: 10, cond: { on: "preservationTimes", min: 1 } },
+    { turn: 7, kind: "fullPower", amount: 5, cond: { on: "fullPowerTimes", min: 1 } },
+  ],
+  7: [
+    { turn: 3, kind: "genki", amount: 5, cond: { on: "goodCondition" } },
+    { turn: 5, kind: "genki", amount: 5, cond: { on: "goodCondition" } },
+    { turn: 6, kind: "goodCondition", amount: 4, cond: { on: "goodCondition" } },
+    { turn: 7, kind: "perfectCondition", amount: 3, cond: { on: "goodConditionTurns", min: 8 } },
+  ],
+  8: [
+    { turn: 4, kind: "genki", amount: 10 },
+    { turn: 7, kind: "goodCondition", amount: 3, cond: { on: "concentration", min: 10 } },
+    { turn: 9, kind: "concentration", amount: 9, cond: { on: "concentration", min: 14 } },
+  ],
+  9: [
+    { turn: 2, kind: "motivation", amount: 3 },
+    { turn: 5, kind: "motivation", amount: 9, cond: { on: "genki", min: 18 } },
+  ],
+};
+
+test("every exam row's 応援 read as cheers, and back to the same effects", () => {
+  for (const exam of ProduceExams.getAll()) {
+    if (!exam.effects?.length) continue;
+    const cheers = effectsCheers(exam.effects);
+    assert.ok(cheers, `exam ${exam.id}`);
+    assert.deepEqual(cheers.map(cheerEffect), exam.effects, `exam ${exam.id}`);
+    const code = serializeCheers(cheers);
+    assert.deepEqual(deserializeCheers(code, 12), cheers, code);
+  }
+  for (const [id, cheers] of Object.entries(CHEERS_6_TO_9)) {
+    assert.deepEqual(effectsCheers(ProduceExams.getById(Number(id)).effects), cheers);
+  }
+});
+
+test("the new kinds and conditions round-trip through the URL code", () => {
+  assert.equal(serializeCheers(CHEERS_6_TO_9[6]), "2f5-5g10p1-7f5u1");
+  assert.equal(serializeCheers(CHEERS_6_TO_9[7]), "3g5o-5g5o-6c4o-7e3d8");
+  assert.equal(serializeCheers(CHEERS_6_TO_9[8]), "4g10-7c3z10-9n9z14");
+  assert.equal(serializeCheers(CHEERS_6_TO_9[9]), "2m3-5m9y18");
+  assert.equal(deserializeCheers("3g5o1", 12), null); // 好調状態 has no number
+  assert.equal(deserializeCheers("7e3d", 12), null); // 好調のターン needs one
+  assert.equal(deserializeCheers("5m9y0", 12), null); // 0以上 is no condition
 });

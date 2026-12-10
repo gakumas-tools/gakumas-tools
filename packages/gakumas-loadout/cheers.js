@@ -8,11 +8,21 @@
 //   scoreBuff       スコア上昇量増加 {amount}% {turns}ターン
 //   goodImpression  好印象が{min}以上の場合 好印象+{amount}
 //   score           スコア+{amount}
+//   fullPower       全力値+{amount}
+//   goodCondition   好調{amount}ターン
+//   perfectCondition 絶好調{amount}ターン
+//   concentration   集中+{amount}
+//   motivation      やる気+{amount}
 // Any kind but goodImpression may also carry a condition the game writes in
 // front of it (cond.on):
-//   preservationTimes  温存になった回数が{min}回以上の場合
-//   strengthTimes      強気になった回数が{min}回以上の場合
-//   strength           強気の場合
+//   preservationTimes   温存になった回数が{min}回以上の場合
+//   strengthTimes       強気になった回数が{min}回以上の場合
+//   strength            強気の場合
+//   fullPowerTimes      全力になった回数が{min}回以上の場合
+//   goodCondition       好調状態の場合
+//   goodConditionTurns  好調が{min}ターン以上の場合
+//   concentration       集中が{min}以上の場合
+//   genki               元気が{min}以上の場合
 // A cheer is { turn, kind, amount, turns?, min?, cond? }, turn 1-based.
 
 const ADD_TARGETS = {
@@ -21,6 +31,11 @@ const ADD_TARGETS = {
   halfCost: "halfCostTurns",
   goodImpression: "goodImpressionTurns",
   score: "score",
+  fullPower: "fullPowerCharge",
+  goodCondition: "goodConditionTurns",
+  perfectCondition: "perfectConditionTurns",
+  concentration: "concentration",
+  motivation: "motivation",
 };
 
 export const CHEER_KINDS = [
@@ -30,15 +45,50 @@ export const CHEER_KINDS = [
   "scoreBuff",
   "goodImpression",
   "score",
+  "fullPower",
+  "goodCondition",
+  "perfectCondition",
+  "concentration",
+  "motivation",
 ];
 
-export const CHEER_CONDITIONS = ["preservationTimes", "strengthTimes", "strength"];
+export const CHEER_CONDITIONS = [
+  "preservationTimes",
+  "strengthTimes",
+  "strength",
+  "fullPowerTimes",
+  "goodCondition",
+  "goodConditionTurns",
+  "concentration",
+  "genki",
+];
 
-// Conditions with a count: the identifier they compare.
+// Conditions with a number: the identifier they compare (identifier >= min).
 const COUNTED = {
   preservationTimes: "preservationTimes",
   strengthTimes: "strengthTimes",
+  fullPowerTimes: "fullPowerTimes",
+  goodConditionTurns: "goodConditionTurns",
+  concentration: "concentration",
+  genki: "genki",
 };
+
+// Conditions without one: the condition they are.
+const FLAGS = {
+  strength: { type: "identifier", name: "isStrength" },
+  // 好調状態の場合: any 好調 left.
+  goodCondition: {
+    type: "comparison",
+    op: ">=",
+    left: { type: "identifier", name: "goodConditionTurns" },
+    right: { type: "number", value: 1 },
+  },
+};
+
+// Whether a condition takes a number ({min}).
+export function cheerCondHasMin(on) {
+  return !!COUNTED[on];
+}
 
 const CODES = {
   genki: "g",
@@ -47,12 +97,22 @@ const CODES = {
   scoreBuff: "s",
   goodImpression: "i",
   score: "r",
+  fullPower: "f",
+  goodCondition: "c",
+  perfectCondition: "e",
+  concentration: "n",
+  motivation: "m",
 };
 
 const COND_CODES = {
   preservationTimes: "p",
   strengthTimes: "q",
   strength: "k",
+  fullPowerTimes: "u",
+  goodCondition: "o",
+  goodConditionTurns: "d",
+  concentration: "z",
+  genki: "y",
 };
 
 const num = (value) => ({ type: "number", value });
@@ -90,7 +150,7 @@ export function cheerEffect(cheer) {
     conditions.push(
       COUNTED[cheer.cond.on]
         ? compare(COUNTED[cheer.cond.on], ">=", cheer.cond.min)
-        : { type: "identifier", name: "isStrength" },
+        : structuredClone(FLAGS[cheer.cond.on]),
     );
   }
   const action =
@@ -170,11 +230,14 @@ function condOf(condition) {
     return { on: "strength" };
   }
   if (condition?.type != "comparison" || condition.op != ">=") return null;
+  const min = numberOf(condition.right);
+  if (condition.left?.name == "goodConditionTurns" && min == 1) {
+    return { on: "goodCondition" };
+  }
   const on = CHEER_CONDITIONS.find(
     (c) => COUNTED[c] && COUNTED[c] == condition.left?.name,
   );
-  const min = numberOf(condition.right);
-  return on && min != null ? { on, min } : null;
+  return on && min != null && min >= 1 ? { on, min } : null;
 }
 
 // The cheers a list of stage effects is, or null when one isn't a cheer.
@@ -192,8 +255,10 @@ export function sortCheers(cheers) {
 
 // In the URL: "cheers=2h3-4s50x3-5i8x3" (turn, kind code, amount, then the
 // turns of a scoreBuff or the min of a goodImpression, then a condition:
-// p{min} 温存になった回数, q{min} 強気になった回数, k 強気の場合, as in
-// "5g14q2-6r15k"). "0" is no cheers.
+// p{min} 温存になった回数, q{min} 強気になった回数, k 強気の場合,
+// u{min} 全力になった回数, o 好調状態の場合, d{min} 好調のターン,
+// z{min} 集中, y{min} 元気, as in "5g14q2-6r15k"). Kinds past score:
+// f 全力値, c 好調, e 絶好調, n 集中, m やる気. "0" is no cheers.
 export function serializeCheers(cheers) {
   if (!cheers.length) return "0";
   return cheers
@@ -216,7 +281,7 @@ export function deserializeCheers(value, turnCount) {
   if (value == null || value === "") return null;
   if (value == "0") return [];
   const cheers = value.split("-").map((part) => {
-    const match = part.match(/^(\d+)([a-z])(\d+)(?:x(\d+))?(?:([pqk])(\d+)?)?$/);
+    const match = part.match(/^(\d+)([a-z])(\d+)(?:x(\d+))?(?:([pqkuodzy])(\d+)?)?$/);
     if (!match) return null;
     const kind = CHEER_KINDS.find((k) => CODES[k] == match[2]);
     const cheer = {

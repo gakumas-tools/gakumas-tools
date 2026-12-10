@@ -4,6 +4,7 @@ import { FaPlus, FaXmark } from "react-icons/fa6";
 import {
   CHEER_CONDITIONS,
   CHEER_KINDS,
+  cheerCondHasMin,
   isValidCheer,
   serializeCheers,
   sortCheers,
@@ -16,6 +17,16 @@ import LoadoutContext, {
   LoadoutActionsContext,
 } from "@/contexts/LoadoutContext";
 import styles from "./StageCheers.module.scss";
+
+// The words after a condition's number, as the game writes them.
+const COND_UNITS = {
+  goodConditionTurns: "condMinUnitTurns",
+  concentration: "condMinUnitValue",
+  genki: "condMinUnitValue",
+};
+
+// Kinds the game gives in turns (消費体力減少5ターン, 好調4ターン).
+const TURN_KINDS = ["halfCost", "goodCondition", "perfectCondition"];
 
 // The 応援 a produce exam shows on its turn bar before it starts, each with
 // its turn and amount. They change between runs, so the player enters the
@@ -61,7 +72,7 @@ function StageCheers() {
   // A cheer's condition: none, or the one the game writes in front of it.
   function changeCond(index, on) {
     const { cond, ...row } = rows[index];
-    if (on != "always") row.cond = on == "strength" ? { on } : { on, min: null };
+    if (on != "always") row.cond = cheerCondHasMin(on) ? { on, min: null } : { on };
     update(rows.map((cur, i) => (i == index ? row : cur)));
   }
 
@@ -83,7 +94,7 @@ function StageCheers() {
   const kinds = CHEER_KINDS.map((kind) => ({ value: kind, label: t(kind) }));
   const conds = ["always", ...CHEER_CONDITIONS].map((on) => ({
     value: on,
-    label: t(on),
+    label: t(`cond.${on}`),
   }));
 
   return (
@@ -122,7 +133,7 @@ function StageCheers() {
                 onChange={(on) => changeCond(i, on)}
                 aria-label={t("condLabel", { index: i + 1 })}
               />
-              {row.cond && row.cond.on != "strength" && (
+              {row.cond && cheerCondHasMin(row.cond.on) && (
                 <>
                   <Input
                     className={styles.input}
@@ -133,7 +144,9 @@ function StageCheers() {
                     aria-label={t("condMinLabel", { index: i + 1 })}
                     onChange={(min) => change(i, { cond: { ...row.cond, min } })}
                   />
-                  <span className={styles.unit}>{t("condMinUnit")}</span>
+                  <span className={styles.unit}>
+                    {t(COND_UNITS[row.cond.on] || "condMinUnit")}
+                  </span>
                 </>
               )}
             </span>
@@ -164,6 +177,9 @@ function StageCheers() {
               aria-label={t("amountLabel", { index: i + 1 })}
               onChange={(amount) => change(i, { amount })}
             />
+            {TURN_KINDS.includes(row.kind) && (
+              <span className={styles.unit}>{t("turnsUnit")}</span>
+            )}
             {row.kind == "scoreBuff" && (
               <>
                 <span className={styles.unit}>%</span>
