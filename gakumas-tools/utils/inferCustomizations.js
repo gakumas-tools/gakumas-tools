@@ -1,5 +1,6 @@
 import { Customizations, SkillCards } from "gakumas-data";
 import { countCustomizations } from "gakumas-loadout";
+import SAVED_COUNTS from "./customizationCounts.json";
 
 function defined(object) {
   return Object.fromEntries(
@@ -235,6 +236,25 @@ function closestIcons(cardId, candidates, shown) {
   return candidates.filter((_, i) => mismatch[i] === best);
 }
 
+// A combination as saved loadouts count it: "36x156x1" is {36: 1, 56: 1}.
+export function customizationKey(c11n) {
+  return Object.entries(c11n)
+    .filter(([, level]) => level > 0)
+    .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
+    .map(([id, level]) => `${id}x${level}`)
+    .join("");
+}
+
+// Look-alikes the screen can't tell apart load in the order players save
+// them most (customizationCounts.json, from saved loadouts and memories). This
+// only chooses between combinations that match what was read.
+function bySaves(cardId, candidates) {
+  const counts = SAVED_COUNTS[cardId];
+  if (!counts || candidates.length < 2) return candidates;
+  const saves = (c11n) => counts[customizationKey(c11n)] || 0;
+  return [...candidates].sort((a, b) => saves(b) - saves(a));
+}
+
 export function customizationCandidates(cardId, badges) {
   const card = SkillCards.getById(cardId);
   if (!card || !badges || badges.dot === 0) return [{}];
@@ -250,7 +270,7 @@ export function customizationCandidates(cardId, badges) {
   for (const ignored of RELAXATIONS) {
     const matching = all.filter((c11n) => fits(cardId, c11n, badges, ignored));
     if (!matching.length) continue;
-    return closestIcons(cardId, matching, badges.icon);
+    return bySaves(cardId, closestIcons(cardId, matching, badges.icon));
   }
   return [{}];
 }
