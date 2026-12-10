@@ -25,6 +25,10 @@ training replay in `training-fidelity.md` checks those.
   turn drew, read from 手札情報, before its start effects changed them. The
   harness puts them on top of the deck before the turn starts, so effects on
   the drawn hand are checked. Use it with `skillCardIds`.
+- `plays[].actions[].inHand` (optional): the other cards in hand when that
+  card was played, read from 手札情報. Otherwise the harness puts only the
+  played card in hand, so a card that changes the hand (upgrades it, say)
+  sees just itself. Use it with `skillCardIds`.
 - `displayedPercents`: the multiplier the game showed for each turn type.
 - `plays[].actions[]`: each card played, by `cardId` and `name`, or a skipped
   action with `cardId: null`; `expected`,
