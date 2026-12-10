@@ -518,3 +518,37 @@ on turns 4 and 5, and ends with 初めての未来+; 叶えたい夢 is not play
 fourth plays 今日もおはよう on turns 1, 3, 8 and 10, リスタート on turns 2, 4
 and 9, 叶えたい夢 on turn 5, 初めての未来+ on turn 7 and 可愛い仕草 on turn 12.
 Score is checked, after each turn's 好印象 tick.
+
+## Contest S57 rehearsals
+
+Free contest rehearsals, one play each.
+
+Stage 2 (`stageId` 219): 初星ライト（紫）. The first time an active card
+follows another active card, the next active card that isn't L is used twice
+(スキルカード追加発動), the やる気 multiplier becomes 2.5 and 元気 rises by 2. This
+happens once a stage. `contest-rehearsal-s57-s2u1` is 初声 花海咲季
+(535/760/1645, 体力 38; panel 826/559/1667%) with 初声の証・咲季,
+迷子のお呼び出し and 星のリトルプリンス, ending at 5,022. Turn 5 plays the
+active card 気分転換, so turn 6's ラブリーウインク is used twice (元気 13 → 28).
+迷子のお呼び出し adds 本番前夜+ on turn 1, so `skillCardIds` leave it out, as in
+`contest-rehearsal-s56-kotone-m15`; turn 10 plays that copy. The deck is the 19
+cards that the 手札情報 frames U-h02..U-h12 show drawn, two 幸せな時間 among
+them. Each turn from 2 to 12 gives its drawn `hand` (named in `handCapture`).
+Turn 2's hand has 意識の基本 and 表現の基本 in base form, because
+ダメダメクッキング+ on turn 1 upgrades the drawn hand at turn 2's start. So the
+replay only finds 意識の基本+ to play on turn 2, and 表現の基本+ in turn 8's
+hand, if that upgrade happened.
+
+Stage 3 (`stageId` 220): 初星フラッグ（青）, as S56's 195. When a card that
+sets 強気 is used, it adds 全力値 5 and grows the card (+25 score, +1 hit),
+twice a stage. `contest-rehearsal-s57-s3u1` is ゆっくり、一歩ずつ 秦谷美鈴
+(1685/638/836, 体力 32; panel 2147/485/981%) with そよ風に揺れる髪飾り and
+星のリトルプリンス. Its full play ended at 27,801, but the fixture checks only
+turns 1–2:
+- turn 1's 休み休み、前へ (into のんびり)
+- turn 2's はげしく, which scores 1,074 with 全力値 0 → 5 from the flag
+- スパート (全力値 6, のんびり, 体力 22).
+It stops there because turn 3's ティーパーティ+ draws a card and upgrades the
+hand, and no frame shows turn 3's full drawn hand. The log names the drawn
+カウントダウン and the upgraded アッチェレランド and カウントダウン, but not the
+third card.
