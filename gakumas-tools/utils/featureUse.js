@@ -17,7 +17,8 @@ export const FEATURE_USE = "featureUse";
 // pages for players: a P-idol's page opened, the H.I.F top 100 opened, and a
 // P-idol picked from the home page's newest, then a tap in the home page's
 // current contest season, and a tap on a stage or P-idol page's most used
-// list.
+// list; then the times a player met a failure: the site's error page shown,
+// and a simulation that failed (its "simulation failed" message).
 export const FEATURE_EVENTS = [
   "rehearsalTabOpened",
   "rehearsalResultsAdded",
@@ -60,6 +61,8 @@ export const FEATURE_EVENTS = [
   "stageUsageClicked",
   "pIdolUsageClicked",
   "entityUsageClicked",
+  "errorPageShown",
+  "simulationFailed",
 ];
 
 // Counted once a month per browser (utils/countUse.js countMonthly), so each

@@ -1,11 +1,14 @@
 "use client";
+import { useEffect } from "react";
 import buttonStyles from "@/components/Button/Button.module.scss";
 import errorStyles from "@/components/Error/Error.module.scss";
 import Image from "@/components/Image";
 import c from "@/utils/classNames";
+import { countUse } from "@/utils/countUse";
 import "./globals.scss";
 
 export default function GlobalError({ retry }) {
+  useEffect(() => countUse("errorPageShown"), []);
   return (
     <html lang="ja">
       <body>
