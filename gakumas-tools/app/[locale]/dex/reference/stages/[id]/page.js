@@ -1,4 +1,4 @@
-import { IdolRoad } from "gakumas-data";
+import { IdolRoad, Stages } from "gakumas-data";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { FaChevronLeft } from "react-icons/fa6";
@@ -158,6 +158,9 @@ export default async function StagePage({ params }) {
   ]);
   // The 応援/トラブル lines stay in the game's own wording in every locale.
   const stageTexts = idolRoad ? IdolRoad.getStageTexts(Number(stage.id)) : [];
+  // A contest stage's P-item, as the game shows it, when it was read.
+  const contestTexts =
+    stage.type == "contest" ? Stages.getTexts(Number(stage.id)) : [];
 
   return (
     <article className={styles.page}>
@@ -275,6 +278,25 @@ export default async function StagePage({ params }) {
               </ul>
             </div>
           ))}
+        </section>
+      )}
+
+      {contestTexts.length > 0 && (
+        <section className={styles.section}>
+          <h2>{t("stagePItem")}</h2>
+          <p className={styles.note}>{t("stagePItemNote")}</p>
+          <ul className={`${styles.list} ${styles.effectLines}`}>
+            {contestTexts.map((line, i) => (
+              <li key={i} className={styles.effectLine}>
+                <span lang="ja" className={styles.effectText}>
+                  <strong>{line.text.split("\n")[0]}</strong>
+                  <span className={styles.pItemText}>
+                    {line.text.split("\n").slice(1).join("\n")}
+                  </span>
+                </span>
+              </li>
+            ))}
+          </ul>
         </section>
       )}
 

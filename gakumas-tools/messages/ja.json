@@ -1198,9 +1198,12 @@
     "support": "応援",
     "trouble": "トラブル",
     "pItem": "Pアイテム",
+    "stagePItem": "ステージのPアイテム",
+    "stagePItemNote": "このステージで全員が持つPアイテムを、ゲーム内の表記のまま載せています。",
     "mostUsed": "共有ランでよく使われているもの"
   },
   "IdolRoadStageLines": {
+    "contestTitle": "このステージのPアイテム",
     "title": "このPアイドルの応援・トラブル（{effect, select, goodConditionTurns {好調} concentration {集中} goodImpressionTurns {好印象} motivation {やる気} strength {強気} fullPower {全力} other {{effect}}}）",
     "turnN": "{n}ターン目",
     "support": "応援",
