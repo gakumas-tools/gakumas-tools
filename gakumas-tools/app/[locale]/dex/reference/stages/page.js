@@ -1,5 +1,6 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/routing";
+import { examPath, referenceExams } from "@/utils/examReference";
 import { generateMetadataForTool } from "@/utils/metadata";
 import { groupedStages, stagePath, stageTurns } from "@/utils/stageReference";
 import { formatStageName } from "@/utils/stages";
@@ -45,6 +46,23 @@ export default async function StagesPage({ params }) {
           </ul>
         </section>
       ))}
+      <section className={styles.section}>
+        <h2>{tType("produceExam")}</h2>
+        <ul className={styles.list}>
+          {referenceExams().map((exam) => (
+            <li key={exam.id}>
+              <Link href={examPath(exam.produceExamId)} className={styles.row}>
+                <span lang="ja" className={styles.name}>
+                  {exam.name}
+                </span>
+                <span className={styles.turns}>
+                  {t("turnsTotal", { n: stageTurns(exam).total })}
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
     </div>
   );
 }

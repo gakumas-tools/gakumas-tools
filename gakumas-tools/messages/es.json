@@ -1195,7 +1195,10 @@
     "pItem": "Objeto P",
     "stagePItem": "Objeto P de la etapa",
     "stagePItemNote": "El objeto P que esta etapa da a cada ídolo, con el texto del juego.",
-    "mostUsed": "Lo más usado en las partidas compartidas"
+    "mostUsed": "Lo más usado en las partidas compartidas",
+    "examNote": "El orden de los turnos y los 応援 cambian en cada producción: estos son los que se registraron al jugar este examen. En el simulador puedes introducir los que muestra tu propio examen.",
+    "examNoCheers": "Sin 応援 cuando se registró este examen.",
+    "examMetaDescription": "{name} ({type}): {turns} turnos, Vo {vocal} Da {dance} Vi {visual}, y sus 応援 por turno. Ábrelo en el simulador."
   },
   "IdolRoadStageLines": {
     "contestTitle": "Objeto P de esta etapa",

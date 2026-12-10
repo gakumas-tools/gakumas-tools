@@ -137,6 +137,31 @@ export async function generateMetadataForStage(stage, locale) {
   });
 }
 
+// A produce exam's reference page: its turns in the description.
+export async function generateMetadataForExam(exam, locale) {
+  const t_meta = await getTranslations({ locale, namespace: "metadata" });
+  const t_dex = await getTranslations({ locale, namespace: "Dex" });
+  const t_type = await getTranslations({ locale, namespace: "StageSelectModal" });
+  const t = await getTranslations({ locale, namespace: "StagePage" });
+  const { counts, total } = stageTurns(exam);
+  const description = t("examMetaDescription", {
+    name: exam.name,
+    type: t_type("produceExam"),
+    vocal: counts[0],
+    dance: counts[1],
+    visual: counts[2],
+    turns: total,
+  });
+  return buildMetadata({
+    locale,
+    path: stagePath(exam.id),
+    title: `${exam.name} | ${t_dex("tabs.stages")} - ${t_meta("title")}`,
+    description,
+    ogDescription: description,
+    twitterCard: "summary",
+  });
+}
+
 export async function generateMetadataForSharedRun(run, locale) {
   const t_meta = await getTranslations({ locale, namespace: "metadata" });
   const t = await getTranslations({ locale, namespace: "SharedRun" });

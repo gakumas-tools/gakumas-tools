@@ -1200,7 +1200,10 @@
     "pItem": "Pアイテム",
     "stagePItem": "ステージのPアイテム",
     "stagePItemNote": "このステージで全員が持つPアイテムを、ゲーム内の表記のまま載せています。",
-    "mostUsed": "共有ランでよく使われているもの"
+    "mostUsed": "共有ランでよく使われているもの",
+    "examNote": "ターンの順番と応援はプロデュースごとに変わります。ここにあるのは、この試験を記録したときのものです。シミュレーターでは自分の試験に表示された応援を入力できます。",
+    "examNoCheers": "この試験を記録したときは応援がありませんでした。",
+    "examMetaDescription": "{name}（{type}）：{turns}ターン、ボーカル{vocal}・ダンス{dance}・ビジュアル{visual}。ターンごとの応援も。シミュレーターで開けます。"
   },
   "IdolRoadStageLines": {
     "contestTitle": "このステージのPアイテム",

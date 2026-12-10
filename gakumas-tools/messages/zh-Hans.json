@@ -1192,7 +1192,10 @@
     "pItem": "P 道具",
     "stagePItem": "关卡P道具",
     "stagePItemNote": "本关卡给所有偶像的P道具，按游戏内的原文刊载。",
-    "mostUsed": "共享记录中最常用的"
+    "mostUsed": "共享记录中最常用的",
+    "examNote": "回合顺序和应援每次培育都会变化：这里是记录这场考试时的内容。在模拟器中可以输入你自己考试显示的应援。",
+    "examNoCheers": "记录这场考试时没有应援。",
+    "examMetaDescription": "{name}（{type}）：{turns}回合，Vo {vocal} Da {dance} Vi {visual}，以及每回合的应援。可在模拟器中打开。"
   },
   "IdolRoadStageLines": {
     "contestTitle": "本关卡的P道具",
