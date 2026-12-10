@@ -1,6 +1,6 @@
 import { useContext, useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
-import { IdolRoad, ProduceExams, Stages } from "gakumas-data";
+import { IdolRoad, Idols, PIdols, ProduceExams, Stages } from "gakumas-data";
 import {
   getLessonStage,
   getOtherExamStage,
@@ -14,6 +14,7 @@ import StageCustomizer from "@/components/StageCustomizer";
 import LoadoutContext from "@/contexts/LoadoutContext";
 import ModalContext from "@/contexts/ModalContext";
 import c from "@/utils/classNames";
+import { orderExamsForIdol } from "@/utils/examOrder";
 import { compareStages } from "@/utils/sort";
 import StageSummary from "./StageSummary";
 import styles from "./StageSelect.module.scss";
@@ -62,14 +63,18 @@ export default function StageSelectModal() {
 
   // An Idol Road lists only the stages of the loadout P-idol's road. With
   // no P-idol, or one whose road isn't known yet, every stage is listed.
-  const roadStageIds = useMemo(
-    () => IdolRoad.getStageIds(new IdolConfig(loadout).pIdolId),
-    [loadout],
-  );
+  const pIdolId = useMemo(() => new IdolConfig(loadout).pIdolId, [loadout]);
+  const roadStageIds = useMemo(() => IdolRoad.getStageIds(pIdolId), [pIdolId]);
+  // The loadout's idol's exams first, so a player mid-produce finds theirs
+  // at the top. Only the order changes.
+  const idolName = Idols.getById(PIdols.getById(pIdolId)?.idolId)?.name;
 
   let stages = stagesByType[stageType] || [];
   if (stageType == "idolRoad" && roadStageIds) {
     stages = stages.filter((s) => roadStageIds.includes(s.id));
+  }
+  if (stageType == "produceExam") {
+    stages = orderExamsForIdol(stages, idolName);
   }
 
   return (
