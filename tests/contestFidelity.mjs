@@ -147,6 +147,7 @@ const FIXTURES = [
   "contest-rehearsal-s56-saki-7935-6552-4",
   "contest-rehearsal-s57-s2u1",
   "contest-rehearsal-s57-s3u1",
+  "contest-rehearsal-s57-g1886-s3u1",
 ];
 
 function getTypeMultipliers(capture) {
