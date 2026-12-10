@@ -187,11 +187,24 @@ function createEngine(capture, play) {
   return engine;
 }
 
-function putInHand(state, card) {
-  for (const pile of [S.handCards, S.deckCards, S.discardedCards, S.heldCards]) {
-    state[pile] = state[pile].filter((c) => c != card);
+// The played card goes in hand alone, unless the action names the other cards
+// in hand when it was played (inHand, from 手札情報), for effects on the hand.
+function putInHand(state, card, inHand = []) {
+  const cards = [card];
+  for (const id of inHand) {
+    const other = state[S.cardMap].findIndex(
+      (c, i) =>
+        isFixtureCard(c, id) &&
+        !state[S.removedCards].includes(i) &&
+        !cards.includes(i),
+    );
+    assert.ok(other >= 0, `inHand: no copy of ${id} left`);
+    cards.push(other);
   }
-  state[S.handCards] = [card];
+  for (const pile of [S.handCards, S.deckCards, S.discardedCards, S.heldCards]) {
+    state[pile] = state[pile].filter((c) => !cards.includes(c));
+  }
+  state[S.handCards] = cards;
 }
 
 // Puts the cards the next turn draws on top of the deck, so its start
@@ -230,7 +243,7 @@ function playAction(engine, state, action, turn, nextHand) {
       isFixtureCard(c, action.cardId) && !state[S.removedCards].includes(i),
   );
   assert.ok(card >= 0, `${action.name} removed`);
-  putInHand(state, card);
+  putInHand(state, card, action.inHand);
   if (nextHand) stackDeck(state, nextHand);
   assert.ok(engine.isCardUsable(state, card), `turn ${turn}: usable`);
   return engine.useCard(state, card);
