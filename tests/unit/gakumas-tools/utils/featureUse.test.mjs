@@ -157,3 +157,13 @@ test("each stage type's simulator users count once a month", async () => {
   }
   assert.equal(MONTHLY_EVENTS.length, new Set(MONTHLY_EVENTS).size);
 });
+
+test("the error page and failed simulations are counted weekly", () => {
+  for (const event of ["errorPageShown", "simulationFailed"]) {
+    assert.ok(FEATURE_EVENTS.includes(event));
+    assert.equal(
+      featureUseWrite(event, new Date("2026-12-07T00:00:00Z")).filter._id,
+      `2026-W50:${event}`,
+    );
+  }
+});

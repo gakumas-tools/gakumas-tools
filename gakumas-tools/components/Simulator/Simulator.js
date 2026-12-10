@@ -307,6 +307,7 @@ export default function Simulator() {
 
   function failSimulation(err) {
     console.error(err);
+    countUse("simulationFailed");
     setSimulatorData(null);
     setSimError(t("simulationFailed"));
   }
