@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   customizationCandidates,
+  customizationKey,
   inferCustomizations,
   predictBadges,
 } from "../../../../gakumas-tools/utils/inferCustomizations.js";
@@ -22,6 +23,7 @@ const CHOKOGAKUREKI = 196;
 const TREND_LEADER = 550;
 const TEGAKI = 176;
 const TEGAKI_PLUS = 177;
+const MOTIVATION_PLUS = 553;
 
 test("predicts the badges of an uncustomized card", () => {
   assert.deepEqual(predictBadges(SEISHIN_TOUITSU), {
@@ -124,6 +126,22 @@ test("keeps every combination the badges can't tell apart", () => {
     { 36: 1, 56: 1 },
     { 56: 2 },
   ]);
+});
+
+test("puts the look-alike players save most first", () => {
+  // Without them, {57: 2} would load first; saves put {36: 1, 43: 1} there.
+  assert.deepEqual(customizationCandidates(MOTIVATION_PLUS, { dot: 2 }), [
+    { 36: 1, 43: 1 },
+    { 36: 1, 57: 1 },
+    { 57: 2 },
+    { 43: 1, 57: 1 },
+  ]);
+});
+
+test("keys a combination by its ids in text order", () => {
+  assert.equal(customizationKey({ 56: 1, 36: 1 }), "36x156x1");
+  assert.equal(customizationKey({ 100: 1, 99: 2, 4: 0 }), "100x199x2");
+  assert.equal(customizationKey({}), "");
 });
 
 test("drops a contradicting badge before giving up", () => {
