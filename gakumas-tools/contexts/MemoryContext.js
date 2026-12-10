@@ -8,7 +8,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { fixCustomizations } from "gakumas-loadout";
+import { fixCustomizations, renameCardCustomizations } from "gakumas-loadout";
 import DataContext from "@/contexts/DataContext";
 import { stashMemoryDraft, takeMemoryDraft } from "@/utils/memoryDraft";
 import { getSaveOutcome } from "@/utils/memorySave";
@@ -111,7 +111,13 @@ export function MemoryContextProvider({ children }) {
     setPItemIds(memory.pItemIds || [0, 0, 0, 0]);
     setSkillCardIds(memory.skillCardIds || [0, 0, 0, 0, 0, 0]);
     if (memory.customizations) {
-      setCustomizations(memory.customizations.map(fixCustomizations));
+      setCustomizations(
+        memory.customizations.map((c, i) =>
+          fixCustomizations(
+            renameCardCustomizations(memory.skillCardIds?.[i], c),
+          ),
+        ),
+      );
     } else {
       setCustomizations([{}, {}, {}, {}, {}, {}]);
     }

@@ -5,6 +5,7 @@ import {
   deserializeCustomizations,
   fixCardCustomizations,
   fixCustomizationGroups,
+  renameCardCustomizations,
   serializeCustomizations,
 } from "gakumas-loadout";
 
@@ -60,4 +61,21 @@ test("missing or partial groups become one map per card", () => {
     [{ 65: 1 }, {}, {}],
     [{}],
   ]);
+});
+
+test("options a card was listed with by mistake load as the P図鑑's option", () => {
+  // 元気な挨拶+ shows 体力消費コスト値- (30), not コスト値- (29); ハイタッチ+
+  // shows 元気追加 +9 (28), not +4 (27). Loadouts saved before keep theirs.
+  assert.deepEqual(fixCardCustomizations(47, { 67: 1, 29: 1 }), {
+    67: 1,
+    30: 1,
+  });
+  assert.deepEqual(fixCardCustomizations(35, { 27: 1 }), { 28: 1 });
+  assert.deepEqual(
+    fixCustomizationGroups([[47, 35, 25]], [[{ 29: 1 }, { 27: 1 }, { 29: 1 }]]),
+    [[{ 30: 1 }, { 28: 1 }, {}]],
+  );
+  // Memories keep ids the card doesn't list, but not the mistaken one.
+  assert.deepEqual(renameCardCustomizations(47, { 29: 1, 30: 1 }), { 30: 1 });
+  assert.deepEqual(renameCardCustomizations(25, { 29: 1 }), { 29: 1 });
 });
