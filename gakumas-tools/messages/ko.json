@@ -1190,9 +1190,12 @@
     "support": "응원",
     "trouble": "트러블",
     "pItem": "P아이템",
+    "stagePItem": "스테이지 P아이템",
+    "stagePItemNote": "이 스테이지에서 모든 아이돌이 받는 P아이템을 게임 속 표기 그대로 싣습니다.",
     "mostUsed": "공유된 런에서 많이 쓰인 것"
   },
   "IdolRoadStageLines": {
+    "contestTitle": "이 스테이지의 P아이템",
     "title": "이 P아이돌의 응원・트러블 ({effect, select, goodConditionTurns {호조} concentration {집중} goodImpressionTurns {호인상} motivation {의욕} strength {강기} fullPower {전력} other {{effect}}})",
     "turnN": "{n}턴째",
     "support": "응원",

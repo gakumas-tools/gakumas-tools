@@ -1193,9 +1193,12 @@
     "support": "Apoyo",
     "trouble": "Problema",
     "pItem": "Objeto P",
+    "stagePItem": "Objeto P de la etapa",
+    "stagePItemNote": "El objeto P que esta etapa da a cada ídolo, con el texto del juego.",
     "mostUsed": "Lo más usado en las partidas compartidas"
   },
   "IdolRoadStageLines": {
+    "contestTitle": "Objeto P de esta etapa",
     "title": "Efectos de apoyo y problemas de esta P-idol ({effect, select, goodConditionTurns {Buen estado} concentration {Concentración} goodImpressionTurns {Buena impresión} motivation {Motivación} strength {Fuerza} fullPower {Máxima potencia} other {{effect}}})",
     "turnN": "Turno {n}",
     "support": "Apoyo",

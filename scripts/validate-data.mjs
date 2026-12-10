@@ -38,6 +38,7 @@ const STAGES = readCsv("stages.csv");
 const P_DRINKS = readCsv("p_drinks.csv");
 const IDOL_ROAD_EFFECTS = readCsv("idol_road_effects.csv");
 const IDOL_ROAD_STAGES = readCsv("idol_road_stages.csv");
+const STAGE_TEXTS = readCsv("stage_texts.csv");
 const IDOL_ROAD_PATTERNS = readCsv("idol_road_patterns.csv");
 const IDOL_ROAD_PATTERN_STAGES = readCsv("idol_road_pattern_stages.csv");
 const IDOLS = readCsv("idols.csv");
@@ -244,6 +245,27 @@ validateUpgradedNames("pItem", P_ITEMS);
   }
   for (const row of IDOL_ROAD_EFFECTS) {
     if (!roadStages.has(String(row.stageId))) report("idolRoadEffect", `${row.stageId}:${row.recommendedEffect}`, "stageId", row.stageId, [`Stage #${row.stageId} is not an idolRoad stages.csv row.`]);
+  }
+}
+
+// stage_texts.csv: a contest stage's P-item as the game shows it, its name on
+// the first line and its text after. Only contest stages: Idol Road's are in
+// idol_road_texts.csv, by おすすめ効果.
+{
+  const contestStages = new Set(
+    STAGES.filter((s) => s.type == "contest").map((s) => String(s.id)),
+  );
+  const seen = new Set();
+  for (const row of STAGE_TEXTS) {
+    const id = String(row.stageId);
+    const errors = [];
+    if (!contestStages.has(id)) errors.push(`Stage #${id} is not a contest stages.csv row.`);
+    if (row.kind != "pItem") errors.push(`Kind "${row.kind}" is not pItem.`);
+    const lines = String(row.text ?? "").split("\n");
+    if (lines.length < 2 || !lines[0].trim() || !lines.slice(1).join("").trim()) errors.push("Text is not a name line followed by the P-item's text.");
+    if (seen.has(id)) errors.push(`Stage #${id} has two rows.`);
+    seen.add(id);
+    report("stageText", id, "text", row.text, errors);
   }
 }
 

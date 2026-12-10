@@ -1190,9 +1190,12 @@
     "support": "Support",
     "trouble": "Trouble",
     "pItem": "P-item",
+    "stagePItem": "Stage P-item",
+    "stagePItemNote": "The P-item this stage gives every idol, as the game words it.",
     "mostUsed": "Most used in shared runs"
   },
   "IdolRoadStageLines": {
+    "contestTitle": "This stage's P-item",
     "title": "This P-idol's support and trouble effects ({effect, select, goodConditionTurns {Good condition} concentration {Concentration} goodImpressionTurns {Good impression} motivation {Motivation} strength {Strength} fullPower {Full power} other {{effect}}})",
     "turnN": "Turn {n}",
     "support": "Support",

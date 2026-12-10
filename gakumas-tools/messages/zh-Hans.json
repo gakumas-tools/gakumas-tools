@@ -1190,9 +1190,12 @@
     "support": "应援",
     "trouble": "麻烦",
     "pItem": "P 道具",
+    "stagePItem": "关卡P道具",
+    "stagePItemNote": "本关卡给所有偶像的P道具，按游戏内的原文刊载。",
     "mostUsed": "共享记录中最常用的"
   },
   "IdolRoadStageLines": {
+    "contestTitle": "本关卡的P道具",
     "title": "该P偶像的应援・麻烦（{effect, select, goodConditionTurns {好调} concentration {集中} goodImpressionTurns {好印象} motivation {干劲} strength {强气} fullPower {全力} other {{effect}}}）",
     "turnN": "第{n}回合",
     "support": "应援",

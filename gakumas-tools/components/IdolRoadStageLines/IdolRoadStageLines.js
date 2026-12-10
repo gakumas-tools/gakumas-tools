@@ -1,6 +1,6 @@
 import { memo } from "react";
 import { useTranslations } from "next-intl";
-import { IdolRoad } from "gakumas-data";
+import { IdolRoad, Stages } from "gakumas-data";
 import GuideSection from "@/components/CalculatorGuide/GuideSection";
 import { Link } from "@/i18n/routing";
 import c from "@/utils/classNames";
@@ -8,18 +8,26 @@ import styles from "./IdolRoadStageLines.module.scss";
 
 // An Idol Road stage's 応援/トラブル lines and stage P-item for the P-idol's
 // おすすめ効果, in in-game wording, so a player can see why a parameter
-// jumps on a turn. Nothing for other stages, or when there are no lines.
+// jumps on a turn; for a contest stage, its stage P-item as the game words
+// it. Nothing for other stages, or when there are no lines.
 function IdolRoadStageLines({ stage, pIdolId }) {
   const t = useTranslations("IdolRoadStageLines");
-  if (stage?.type !== "idolRoad") return null;
-  const effect = IdolRoad.getRecommendedEffect(pIdolId);
-  const branch = IdolRoad.getStageTexts(Number(stage.id)).find(
-    (b) => b.recommendedEffect === effect,
-  );
+  let title, branch;
+  if (stage?.type === "idolRoad") {
+    const effect = IdolRoad.getRecommendedEffect(pIdolId);
+    branch = IdolRoad.getStageTexts(Number(stage.id)).find(
+      (b) => b.recommendedEffect === effect,
+    );
+    title = t("title", { effect });
+  } else if (stage?.type === "contest") {
+    const lines = Stages.getTexts(Number(stage.id));
+    branch = lines.length ? { lines } : null;
+    title = t("contestTitle");
+  }
   if (!branch) return null;
 
   return (
-    <GuideSection title={t("title", { effect })}>
+    <GuideSection title={title}>
       <ul className={styles.lines}>
         {branch.lines.map((line, i) => (
           <li key={i} className={styles.line}>
