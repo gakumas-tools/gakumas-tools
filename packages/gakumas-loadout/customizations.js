@@ -44,9 +44,27 @@ export function fixCustomizations(customizations) {
     }, {});
 }
 
-export function fixCardCustomizations(cardId, customizations) {
+// Options a card was listed with by mistake, mapped to the option the
+// P図鑑 shows in their place, so what players saved before the fix keeps
+// its カスタマイズ: 元気な挨拶+ 29 → 30 and ハイタッチ+ 27 → 28 (#829).
+const RENAMED_CUSTOMIZATIONS = { 35: { 27: 28 }, 47: { 29: 30 } };
+
+export function renameCardCustomizations(cardId, customizations) {
+  const renamed = RENAMED_CUSTOMIZATIONS[cardId];
+  if (!renamed || !customizations) return customizations;
+  const out = { ...customizations };
+  for (const [from, to] of Object.entries(renamed)) {
+    if (!Object.hasOwn(out, from)) continue;
+    if (!out[to]) out[to] = out[from];
+    delete out[from];
+  }
+  return out;
+}
+
+export function fixCardCustomizations(cardId, rawCustomizations) {
   const card = SkillCards.getById(cardId);
   const fixed = {};
+  const customizations = renameCardCustomizations(cardId, rawCustomizations);
   if (!card || !customizations) return fixed;
   for (const id of card.availableCustomizations) {
     const level = customizations[id];
