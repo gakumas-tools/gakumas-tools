@@ -101,11 +101,22 @@
   }
 }
 
+.stageRow {
+  display: flex;
+  align-items: center;
+  gap: tokens.$space-2;
+
+  & > :first-child {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+// Strategy and runs share one row, on a phone too.
 .simControls {
   display: flex;
   align-items: center;
-  gap: tokens.$space-1 tokens.$space-2;
-  flex-wrap: wrap;
+  gap: tokens.$space-2;
 }
 
 .strategyPicker {
@@ -117,7 +128,7 @@
   }
 
   @media (max-width: 500px) {
-    flex: 1 1 100%;
+    min-width: 116px;
   }
 }
 
@@ -126,7 +137,7 @@
   align-items: center;
   gap: tokens.$space-2;
   flex: 1;
-  min-width: 220px;
+  min-width: 0;
 
   label {
     margin: 0;
@@ -244,27 +255,18 @@
 
 .subLinks {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
+}
+
+.updated {
+  align-self: flex-end;
+  padding: 2px tokens.$space-1;
+  border-radius: tokens.$radius-sm;
   color: tokens.$link;
   font-size: tokens.$text-xs;
   font-weight: tokens.$weight-semibold;
 
-  & > a {
-    padding: 2px tokens.$space-1;
-    border-radius: tokens.$radius-sm;
-    transition: background-color tokens.$duration-fast;
-
-    &:hover {
-      background-color: tokens.$link-hover-bg;
-    }
-  }
-
-  // On a phone the buttons take the full width, so the date goes under them.
-  @media (max-width: 480px) {
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    row-gap: tokens.$space-2;
+  &:hover {
+    background-color: tokens.$link-hover-bg;
   }
 }
 
@@ -275,22 +277,21 @@
   gap: tokens.$space-2;
 
   // Labelled on a phone too (players there didn't find Share or Explore as
-  // bare icons): three to a row, each icon beside its label.
+  // bare icons): one row, each label under its icon.
   @media (max-width: 480px) {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: tokens.$space-1;
     width: 100%;
+
+    & > * {
+      flex-direction: column;
+      gap: 2px;
+      height: auto;
+      padding: 5px 2px;
+    }
   }
-}
-
-.copied {
-  color: tokens.$success;
-  @include mixins.pop-in;
-}
-
-.copyFailed {
-  color: tokens.$danger;
-  @include mixins.pop-in;
 }
 
 .buttonText {
