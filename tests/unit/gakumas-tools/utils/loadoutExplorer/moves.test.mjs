@@ -5,6 +5,9 @@ import {
   applyMove,
   applyMoves,
   combineMoves,
+  composeCandidates,
+  composeFixedLocks,
+  composeLocks,
   defaultLocks,
   isAllowed,
   loadoutIdentity,
@@ -114,4 +117,31 @@ test("plan candidates: every upgraded SSR/SR card and exam P-item of the plan", 
   const exam = planCandidates(LOADOUT, {}, { produceExam: true });
   assert.ok(exam.pItemIds.some((id) => PItems.getById(id).sourceType == "produce"));
   assert.ok(ids.length > 50 && got.pItemIds.length > 20);
+});
+
+test("メモリー合成 locks every slot but the 合成先's uncustomized cards", () => {
+  const sorted = (set) => [...set].sort();
+  // 合成先 memory 1: memory 2 and the P-items are fixed, and so is c0.2 (カスタム).
+  assert.deepEqual(sorted(composeFixedLocks(LOADOUT, 0)), [
+    "c0.2", "c1.0", "c1.1", "c1.2", "c1.3", "c1.4", "c1.5", "i0", "i1", "i2", "i3",
+  ]);
+  // ...and her own card starts locked, as without the preset.
+  assert.deepEqual(sorted(composeLocks(LOADOUT, 0)), [
+    "c0.0", "c0.2", "c1.0", "c1.1", "c1.2", "c1.3", "c1.4", "c1.5", "i0", "i1", "i2", "i3",
+  ]);
+  assert.deepEqual(sorted(composeLocks(LOADOUT, 1)), [
+    "c0.0", "c0.1", "c0.2", "c0.3", "c0.4", "c0.5", "c1.0", "c1.3", "i0", "i1", "i2", "i3",
+  ]);
+  // The swaps are the 合成先's open slots times the 候補, no P-items.
+  const candidates = composeCandidates({
+    cards: [{ id: 96, customizations: { 21: 1 } }, { id: 96 }, { id: 1 }],
+    pItemIds: [485],
+  });
+  assert.deepEqual(candidates, {
+    cards: [{ id: 96, customizations: {} }, { id: 1, customizations: {} }],
+    pItemIds: [],
+  });
+  const moves = singleMoves(LOADOUT, candidates, { locks: composeLocks(LOADOUT, 0) });
+  assert.deepEqual([...new Set(moves.map((m) => m.slot))].sort(), ["c0.1", "c0.3", "c0.4", "c0.5"]);
+  assert.ok(moves.every((m) => !Object.keys(m.customizations).length));
 });

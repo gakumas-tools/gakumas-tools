@@ -40,10 +40,13 @@ export function finalRuns(runsPerSecond, secondsLeft, configs) {
 
 // Returns null when cancelled, else { singles, rows }: rows are
 // finalRanking's, each config a list of moves (the current loadout's is []).
+// keep: how many singles go on from the halving (KEEP); Infinity takes every
+// single to the final ranking unhalved, as メモリー合成 does with depth 1.
 export async function explore(loadout, candidates, {
   locks,
   scoreBatch,
   depth = 3,
+  keep = KEEP,
   budgetSeconds = 30,
   now = () => Date.now(),
   onPhase,
@@ -70,17 +73,17 @@ export async function explore(loadout, candidates, {
   // its own; keep more and take each candidate once, at its best slot.
   const many = singles.length > MANY_SINGLES;
   onPhase?.("singles", singles.length);
-  const bestSingles = singles.length > KEEP
+  const bestSingles = singles.length > keep
     ? await halve(singles, score, {
         ...opts,
         seed: 1,
         runs: many ? MANY_RUNG_RUNS : RUNG_RUNS,
-        keep: many ? MANY_KEEP : KEEP,
+        keep: many ? Math.max(MANY_KEEP, keep) : keep,
       })
     : singles.map((_, index) => ({ index }));
   if (!bestSingles) return null;
   let ranked = bestSingles.map(({ index }) => singles[index][0]);
-  if (many) ranked = bestOfEach(ranked).slice(0, KEEP);
+  if (many) ranked = bestOfEach(ranked).slice(0, Math.max(KEEP, keep));
 
   const combos = depth > 1 ? combineMoves(loadout, ranked, { depth, top: KEEP }) : [];
   let finalists = ranked.map((m) => [m]);
@@ -96,7 +99,11 @@ export async function explore(loadout, candidates, {
   const seconds = Math.max(0.001, (now() - started) / 1000);
   const rate = runsDone ? runsDone / seconds : 0;
   const left = Math.max(0, budgetSeconds - seconds);
-  const runs = rate ? finalRuns(rate, left, finalists.length + 1) : FINAL_MAX;
+  // Nothing played yet to time: a few finalists get the most runs, more than
+  // KEEP (every single kept) the fewest.
+  const runs = rate
+    ? finalRuns(rate, left, finalists.length + 1)
+    : finalists.length > KEEP ? FINAL_MIN : FINAL_MAX;
   onPhase?.("final", finalists.length);
   const rows = await finalRanking([], finalists, score, { runs });
   if (isCancelled?.()) return null;

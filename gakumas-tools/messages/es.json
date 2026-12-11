@@ -663,7 +663,12 @@
     "addFromMemories": "Añadir cartas de mis memorias",
     "removeAll": "Quitar todo",
     "addPlanCards": "Añadir todas las cartas SSR y SR del plan",
-    "planHint": "Todas las cartas SSR y SR y los P-items del plan, mejorados y sin personalización, incluidos los que quizá no tengas."
+    "planHint": "Todas las cartas SSR y SR y los P-items del plan, mejorados y sin personalización, incluidos los que quizá no tengas.",
+    "compose": "Fusión de memorias (メモリー合成)",
+    "composeHint": "Elige la memoria destino (合成先): el simulador prueba cada cambio de una de sus cartas de habilidad por un candidato (候補). La otra memoria y los P-items quedan bloqueados. Una carta personalizada no se puede cambiar, y una carta personalizada de la memoria material no es candidata. Toca de nuevo la memoria elegida para volver.",
+    "composeTarget": "Destino",
+    "composeMemory": "Memoria {number}",
+    "composeCandidateHint": "Añade las cartas de habilidad de la memoria que usarás como material, sin personalización."
   },
   "SimulatorLoadoutImporterModal": {
     "title": "Importar formación desde captura",

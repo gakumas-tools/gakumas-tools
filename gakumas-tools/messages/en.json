@@ -660,7 +660,12 @@
     "addFromMemories": "Add cards from my memories",
     "removeAll": "Remove all",
     "addPlanCards": "Add every SSR and SR card of the plan",
-    "planHint": "Every SSR and SR card and P-item of the plan, upgraded, with no customization, including ones you may not own."
+    "planHint": "Every SSR and SR card and P-item of the plan, upgraded, with no customization, including ones you may not own.",
+    "compose": "Memory fusion (メモリー合成)",
+    "composeHint": "Pick the memory to fuse into (合成先): the simulator tries every swap of one of its skill cards for one candidate (候補). The other memory and the P-items are locked. A customized card can't be swapped out, and a customized card in the material memory isn't a candidate. Tap the chosen memory again to go back.",
+    "composeTarget": "Fuse into",
+    "composeMemory": "Memory {number}",
+    "composeCandidateHint": "Add the skill cards of the memory you'll use as material, without customization."
   },
   "SimulatorLoadoutImporterModal": {
     "title": "Import loadout from screenshot",

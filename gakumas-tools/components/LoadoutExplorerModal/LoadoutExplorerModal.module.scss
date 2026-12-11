@@ -148,3 +148,9 @@
   font-size: tokens.$text-xs;
   margin: tokens.$space-2 0 0;
 }
+
+.label {
+  align-self: center;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
