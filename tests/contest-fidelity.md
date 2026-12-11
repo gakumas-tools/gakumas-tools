@@ -527,6 +527,24 @@ Score is checked, after each turn's 好印象 tick.
 
 Free contest rehearsals, one play each.
 
+Stage 1 (`stageId` 218): 初星オブジェ（銀）. After a mental card, if 好調 is
+at 8 turns or more, 集中+6, then スコア+10 five turns later and +10 six turns
+later, three times a stage. Neither play below reaches 好調 8, so it never
+fires. `contest-rehearsal-s57-g1881-s1u1` is Fighting My Way 花海咲季 (体力 47;
+panel 902/577/1187%) with 共に戦うタオル, ending at 2,332. It checks the whole
+play (turns 1–12, 13 actions) from the 詳細ログ: 好調 from 前途洋々 and
+大声援, 集中 from 表情の基本, 眼力 and 情熱ターン, and the scores of ファンサ,
+トークタイム, 絶対に負けない and 試行錯誤. `contest-rehearsal-s57-g1881-s1u2`
+is 日々、発見的ステップ！ 倉本千奈 (体力 23; panel 630/252/321%) with
+ときめきのいっぱい, ending at 797. It checks the whole play (turns 1–12, 14
+actions): 夏夜に咲く思い出+ on turn 1, 絶好調 from お茶会へようこそ♪, コスト
+軽減 from ファーストステップ, and ときめきのいっぱい at turn 12's start (342 →
+603, 体力 15 → 13), which turn 11's action checks because `expected` is read
+after the turn ends. お茶会へようこそ♪ draws a card; neither fixture lists
+hands, since no card played depends on the rest of the hand. Decrementing buffs
+(好調) are checked mid-turn or from the next turn's log, since a buff gained
+this turn doesn't tick down at its end.
+
 Stage 2 (`stageId` 219): 初星ライト（紫）. The first time an active card
 follows another active card, the next active card that isn't L is used twice
 (スキルカード追加発動), the やる気 multiplier becomes 2.5 and 元気 rises by 2. This
@@ -566,3 +584,13 @@ again from a fresh pass, and so does turn 11's third card. Turn 8's frame
 (U-h08) shows two アピールの基本+ in hand, upgraded by turn 2's ティーパーティ+,
 so turn 2 names them in `inHand` and turn 8's `hand` gives the + form. The
 fixture checks the whole play (turns 1–12, 19 actions) to 31,081.
+
+`contest-rehearsal-s57-g1886-s3u2` is 学園生活 雨夜燕 (435/661/249, 体力 31;
+panel 613/448/329%) with はばたくブローチ and ひとりだちシューズ, ending at
+1,996. It checks the whole play (turns 1–12, 16 actions, two of them
+スキルカード未使用). The flag fires on turn 3's はげしく (全力値 3 → 8) and turn
+8's プライドの塊 (全力値 2 → 7), each time growing both cards, so turn 8's
+プライドの塊 hits three times (389 → 1,787). Leaving 温存 gives 熱意 5 on turn 3;
+はばたくブローチ then adds 熱意追加, so turn 8's 熱意 is 8. 全力 starts on turns 5
+(全力値 10 → 0) and 12 (11 → 1). ひとりだちシューズ restores 体力 5 → 10 at turn
+10's start, which turn 9's skip checks.
