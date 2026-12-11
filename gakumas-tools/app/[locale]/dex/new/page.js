@@ -53,16 +53,28 @@ function Icon({ src, alt, size }) {
   );
 }
 
-function Entry({ href, src, name, size = 44 }) {
+// Items can share a name across plans (メダルもじゃ（黄） has one each for
+// センス, ロジック and アノマリー), so each entry shows its plan.
+function Entry({ href, src, name, plan, planName, size = 44 }) {
   return (
     <Link className={styles.entry} href={href}>
       <Icon src={src} alt="" size={size} />
       <span className={styles.entryName}>{name}</span>
+      {plan && plan != "free" && (
+        <Image
+          className={styles.plan}
+          src={`/plans/${plan}.png`}
+          alt={planName}
+          title={planName}
+          width={16}
+          height={16}
+        />
+      )}
     </Link>
   );
 }
 
-function PIdolEntry({ pIdol, idol, skillCards, pItems }) {
+function PIdolEntry({ pIdol, idol, skillCards, pItems, planName }) {
   return (
     <li className={styles.pIdol}>
       <Link className={styles.pIdolHead} href={pIdolPath(pIdol.id)}>
@@ -80,6 +92,8 @@ function PIdolEntry({ pIdol, idol, skillCards, pItems }) {
                 href={cardPath(e)}
                 src={gkImg(e).icon}
                 name={e.name}
+                plan={e.plan}
+                planName={planName(e.plan)}
                 size={32}
               />
             </li>
@@ -90,6 +104,8 @@ function PIdolEntry({ pIdol, idol, skillCards, pItems }) {
                 href={itemPath(e)}
                 src={gkImg(e).icon}
                 name={e.name}
+                plan={e.plan}
+                planName={planName(e.plan)}
                 size={32}
               />
             </li>
@@ -115,6 +131,7 @@ export default async function WhatsNewPage({ params, searchParams }) {
   const query = await searchParams;
   const t = await getTranslations({ locale, namespace: "WhatsNew" });
   const t_dex = await getTranslations({ locale, namespace: "Dex" });
+  const planName = (plan) => plan && t_dex(`plans.${plan}`);
   const { days, page, pages } = additionsPage(DAYS, Number(query.page));
   const dayFormat = new Intl.DateTimeFormat(locale, {
     month: "short",
@@ -154,7 +171,7 @@ export default async function WhatsNewPage({ params, searchParams }) {
                 <Kind label={t_dex("tabs.p-idols")}>
                   <ul className={styles.pIdols}>
                     {g.pIdols.map((p) => (
-                      <PIdolEntry key={p.pIdol.id} {...p} />
+                      <PIdolEntry key={p.pIdol.id} {...p} planName={planName} />
                     ))}
                   </ul>
                 </Kind>
@@ -168,6 +185,8 @@ export default async function WhatsNewPage({ params, searchParams }) {
                           href={cardPath(e)}
                           src={gkImg(e).icon}
                           name={e.name}
+                          plan={e.plan}
+                          planName={planName(e.plan)}
                         />
                       </li>
                     ))}
@@ -183,6 +202,8 @@ export default async function WhatsNewPage({ params, searchParams }) {
                           href={itemPath(e)}
                           src={gkImg(e).icon}
                           name={e.name}
+                          plan={e.plan}
+                          planName={planName(e.plan)}
                         />
                       </li>
                     ))}

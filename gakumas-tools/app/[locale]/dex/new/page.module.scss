@@ -160,6 +160,7 @@
 }
 
 .entryName {
+  flex: 1;
   min-width: 0;
   font-size: tokens.$text-sm;
   font-weight: tokens.$weight-semibold;
@@ -216,4 +217,8 @@
   padding: 0 tokens.$space-2;
   font-size: tokens.$text-sm;
   color: tokens.$surface-ink-muted;
+}
+
+.plan {
+  flex-shrink: 0;
 }
