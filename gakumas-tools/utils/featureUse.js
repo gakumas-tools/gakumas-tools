@@ -13,7 +13,8 @@ export const FEATURE_USE = "featureUse";
 // listing a run on its stage's page from under the result: List pressed,
 // sign-in from it, and listed; then the simulator's sharing: its URL button,
 // Share opened, the loadout link copied (or a result's), image saved, posted
-// to X, and for the result: sign-in from it, and its link made; then the
+// to X, and for the result: its part shown signed out or signed in, sign-in
+// from it, and its link made; then the
 // pages for players: a P-idol's page opened, the H.I.F top 100 opened, and a
 // P-idol picked from the home page's newest, then a tap in the home page's
 // current contest season, and a tap on a stage or P-idol page's most used
@@ -52,6 +53,8 @@ export const FEATURE_EVENTS = [
   "shareLinkCopied",
   "shareImageSaved",
   "shareToX",
+  "shareResultSignedOut",
+  "shareResultShown",
   "shareResultSignIn",
   "shareResultMade",
   "pIdolPageOpened",
