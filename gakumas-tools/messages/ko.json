@@ -660,7 +660,12 @@
     "addFromMemories": "저장한 메모리의 카드 추가",
     "removeAll": "모두 삭제",
     "addPlanCards": "플랜의 SSR·SR 카드 모두 추가",
-    "planHint": "플랜의 SSR·SR 카드와 P아이템을 모두 강화된 상태, 커스텀 없이 추가했습니다. 가지고 있지 않은 것도 포함됩니다."
+    "planHint": "플랜의 SSR·SR 카드와 P아이템을 모두 강화된 상태, 커스텀 없이 추가했습니다. 가지고 있지 않은 것도 포함됩니다.",
+    "compose": "메모리 합성 (メモリー合成)",
+    "composeHint": "합성할 메모리(合成先)를 고르면, 그 메모리의 스킬 카드 1장을 후보(候補) 1장과 바꾸는 모든 경우를 시험합니다. 다른 메모리와 P아이템은 잠깁니다. 커스텀한 스킬 카드는 바꿀 수 없고, 재료 메모리의 커스텀한 스킬 카드는 후보가 되지 않습니다. 고른 메모리를 다시 탭하면 원래대로 돌아갑니다.",
+    "composeTarget": "합성할 메모리",
+    "composeMemory": "메모리 {number}",
+    "composeCandidateHint": "재료로 쓸 메모리의 스킬 카드를 커스텀 없이 추가하세요."
   },
   "SimulatorLoadoutImporterModal": {
     "title": "스크린샷에서 편성 불러오기",

@@ -21,6 +21,9 @@ import { EntityTypes } from "@/utils/entities";
 import { explore } from "@/utils/loadoutExplorer/explore";
 import {
   applyMoves,
+  composeCandidates,
+  composeFixedLocks,
+  composeLocks,
   defaultLocks,
   loadoutIdentity,
   memoryCandidates,
@@ -53,6 +56,8 @@ function LoadoutExplorerModal() {
   const { memories, memoriesLoading, fetchMemories } = useContext(DataContext);
   const { setModal, closeModal } = useContext(ModalContext);
   const [locks, setLocks] = useState(() => defaultLocks(loadout));
+  // メモリー合成: the 合成先's card group, or null for the usual search.
+  const [compose, setCompose] = useState(null);
   const [cards, setCards] = useState([]);
   const [pItemIds, setPItemIds] = useState([]);
   const [planAdded, setPlanAdded] = useState(false);
@@ -69,36 +74,65 @@ function LoadoutExplorerModal() {
 
   const identity = useMemo(() => loadoutIdentity(loadout), [loadout]);
   const idolId = PIdols.getById(identity.pIdolId)?.idolId;
-  const candidates = { cards, pItemIds };
+  const composing = compose != null;
+  const fixed = useMemo(
+    () => (composing ? composeFixedLocks(loadout, compose) : new Set()),
+    [loadout, compose],
+  );
+  const candidates = composing ? composeCandidates({ cards }) : { cards, pItemIds };
   const swapCount = singleMoves(loadout, candidates, { locks }).length;
   const running = !!progress;
   const count = swapCount;
 
   const toggleLock = (slot) =>
+    !fixed.has(slot) &&
     setLocks((cur) => {
       const next = new Set(cur);
       next.has(slot) ? next.delete(slot) : next.add(slot);
       return next;
     });
 
+  // In メモリー合成 a 候補 has no カスタム, so the picker offers none.
   const pickCard = (index) =>
     setModal(
       <EntityPickerModal
         type={EntityTypes.SKILL_CARD}
         id={cards[index]?.id}
-        customizations={cards[index]?.customizations}
+        customizations={composing ? undefined : cards[index]?.customizations}
         onPick={(card) =>
           setCards((cur) => {
             const next = [...cur];
-            next[index] = { customizations: next[index]?.customizations || {}, id: card.id };
+            next[index] = {
+              customizations: composing ? {} : next[index]?.customizations || {},
+              id: card.id,
+            };
             return next;
           })
         }
-        onCustomize={(customizations) =>
-          setCards((cur) => cur.map((c, i) => (i == index ? { ...c, customizations } : c)))
+        onCustomize={
+          composing
+            ? undefined
+            : (customizations) =>
+                setCards((cur) => cur.map((c, i) => (i == index ? { ...c, customizations } : c)))
         }
       />,
     );
+
+  // Picking the 合成先 locks the rest; picking it again goes back to the
+  // usual search. 候補 lose their カスタム and P-items in it.
+  const chooseCompose = (group) => {
+    setResult(null);
+    if (compose == group) {
+      setCompose(null);
+      setLocks(defaultLocks(loadout));
+      return;
+    }
+    setCompose(group);
+    setLocks(composeLocks(loadout, group));
+    setCards((cur) => composeCandidates({ cards: cur }).cards);
+    setPItemIds([]);
+    setPlanAdded(false);
+  };
 
   const pickPItem = (index) =>
     setModal(
@@ -143,6 +177,7 @@ function LoadoutExplorerModal() {
 
   async function run() {
     countUse("explorerRun");
+    if (composing) countUse("explorerCompose");
     const controller = new AbortController();
     abortRef.current = controller;
     setResult(null);
@@ -173,7 +208,9 @@ function LoadoutExplorerModal() {
             controller.signal,
           ),
       };
-      const found = await explore(loadout, candidates, { ...options, locks });
+      // メモリー合成 swaps one card: every pair is ranked, none cut.
+      const search = composing ? { depth: 1, keep: Infinity } : {};
+      const found = await explore(loadout, candidates, { ...options, ...search, locks });
       if (found) setResult(found);
     } catch (e) {
       if (!controller.signal.aborted) {
@@ -198,7 +235,7 @@ function LoadoutExplorerModal() {
         {...content}
         idolId={idolId}
         size="fill"
-        onClick={running ? undefined : () => toggleLock(slot)}
+        onClick={running || fixed.has(slot) ? undefined : () => toggleLock(slot)}
         showEmptyPlaceholder
       />
       {locks.has(slot) && <FaLock className={styles.lockBadge} aria-label={t("locked")} />}
@@ -214,6 +251,23 @@ function LoadoutExplorerModal() {
       <div className={styles.body}>
         <p className={styles.help}>{t("help")}</p>
 
+        <h4 className={styles.heading}>{t("compose")}</h4>
+        <p className={styles.hint}>{t("composeHint")}</p>
+        <div className={styles.actions}>
+          <span className={styles.label}>{t("composeTarget")}</span>
+          {loadout.skillCardIdGroups.map((_, g) => (
+            <Button
+              key={g}
+              size="sm"
+              style={compose == g ? "primary" : "default"}
+              disabled={running}
+              onClick={() => chooseCompose(g)}
+            >
+              {t("composeMemory", { number: g + 1 })}
+            </Button>
+          ))}
+        </div>
+
         <h4 className={styles.heading}>{t("loadout")}</h4>
         <p className={styles.hint}>{t("lockHint")}</p>
         <div className={styles.slots}>
@@ -228,7 +282,9 @@ function LoadoutExplorerModal() {
         ))}
 
         <h4 className={styles.heading}>{t("candidates")}</h4>
-        <p className={styles.hint}>{t("candidateHint")}</p>
+        <p className={styles.hint}>
+          {t(composing ? "composeCandidateHint" : "candidateHint")}
+        </p>
         <div className={styles.slots}>
           {cards.map((card, i) => (
             <div key={`c${i}`} className={styles.candidate}>
@@ -236,7 +292,7 @@ function LoadoutExplorerModal() {
                 <EntityIcon
                   type={EntityTypes.SKILL_CARD}
                   id={card.id}
-                  customizations={card.customizations}
+                  customizations={composing ? undefined : card.customizations}
                   idolId={idolId}
                   size="fill"
                   onClick={running ? undefined : () => pickCard(i)}
@@ -276,10 +332,12 @@ function LoadoutExplorerModal() {
           <Button size="sm" disabled={running} onClick={() => pickCard(cards.length)}>
             {t("addCard")}
           </Button>
-          <Button size="sm" disabled={running} onClick={() => pickPItem(pItemIds.length)}>
-            {t("addPItem")}
-          </Button>
-          {status == "authenticated" && (
+          {!composing && (
+            <Button size="sm" disabled={running} onClick={() => pickPItem(pItemIds.length)}>
+              {t("addPItem")}
+            </Button>
+          )}
+          {!composing && status == "authenticated" && (
             <Button
               size="sm"
               disabled={running || memoriesLoading || !memories.length}
@@ -288,9 +346,11 @@ function LoadoutExplorerModal() {
               {t("addFromMemories")}
             </Button>
           )}
-          <Button size="sm" disabled={running || planAdded} onClick={addPlanCards}>
-            {t("addPlanCards")}
-          </Button>
+          {!composing && (
+            <Button size="sm" disabled={running || planAdded} onClick={addPlanCards}>
+              {t("addPlanCards")}
+            </Button>
+          )}
           {cards.length + pItemIds.length > 1 && (
             <Button size="sm" disabled={running} onClick={clearCandidates}>
               {t("removeAll")}

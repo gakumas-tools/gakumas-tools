@@ -660,7 +660,12 @@
     "addFromMemories": "添加我的回忆卡中的卡",
     "removeAll": "全部移除",
     "addPlanCards": "添加该培育方针的所有SSR和SR卡",
-    "planHint": "已添加该培育方针的所有SSR和SR卡及P道具(强化后、无自定义),包括你可能没有的。"
+    "planHint": "已添加该培育方针的所有SSR和SR卡及P道具(强化后、无自定义),包括你可能没有的。",
+    "compose": "回忆合成（メモリー合成）",
+    "composeHint": "选择合成目标回忆（合成先）后，模拟器会尝试把其中1张技能卡换成1张候补（候補）的所有组合。另一份回忆和P道具会被锁定。自定义过的技能卡不能被替换，素材回忆中自定义过的技能卡也不会成为候补。再次点击所选回忆即可恢复。",
+    "composeTarget": "合成目标",
+    "composeMemory": "回忆卡 {number}",
+    "composeCandidateHint": "请添加作为素材的回忆中的技能卡（不含自定义）。"
   },
   "SimulatorLoadoutImporterModal": {
     "title": "从截图导入编组",

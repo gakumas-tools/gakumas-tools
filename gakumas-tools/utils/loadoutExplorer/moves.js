@@ -212,3 +212,37 @@ export function planCandidates(loadout, candidates = {}, { produceExam = false }
     .map(({ id }) => id);
   return addCandidates(loadout, candidates, cards, pItemIds);
 }
+
+// メモリー合成: one card of the 合成先 (the loadout's card group `group`) is
+// swapped for a 候補 from the material memory. The slots a compose can't
+// touch: every other group's cards and every P-item, and the group's
+// customized cards (a customized card can't be the one swapped).
+export function composeFixedLocks(loadout, group) {
+  const { cards, items } = slotsOf(loadout);
+  const fixed = [
+    ...cards.filter(({ slot }) => {
+      const { group: g, index } = parseSlot(slot);
+      return g != group || !!customizationKey(loadout.customizationGroups[g]?.[index]);
+    }),
+    ...items,
+  ];
+  return new Set(fixed.map(({ slot }) => slot));
+}
+
+// The locks a compose starts with: the fixed ones and the default ones.
+export function composeLocks(loadout, group) {
+  return new Set([...defaultLocks(loadout), ...composeFixedLocks(loadout, group)]);
+}
+
+// The 候補 of a compose: the candidate cards with no カスタム (a customized
+// card in the material isn't a 候補), each once, and no P-items.
+export function composeCandidates(candidates) {
+  const seen = new Set();
+  const cards = [];
+  for (const { id } of candidates.cards || []) {
+    if (!id || seen.has(id)) continue;
+    seen.add(id);
+    cards.push({ id, customizations: {} });
+  }
+  return { cards, pItemIds: [] };
+}
