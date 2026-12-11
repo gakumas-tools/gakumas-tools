@@ -495,7 +495,7 @@ export default function Simulator() {
         {stage.lesson ? (
           <Alert>{t("lessonParams")}</Alert>
         ) : stage.type !== "contest" ? (
-          <Alert>{t("enterPercents")}</Alert>
+          <p className={styles.percentHint}>{t("enterPercents")}</p>
         ) : (
           <div className={styles.percentRow}>
             <ButtonGroup

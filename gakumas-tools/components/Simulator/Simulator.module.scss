@@ -31,6 +31,12 @@
   }
 }
 
+.percentHint {
+  margin: 0;
+  font-size: tokens.$text-xs;
+  color: tokens.$surface-ink-muted;
+}
+
 .percentRow {
   display: flex;
   align-items: center;
