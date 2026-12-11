@@ -12,6 +12,10 @@ test("gain is score plus floor(score × %), as the game showed", () => {
   assert.equal(lessonGain(54, 17), 63);
   assert.equal(lessonGain(41, 17), 47);
   assert.equal(lessonGain(165, 17), 193);
+  // Two lessons that ended at PERFECT, Vi 17.0%: PERFECT 50 → +58 and
+  // PERFECT 140 → +163.
+  assert.equal(lessonGain(50, 17), 58);
+  assert.equal(lessonGain(140, 17), 163);
   assert.equal(lessonGain(100, 16.7), 116);
   assert.equal(lessonGain(80, 0), 80);
   assert.equal(lessonGain(80), 80);

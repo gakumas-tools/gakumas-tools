@@ -26,6 +26,7 @@ import {
 } from "./ingameFixtures.mjs";
 
 const FIXTURES = [
+  "training-lesson-perfect-stop",
   "training-exam-impression",
   "training-exam-motivation",
   "training-lesson-cost-reduction",
