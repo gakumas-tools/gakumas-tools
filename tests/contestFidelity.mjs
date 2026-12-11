@@ -153,6 +153,10 @@ const FIXTURES = [
   "contest-rehearsal-s57-g1886-s3u2",
   "contest-rehearsal-s57-g1894-s2u1",
   "contest-rehearsal-s57-g1894-s2u2",
+  "contest-rehearsal-s57-g1915-s1u1",
+  "contest-rehearsal-s57-g1915-s1u2",
+  "contest-rehearsal-s57-g1915-r2-s1u1",
+  "contest-rehearsal-s57-g1915-r2-s1u2",
 ];
 
 function getTypeMultipliers(capture) {
