@@ -252,7 +252,6 @@ export default async function StagePage({ params }) {
       {stageTexts.length > 0 && (
         <section className={styles.section}>
           <h2>{t("stageTexts")}</h2>
-          <p className={styles.note}>{t("stageTextsNote")}</p>
           {stageTexts.map(({ recommendedEffect, lines }) => (
             <div key={recommendedEffect} className={styles.branch}>
               <h3>
@@ -294,7 +293,6 @@ export default async function StagePage({ params }) {
       {contestTexts.length > 0 && (
         <section className={styles.section}>
           <h2>{t("stagePItem")}</h2>
-          <p className={styles.note}>{t("stagePItemNote")}</p>
           <ul className={`${styles.list} ${styles.effectLines}`}>
             {contestTexts.map((line, i) => (
               <li key={i} className={styles.effectLine}>
@@ -331,9 +329,6 @@ export default async function StagePage({ params }) {
 
       <section className={styles.section}>
         <h2>{idolRoad ? t("topRunsPerPIdol") : t("topRuns")}</h2>
-        {idolRoad && runs.length > 0 && (
-          <p className={styles.note}>{t("perPIdolNote")}</p>
-        )}
         {!runs.length ? (
           <p className={styles.note}>{t("noRuns")}</p>
         ) : idolRoad ? (

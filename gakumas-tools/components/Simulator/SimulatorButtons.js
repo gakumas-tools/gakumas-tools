@@ -1,13 +1,10 @@
 "use client";
-import { memo, useContext, useEffect, useRef, useState } from "react";
+import { memo, useContext } from "react";
 import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
 import {
-  FaCheck,
-  FaCircleExclamation,
   FaFileImport,
   FaFlask,
-  FaRegCopy,
   FaRegFloppyDisk,
   FaRegTrashCan,
   FaShareNodes,
@@ -19,7 +16,6 @@ import LoadoutsModal from "@/components/SimulationRuns/LoadoutsModal";
 import useSimulatorShare from "@/components/ShareModal/useSimulatorShare";
 import LoadoutContext from "@/contexts/LoadoutContext";
 import ModalContext from "@/contexts/ModalContext";
-import { countUse } from "@/utils/countUse";
 import styles from "./Simulator.module.scss";
 
 const LoadoutExplorerModal = dynamic(
@@ -40,15 +36,6 @@ function SimulatorButtons({ run }) {
     useContext(LoadoutContext);
   const { setModal } = useContext(ModalContext);
   const openShare = useSimulatorShare(run);
-  const [copyStatus, setCopyStatus] = useState(null);
-  const copiedTimerRef = useRef(null);
-
-  useEffect(
-    () => () => {
-      if (copiedTimerRef.current) clearTimeout(copiedTimerRef.current);
-    },
-    [],
-  );
 
   return (
     <div className={styles.buttons} data-export-hide="true">
@@ -108,49 +95,14 @@ function SimulatorButtons({ run }) {
       )}
 
       {!!simulatorUrl && (
-        <>
-          <Button
-            style="blue-secondary"
-            size="sm"
-            title={copyStatus === "failed" ? t("copyFailed") : undefined}
-            ariaLabel={copyStatus === "failed" ? t("copyFailed") : undefined}
-            onClick={async () => {
-              let status = "copied";
-              try {
-                await navigator.clipboard.writeText(simulatorUrl);
-                countUse("simulatorUrlCopied");
-              } catch (err) {
-                console.error(err);
-                status = "failed";
-              }
-              setCopyStatus(status);
-              if (copiedTimerRef.current) {
-                clearTimeout(copiedTimerRef.current);
-              }
-              copiedTimerRef.current = setTimeout(
-                () => setCopyStatus(null),
-                3000,
-              );
-            }}
-          >
-            {copyStatus === "copied" ? (
-              <FaCheck className={styles.copied} />
-            ) : copyStatus === "failed" ? (
-              <FaCircleExclamation className={styles.copyFailed} />
-            ) : (
-              <FaRegCopy />
-            )}
-            <span className={styles.buttonText}>URL</span>
-          </Button>
-          <Button
-            style="blue-secondary"
-            size="sm"
-            onClick={() => openShare("loadout")}
-          >
-            <FaShareNodes />
-            <span className={styles.buttonText}>{t("share")}</span>
-          </Button>
-        </>
+        <Button
+          style="blue-secondary"
+          size="sm"
+          onClick={() => openShare("loadout")}
+        >
+          <FaShareNodes />
+          <span className={styles.buttonText}>{t("share")}</span>
+        </Button>
       )}
     </div>
   );

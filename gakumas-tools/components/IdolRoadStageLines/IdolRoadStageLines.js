@@ -1,35 +1,67 @@
-import { memo } from "react";
+import { memo, useContext } from "react";
 import { useTranslations } from "next-intl";
+import { FaChevronRight } from "react-icons/fa6";
 import { IdolRoad, Stages } from "gakumas-data";
-import GuideSection from "@/components/CalculatorGuide/GuideSection";
+import Modal from "@/components/Modal";
+import ModalContext from "@/contexts/ModalContext";
 import { Link } from "@/i18n/routing";
 import c from "@/utils/classNames";
 import styles from "./IdolRoadStageLines.module.scss";
 
 // An Idol Road stage's 応援/トラブル lines and stage P-item for the P-idol's
-// おすすめ効果, in in-game wording, so a player can see why a parameter
-// jumps on a turn; for a contest stage, its stage P-item as the game words
-// it. Nothing for other stages, or when there are no lines.
+// おすすめ効果, or a contest stage's P-item, in in-game wording: a small chip
+// beside the stage that opens them. Nothing for other stages, or when there
+// are no lines.
 function IdolRoadStageLines({ stage, pIdolId }) {
   const t = useTranslations("IdolRoadStageLines");
-  let title, branch;
+  const { setModal } = useContext(ModalContext);
+  let title, label, branch;
   if (stage?.type === "idolRoad") {
     const effect = IdolRoad.getRecommendedEffect(pIdolId);
     branch = IdolRoad.getStageTexts(Number(stage.id)).find(
       (b) => b.recommendedEffect === effect,
     );
     title = t("title", { effect });
+    label = `${t("support")}/${t("trouble")}`;
   } else if (stage?.type === "contest") {
     const lines = Stages.getTexts(Number(stage.id));
     branch = lines.length ? { lines } : null;
     title = t("contestTitle");
+    label = t("pItem");
   }
   if (!branch) return null;
 
   return (
-    <GuideSection title={title}>
+    <button
+      type="button"
+      className={styles.chip}
+      title={title}
+      aria-haspopup="dialog"
+      data-export-hide="true"
+      onClick={() =>
+        setModal(
+          <StageLinesModal
+            title={title}
+            lines={branch.lines}
+            stageId={stage.id}
+          />,
+        )
+      }
+    >
+      {label}
+      <FaChevronRight aria-hidden="true" />
+    </button>
+  );
+}
+
+function StageLinesModal({ title, lines, stageId }) {
+  const t = useTranslations("IdolRoadStageLines");
+  const { closeModal } = useContext(ModalContext);
+  return (
+    <Modal>
+      <h3>{title}</h3>
       <ul className={styles.lines}>
-        {branch.lines.map((line, i) => (
+        {lines.map((line, i) => (
           <li key={i} className={styles.line}>
             <span className={styles.turn}>
               {line.turn != null && t("turnN", { n: line.turn })}
@@ -54,11 +86,12 @@ function IdolRoadStageLines({ stage, pIdolId }) {
       </ul>
       <Link
         className={styles.more}
-        href={`/dex/reference/stages/${stage.id}`}
+        href={`/dex/reference/stages/${stageId}`}
+        onClick={closeModal}
       >
         {t("stagePage")}
       </Link>
-    </GuideSection>
+    </Modal>
   );
 }
 
