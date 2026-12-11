@@ -1326,6 +1326,6 @@
     "clearScore": "CLEAR",
     "perfectScore": "PERFECT",
     "bonusPercent": "파라미터 보너스(%)",
-    "note": "레슨 화면대로 CLEAR와 PERFECT를 입력하세요(PERFECT가 없으면 비워 두세요). 마지막 목표에 도달하면 레슨이 끝납니다(CLEAR는 게임에서 확인, PERFECT는 미확인). 파라미터 보너스는 프로듀스 화면의 해당 파라미터 %입니다."
+    "note": "레슨 화면대로 CLEAR와 PERFECT를 입력하세요(PERFECT가 없으면 비워 두세요). 마지막 목표에 도달하면 턴이 남아 있어도 레슨이 끝납니다. 파라미터 보너스는 프로듀스 화면의 해당 파라미터 %입니다."
   }
 }

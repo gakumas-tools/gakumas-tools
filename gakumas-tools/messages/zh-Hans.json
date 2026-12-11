@@ -1326,6 +1326,6 @@
     "clearScore": "CLEAR",
     "perfectScore": "PERFECT",
     "bonusPercent": "属性加成(%)",
-    "note": "按课程画面输入CLEAR和PERFECT（没有PERFECT则留空），达到最后一个目标时课程结束（CLEAR已在游戏中确认，PERFECT尚未确认）。属性加成为培育画面上该属性的%。"
+    "note": "按课程画面输入CLEAR和PERFECT（没有PERFECT则留空），达到最后一个目标时课程即结束，即使还有剩余回合。属性加成为培育画面上该属性的%。"
   }
 }
