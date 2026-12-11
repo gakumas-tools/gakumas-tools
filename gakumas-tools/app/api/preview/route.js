@@ -17,7 +17,9 @@ import {
   renderImage,
 } from "@/utils/og";
 import { routing } from "@/i18n/routing";
+import { connect } from "@/utils/mongodb";
 import { loadTextFonts } from "@/utils/ogTextFont";
+import { getSharedRun } from "@/utils/sharedRuns";
 import { formatStageNameText } from "@/utils/stages";
 import { createPngCache, fetchAsPng } from "@/utils/pngCache";
 import { previewLoadoutFromSearchParams } from "@/utils/previewLoadout";
@@ -40,6 +42,21 @@ async function sharedStage(searchParams, loadout, locale) {
   };
 }
 
+// A shared run's mean as the server simulated it, read by the run's id so a
+// link can't name its own score. Null when there's none or the read fails.
+async function sharedRunMean(id) {
+  if (!id) return { mean: null, failed: false };
+  try {
+    const { db } = await connect();
+    const run = await getSharedRun(db, id);
+    const mean = run?.stats?.mean;
+    return { mean: Number.isFinite(mean) ? mean : null, failed: false };
+  } catch (error) {
+    console.error("preview: shared run read failed", error);
+    return { mean: null, failed: true };
+  }
+}
+
 export async function GET(request) {
   const url = new URL(request.url);
   const loadout = boundPreviewLoadout(
@@ -53,11 +70,19 @@ export async function GET(request) {
   const locale = routing.locales.includes(requested)
     ? requested
     : routing.defaultLocale;
-  const { stageName, params } = await sharedStage(
-    url.searchParams,
-    loadout,
-    locale,
-  );
+  const [{ stageName, params }, run] = await Promise.all([
+    sharedStage(url.searchParams, loadout, locale),
+    sharedRunMean(url.searchParams.get("run")),
+  ]);
+  const score =
+    stageName && run.mean != null
+      ? {
+          label: (await getTranslations({ locale, namespace: "SharedRun" }))(
+            "mean",
+          ),
+          value: Math.round(run.mean).toLocaleString(locale),
+        }
+      : null;
 
   const layout = previewLayout(
     Math.min(skillCardIdGroups.length, MAX_GROUPS),
@@ -84,10 +109,12 @@ export async function GET(request) {
   // glyphs come from loadTextFonts; without them it's tried again in a minute.
   const [fonts, textFonts] = await Promise.all([
     loadFonts(stageName ? locale : undefined),
-    stageName ? loadTextFonts(stageName, locale) : [],
+    stageName ? loadTextFonts(stageName + (score?.label ?? ""), locale) : [],
   ]);
   const missingGlyphs =
-    !!stageName && /[^\u0000-\u024f]/.test(stageName) && !textFonts.length;
+    !!stageName &&
+    /[^\u0000-\u024f]/.test(stageName + (score?.label ?? "")) &&
+    !textFonts.length;
 
   return renderImage(
     (
@@ -101,13 +128,14 @@ export async function GET(request) {
         layout={layout}
         stageName={stageName}
         params={params}
+        score={score}
       />
     ),
     {
       ...OG_SIZE,
       fonts: [...fonts, ...textFonts],
       headers: {
-        "Cache-Control": anyFailed || missingGlyphs
+        "Cache-Control": anyFailed || missingGlyphs || run.failed
           ? PREVIEW_RETRY_CACHE_CONTROL
           : PREVIEW_CACHE_CONTROL,
       },

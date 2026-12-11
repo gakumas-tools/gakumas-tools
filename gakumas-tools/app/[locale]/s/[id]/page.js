@@ -31,10 +31,13 @@ async function openedByOwner(id) {
   }
 }
 
-function previewQuery(run) {
+// The run's id lets the image show the score the server simulated for it.
+function previewQuery(run, locale) {
   const searchParams = run.linkLoadouts?.length
     ? loadoutsToSearchParams(run.linkLoadouts)
     : loadoutToSearchParams(run);
+  searchParams.set("run", run.id);
+  searchParams.set("locale", locale);
   return searchParams.toString();
 }
 
@@ -44,7 +47,7 @@ export async function generateMetadata({ params }) {
   if (!run) return {};
   const metadata = await generateMetadataForSharedRun(run, locale);
   metadata.openGraph.images = [
-    { url: `/api/preview?${previewQuery(run)}`, ...OG_SIZE },
+    { url: `/api/preview?${previewQuery(run, locale)}`, ...OG_SIZE },
   ];
   return metadata;
 }
