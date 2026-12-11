@@ -3,23 +3,22 @@
 
 .page {
   width: 100%;
-  max-width: 880px;
+  max-width: 1040px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: tokens.$space-4;
-  padding: tokens.$space-4;
-  @include mixins.card;
+  gap: tokens.$space-3;
+  padding: tokens.$space-2 0;
 }
 
 .header {
   display: flex;
   flex-direction: column;
-  gap: tokens.$space-2;
+  gap: tokens.$space-1;
+  padding: 0 tokens.$space-2;
 
   h1 {
-    font-size: tokens.$text-xl;
-    font-weight: tokens.$weight-heavy;
+    @include mixins.title;
   }
 
   p {
@@ -29,46 +28,153 @@
   }
 }
 
+// One card a day: the date on the left on wide screens, on top on phones.
 .day {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: tokens.$space-3;
+  padding: tokens.$space-4;
+  @include mixins.card;
+
+  @media (min-width: 720px) {
+    grid-template-columns: 120px 1fr;
+  }
+}
+
+.date {
+  @include mixins.heading;
+
+  time {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 tokens.$space-2;
+
+    @media (min-width: 720px) {
+      flex-direction: column;
+      position: sticky;
+      top: 80px;
+    }
+  }
+}
+
+.year {
+  font-size: tokens.$text-xs;
+  font-weight: tokens.$weight-bold;
+  color: tokens.$surface-ink-subtle;
+}
+
+.dayBody {
+  min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: tokens.$space-2;
-  padding-top: tokens.$space-3;
-  border-top: 1px solid tokens.$surface-border;
-
-  h2 {
-    font-weight: tokens.$weight-heavy;
-  }
+  gap: tokens.$space-3;
 }
 
 .kind {
   display: flex;
   flex-direction: column;
-  gap: tokens.$space-1;
+  gap: tokens.$space-2;
 
   h3 {
-    font-size: tokens.$text-sm;
-    color: tokens.$surface-ink-muted;
+    @include mixins.label;
+    font-size: tokens.$text-xs;
   }
 }
 
-.icons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: tokens.$space-2;
+.pIdols,
+.entries,
+.stages,
+.pIdolOwn {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+.pIdols {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: tokens.$space-2;
+}
+
+.pIdol {
+  display: flex;
+  flex-direction: column;
+  gap: tokens.$space-2;
+  padding: tokens.$space-2;
+  border-radius: tokens.$radius-lg;
+  background-color: tokens.$surface-muted;
+}
+
+.pIdolHead {
+  display: flex;
+  align-items: center;
+  gap: tokens.$space-3;
+  color: inherit;
+  text-decoration: none;
+
+  &:hover .idolName {
+    text-decoration: underline;
+  }
+}
+
+.pIdolName {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.idolName {
+  @include mixins.heading;
+}
+
+.pIdolTitle {
+  font-size: tokens.$text-sm;
+  color: tokens.$surface-ink-muted;
+}
+
+.pIdolOwn {
+  display: flex;
+  flex-direction: column;
+  gap: tokens.$space-1;
+}
+
+.entries {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: tokens.$space-1 tokens.$space-3;
+}
+
+.entry {
+  display: flex;
+  align-items: center;
+  gap: tokens.$space-2;
+  padding: 2px;
+  border-radius: tokens.$radius-md;
+  color: inherit;
+  text-decoration: none;
+
+  &:hover {
+    background-color: tokens.$fill-muted-hover;
+  }
+}
+
+.entryName {
+  min-width: 0;
+  font-size: tokens.$text-sm;
+  font-weight: tokens.$weight-semibold;
+  line-height: 1.3;
+}
+
 .icon {
   position: relative;
+  flex-shrink: 0;
   display: block;
-  width: 56px;
   aspect-ratio: 1;
   border-radius: tokens.$radius-icon;
   box-shadow: tokens.$shadow-icon;
   overflow: hidden;
+  background-color: tokens.$icon-bg;
 
   img {
     object-fit: cover;
@@ -76,18 +182,22 @@
 }
 
 .stages {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: tokens.$space-2;
+}
+
+.stage {
   display: flex;
   flex-direction: column;
   gap: tokens.$space-1;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  padding: tokens.$space-2;
+  color: inherit;
+  text-decoration: none;
   font-size: tokens.$text-sm;
-
-  a {
-    color: inherit;
-    text-decoration: underline;
-  }
+  font-weight: tokens.$weight-semibold;
+  @include mixins.card-interactive;
+  box-shadow: 0 0 0 1px tokens.$surface-border;
 }
 
 .pages {
@@ -103,6 +213,7 @@
 }
 
 .note {
+  padding: 0 tokens.$space-2;
   font-size: tokens.$text-sm;
   color: tokens.$surface-ink-muted;
 }
