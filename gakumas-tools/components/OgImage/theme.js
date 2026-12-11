@@ -24,6 +24,10 @@ export const COLORS = {
   danceTint: "#eaf3fd",
   visualTint: "#fff5d4",
   staminaTint: "#e7f8ee",
+  vocalInk: "#d62a6e",
+  danceInk: "#1470d0",
+  visualInk: "#e89e00",
+  staminaInk: "#00934a",
 };
 
 export const SCENARIO_COLORS = {
