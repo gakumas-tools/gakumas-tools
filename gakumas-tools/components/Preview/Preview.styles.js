@@ -1,4 +1,9 @@
-import { CARD_SHADOW, COLORS } from "@/components/OgImage/theme";
+import {
+  CARD_SHADOW,
+  COLORS,
+  FONT_FAMILY,
+} from "@/components/OgImage/theme";
+import { TEXT_FONT_FAMILY } from "@/utils/ogTextFont";
 import { OG_SIZE } from "@/utils/og";
 
 export const PREVIEW_PADDING = 16;
@@ -13,11 +18,12 @@ const COST_HEIGHT = 24;
 const FOOTER_GAP = 12;
 export const FOOTER_SIZE = 20;
 const FOOTER_HEIGHT = 22;
+const STAGE_HEIGHT = 26;
 
 const GROUP_WIDTH = CARD_SIZE * 6 + ICON_GAP * 5;
 const COLUMN_GAP = 24;
 
-function naturalSize(groupCount, isEmpty, columns) {
+function naturalSize(groupCount, isEmpty, columns, hasStage) {
   const rows = Math.ceil(groupCount / columns);
   const group =
     GROUP_GAP +
@@ -33,6 +39,7 @@ function naturalSize(groupCount, isEmpty, columns) {
     height:
       PREVIEW_PADDING * 2 +
       CARD_PADDING * 2 +
+      (hasStage ? STAGE_HEIGHT + GROUP_GAP : 0) +
       ITEM_SIZE +
       EDGE +
       group * rows +
@@ -41,10 +48,10 @@ function naturalSize(groupCount, isEmpty, columns) {
   };
 }
 
-export function previewLayout(groupCount, isEmpty) {
+export function previewLayout(groupCount, isEmpty, hasStage = false) {
   return [1, 2]
     .map((columns) => {
-      const size = naturalSize(groupCount, isEmpty, columns);
+      const size = naturalSize(groupCount, isEmpty, columns, hasStage);
       const scale = Math.min(
         OG_SIZE.width / size.width,
         OG_SIZE.height / size.height,
@@ -86,6 +93,36 @@ const styles = {
     padding: "0 4px",
   },
   row: { display: "flex", gap: ICON_GAP },
+  stageName: {
+    display: "flex",
+    height: STAGE_HEIGHT,
+    fontFamily: `Inter, ${TEXT_FONT_FAMILY}, ${FONT_FAMILY}`,
+    alignItems: "center",
+    color: COLORS.ink,
+    fontSize: 22,
+    fontWeight: 700,
+    whiteSpace: "nowrap",
+    overflow: "hidden",
+    textOverflow: "ellipsis",
+  },
+  itemsRow: {
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "center",
+    gap: ICON_GAP,
+  },
+  params: { display: "flex", gap: ICON_GAP },
+  param: {
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    minWidth: 60,
+    height: 32,
+    padding: "0 10px",
+    borderRadius: 16,
+    fontSize: 17,
+    fontWeight: 700,
+  },
   cardGroup: { display: "flex", flexDirection: "column", gap: COST_GAP },
   icon: {
     position: "relative",
@@ -153,6 +190,10 @@ const styles = {
     fontWeight: 700,
   },
   costValue: { color: COLORS.ink },
+  vocal: { backgroundColor: COLORS.vocalTint, color: COLORS.vocalInk },
+  dance: { backgroundColor: COLORS.danceTint, color: COLORS.danceInk },
+  visual: { backgroundColor: COLORS.visualTint, color: COLORS.visualInk },
+  stamina: { backgroundColor: COLORS.staminaTint, color: COLORS.staminaInk },
 };
 
 export default styles;
