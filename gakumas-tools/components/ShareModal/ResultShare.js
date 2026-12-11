@@ -1,5 +1,5 @@
 "use client";
-import { useContext, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { signIn, useSession } from "next-auth/react";
 import { FaXTwitter } from "react-icons/fa6";
@@ -35,6 +35,16 @@ export default function ResultShare({
   const [list, setList] = useState(listable);
   const [step, setStep] = useState("form");
   const [shared, setShared] = useState(null);
+
+  // Whether the player saw the result's part signed in (the form) or signed
+  // out (the sign-in wall), so the counts say which step loses those who
+  // open Share with a result but never make its link.
+  useEffect(() => {
+    if (status == "loading") return;
+    countUse(
+      status == "authenticated" ? "shareResultShown" : "shareResultSignedOut",
+    );
+  }, [status]);
 
   async function share() {
     if (step == "busy") return;
