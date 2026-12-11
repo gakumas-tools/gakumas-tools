@@ -561,6 +561,23 @@ Turn 2's hand has 意識の基本 and 表現の基本 in base form, because
 replay only finds 意識の基本+ to play on turn 2, and 表現の基本+ in turn 8's
 hand, if that upgrade happened.
 
+`contest-rehearsal-s57-g1894-s2u1` is a second play of that unit, with the
+same deck and P-items, ending at 4,862. Turn 1 plays 本番前夜+; turn 8's
+ダメダメクッキング+ upgrades turn 9's drawn hand, so turn 9 plays 幸せな時間+.
+Turns 2 to 12 give each drawn `hand` (U-h02..U-h12), and the draws fit the 19
+cards: the first pass ends at turn 7's ふれあい+. Besides score it checks 好印象,
+やる気 and 元気 where the log shows them. `expected` is read after the turn ends,
+so 元気 includes the next turn's start, e.g. 星のリトルプリンス's +2 on a
+ビジュアル turn.
+
+`contest-rehearsal-s57-g1894-s2u2` is 初陣 秦谷美鈴 5334 with 5364
+(1155/254/303, 体力 32; panel 1451/238/388%) with 初陣の証・美鈴, ending at 364.
+初星ライト（紫） fires on turn 4's もう少しだけ+ (元気 0 → 30, score 35 → 94), after
+初陣の証・美鈴's 発動予約 (やる気 3 → 11) at that turn's start. The loadout frame
+doesn't show the whole deck, so, as in `contest-rehearsal-s56-misuzu-5334-5364`,
+`skillCardIds` are the cards played, with two 表現の基本 (used on turns 10 and
+11), and no `hand`. It checks score each turn and やる気 where the log shows it.
+
 Stage 3 (`stageId` 220): 初星フラッグ（青）, as S56's 195. When a card that
 sets 強気 is used, it adds 全力値 5 and grows the card (+25 score, +1 hit),
 twice a stage. `contest-rehearsal-s57-s3u1` is ゆっくり、一歩ずつ 秦谷美鈴
