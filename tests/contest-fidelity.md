@@ -529,8 +529,8 @@ Free contest rehearsals, one play each.
 
 Stage 1 (`stageId` 218): 初星オブジェ（銀）. After a mental card, if 好調 is
 at 8 turns or more, 集中+6, then スコア+10 five turns later and +10 six turns
-later, three times a stage. Neither play below reaches 好調 8, so it never
-fires. `contest-rehearsal-s57-g1881-s1u1` is Fighting My Way 花海咲季 (体力 47;
+later, three times a stage. The g1881 plays never reach 好調 8, so it doesn't
+fire there; the g1915 plays below show it firing and landing. `contest-rehearsal-s57-g1881-s1u1` is Fighting My Way 花海咲季 (体力 47;
 panel 902/577/1187%) with 共に戦うタオル, ending at 2,332. It checks the whole
 play (turns 1–12, 13 actions) from the 詳細ログ: 好調 from 前途洋々 and
 大声援, 集中 from 表情の基本, 眼力 and 情熱ターン, and the scores of ファンサ,
@@ -544,6 +544,23 @@ after the turn ends. お茶会へようこそ♪ draws a card; neither fixture l
 hands, since no card played depends on the rest of the hand. Decrementing buffs
 (好調) are checked mid-turn or from the next turn's log, since a buff gained
 this turn doesn't tick down at its end.
+
+The four g1915 plays (two rehearsals, r1 and r2) give each turn's drawn `hand`
+from the 手札情報 frames U-h02..U-h12. `contest-rehearsal-s57-g1915-s1u1` is
+Tame-Lie-One-Step 紫雲清夏 (体力 36; panel 330/555/486%), ending at 1,604. 銀
+fires twice on turn 8, after 楽観的 (集中 5 → 11) and after 表情の基本 (集中
+11 → 19); its スコア+10s would land after turn 12, so none shows.
+`contest-rehearsal-s57-g1915-r2-s1u1` is the same idol, ending at 3,562: 銀
+fires on turns 5, 6 and 7 and its five landings show in the log as
+初星オブジェ（銀） lines, one on turn 10 (+295 at 555%) and two each on turns 11
+(+175 at 330%) and 12 (+258 at 486%). Each is (10 + 集中 25) × 1.5 for 好調 =
+52.5, rounded up to 53, then × the turn's %, rounded up, so the +10 takes 集中
+and 好調 like any card's score. `contest-rehearsal-s57-g1915-s1u2` (ending at
+1,107) and `contest-rehearsal-s57-g1915-r2-s1u2` (ending at 1,077) are
+日々、発見的ステップ！ 倉本千奈 (体力 23; panel 630/252/321%) with
+ときめきのいっぱい; 銀 fires on turn 10 in both, and 夏夜に咲く思い出+ fires on
+turns 6 and 11. A card in hand on two straight turns is listed twice in
+`skillCardIds`, since the harness can't redraw the card being played.
 
 Stage 2 (`stageId` 219): 初星ライト（紫）. The first time an active card
 follows another active card, the next active card that isn't L is used twice
