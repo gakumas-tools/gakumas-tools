@@ -1326,6 +1326,6 @@
     "clearScore": "CLEAR",
     "perfectScore": "PERFECT",
     "bonusPercent": "Parameter bonus (%)",
-    "note": "Enter CLEAR and PERFECT as the lesson shows them (leave PERFECT empty if it shows none); the lesson ends at the last one (seen in game at CLEAR; at PERFECT not yet confirmed). The parameter bonus is the lesson stat's % from the produce screen."
+    "note": "Enter CLEAR and PERFECT as the lesson shows them (leave PERFECT empty if it shows none); the lesson ends as soon as it reaches the last one, even with turns left. The parameter bonus is the lesson stat's % from the produce screen."
   }
 }
