@@ -131,6 +131,9 @@ export default async function PIdolPage({ params }) {
                 })}
               </span>
             )}
+            {pIdol.preview && (
+              <span className={entityStyles.tag}>{t_stagePage("preview")}</span>
+            )}
           </div>
         </div>
       </header>

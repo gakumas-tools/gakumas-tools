@@ -475,6 +475,7 @@
     "supportBonus": "% de bonificación de apoyo",
     "multiplierNote": "※ El multiplicador de puntuación no es preciso con parámetros superiores a 2400.",
     "previewNote": "※ La vista previa de la etapa se basa solo en los objetos P y los criterios anunciados. Aún no se conocen los tipos de turno.",
+    "entityPreviewNote": "※ Aún no confirmado en el juego: {names}. Sus efectos provienen del anuncio y pueden cambiar.",
     "sharedNote": "Alguien compartió esta configuración. Toca {simulate} para ver su puntuación.",
     "idolRoadMissingData": "{missing, select, idolRow {El simulador aún no tiene los criterios ni los turnos de esta etapa para esta idol, así que la puntuación puede diferir del juego.} other {El simulador aún no tiene los efectos de apoyo (応援効果) de esta etapa para P-idols de {effect, select, goodConditionTurns {Buen estado} concentration {Concentración} goodImpressionTurns {Buena impresión} motivation {Motivación} strength {Fuerza} fullPower {Máxima potencia} other {este tipo}}, así que la puntuación será más baja que en el juego.}}",
     "enterPercents": "Introduce el bonus de puntuación en % (fórmula aún desconocida)",

@@ -61,6 +61,7 @@ export default async function EntityPage({ params }) {
 
   const t = await getTranslations({ locale, namespace: "EntityPage" });
   const t_dex = await getTranslations({ locale, namespace: "Dex" });
+  const t_stagePage = await getTranslations({ locale, namespace: "StagePage" });
   const category = t_dex(`tabs.${type}`);
   const { icon, details } = gkImg(entity);
   const description = Descriptions.get(entity);
@@ -114,6 +115,9 @@ export default async function EntityPage({ params }) {
               <span className={styles.tag}>
                 {t_dex("unlockPlv", { n: entity.unlockPlv })}
               </span>
+            )}
+            {entity.preview && (
+              <span className={styles.tag}>{t_stagePage("preview")}</span>
             )}
           </div>
         </div>

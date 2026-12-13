@@ -21,7 +21,7 @@ import {
   StagePlayer,
   resetRand,
 } from "gakumas-engine";
-import { PDrinks } from "gakumas-data";
+import { PDrinks, PIdols, PItems, SkillCards } from "gakumas-data";
 import Alert from "@/components/Alert";
 import Button from "@/components/Button";
 import ButtonGroup from "@/components/ButtonGroup";
@@ -66,7 +66,7 @@ import {
   takePendingShare,
 } from "@/utils/pendingListing";
 import { newManualSeed, replayingCallback } from "@/utils/manualReplay";
-import { extractLoadoutFields } from "@/utils/simulationRun";
+import { extractLoadoutFields, pIdolLabel } from "@/utils/simulationRun";
 import { bucketScores, getMedianScore, mergeResults } from "@/utils/simulator";
 import usePersistedState from "@/utils/usePersistedState";
 import ManualPlay from "./ManualPlay";
@@ -468,10 +468,28 @@ export default function Simulator() {
     return planPDrinkTurns(engine, engine.strategy);
   }
 
+  // Cards, P-items and the P-idol shipped before the game showed them.
+  const previewNames = useMemo(() => {
+    const pIdol = PIdols.getById(config.idol.pIdolId);
+    const names = [
+      ...loadout.pItemIds.map((id) => PItems.getById(id)),
+      ...loadout.skillCardIdGroups.flat().map((id) => SkillCards.getById(id)),
+    ]
+      .filter((entity) => entity?.preview)
+      .map((entity) => entity.name);
+    if (pIdol?.preview) names.unshift(pIdolLabel(pIdol.id));
+    return [...new Set(names)];
+  }, [config.idol.pIdolId, loadout.pItemIds, loadout.skillCardIdGroups]);
+
   return (
     <div id="simulator_loadout" className={styles.loadoutEditor}>
       <div className={styles.configurator}>
         {stage.preview && <Alert>{t("previewNote")}</Alert>}
+        {previewNames.length > 0 && (
+          <Alert>
+            {t("entityPreviewNote", { names: previewNames.join("、") })}
+          </Alert>
+        )}
         <div className={styles.stageRow}>
           <StageSelect />
           <IdolRoadStageLines stage={stage} pIdolId={config.idol.pIdolId} />

@@ -480,6 +480,7 @@
     "supportBonus": "サポートボーナス%",
     "multiplierNote": "※スコアボーナスは、2400を超えるパラメータに対して不正確です。",
     "previewNote": "※ステージプレビューは、発表されたPアイテムと審査基準のみに基づいています。ターンタイプはまだ不明です。",
+    "entityPreviewNote": "※ゲーム内で未確認：{names}。効果は発表時の内容で、変わる可能性があります。",
     "sharedNote": "共有された編成です。「{simulate}」をタップするとスコアを確認できます。",
     "idolRoadMissingData": "{missing, select, idolRow {このステージのこのアイドルの審査基準とターン数はまだシミュレーターにないため、スコアがゲームと異なることがあります。} other {このステージのおすすめ効果「{effect, select, goodConditionTurns {好調} concentration {集中} goodImpressionTurns {好印象} motivation {やる気} strength {強気} fullPower {全力} other {このPアイドル}}」の応援効果はまだシミュレーターにないため、スコアはゲームより低くなります。}}",
     "enterPercents": "スコアボーナスは%で入力（計算式が未解明のため）",
