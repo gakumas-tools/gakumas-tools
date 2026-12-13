@@ -3,6 +3,7 @@ import PLUS_PLUS_CARDS from "../csv/skill_cards_plus_plus.csv";
 import { getSkillCardContestPower } from "../utils/contestPower";
 import { deserializeEffectSequence } from "../utils/effects";
 import { lazyParse } from "../utils/lazyParse";
+import { PREVIEW_CARD_IDS } from "../utils/previews";
 
 SKILL_CARDS.forEach((skillCard) => {
   skillCard._type = "skillCard";
@@ -14,6 +15,7 @@ SKILL_CARDS.forEach((skillCard) => {
     .filter((c) => c);
   skillCard.limit = skillCard.limit || null;
   skillCard.pIdolId = skillCard.pIdolId || null;
+  skillCard.preview = PREVIEW_CARD_IDS.has(skillCard.id);
   skillCard.contestPower = getSkillCardContestPower(skillCard);
 });
 

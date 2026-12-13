@@ -2,10 +2,12 @@ import P_ITEMS from "../csv/p_items.csv";
 import { getPItemContestPower } from "../utils/contestPower";
 import { deserializeEffectSequence } from "../utils/effects";
 import { lazyParse } from "../utils/lazyParse";
+import { PREVIEW_ITEM_IDS } from "../utils/previews";
 
 P_ITEMS.forEach((pItem) => {
   pItem._type = "pItem";
   pItem.pIdolId = pItem.pIdolId || null;
+  pItem.preview = PREVIEW_ITEM_IDS.has(pItem.id);
   pItem.contestPower = getPItemContestPower(pItem);
 });
 
