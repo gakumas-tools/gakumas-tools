@@ -1,7 +1,9 @@
 import P_IDOLS from "../csv/p_idols.csv";
+import { PREVIEW_P_IDOL_IDS } from "../utils/previews";
 
 P_IDOLS.forEach((pIdol) => {
   pIdol._type = "pIdol";
+  pIdol.preview = PREVIEW_P_IDOL_IDS.has(pIdol.id);
 });
 
 const P_IDOLS_BY_ID = P_IDOLS.reduce((acc, cur) => {

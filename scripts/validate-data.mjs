@@ -43,6 +43,8 @@ const IDOL_ROAD_PATTERNS = readCsv("idol_road_patterns.csv");
 const IDOL_ROAD_PATTERN_STAGES = readCsv("idol_road_pattern_stages.csv");
 const IDOLS = readCsv("idols.csv");
 const PRODUCE_EXAMS = readCsv("produce_exams.csv");
+const PREVIEWS = readCsv("previews.csv");
+const P_IDOLS = readCsv("p_idols.csv");
 
 let totalErrors = 0;
 
@@ -266,6 +268,27 @@ validateUpgradedNames("pItem", P_ITEMS);
     if (seen.has(id)) errors.push(`Stage #${id} has two rows.`);
     seen.add(id);
     report("stageText", id, "text", row.text, errors);
+  }
+}
+
+// previews.csv: cards, P-items and P-idols shipped before the game showed
+// them (a stream or お知らせ), marked on the site as not yet confirmed in game.
+// Each names a row that exists, once.
+{
+  const rows = {
+    skillCard: new Set(SKILL_CARDS.map((r) => String(r.id))),
+    pItem: new Set(P_ITEMS.map((r) => String(r.id))),
+    pIdol: new Set(P_IDOLS.map((r) => String(r.id))),
+  };
+  const seen = new Set();
+  for (const row of PREVIEWS) {
+    const key = `${row.type}:${row.id}`;
+    const errors = [];
+    if (!rows[row.type]) errors.push(`Type "${row.type}" is not skillCard, pItem or pIdol.`);
+    else if (!rows[row.type].has(String(row.id))) errors.push(`${row.type} #${row.id} is not a row.`);
+    if (seen.has(key)) errors.push(`${key} is listed twice.`);
+    seen.add(key);
+    report("preview", key, "id", row.id, errors);
   }
 }
 
