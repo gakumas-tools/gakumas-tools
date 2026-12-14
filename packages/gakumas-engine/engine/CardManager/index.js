@@ -86,6 +86,9 @@ function collectActionNames(lines, nestedKey, skipReductions) {
         // のんびり is a 温存 state in game: a card that changes to のんびり is a
         // 温存効果 card (休憩中のおやつ acts after のんびり屋さん).
         if (name === "leisure") names.add("preservation");
+        // 好印象強化 is a 好印象効果 in game: びしっとキメ顔+ (好印象強化 only)
+        // raises 鮮やかに咲く花+'s count (好印象追加発動 2 → 3).
+        if (name === "setGoodImpressionTurnsEffectBuff") names.add("goodImpressionTurns");
       }
       if (entry[nestedKey]) walk(entry[nestedKey]);
     }
