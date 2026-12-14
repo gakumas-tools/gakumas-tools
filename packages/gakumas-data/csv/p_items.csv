@@ -526,6 +526,8 @@ id,name,rarity,upgraded,plan,mode,sourceType,pIdolId,welfare,effects
 527,飛翔の標+,SSR,TRUE,sense,stage,pIdol,169,FALSE,"at:afterStartOfTurn { if:turnsRemaining<=3 { score+=9; fixedStamina-=1 }; limit:3 }"
 528,幸せの標,SSR,FALSE,sense,stage,pIdol,170,FALSE,"at:startOfTurn { if:concentration>=8 { concentration+=7; fixedStamina-=1 }; limit:1 }"
 529,幸せの標+,SSR,TRUE,sense,stage,pIdol,170,FALSE,"at:startOfTurn { if:concentration>=8 { concentration+=9; fixedStamina-=1 }; limit:1 }"
+530,零れ落ちるメロディ,SSR,FALSE,logic,stage,pIdol,171,FALSE,
+531,零れ落ちるメロディ+,SSR,TRUE,logic,stage,pIdol,171,FALSE,"at:activeCardUsed { moveRandomToHand[active & (deck | discarded)](2); cardUsesRemaining+=1; genki+=2; limit:1 }"
 524,変身ヒーローズ,SR,FALSE,anomaly,produce,support,,FALSE,
 525,協力シューティング,SSR,FALSE,anomaly,produce,support,,TRUE,
 692,花もじゃ（黄）,SSR,FALSE,anomaly,stage,produce,,FALSE,"at:startOfStage { target:all { g.score+=12 }; limit:1 }"
