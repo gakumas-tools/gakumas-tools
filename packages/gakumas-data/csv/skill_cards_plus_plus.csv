@@ -34,3 +34,4 @@ id,name,availableCustomizations,rarity,type,plan,unlockPlv,upgraded,unique,sourc
 301,至高のエンタメ++,,SSR,active,sense,50,TRUE,TRUE,produce,,FALSE,,concentration-=2,genki+=4; at:turn { drawCard; limit:1 }; at:cardUsed[active] { score+=5 },1,
 59,リスタート++,,R,mental,logic,1,TRUE,FALSE,produce,,FALSE,,cost-=2,genki+=2; goodImpressionTurns+=4,,
 383,スターライト++,,R,active,anomaly,1,TRUE,FALSE,produce,,FALSE,,cost-=5,setStance(strength); score+=18,,
+179,トキメキ++,,SSR,mental,logic,42,TRUE,TRUE,produce,,FALSE,,cost-=8,goodImpressionTurns+=10; motivation+=7,1,
