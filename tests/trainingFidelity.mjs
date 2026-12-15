@@ -93,6 +93,7 @@ const FIXTURES = [
   "produce-exam-misuzu-drink-midturn",
   "produce-exam-misuzu-g1256-final-to-turn2",
   "produce-exam-misuzu-g1337-final2-to-turn9",
+  "produce-exam-misuzu-g1337-final2-to-turn11",
   "produce-exam-suzuka-g1358-final-to-turn12",
   "produce-exam-misuzu-g1436-final-retry-to-turn8",
   "produce-exam-misuzu-g1436-final-retry",
