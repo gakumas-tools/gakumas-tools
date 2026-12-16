@@ -148,6 +148,13 @@ const nextConfig = {
     }
     return config;
   },
+  experimental: {
+    // Put each page's CSS in its HTML instead of separate stylesheets. On a
+    // slow phone connection the stylesheets shared the bandwidth with the
+    // page's scripts and held the first paint until all had loaded (Slow 4G,
+    // 4x CPU: first paint 2.0 s -> 0.95 s on a local build of the simulator).
+    inlineCss: true,
+  },
   env: { SIMULATOR_UPDATED },
   output: "standalone",
   // Fonts read at runtime by the opengraph-image routes (utils/og.js).
