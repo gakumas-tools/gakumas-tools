@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   FEATURE_EVENTS,
+  errorPageEvents,
   featureUseWrite,
   isoWeek,
 } from "../../../../gakumas-tools/utils/featureUse.js";
@@ -165,5 +166,62 @@ test("the error page and failed simulations are counted weekly", () => {
       featureUseWrite(event, new Date("2026-12-07T00:00:00Z")).filter._id,
       `2026-W50:${event}`,
     );
+  }
+});
+
+test("the error page counts where it was shown, and a chunk that failed to load", () => {
+  const plain = new Error("Cannot read properties of undefined");
+  assert.deepEqual(errorPageEvents("/ja/simulator", plain), [
+    "errorPageShown",
+    "errorPageSimulator",
+  ]);
+  assert.deepEqual(errorPageEvents("/", plain), [
+    "errorPageShown",
+    "errorPageHome",
+  ]);
+  assert.deepEqual(errorPageEvents("/en", plain), [
+    "errorPageShown",
+    "errorPageHome",
+  ]);
+  assert.deepEqual(
+    errorPageEvents("/zh-Hans/dex/reference/p-items/524", plain),
+    ["errorPageShown", "errorPageDex"],
+  );
+  assert.deepEqual(errorPageEvents("/s/abc", undefined), [
+    "errorPageShown",
+    "errorPageShared",
+  ]);
+  assert.deepEqual(errorPageEvents("/ko/constructor", plain), [
+    "errorPageShown",
+    "errorPageOther",
+  ]);
+  const chunk = Object.assign(new Error("Loading chunk 812 failed."), {
+    name: "ChunkLoadError",
+  });
+  assert.deepEqual(errorPageEvents("/calculator/hif", chunk), [
+    "errorPageShown",
+    "errorPageCalculator",
+    "errorPageChunk",
+  ]);
+  assert.ok(
+    errorPageEvents(
+      "/simulator",
+      new TypeError("Failed to fetch dynamically imported module: /x.js"),
+    ).includes("errorPageChunk"),
+  );
+  for (const path of [
+    "/",
+    "/simulator",
+    "/dex",
+    "/rehearsal",
+    "/memories",
+    "/calculator",
+    "/s/x",
+    "/other",
+  ]) {
+    for (const event of errorPageEvents(path, chunk)) {
+      assert.ok(FEATURE_EVENTS.includes(event), event);
+      assert.ok(featureUseWrite(event, new Date()), event);
+    }
   }
 });

@@ -5,10 +5,15 @@ import errorStyles from "@/components/Error/Error.module.scss";
 import Image from "@/components/Image";
 import c from "@/utils/classNames";
 import { countUse } from "@/utils/countUse";
+import { errorPageEvents } from "@/utils/featureUse";
 import "./globals.scss";
 
-export default function GlobalError({ retry }) {
-  useEffect(() => countUse("errorPageShown"), []);
+export default function GlobalError({ error, retry }) {
+  useEffect(
+    () =>
+      errorPageEvents(window.location.pathname, error).forEach(countUse),
+    [error],
+  );
   return (
     <html lang="ja">
       <body>
