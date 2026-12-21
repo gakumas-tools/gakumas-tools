@@ -530,6 +530,8 @@ id,name,rarity,upgraded,plan,mode,sourceType,pIdolId,welfare,effects
 531,零れ落ちるメロディ+,SSR,TRUE,logic,stage,pIdol,171,FALSE,"at:activeCardUsed { moveRandomToHand[active & (deck | discarded)](2); cardUsesRemaining+=1; genki+=2; limit:1 }"
 532,踏み出した輝き,SSR,FALSE,anomaly,stage,pIdol,172,FALSE,
 533,踏み出した輝き+,SSR,TRUE,anomaly,stage,pIdol,172,FALSE,"at:startOfStage { setStance(preservation); genki+=10; limit:1 }"
+534,燃え上がる輝き,SSR,FALSE,sense,stage,pIdol,173,FALSE,
+535,燃え上がる輝き+,SSR,TRUE,sense,stage,pIdol,173,FALSE,"at:cardUsed { if:goodConditionTurns>=1 & cardHasEffect(goodConditionTurns) { effectCounter+=1; if:effectCounter%2==1 { addCardToTopOfDeck(950); genki+=1 } } }"
 524,変身ヒーローズ,SR,FALSE,anomaly,produce,support,,FALSE,
 525,協力シューティング,SSR,FALSE,anomaly,produce,support,,TRUE,
 692,花もじゃ（黄）,SSR,FALSE,anomaly,stage,produce,,FALSE,"at:startOfStage { target:all { g.score+=12 }; limit:1 }"

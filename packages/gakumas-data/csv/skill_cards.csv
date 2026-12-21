@@ -944,3 +944,9 @@ id,name,availableCustomizations,rarity,type,plan,unlockPlv,upgraded,unique,sourc
 943,未来に向かうために+,,SSR,active,anomaly,1,TRUE,TRUE,pIdol,172,FALSE,,cost-=3,score+=cumulativeFullPowerCharge*1.2,1,at:startOfTurn { if:isFullPower & countCards[baseId(942) & removed] > 0 { useRandomCardFree[baseId(942)] }; limit:2 }; at:afterCardUsed { if:usedCardBaseId==942 & fullPowerTimes>=2 { target:this { g.scoreTimes+=1 } }; limit:2 }
 944,楽しさをみんなにも！,,SSR,mental,anomaly,1,FALSE,TRUE,pIdol,172,FALSE,,,,,
 945,楽しさをみんなにも！+,,SSR,mental,anomaly,1,TRUE,TRUE,pIdol,172,TRUE,,cost-=2,fullPowerCharge+=1; drawCard; cardUsesRemaining+=1; at:turn { fullPowerCharge+=1; drawCard; limit:1 },1,
+946,叶えた夢は、いまも,,SSR,mental,sense,1,FALSE,TRUE,pIdol,173,FALSE,,,,,
+947,叶えた夢は、いまも+,,SSR,mental,sense,1,TRUE,TRUE,pIdol,173,FALSE,if:goodConditionTurns>=20,cost-=2,genki+=9; concentration+=2; perfectConditionTurns+=2; goodConditionTurns+=countCards[baseId(950) & removed],1,at:startOfTurn { if:turnsRemaining<=3 & countCards[baseId(946) & removed] > 0 { useRandomCardFree[baseId(946)]; limit:3 } }
+948,皆さんを夢中に,,SSR,mental,sense,1,FALSE,TRUE,pIdol,173,FALSE,,,,,
+949,皆さんを夢中に+,,SSR,mental,sense,1,TRUE,TRUE,pIdol,173,FALSE,,cost-=8,cardUsesRemaining+=1; at:cardUsed { if:usedCardBaseId==950 { goodConditionTurns+=3; limit:5 } },1,
+950,皆さんを夢中に（輝）,,SSR,active,sense,1,FALSE,TRUE,pIdol,173,FALSE,,concentration-=1,genki+=2; cardUsesRemaining+=1; drawCard; if:goodConditionTurns>=10 { score+=1; score+=countCards[baseId(950) & removed]*4 },1,
+951,皆さんを夢中に（輝）+,,SSR,active,sense,1,TRUE,TRUE,pIdol,173,FALSE,,,,,
