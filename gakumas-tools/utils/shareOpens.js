@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { FROM_DEX } from "@/utils/shareUse";
+import { SHARED_LOADOUT_DAYS } from "@/utils/stageListing";
 
 // What makes a link a shared one, per page: the params that carry what the
 // player made. Other params (tracking, display) don't change what's shared.
@@ -98,7 +99,7 @@ export function shareOpenWrites({ key, kind, ipHash, crawler, now, loadout = nul
 // pseudonym, crawlers excluded) have opened it, and listed on its stage's
 // page while it was opened in the last SHARED_LOADOUT_DAYS.
 export const SHARED_LOADOUT_OPENERS = 3;
-export const SHARED_LOADOUT_DAYS = 14;
+export { SHARED_LOADOUT_DAYS };
 
 /**
  * The write that keeps a simulator link's loadout, { query, stageId } (query

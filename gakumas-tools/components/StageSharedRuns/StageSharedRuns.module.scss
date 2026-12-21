@@ -164,3 +164,10 @@
   color: tokens.$surface-ink-muted;
   font-size: tokens.$text-xs;
 }
+
+.sharingTitle {
+  margin-top: tokens.$space-2;
+  color: tokens.$surface-ink;
+  font-size: tokens.$text-sm;
+  font-weight: tokens.$weight-semibold;
+}

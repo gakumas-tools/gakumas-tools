@@ -10,6 +10,7 @@ import Button from "@/components/Button";
 import ConfirmModal from "@/components/ConfirmModal";
 import Image from "@/components/Image";
 import Input from "@/components/Input";
+import SharedLoadoutsList from "@/components/SharedLoadoutsList";
 import ModalContext from "@/contexts/ModalContext";
 import SimulationRunsContext from "@/contexts/SimulationRunsContext";
 import { MAX_NAME_LENGTH } from "@/utils/apiValidation";
@@ -24,6 +25,7 @@ import {
 } from "@/utils/pendingListing";
 import { getIdolName, pIdolLabel } from "@/utils/simulationRun";
 import {
+  SHARED_LOADOUT_DAYS,
   isListableStageId,
   placeAmongRuns,
   stageSeason,
@@ -57,7 +59,11 @@ function StageSharedRuns({
   const t = useTranslations("StageSharedRuns");
   const tDex = useTranslations("Dex");
   const tRun = useTranslations("SharedRun");
+  const tStage = useTranslations("StagePage");
   const [open, setOpen] = useState(false);
+  // Loadouts players are sharing as links for the stage, by stage id: with
+  // the runs, as on the stage's page. A failed read just shows none.
+  const [loadoutsByStage, setLoadoutsByStage] = useState({});
   const [byStage, setByStage] = useState({});
   const [failed, setFailed] = useState(false);
   const { data: session, status } = useSession();
@@ -97,6 +103,7 @@ function StageSharedRuns({
   const needsPIdol = perPIdol && !board;
   const key = board ? `${stageId}:${board}` : String(stageId);
   const runs = byStage[key];
+  const sharing = loadoutsByStage[stageId];
 
   useEffect(() => {
     if (!open || !isListableStageId(stageId) || needsPIdol || runs) return;
@@ -118,6 +125,20 @@ function StageSharedRuns({
       cancelled = true;
     };
   }, [open, stageId, board, needsPIdol, key, runs]);
+
+  useEffect(() => {
+    if (!open || !isListableStageId(stageId) || sharing) return;
+    let cancelled = false;
+    fetch(`/api/shared-loadouts?stage=${stageId}`)
+      .then((res) => (res.ok ? res.json() : []))
+      .catch(() => [])
+      .then((list) => {
+        if (!cancelled) setLoadoutsByStage((cur) => ({ ...cur, [stageId]: list }));
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [open, stageId, sharing]);
 
   if (!isListableStageId(stageId)) return null;
 
@@ -338,6 +359,17 @@ function StageSharedRuns({
       {open && (
         <div className={styles.body}>
           {body}
+          {sharing?.length > 0 && (
+            <>
+              <div className={styles.sharingTitle}>
+                {tStage("sharingLoadouts")}
+              </div>
+              <div className={styles.hint}>
+                {tStage("sharingLoadoutsNote", { days: SHARED_LOADOUT_DAYS })}
+              </div>
+              <SharedLoadoutsList loadouts={sharing} />
+            </>
+          )}
           {runs?.length > 0 && (
             <Link
               href={{

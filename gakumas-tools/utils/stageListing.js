@@ -6,6 +6,10 @@ export function isListableStageId(value) {
   return Number.isSafeInteger(value) && value > 0;
 }
 
+// How long a shared loadout stays listed after it was last opened
+// (listSharedLoadouts). Here, not in shareOpens.js, so the browser can read it.
+export const SHARED_LOADOUT_DAYS = 14;
+
 // How many listed runs a stage's page shows, best first.
 export const STAGE_RUNS_LIMIT = 20;
 
