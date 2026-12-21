@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { FaChevronLeft } from "react-icons/fa6";
 import Button from "@/components/Button";
 import Image from "@/components/Image";
+import SharedLoadoutsList from "@/components/SharedLoadoutsList";
 import SharedRunsList from "@/components/SharedRunsList";
 import StageUsage from "@/components/StageUsage";
 import { Link } from "@/i18n/routing";
@@ -13,7 +14,11 @@ import {
   generateMetadataForStage,
 } from "@/utils/metadata";
 import { connect } from "@/utils/mongodb";
-import { withOpeners } from "@/utils/shareOpens";
+import {
+  SHARED_LOADOUT_DAYS,
+  listSharedLoadouts,
+  withOpeners,
+} from "@/utils/shareOpens";
 import { FROM_DEX } from "@/utils/shareUse";
 import { runPIdolId } from "@/utils/runStats";
 import {
@@ -42,6 +47,8 @@ const TOP_RUNS = 3;
 // An Idol Road stage is ranked per P-idol, as in the game: its page shows the
 // boards of the P-idols with the best runs, this many.
 const TOP_BOARDS = 5;
+// How many of the loadouts players are passing around its page shows.
+const SHARED_LOADOUTS = 5;
 
 // The stage's best listed runs, as /shared?stage=<id>&sort=top ranks them.
 // The page still renders without them if the database can't be reached.
@@ -87,6 +94,18 @@ async function topBoards(stageId) {
         ),
       })),
     ).then((boards) => boards.filter((board) => board.runs.length));
+  } catch (e) {
+    console.error(e);
+    return [];
+  }
+}
+
+// The loadouts players are passing around for the stage as simulator links,
+// most opened first. Empty if the database can't be reached.
+async function sharedLoadouts(stageId) {
+  try {
+    const { db } = await connect();
+    return await listSharedLoadouts(db, stageId, SHARED_LOADOUTS);
   } catch (e) {
     console.error(e);
     return [];
@@ -161,10 +180,11 @@ export default async function StagePage({ params }) {
   const tPage = await getTranslations({ locale, namespace: "EntityPage" });
   const { counts, total } = stageTurns(stage);
   const idolRoad = stage.type == "idolRoad";
-  const [runs, gap, usage] = await Promise.all([
+  const [runs, gap, usage, sharing] = await Promise.all([
     idolRoad ? topBoards(Number(stage.id)) : topRuns(Number(stage.id)),
     rehearsalGap(Number(stage.id)),
     stageUsage(Number(stage.id)),
+    sharedLoadouts(stage.id),
   ]);
   // The 応援/トラブル lines stay in the game's own wording in every locale.
   const stageTexts = idolRoad ? IdolRoad.getStageTexts(Number(stage.id)) : [];
@@ -365,6 +385,16 @@ export default async function StagePage({ params }) {
           <SharedRunsList runs={runs} stageId={Number(stage.id)} ranked />
         )}
       </section>
+
+      {sharing.length > 0 && (
+        <section className={styles.section}>
+          <h2>{t("sharingLoadouts")}</h2>
+          <p className={styles.note}>
+            {t("sharingLoadoutsNote", { days: SHARED_LOADOUT_DAYS })}
+          </p>
+          <SharedLoadoutsList loadouts={sharing} />
+        </section>
+      )}
 
       {usage && (
         <section className={styles.section}>

@@ -29,6 +29,8 @@ const INDEXES = {
     { listed: 1, stageId: 1, createdAt: -1, _id: -1 },
   ],
   communityTierLists: { userId: 1, type: 1 },
+  // A stage page's loadouts players are sharing (listSharedLoadouts).
+  shareOpens: { stageId: 1, lastAt: -1 },
   // The stage page (stageRehearsalGap).
   rehearsalComparisons: { "loadout.stageId": 1, updatedAt: -1 },
   // An event's board and an entry's rank (eventEntries.js).

@@ -1214,7 +1214,9 @@
     "mostUsed": "Lo más usado en las partidas compartidas",
     "examNote": "El orden de los turnos y los 応援 cambian en cada producción: estos son los que se registraron al jugar este examen. En el simulador puedes introducir los que muestra tu propio examen.",
     "examNoCheers": "Sin 応援 cuando se registró este examen.",
-    "examMetaDescription": "{name} ({type}): {turns} turnos, Vo {vocal} Da {dance} Vi {visual}, y sus 応援 por turno. Ábrelo en el simulador."
+    "examMetaDescription": "{name} ({type}): {turns} turnos, Vo {vocal} Da {dance} Vi {visual}, y sus 応援 por turno. Ábrelo en el simulador.",
+    "sharingLoadouts": "Configuraciones que comparten los jugadores",
+    "sharingLoadoutsNote": "Enlaces del simulador que 3 o más jugadores abrieron en los últimos {days} días. Sin nombres ni puntuaciones: solo la configuración."
   },
   "IdolRoadStageLines": {
     "contestTitle": "Objeto P de esta etapa",

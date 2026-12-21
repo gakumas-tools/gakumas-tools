@@ -8,11 +8,13 @@ import {
   shareKey,
   shareOpenWrites,
 } from "@/utils/shareOpens";
+import { simulatorLoadout } from "@/utils/sharedLoadouts";
 
 const LIMIT = 60;
 const WINDOW_MS = 60 * 60 * 1000;
 const MAX_TRACKED = 10_000;
 const recent = (global.shareOpenCounts ??= new Map());
+
 
 function limited(ipHash) {
   const now = Date.now();
@@ -41,6 +43,7 @@ export async function recordShareOpen(kind, searchParams) {
       ipHash,
       crawler: isCrawler(requestHeaders.get("user-agent")),
       now: new Date(),
+      loadout: kind == "simulator" ? simulatorLoadout(searchParams) : null,
     });
     connect()
       .then(({ db }) => db.collection(SHARE_OPENS).bulkWrite(writes, { ordered: true }))

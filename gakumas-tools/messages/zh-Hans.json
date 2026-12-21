@@ -1211,7 +1211,9 @@
     "mostUsed": "共享记录中最常用的",
     "examNote": "回合顺序和应援每次培育都会变化：这里是记录这场考试时的内容。在模拟器中可以输入你自己考试显示的应援。",
     "examNoCheers": "记录这场考试时没有应援。",
-    "examMetaDescription": "{name}（{type}）：{turns}回合，Vo {vocal} Da {dance} Vi {visual}，以及每回合的应援。可在模拟器中打开。"
+    "examMetaDescription": "{name}（{type}）：{turns}回合，Vo {vocal} Da {dance} Vi {visual}，以及每回合的应援。可在模拟器中打开。",
+    "sharingLoadouts": "玩家正在分享的编成",
+    "sharingLoadoutsNote": "最近{days}天内有3名以上玩家打开过的模拟器链接。不含名字和分数，只显示编成。"
   },
   "IdolRoadStageLines": {
     "contestTitle": "本关卡的P道具",

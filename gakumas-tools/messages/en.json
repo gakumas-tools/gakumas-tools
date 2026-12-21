@@ -1211,7 +1211,9 @@
     "mostUsed": "Most used in shared runs",
     "examNote": "The turn order and 応援 change from produce to produce: these are the ones recorded when this exam was played. In the simulator you can enter the ones your own exam shows.",
     "examNoCheers": "No 応援 when this exam was recorded.",
-    "examMetaDescription": "{name} ({type}): {turns} turns, Vo {vocal} Da {dance} Vi {visual}, and its 応援 by turn. Open it in the simulator."
+    "examMetaDescription": "{name} ({type}): {turns} turns, Vo {vocal} Da {dance} Vi {visual}, and its 応援 by turn. Open it in the simulator.",
+    "sharingLoadouts": "Loadouts players are sharing",
+    "sharingLoadoutsNote": "Simulator links {days, plural, one {opened in the last day} other {opened in the last # days}} by 3 or more players. No names or scores: only the loadout."
   },
   "IdolRoadStageLines": {
     "contestTitle": "This stage's P-item",

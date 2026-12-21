@@ -11,6 +11,7 @@ import {
   sharedRunKey,
   withOpeners,
 } from "../../../../gakumas-tools/utils/shareOpens.js";
+import * as shareOpensModule from "../../../../gakumas-tools/utils/shareOpens.js";
 
 const params = (query) => new URLSearchParams(query);
 
@@ -212,4 +213,80 @@ test("a link the site makes itself (from=dex) isn't a shared link", () => {
   assert.equal(shareKey("simulator", params("stage=1&items=4&cards=5-6&from=dex")), null);
   assert.equal(shareUseKey({ kind: "simulator", query: "stage=1&items=4&cards=5-6&from=dex" }), null);
   assert.ok(shareKey("simulator", params("stage=1&items=4&cards=5-6&from=x")));
+});
+
+test("sharedQuery is what shareKey hashes: the shared params only, in a fixed order", () => {
+  const { sharedQuery } = shareOpensModule;
+  assert.equal(
+    sharedQuery("simulator", params("cards=5-6&utm_source=x&items=4&stage=1&params=1-2-3")),
+    "stage=1&params=1-2-3&items=4&cards=5-6",
+  );
+  assert.equal(sharedQuery("simulator", params("stage=1")), null);
+  assert.equal(sharedQuery("simulator", params("stage=1&cards=5&from=dex")), null);
+});
+
+test("shareOpenWrites keeps a simulator link's loadout once 3 people opened it, and only for people", () => {
+  const { SHARED_LOADOUT_OPENERS } = shareOpensModule;
+  const loadout = { query: "stage=1&cards=5", stageId: 1 };
+  const now = new Date("2026-12-21T00:00:00Z");
+  const writes = shareOpenWrites({ key: "k", kind: "simulator", ipHash: "h", crawler: false, now, loadout });
+  assert.equal(writes.length, 3);
+  const keep = writes[2].updateOne;
+  assert.deepEqual(keep.filter, {
+    _id: "k",
+    [`ipHashes.${SHARED_LOADOUT_OPENERS - 1}`]: { $exists: true },
+    loadoutQuery: { $exists: false },
+  });
+  assert.deepEqual(keep.update, { $set: { loadoutQuery: "stage=1&cards=5", stageId: "1" } });
+  assert.equal(SHARED_LOADOUT_OPENERS, 3);
+  // After the opener is added, so the third person's open keeps it.
+  assert.ok(writes[1].updateOne.update.$addToSet);
+  // A crawler's open never keeps one, and without a loadout nothing is kept.
+  assert.equal(shareOpenWrites({ key: "k", kind: "simulator", ipHash: "h", crawler: true, now, loadout }).length, 1);
+  assert.equal(shareOpenWrites({ key: "k", kind: "simulator", ipHash: "h", crawler: false, now }).length, 2);
+});
+
+test("listSharedLoadouts asks for the stage's kept loadouts of the last 14 days, most opened first", async () => {
+  const { listSharedLoadouts, SHARED_LOADOUT_DAYS } = shareOpensModule;
+  let pipeline;
+  const db = {
+    collection: () => ({
+      aggregate: (p) => {
+        pipeline = p;
+        return {
+          toArray: async () => [
+            { query: "stage=1&cards=5", openedBy: 25 },
+            { query: "stage=1&cards=6", openedBy: 3 },
+          ],
+        };
+      },
+    }),
+  };
+  const now = new Date("2026-12-21T00:00:00Z");
+  const listed = await listSharedLoadouts(db, 1, 5, now);
+  assert.deepEqual(listed, [
+    { query: "stage=1&cards=5", openedBy: MAX_IP_HASHES, openedByMore: true },
+    { query: "stage=1&cards=6", openedBy: 3, openedByMore: false },
+  ]);
+  assert.equal(SHARED_LOADOUT_DAYS, 14);
+  const match = pipeline[0].$match;
+  assert.equal(match.stageId, "1");
+  assert.deepEqual(match.loadoutQuery, { $exists: true });
+  assert.equal(match.lastAt.$gte.toISOString(), "2026-12-07T00:00:00.000Z");
+  assert.deepEqual(pipeline.find((s) => s.$sort).$sort, { openedBy: -1, lastAt: -1 });
+  assert.deepEqual(pipeline.find((s) => s.$limit), { $limit: 5 });
+  // The projection keeps no pseudonyms, only how many.
+  assert.ok(!("ipHashes" in pipeline[1].$project));
+});
+
+test("listSharedLoadouts lists nothing when the counts can't be read", async () => {
+  const { listSharedLoadouts } = shareOpensModule;
+  const db = { collection: () => ({ aggregate: () => ({ toArray: async () => { throw new Error("down"); } }) }) };
+  const warn = console.warn;
+  console.warn = () => {};
+  try {
+    assert.deepEqual(await listSharedLoadouts(db, 1, 5), []);
+  } finally {
+    console.warn = warn;
+  }
 });

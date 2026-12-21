@@ -41,22 +41,34 @@ export function isCrawler(userAgent) {
  * in another order gets the same key.
  */
 export function shareKey(kind, searchParams) {
+  const canonical = sharedQuery(kind, searchParams);
+  if (canonical == null) return null;
+  return createHash("sha256").update(`${kind}?${canonical}`).digest("hex").slice(0, 24);
+}
+
+/**
+ * The part of a shared link that carries what the player made, as a query
+ * string in a fixed order, or null if it carries nothing shared. It is what
+ * shareKey hashes, and what a simulator link is kept as (sharedLoadoutWrite).
+ */
+export function sharedQuery(kind, searchParams) {
   if (searchParams.get("from") == FROM_DEX) return null;
   const keys = CONTENT_PARAMS[kind];
   if (!keys || !REQUIRED_PARAMS[kind].some((key) => searchParams.get(key))) return null;
   const kept = keys
     .flatMap((key) => searchParams.getAll(key).map((value) => [key, value]))
     .filter(([, value]) => value !== "");
-  const canonical = new URLSearchParams(kept).toString();
-  return createHash("sha256").update(`${kind}?${canonical}`).digest("hex").slice(0, 24);
+  return new URLSearchParams(kept).toString();
 }
 
 /**
  * The writes that count one open of `key`: the counters, with the document
  * made on first sight, and the opener's pseudonym added while fewer than
- * MAX_IP_HASHES are kept. Crawlers count as unfurls and add no opener.
+ * MAX_IP_HASHES are kept. Crawlers count as unfurls and add no opener. With
+ * a loadout ({ query, stageId }, a simulator link's), the loadout is kept
+ * once enough people have opened it (sharedLoadoutWrite).
  */
-export function shareOpenWrites({ key, kind, ipHash, crawler, now }) {
+export function shareOpenWrites({ key, kind, ipHash, crawler, now, loadout = null }) {
   const writes = [
     {
       updateOne: {
@@ -77,8 +89,76 @@ export function shareOpenWrites({ key, kind, ipHash, crawler, now }) {
         update: { $addToSet: { ipHashes: ipHash } },
       },
     });
+    if (loadout) writes.push(sharedLoadoutWrite(key, loadout));
   }
   return writes;
+}
+
+// A simulator link's loadout is kept once this many different people (by
+// pseudonym, crawlers excluded) have opened it, and listed on its stage's
+// page while it was opened in the last SHARED_LOADOUT_DAYS.
+export const SHARED_LOADOUT_OPENERS = 3;
+export const SHARED_LOADOUT_DAYS = 14;
+
+/**
+ * The write that keeps a simulator link's loadout, { query, stageId } (query
+ * from sharedQuery: the loadout only, no names, no scores), on its shareOpens
+ * document once SHARED_LOADOUT_OPENERS people have opened it. Before that,
+ * and once it's kept, it matches nothing. It goes after the opener is added,
+ * so the open that brings the third person keeps it.
+ */
+export function sharedLoadoutWrite(key, { query, stageId }) {
+  return {
+    updateOne: {
+      filter: {
+        _id: key,
+        [`ipHashes.${SHARED_LOADOUT_OPENERS - 1}`]: { $exists: true },
+        loadoutQuery: { $exists: false },
+      },
+      update: { $set: { loadoutQuery: query, stageId: String(stageId) } },
+    },
+  };
+}
+
+/**
+ * The loadouts players are passing around for a stage: kept simulator links
+ * (sharedLoadoutWrite) opened in the last SHARED_LOADOUT_DAYS, most opened
+ * first, as { query, openedBy, openedByMore }. Empty if they can't be read.
+ */
+export async function listSharedLoadouts(db, stageId, limit, now = new Date()) {
+  const since = new Date(now.getTime() - SHARED_LOADOUT_DAYS * 24 * 60 * 60 * 1000);
+  try {
+    const docs = await db
+      .collection(SHARE_OPENS)
+      .aggregate([
+        {
+          $match: {
+            stageId: String(stageId),
+            loadoutQuery: { $exists: true },
+            lastAt: { $gte: since },
+          },
+        },
+        {
+          $project: {
+            _id: 0,
+            query: "$loadoutQuery",
+            openedBy: { $size: { $ifNull: ["$ipHashes", []] } },
+            lastAt: 1,
+          },
+        },
+        { $sort: { openedBy: -1, lastAt: -1 } },
+        { $limit: limit },
+      ])
+      .toArray();
+    return docs.map(({ query, openedBy }) => ({
+      query,
+      openedBy: Math.min(openedBy, MAX_IP_HASHES),
+      openedByMore: openedBy >= MAX_IP_HASHES,
+    }));
+  } catch (error) {
+    console.warn("sharedLoadouts:", error.message);
+    return [];
+  }
 }
 
 export const SHARE_OPENS = "shareOpens";
