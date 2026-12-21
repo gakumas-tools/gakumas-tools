@@ -19,7 +19,59 @@ export const FEATURE_USE = "featureUse";
 // P-idol picked from the home page's newest, then a tap in the home page's
 // current contest season, and a tap on a stage or P-idol page's most used
 // list; then the times a player met a failure: the site's error page shown,
-// and a simulation that failed (its "simulation failed" message).
+// and a simulation that failed (its "simulation failed" message); with the
+// error page, which part of the site it was shown on, and whether the page's
+// code failed to load (a chunk gone after a deploy) rather than failed to run.
+// The parts of the site an error page is counted under, by the path's first
+// segment after the locale; anything else counts as Other.
+const ERROR_SECTIONS = {
+  "": "Home",
+  simulator: "Simulator",
+  dex: "Dex",
+  "hif-top100": "Dex",
+  rehearsal: "Rehearsal",
+  memories: "Memories",
+  calculator: "Calculator",
+  "lesson-calculator": "Calculator",
+  "memory-calculator": "Calculator",
+  "produce-rank-calculator": "Calculator",
+  s: "Shared",
+  shared: "Shared",
+};
+const LOCALES = ["en", "ja", "zh-Hans", "ko", "es"];
+
+function errorPageSections() {
+  return [...new Set([...Object.values(ERROR_SECTIONS), "Other"])].map(
+    (section) => `errorPage${section}`,
+  );
+}
+
+/** Whether an error is the page's code failing to load (a chunk or module
+ * gone, as after a deploy) rather than the code failing as it ran. */
+export function isChunkLoadError(error) {
+  const text = `${error?.name || ""} ${error?.message || ""}`;
+  return /ChunkLoadError|Loading (CSS )?chunk|dynamically imported module|Importing a module script failed/i.test(
+    text,
+  );
+}
+
+/** The events to count when the error page is shown at `pathname` for
+ * `error`: that it was shown, where, and whether the code failed to load. */
+export function errorPageEvents(pathname, error) {
+  const segments = String(pathname || "/")
+    .split("/")
+    .filter(Boolean);
+  if (LOCALES.includes(segments[0])) segments.shift();
+  const section = Object.hasOwn(ERROR_SECTIONS, segments[0] || "")
+    ? ERROR_SECTIONS[segments[0] || ""]
+    : "Other";
+  return [
+    "errorPageShown",
+    `errorPage${section}`,
+    ...(isChunkLoadError(error) ? ["errorPageChunk"] : []),
+  ];
+}
+
 export const FEATURE_EVENTS = [
   "rehearsalTabOpened",
   "rehearsalResultsAdded",
@@ -66,6 +118,8 @@ export const FEATURE_EVENTS = [
   "entityUsageClicked",
   "errorPageShown",
   "simulationFailed",
+  ...errorPageSections(),
+  "errorPageChunk",
 ];
 
 // Counted once a month per browser (utils/countUse.js countMonthly), so each
