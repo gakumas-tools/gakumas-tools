@@ -32,6 +32,13 @@ const BUFF_TYPES = [
   { action: "setEnthusiasmBuff", field: S.enthusiasmBuffs },
   { action: "setEnthusiasmBonus", field: S.enthusiasmBonusBuffs },
   { action: "setFullPowerChargeBuff", field: S.fullPowerChargeBuffs },
+  // 全力値増加量追加: adds its amount to each 全力値 gain while it lasts,
+  // before 全力値増加量増加, as setConcentrationAdditionBuff does for 集中.
+  // UNVERIFIED: not yet checked against a capture.
+  {
+    action: "setFullPowerChargeAdditionBuff",
+    field: S.fullPowerChargeAdditionBuffs,
+  },
   { action: "setFullPowerEffectBuff", field: S.fullPowerEffectBuffs },
   { action: "setStrengthEffectBuff", field: S.strengthEffectBuffs },
   // 手札減少: draw this many fewer cards at the start of each turn it lasts.
@@ -165,6 +172,8 @@ export default class BuffManager extends EngineComponent {
     // Anomaly
     state[S.stance] = "none";
     state[S.lockStanceTurns] = 0;
+    state[S.lockFullPowerTurns] = 0;
+    state[S.fullPowerChargeAdditionBuffs] = [];
     state[S.fullPowerCharge] = 0;
     state[S.cumulativeFullPowerCharge] = 0;
     state[S.enthusiasm] = 0;
@@ -261,6 +270,9 @@ export default class BuffManager extends EngineComponent {
     if (state[S.stance] == "fullPower") {
       if (stance != "none") return;
     } else if (state[S.lockStanceTurns]) return;
+    // 全力変更不可: can't become 全力 while it lasts; other stances still
+    // change. UNVERIFIED: not yet checked against a capture.
+    if (stance == "fullPower" && state[S.lockFullPowerTurns]) return;
 
     if (state[S.stance] == "leisure" && stance.startsWith("preservation"))
       return;
