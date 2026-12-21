@@ -16,6 +16,10 @@ All notable changes to the contest simulator will be documented in this file.
 
 
 
+## 2026-12-21
+
+- Add preview of garakuta road sayaka
+
 ## 2026-12-14
 
 - Add preview of kaisou lullaby misuzu
