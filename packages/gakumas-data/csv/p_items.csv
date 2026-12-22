@@ -532,6 +532,10 @@ id,name,rarity,upgraded,plan,mode,sourceType,pIdolId,welfare,effects
 533,踏み出した輝き+,SSR,TRUE,anomaly,stage,pIdol,172,FALSE,"at:startOfStage { setStance(preservation); genki+=10; limit:1 }"
 534,燃え上がる輝き,SSR,FALSE,sense,stage,pIdol,173,FALSE,
 535,燃え上がる輝き+,SSR,TRUE,sense,stage,pIdol,173,FALSE,"at:cardUsed { if:goodConditionTurns>=1 & cardHasEffect(goodConditionTurns) { effectCounter+=1; if:effectCounter%2==1 { addCardToTopOfDeck(950); genki+=1 } } }"
+536,夢中にさせる輝き,SSR,FALSE,logic,stage,pIdol,174,FALSE,
+537,夢中にさせる輝き+,SSR,TRUE,logic,stage,pIdol,174,FALSE,"at:startOfStage { motivation+=1; limit:1 }; at:beforeCardUsed { if:usedCardBaseId==954 { doubleCardEffectCards+=1; limit:1 } }"
+538,トップスターの輝き,SSR,FALSE,logic,stage,pIdol,175,FALSE,
+539,トップスターの輝き+,SSR,TRUE,logic,stage,pIdol,175,FALSE,"at:motivationIncreased { if:isDirectEffect { effectCounter+=1; if:effectCounter%2==1 { fixedStamina+=1; fixedGenki+=3; motivation-=1 } } }"
 524,変身ヒーローズ,SR,FALSE,anomaly,produce,support,,FALSE,
 525,協力シューティング,SSR,FALSE,anomaly,produce,support,,TRUE,
 692,花もじゃ（黄）,SSR,FALSE,anomaly,stage,produce,,FALSE,"at:startOfStage { target:all { g.score+=12 }; limit:1 }"
