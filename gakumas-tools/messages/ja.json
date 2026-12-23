@@ -973,6 +973,7 @@
     "scoreBuff": "スコア上昇量増加",
     "scoreDebuff": "スコア上昇量減少",
     "goodImpressionTurnsBuff": "好印象増加量増加",
+    "goodImpressionTurnsAdditionBuff": "好印象増加量追加",
     "goodImpressionTurnsEffectBuff": "好印象強化",
     "goodImpressionTurnsTimesBuff": "好印象追加発動",
     "motivationBuff": "やる気増加量増加",

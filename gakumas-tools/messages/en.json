@@ -965,6 +965,7 @@
     "scoreBuff": "Score increase buff",
     "scoreDebuff": "Score increase debuff",
     "goodImpressionTurnsBuff": "Good impression increase buff",
+    "goodImpressionTurnsAdditionBuff": "Good impression addition buff",
     "goodImpressionTurnsEffectBuff": "Good impression effect buff",
     "goodImpressionTurnsTimesBuff": "Good impression effect times",
     "motivationBuff": "Motivation buff",

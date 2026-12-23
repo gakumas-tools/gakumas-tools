@@ -965,6 +965,7 @@
     "scoreBuff": "스코어 상승량 증가",
     "scoreDebuff": "스코어 상승량 감소",
     "goodImpressionTurnsBuff": "호인상 증가량 증가",
+    "goodImpressionTurnsAdditionBuff": "호인상 증가량 추가",
     "goodImpressionTurnsEffectBuff": "호인상 강화",
     "goodImpressionTurnsTimesBuff": "호인상 추가 발동",
     "motivationBuff": "의욕 증가량 증가",
