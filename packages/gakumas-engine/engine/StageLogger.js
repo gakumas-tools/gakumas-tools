@@ -4,6 +4,7 @@ const LOGGED_BUFFS_FIELDS = [
   S.scoreBuffs,
   S.scoreDebuffs,
   S.goodImpressionTurnsBuffs,
+  S.goodImpressionTurnsAdditionBuffs,
   S.goodImpressionTurnsEffectBuffs,
   S.goodImpressionTurnsTimesBuffs,
   S.motivationBuffs,

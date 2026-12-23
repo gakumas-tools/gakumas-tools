@@ -19,6 +19,13 @@ const BUFF_TYPES = [
     action: "setGoodImpressionTurnsTimesBuff",
     field: S.goodImpressionTurnsTimesBuffs,
   },
+  // 好印象増加量追加: adds its amount to each 好印象 gain while it lasts,
+  // before 好印象増加量増加, as setGoodConditionTurnsAdditionBuff does for 好調.
+  // UNVERIFIED: not yet checked against a capture.
+  {
+    action: "setGoodImpressionTurnsAdditionBuff",
+    field: S.goodImpressionTurnsAdditionBuffs,
+  },
   { action: "setMotivationBuff", field: S.motivationBuffs },
   { action: "setMotivationAdditionBuff", field: S.motivationAdditionBuffs },
   { action: "setGoodConditionTurnsBuff", field: S.goodConditionTurnsBuffs },
@@ -137,6 +144,7 @@ export default class BuffManager extends EngineComponent {
     state[S.goodImpressionTurnsBuffs] = [];
     state[S.goodImpressionTurnsEffectBuffs] = [];
     state[S.goodImpressionTurnsTimesBuffs] = [];
+    state[S.goodImpressionTurnsAdditionBuffs] = [];
     state[S.motivationBuffs] = [];
     state[S.motivationAdditionBuffs] = [];
     state[S.goodConditionTurnsBuffs] = [];

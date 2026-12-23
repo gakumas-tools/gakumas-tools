@@ -175,6 +175,7 @@ for example `score+=floor(cumulativeFullPowerCharge*0.6)`.
 | スコア上昇量増加                          | `setScoreBuff(amount, turns?)`                                           |
 | スコア低下                                | `setScoreDebuff(amount, turns?)`                                         |
 | 好印象増加量増加                          | `setGoodImpressionTurnsBuff(amount, turns?)`                             |
+| 好印象増加量追加（未検証）                | `setGoodImpressionTurnsAdditionBuff(amount, turns?)`                     |
 | 好印象効果増加                            | `setGoodImpressionTurnsEffectBuff(amount, turns?)`                       |
 | 好印象効果回数増加                        | `setGoodImpressionTurnsTimesBuff(amount, turns?)`                        |
 | やる気増加量増加                          | `setMotivationBuff(amount, turns?)`                                      |
