@@ -261,6 +261,24 @@ export default function Simulator() {
 
   useEffect(() => () => abortRef.current?.abort(), []);
 
+  // A shared link opens with its score: the run starts on its own once the
+  // page has settled (the step after mount, so the run count is the one the
+  // page shows). It isn't the visitor using the link, so it counts only as
+  // sharedAutoRun; running, editing or taking it after still counts as use.
+  const [autoRunPending, setAutoRunPending] = useState(false);
+  useEffect(() => {
+    if (sharedQuery && strategy === "HeuristicStrategy") {
+      setAutoRunPending(true);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  useEffect(() => {
+    if (!autoRunPending) return;
+    setAutoRunPending(false);
+    countUse("sharedAutoRun");
+    runSimulationRef.current({ auto: true });
+  }, [autoRunPending]);
+
   const setResult = useCallback(
     (result, input) => {
       const { bucketedScores, bucketSize } = bucketScores(result.scores);
@@ -395,10 +413,12 @@ export default function Simulator() {
 
   const startSimulation = useCallback(() => runSimulationRef.current(), []);
 
-  async function runSimulation() {
-    reportUse();
-    countSimulatorUser();
-    if (fromDex) countUse("dexSimulatorRun");
+  async function runSimulation({ auto = false } = {}) {
+    if (!auto) {
+      reportUse();
+      countSimulatorUser();
+      if (fromDex) countUse("dexSimulatorRun");
+    }
     abortRef.current?.abort();
     const controller = new AbortController();
     abortRef.current = controller;
