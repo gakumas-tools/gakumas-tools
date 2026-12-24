@@ -1,12 +1,14 @@
 import { headers } from "next/headers";
 import { clientIp } from "@/utils/clientIp";
 import { connect } from "@/utils/mongodb";
+import { previewLoadoutFromSearchParams } from "@/utils/previewLoadout";
 import { pseudonym } from "@/utils/pseudonym";
 import {
   SHARE_OPENS,
   isCrawler,
   shareKey,
   shareOpenWrites,
+  shareQuery,
 } from "@/utils/shareOpens";
 
 const LIMIT = 60;
@@ -22,6 +24,21 @@ function limited(ipHash) {
   times.push(now);
   recent.set(ipHash, times);
   return false;
+}
+
+// A simulator link's content params and the stage they're for, kept on the
+// link's count once enough people have opened it (shareOpenWrites).
+function sharedLoadout(searchParams) {
+  // Without a stage of its own, a link would read as the default stage's.
+  if (!searchParams.get("stage") && !searchParams.getAll("loadout").some(Boolean)) {
+    return null;
+  }
+  try {
+    const stageId = Number(previewLoadoutFromSearchParams(searchParams).stageId);
+    return { query: shareQuery("simulator", searchParams), stageId };
+  } catch {
+    return null;
+  }
 }
 
 /**
@@ -41,6 +58,7 @@ export async function recordShareOpen(kind, searchParams) {
       ipHash,
       crawler: isCrawler(requestHeaders.get("user-agent")),
       now: new Date(),
+      loadout: kind == "simulator" ? sharedLoadout(searchParams) : null,
     });
     connect()
       .then(({ db }) => db.collection(SHARE_OPENS).bulkWrite(writes, { ordered: true }))

@@ -1,13 +1,17 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
+  LOADOUT_MIN_OPENERS,
   MAX_IP_HASHES,
   MAX_SHARE_QUERY_LENGTH,
   isCrawler,
+  listSharedLoadouts,
   shareKey,
   shareOpenWrites,
+  shareQuery,
   shareUseKey,
   shareUseWrites,
+  sharedLoadoutsPipeline,
   sharedRunKey,
   withOpeners,
 } from "../../../../gakumas-tools/utils/shareOpens.js";
@@ -212,4 +216,92 @@ test("a link the site makes itself (from=dex) isn't a shared link", () => {
   assert.equal(shareKey("simulator", params("stage=1&items=4&cards=5-6&from=dex")), null);
   assert.equal(shareUseKey({ kind: "simulator", query: "stage=1&items=4&cards=5-6&from=dex" }), null);
   assert.ok(shareKey("simulator", params("stage=1&items=4&cards=5-6&from=x")));
+});
+
+test("shareQuery is a link's content params in a fixed order, what shareKey hashes", () => {
+  assert.equal(
+    shareQuery("simulator", params("cards=5-6&utm_source=x&items=4&stage=1&params=1-2-3")),
+    "stage=1&params=1-2-3&items=4&cards=5-6",
+  );
+  assert.equal(shareQuery("simulator", params("stage=1")), null);
+});
+
+test("a link opened from the shared loadouts list (from=loadouts) isn't counted", () => {
+  assert.equal(shareKey("simulator", params("stage=1&cards=5-6&from=loadouts")), null);
+  assert.equal(shareQuery("simulator", params("stage=1&cards=5-6&from=loadouts")), null);
+});
+
+test("shareOpenWrites keeps a simulator link's loadout once it has enough openers, and only once", () => {
+  const now = new Date(0);
+  const loadout = { query: "stage=1&cards=5-6", stageId: 1 };
+  const writes = shareOpenWrites({ key: "k", kind: "simulator", ipHash: "ip1", crawler: false, now, loadout });
+  assert.equal(writes.length, 3);
+  assert.deepEqual(writes[2].updateOne, {
+    filter: {
+      _id: "k",
+      [`ipHashes.${LOADOUT_MIN_OPENERS - 1}`]: { $exists: true },
+      loadoutQuery: { $exists: false },
+    },
+    update: { $set: { loadoutQuery: "stage=1&cards=5-6", stageId: 1 } },
+  });
+});
+
+test("shareOpenWrites keeps no loadout for crawlers, other kinds or a link with no stage", () => {
+  const now = new Date(0);
+  const loadout = { query: "stage=1&cards=5-6", stageId: 1 };
+  const base = { key: "k", ipHash: "ip1", now };
+  assert.equal(shareOpenWrites({ ...base, kind: "simulator", crawler: true, loadout }).length, 1);
+  assert.equal(shareOpenWrites({ ...base, kind: "tierList", crawler: false, loadout }).length, 2);
+  assert.equal(shareOpenWrites({ ...base, kind: "simulator", crawler: false, loadout: null }).length, 2);
+  for (const stageId of [NaN, 0, "1", null]) {
+    assert.equal(
+      shareOpenWrites({ ...base, kind: "simulator", crawler: false, loadout: { ...loadout, stageId } }).length,
+      2,
+    );
+  }
+});
+
+test("sharedLoadoutsPipeline reads one stage's kept loadouts, opened lately, most openers first", () => {
+  const now = new Date("2026-12-24T00:00:00Z");
+  const [match, project, enough, sort, limit] = sharedLoadoutsPipeline(7, now, 10);
+  assert.deepEqual(match.$match, {
+    kind: "simulator",
+    stageId: 7,
+    loadoutQuery: { $exists: true },
+    lastAt: { $gte: new Date("2026-12-10T00:00:00Z") },
+  });
+  assert.deepEqual(project.$project.openers, { $size: { $ifNull: ["$ipHashes", []] } });
+  assert.equal(project.$project.ipHashes, undefined);
+  assert.deepEqual(enough.$match, { openers: { $gte: LOADOUT_MIN_OPENERS } });
+  assert.deepEqual(sort.$sort, { openers: -1, lastAt: -1 });
+  assert.deepEqual(limit.$limit, 10);
+});
+
+function aggregateDb(docs, { fail = false } = {}) {
+  return {
+    collection(name) {
+      assert.equal(name, "shareOpens");
+      return {
+        aggregate() {
+          if (fail) throw new Error("down");
+          return { toArray: async () => docs };
+        },
+      };
+    },
+  };
+}
+
+test("listSharedLoadouts gives each loadout's query and openers, 'or more' at the cap", async () => {
+  const loadouts = await listSharedLoadouts(
+    aggregateDb([
+      { loadoutQuery: "stage=1&cards=1", openers: MAX_IP_HASHES },
+      { loadoutQuery: "stage=1&cards=2", openers: 3 },
+    ]),
+    1,
+  );
+  assert.deepEqual(loadouts, [
+    { query: "stage=1&cards=1", openers: MAX_IP_HASHES, openersMore: true },
+    { query: "stage=1&cards=2", openers: 3, openersMore: false },
+  ]);
+  assert.deepEqual(await listSharedLoadouts(aggregateDb([], { fail: true }), 1), []);
 });

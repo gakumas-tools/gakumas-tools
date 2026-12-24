@@ -1,0 +1,92 @@
+@use "../../styles/mixins";
+@use "../../styles/tokens";
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: tokens.$space-3;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: tokens.$space-1;
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  gap: tokens.$space-2;
+}
+
+.rank {
+  min-width: 1.5em;
+  text-align: right;
+  color: tokens.$surface-ink-muted;
+  font-size: tokens.$text-xs;
+}
+
+.openers {
+  flex: 1;
+  color: tokens.$surface-ink-muted;
+  font-size: tokens.$text-sm;
+}
+
+.open {
+  color: tokens.$link;
+  font-size: tokens.$text-sm;
+  font-weight: tokens.$weight-semibold;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.note {
+  margin: 0;
+  color: tokens.$surface-ink-muted;
+  font-size: tokens.$text-sm;
+}
+
+// In the simulator: closed until opened, like the listed runs above it.
+.panel {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  @include mixins.card;
+}
+
+.toggle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: tokens.$space-2 tokens.$space-3;
+  border: none;
+  background: none;
+  color: tokens.$surface-ink;
+  font-size: tokens.$text-sm;
+  font-weight: tokens.$weight-semibold;
+  cursor: pointer;
+
+  &:hover {
+    background: tokens.$fill-muted;
+  }
+}
+
+.chevron {
+  color: tokens.$surface-ink-muted;
+  transition: transform tokens.$duration-fast;
+}
+
+.turned {
+  transform: rotate(180deg);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: tokens.$space-2;
+  padding: 0 tokens.$space-3 tokens.$space-3;
+}

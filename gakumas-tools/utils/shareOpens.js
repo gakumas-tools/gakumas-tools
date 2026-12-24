@@ -1,5 +1,12 @@
 import { createHash } from "node:crypto";
-import { FROM_DEX } from "@/utils/shareUse";
+import {
+  FROM_DEX,
+  FROM_SHARED_LOADOUTS,
+  LOADOUT_MIN_OPENERS,
+  SHARED_LOADOUT_DAYS,
+} from "@/utils/shareUse";
+
+export { LOADOUT_MIN_OPENERS, SHARED_LOADOUT_DAYS };
 
 // What makes a link a shared one, per page: the params that carry what the
 // player made. Other params (tracking, display) don't change what's shared.
@@ -41,22 +48,37 @@ export function isCrawler(userAgent) {
  * in another order gets the same key.
  */
 export function shareKey(kind, searchParams) {
-  if (searchParams.get("from") == FROM_DEX) return null;
+  const canonical = shareQuery(kind, searchParams);
+  if (canonical == null) return null;
+  return createHash("sha256").update(`${kind}?${canonical}`).digest("hex").slice(0, 24);
+}
+
+/**
+ * What a shared link carries, as a query string of only its content params,
+ * in a fixed order: the same for every link shareKey counts together. Null if
+ * the link carries nothing shared.
+ */
+export function shareQuery(kind, searchParams) {
+  const from = searchParams.get("from");
+  if (from == FROM_DEX || from == FROM_SHARED_LOADOUTS) return null;
   const keys = CONTENT_PARAMS[kind];
   if (!keys || !REQUIRED_PARAMS[kind].some((key) => searchParams.get(key))) return null;
   const kept = keys
     .flatMap((key) => searchParams.getAll(key).map((value) => [key, value]))
     .filter(([, value]) => value !== "");
-  const canonical = new URLSearchParams(kept).toString();
-  return createHash("sha256").update(`${kind}?${canonical}`).digest("hex").slice(0, 24);
+  return new URLSearchParams(kept).toString();
 }
 
 /**
  * The writes that count one open of `key`: the counters, with the document
  * made on first sight, and the opener's pseudonym added while fewer than
  * MAX_IP_HASHES are kept. Crawlers count as unfurls and add no opener.
+ * With `loadout` ({ query, stageId }: a simulator link's content params and
+ * the stage it's for), the loadout is kept on the document once the link has
+ * LOADOUT_MIN_OPENERS openers, and only then: what was shared, with no name,
+ * score or opener in it.
  */
-export function shareOpenWrites({ key, kind, ipHash, crawler, now }) {
+export function shareOpenWrites({ key, kind, ipHash, crawler, now, loadout = null }) {
   const writes = [
     {
       updateOne: {
@@ -77,8 +99,80 @@ export function shareOpenWrites({ key, kind, ipHash, crawler, now }) {
         update: { $addToSet: { ipHashes: ipHash } },
       },
     });
+    if (
+      kind == "simulator" &&
+      typeof loadout?.query == "string" &&
+      Number.isSafeInteger(loadout.stageId) &&
+      loadout.stageId > 0
+    ) {
+      writes.push({
+        updateOne: {
+          filter: {
+            _id: key,
+            [`ipHashes.${LOADOUT_MIN_OPENERS - 1}`]: { $exists: true },
+            loadoutQuery: { $exists: false },
+          },
+          update: { $set: { loadoutQuery: loadout.query, stageId: loadout.stageId } },
+        },
+      });
+    }
   }
   return writes;
+}
+
+export const SHARED_LOADOUTS_MAX = 10;
+
+/**
+ * The simulator links for `stageId` that LOADOUT_MIN_OPENERS or more people
+ * opened, opened in the last SHARED_LOADOUT_DAYS, most openers first:
+ * [{ query, openers, openersMore }], query being the link's content params.
+ * Empty if they can't be read.
+ */
+export async function listSharedLoadouts(
+  db,
+  stageId,
+  { now = new Date(), limit = SHARED_LOADOUTS_MAX } = {},
+) {
+  try {
+    const docs = await db
+      .collection(SHARE_OPENS)
+      .aggregate(sharedLoadoutsPipeline(stageId, now, limit))
+      .toArray();
+    return docs.map(({ loadoutQuery, openers }) => ({
+      query: loadoutQuery,
+      openers: Math.min(openers, MAX_IP_HASHES),
+      openersMore: openers >= MAX_IP_HASHES,
+    }));
+  } catch (error) {
+    console.warn("sharedLoadouts:", error.message);
+    return [];
+  }
+}
+
+export function sharedLoadoutsPipeline(stageId, now, limit) {
+  const since = new Date(now.getTime() - SHARED_LOADOUT_DAYS * 24 * 60 * 60 * 1000);
+  return [
+    {
+      $match: {
+        kind: "simulator",
+        stageId,
+        loadoutQuery: { $exists: true },
+        lastAt: { $gte: since },
+      },
+    },
+    {
+      $project: {
+        _id: 0,
+        loadoutQuery: 1,
+        lastAt: 1,
+        openers: { $size: { $ifNull: ["$ipHashes", []] } },
+      },
+    },
+    { $match: { openers: { $gte: LOADOUT_MIN_OPENERS } } },
+    { $sort: { openers: -1, lastAt: -1 } },
+    { $limit: limit },
+    { $project: { loadoutQuery: 1, openers: 1 } },
+  ];
 }
 
 export const SHARE_OPENS = "shareOpens";

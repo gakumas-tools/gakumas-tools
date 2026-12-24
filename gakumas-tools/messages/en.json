@@ -821,6 +821,16 @@
     "sharedBy": "by {name}",
     "shownAs": "Shown as {name}"
   },
+  "SharedLoadouts": {
+    "title": "Loadouts players are sharing",
+    "empty": "No loadout links for this stage have been opened by enough players lately.",
+    "openers": "{count, plural, one {Opened by # player} other {Opened by # players}}",
+    "openersMore": "Opened by {count}+ players",
+    "openSimulator": "Open in simulator",
+    "loading": "Loading…",
+    "failed": "Couldn't load the shared loadouts.",
+    "about": "Simulator links for this stage that {count} or more different players opened in the last {days} days, most opened first. Links are listed without names."
+  },
   "SharedRunsBrowse": {
     "title": "Shared runs",
     "hint": "Simulator runs players listed on their stages, newest first. Pick a stage to see its runs on one score axis; open one to run it beside your own. Scores are the site's own simulation of each run.",
