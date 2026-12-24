@@ -55,7 +55,12 @@ import {
   workerCount,
 } from "@/simulator/workerPool";
 import c from "@/utils/classNames";
-import { countMonthly, countUse } from "@/utils/countUse";
+import {
+  countMonthly,
+  countUse,
+  countWeekly,
+  simulatorEntry,
+} from "@/utils/countUse";
 import { simulatorStageEvent } from "@/utils/featureUse";
 import { lessonResult } from "@/utils/lessonResult";
 import { createProgressStore } from "@/utils/progressStore";
@@ -159,6 +164,16 @@ export default function Simulator() {
   useEffect(() => {
     if (fromDex) countUse("dexSimulatorOpened");
   }, [fromDex]);
+  // How this browser first came to the simulator (kept once), and its
+  // weekly visit under it: which ways in bring players back the next week.
+  const entryRef = useRef(null);
+  useEffect(() => {
+    entryRef.current = simulatorEntry(
+      sharedQuery ? "shared" : fromDex ? "dex" : "plain",
+    );
+    countWeekly("Visitor", entryRef.current);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   // Back from signing in to share a result (share=1): Share opens again with
   // the run kept before sign-in, so the player can make its link.
   const [returnedShareRun, setReturnedShareRun] = useState(null);
@@ -332,9 +347,11 @@ export default function Simulator() {
     setSimError(t("simulationFailed"));
   }
 
-  // This browser ran the simulator this month, and on this kind of stage.
+  // This browser ran the simulator this month (and week), and on this kind
+  // of stage.
   function countSimulatorUser() {
     countMonthly("simulatorUser");
+    countWeekly("User", entryRef.current);
     const stageEvent = simulatorStageEvent(stage.type);
     if (stageEvent) countMonthly(stageEvent);
   }

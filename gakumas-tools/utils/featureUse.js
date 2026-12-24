@@ -46,6 +46,37 @@ function errorPageSections() {
   );
 }
 
+// How a browser first came to the simulator, kept once in this browser:
+// a shared link, a P-idol's or stage's page (from=dex), or neither. A browser
+// that had already run the simulator before this was counted is "earlier".
+export const SIMULATOR_ENTRIES = ["shared", "dex", "plain", "earlier"];
+
+// Counted once a week per browser (utils/countUse.js countWeekly), split by
+// how the browser first came (SIMULATOR_ENTRIES): Visitor when it opens the
+// simulator, User when it runs it, each with Returning when the browser was
+// counted the week before too. So a week's Returning over the last week's
+// count is how many came back, by how they first came.
+export const WEEKLY_SIMULATOR_KINDS = ["Visitor", "User"];
+
+const capital = (s) => s[0].toUpperCase() + s.slice(1);
+
+/** The weekly event for `kind` ("Visitor", "User") and a browser's first
+ * entry ("shared" → "simulatorWeekVisitorShared"), or null for unknown. */
+export function weeklySimulatorEvent(kind, entry) {
+  if (!WEEKLY_SIMULATOR_KINDS.includes(kind)) return null;
+  if (!SIMULATOR_ENTRIES.includes(entry)) return null;
+  return `simulatorWeek${kind}${capital(entry)}`;
+}
+
+function weeklySimulatorEvents() {
+  return WEEKLY_SIMULATOR_KINDS.flatMap((kind) =>
+    SIMULATOR_ENTRIES.flatMap((entry) => {
+      const event = weeklySimulatorEvent(kind, entry);
+      return [event, `${event}Returning`];
+    }),
+  );
+}
+
 /** Whether an error is the page's code failing to load (a chunk or module
  * gone, as after a deploy) rather than the code failing as it ran. */
 export function isChunkLoadError(error) {
@@ -127,6 +158,7 @@ export const FEATURE_EVENTS = [
   "simulationFailed",
   ...errorPageSections(),
   "errorPageChunk",
+  ...weeklySimulatorEvents(),
 ];
 
 // Counted once a month per browser (utils/countUse.js countMonthly), so each
