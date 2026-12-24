@@ -120,6 +120,9 @@ test("the player pages' use is counted weekly", () => {
     "pIdolPageOpened",
     "hifTop100Opened",
     "homeNewestClicked",
+    "whatsNewShown",
+    "whatsNewClicked",
+    "whatsNewDismissed",
   ]) {
     assert.ok(FEATURE_EVENTS.includes(event));
     assert.equal(

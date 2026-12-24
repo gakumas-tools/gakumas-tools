@@ -9,6 +9,7 @@ import {
   additionsSince,
   resolveAdditions,
 } from "@/utils/additions";
+import { countUse } from "@/utils/countUse";
 import usePersistedState from "@/utils/usePersistedState";
 import styles from "./WhatsNewNote.module.scss";
 
@@ -27,9 +28,25 @@ function WhatsNewNote() {
   }, [loaded, mark, days, setMark]);
 
   const counts = loaded ? additionsSince(days, mark) : null;
-  if (!counts?.total) return null;
+  const shown = counts?.total > 0;
+
+  // Counted weekly with no ids (utils/featureUse.js): how often the note
+  // shows, and whether players open What's new or dismiss it.
+  useEffect(() => {
+    if (shown) countUse("whatsNewShown");
+  }, [shown]);
+
+  if (!shown) return null;
 
   const seen = () => setMark(additionsMark(days));
+  const open = () => {
+    countUse("whatsNewClicked");
+    seen();
+  };
+  const dismiss = () => {
+    countUse("whatsNewDismissed");
+    seen();
+  };
   const list = KINDS.filter((k) => counts[k])
     .map((k) => t(`count.${k}`, { n: counts[k] }))
     .join(t("listSeparator"));
@@ -42,10 +59,10 @@ function WhatsNewNote() {
           {counts.previews > 0 && t("previewsAmong", { n: counts.previews })}
         </span>
         <span className={styles.actions}>
-          <Button href="/dex/new" size="sm" onClick={seen}>
+          <Button href="/dex/new" size="sm" onClick={open}>
             {t("see")}
           </Button>
-          <Button size="sm" style="secondary" onClick={seen}>
+          <Button size="sm" style="secondary" onClick={dismiss}>
             {t("dismiss")}
           </Button>
         </span>
