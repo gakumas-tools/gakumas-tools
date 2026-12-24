@@ -1326,7 +1326,18 @@
     "older": "较早",
     "pageOf": "第 {page} / {pages} 页",
     "pages": "页面",
-    "firstDay": "本站数据记录开始时游戏中已有的内容，都归在第一天。"
+    "firstDay": "本站数据记录开始时游戏中已有的内容，都归在第一天。",
+    "sinceLastVisit": "自上次访问以来新增：{list}",
+    "listSeparator": "、",
+    "see": "查看新增内容",
+    "dismiss": "关闭",
+    "count": {
+      "pIdols": "P偶像 {n} 个",
+      "skillCards": "技能卡 {n} 张",
+      "pItems": "P道具 {n} 个",
+      "stages": "关卡 {n} 个"
+    },
+    "previewsAmong": "（其中 {n} 个已公布、尚未实装）"
   },
   "StageLesson": {
     "clearScore": "CLEAR",

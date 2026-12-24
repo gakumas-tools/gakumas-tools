@@ -1326,7 +1326,18 @@
     "older": "이전",
     "pageOf": "{page} / {pages} 페이지",
     "pages": "페이지",
-    "firstDay": "사이트 데이터 기록이 시작될 때 이미 게임에 있던 항목은 첫날에 모아 두었습니다."
+    "firstDay": "사이트 데이터 기록이 시작될 때 이미 게임에 있던 항목은 첫날에 모아 두었습니다.",
+    "sinceLastVisit": "지난 방문 이후 새로 추가: {list}",
+    "listSeparator": ", ",
+    "see": "새로 추가 보기",
+    "dismiss": "닫기",
+    "count": {
+      "pIdols": "P아이돌 {n}개",
+      "skillCards": "스킬 카드 {n}개",
+      "pItems": "P아이템 {n}개",
+      "stages": "스테이지 {n}개"
+    },
+    "previewsAmong": " (그중 {n}개는 발표만 되었고 아직 게임에 없습니다)"
   },
   "StageLesson": {
     "clearScore": "CLEAR",

@@ -67,3 +67,40 @@ export function additionsPage(days, page) {
     pages,
   };
 }
+
+const ADDITION_KEYS = ["pIdols", "skillCards", "pItems", "stages"];
+
+const keysOf = (group) =>
+  ADDITION_KEYS.flatMap((key) => group[key].map((e) => `${key}:${e.id}`));
+
+// What a visitor has seen, to keep in their browser: the newest listed day,
+// and the entries not listed under a day yet (just added, or announced).
+export function additionsMark(days) {
+  const dated = days.find((d) => d.date);
+  const undated = days.find((d) => !d.date);
+  return {
+    date: dated?.date || null,
+    seen: undated ? keysOf(undated) : [],
+  };
+}
+
+// How many of each kind were added since a mark: entries on days after its
+// date, and undated ones, leaving out any it already saw undated (so a row
+// that was "just added" then gets its day doesn't count twice). Null without
+// a mark: a first visit has nothing to compare with.
+export function additionsSince(days, mark) {
+  if (!mark?.date) return null;
+  const seen = new Set(mark.seen || []);
+  const counts = Object.fromEntries(ADDITION_KEYS.map((k) => [k, 0]));
+  counts.previews = 0;
+  for (const day of days) {
+    if (day.date && day.date <= mark.date) continue;
+    for (const key of ADDITION_KEYS) {
+      const fresh = day[key].filter((e) => !seen.has(`${key}:${e.id}`));
+      counts[key] += fresh.length;
+      counts.previews += fresh.filter((e) => e.preview).length;
+    }
+  }
+  counts.total = ADDITION_KEYS.reduce((n, k) => n + counts[k], 0);
+  return counts;
+}

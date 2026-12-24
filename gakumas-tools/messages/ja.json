@@ -1334,7 +1334,18 @@
     "older": "前の日",
     "pageOf": "{page} / {pages} ページ",
     "pages": "ページ",
-    "firstDay": "サイトのデータ履歴が始まった時点でゲームにあったものは、最初の日にまとめています。"
+    "firstDay": "サイトのデータ履歴が始まった時点でゲームにあったものは、最初の日にまとめています。",
+    "sinceLastVisit": "前回の訪問以降の新着：{list}",
+    "listSeparator": "、",
+    "see": "新着を見る",
+    "dismiss": "閉じる",
+    "count": {
+      "pIdols": "Pアイドル{n}件",
+      "skillCards": "スキルカード{n}件",
+      "pItems": "Pアイテム{n}件",
+      "stages": "ステージ{n}件"
+    },
+    "previewsAmong": "（うち{n}件は発表済み・ゲーム未実装）"
   },
   "StageLesson": {
     "clearScore": "CLEAR",
