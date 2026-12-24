@@ -1329,7 +1329,18 @@
     "older": "Más antiguos",
     "pageOf": "Página {page} de {pages}",
     "pages": "Páginas",
-    "firstDay": "Todo lo que ya estaba en el juego cuando empieza el historial de datos del sitio aparece en su primer día."
+    "firstDay": "Todo lo que ya estaba en el juego cuando empieza el historial de datos del sitio aparece en su primer día.",
+    "sinceLastVisit": "Novedades desde tu última visita: {list}.",
+    "listSeparator": ", ",
+    "see": "Ver novedades",
+    "dismiss": "Cerrar",
+    "count": {
+      "pIdols": "{n, plural, one {# P-idol} other {# P-idols}}",
+      "skillCards": "{n, plural, one {# carta de habilidad} other {# cartas de habilidad}}",
+      "pItems": "{n, plural, one {# P-item} other {# P-items}}",
+      "stages": "{n, plural, one {# etapa} other {# etapas}}"
+    },
+    "previewsAmong": " {n, plural, one {# está anunciado y aún no está en el juego.} other {# están anunciados y aún no están en el juego.}}"
   },
   "StageLesson": {
     "clearScore": "CLEAR",

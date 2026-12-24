@@ -41,6 +41,7 @@ import StageStartStamina from "@/components/StageStartStamina";
 import StageCheers from "@/components/StageCheers";
 import StageLesson from "@/components/StageLesson";
 import TurnOrder from "@/components/TurnOrder";
+import WhatsNewNote from "@/components/WhatsNewNote";
 import LoadoutContext from "@/contexts/LoadoutContext";
 import SimulationRunsContext from "@/contexts/SimulationRunsContext";
 import WorkspaceContext from "@/contexts/WorkspaceContext";
@@ -484,6 +485,7 @@ export default function Simulator() {
   return (
     <div id="simulator_loadout" className={styles.loadoutEditor}>
       <div className={styles.configurator}>
+        <WhatsNewNote />
         {stage.preview && <Alert>{t("previewNote")}</Alert>}
         {previewNames.length > 0 && (
           <Alert>
