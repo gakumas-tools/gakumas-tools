@@ -6,13 +6,14 @@ import Image from "@/components/Image";
 import c from "@/utils/classNames";
 import { reloadForChunk } from "@/utils/chunkReload";
 import { countUse } from "@/utils/countUse";
+import { sendCrashReport } from "@/utils/crashReport";
 import { errorPageEvents } from "@/utils/featureUse";
 import "./globals.scss";
 
 export default function GlobalError({ error, retry }) {
   useEffect(() => {
     errorPageEvents(window.location.pathname, error).forEach(countUse);
-    reloadForChunk(error);
+    if (!reloadForChunk(error)) sendCrashReport(error);
   }, [error]);
   return (
     <html lang="ja">

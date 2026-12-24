@@ -28,15 +28,17 @@ export function shouldReloadForChunk(
 }
 
 /** In the browser: reloads the page when `error` is its code failing to load,
- * at most once per path in five minutes. */
+ * at most once per path in five minutes. Whether it reloads. */
 export function reloadForChunk(error) {
   let storage;
   try {
     storage = window.sessionStorage;
   } catch {
-    return;
+    return false;
   }
   if (shouldReloadForChunk(error, window.location.pathname, storage)) {
     window.location.reload();
+    return true;
   }
+  return false;
 }
