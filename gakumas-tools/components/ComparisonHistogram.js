@@ -12,7 +12,7 @@ import { CHART_COLORS, verticalGradient } from "@/components/Charts/theme";
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, Tooltip, Legend);
 
-const compact = new Intl.NumberFormat(undefined, {
+const compact = new Intl.NumberFormat("en-US", {
   notation: "compact",
   maximumFractionDigits: 1,
 });

@@ -351,7 +351,7 @@ function CompareRow({
         )}
         {reach != null && (
           <div className={styles.reachMobile}>
-            ≥{target.toLocaleString()} {Math.round(reach * 100)}%
+            ≥{target.toLocaleString("en-US")} {Math.round(reach * 100)}%
           </div>
         )}
         <div className={styles.mobileActionsInline} aria-hidden={!menuOpen}>
@@ -364,18 +364,18 @@ function CompareRow({
           <>
             <div>
               <span className={styles.label}>{t("mean")}</span>{" "}
-              {Math.round(stats.mean).toLocaleString()}
+              {Math.round(stats.mean).toLocaleString("en-US")}
             </div>
             <div>
               <span className={styles.label}>{t("median")}</span>{" "}
-              {Math.round(stats.median).toLocaleString()}
+              {Math.round(stats.median).toLocaleString("en-US")}
             </div>
             {reach != null && (
               <div
-                title={t("reachTitle", { target: target.toLocaleString() })}
+                title={t("reachTitle", { target: target.toLocaleString("en-US") })}
               >
                 <span className={styles.label}>
-                  ≥{target.toLocaleString()}
+                  ≥{target.toLocaleString("en-US")}
                 </span>{" "}
                 {Math.round(reach * 100)}%
               </div>

@@ -97,8 +97,8 @@ function SharedRunsList({ runs: listed, stageId = null, ranked = false }) {
               <MiniBoxPlot stats={run.stats} {...axisProps(axisFor(run))} />
               <span className={styles.median}>
                 {t("scores", {
-                  mean: Math.round(run.stats.mean).toLocaleString(),
-                  median: Math.round(run.stats.median).toLocaleString(),
+                  mean: Math.round(run.stats.mean).toLocaleString("en-US"),
+                  median: Math.round(run.stats.median).toLocaleString("en-US"),
                 })}
               </span>
             </div>

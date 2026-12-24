@@ -33,7 +33,7 @@ function Row({ row, numRuns, runTotalScore }) {
           <span className={styles.cardName}>{entity.name}</span>
         </div>
       </td>
-      <td className={styles.numericCell}>{row.use.toLocaleString()}</td>
+      <td className={styles.numericCell}>{row.use.toLocaleString("en-US")}</td>
       <td className={styles.numericCell}>
         {usePct == null ? "—" : `${usePct.toFixed(1)}%`}
       </td>

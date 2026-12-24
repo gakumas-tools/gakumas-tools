@@ -43,7 +43,7 @@ function LessonResult({ scores, scoreStats, stage, stored }) {
   rows.push([
     t("lessonGain"),
     t("lessonGainValue", {
-      gain: Math.round(result.gain).toLocaleString(),
+      gain: Math.round(result.gain).toLocaleString("en-US"),
       percent: result.bonusPercent,
     }),
   ]);
