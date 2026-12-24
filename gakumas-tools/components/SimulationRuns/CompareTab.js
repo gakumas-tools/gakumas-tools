@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import ButtonGroup from "@/components/ButtonGroup";
 import ConfirmModal from "@/components/ConfirmModal";
 import Loader from "@/components/Loader";
+import LoadoutContext from "@/contexts/LoadoutContext";
 import ModalContext from "@/contexts/ModalContext";
 import SimulationRunsContext from "@/contexts/SimulationRunsContext";
 import {
@@ -16,11 +17,13 @@ import {
   stageLabelOf,
 } from "@/utils/simulationRun";
 import c from "@/utils/classNames";
+import { canRankOnStage } from "@/utils/rankOnStage";
 import { copyWhenReady, sharedRunUrl } from "@/utils/sharedRunUrl";
 import { isListableStageId } from "@/utils/stageListing";
 import usePersistedState from "@/utils/usePersistedState";
 import AxisRow from "./AxisRow";
 import CompareRow from "./CompareRow";
+import RankOnStage from "./RankOnStage";
 import styles from "./SimulationRuns.module.scss";
 
 function CompareTab({ currentRun, onAfterLoad }) {
@@ -28,6 +31,8 @@ function CompareTab({ currentRun, onAfterLoad }) {
   const tStage = useTranslations("StageSummary");
   const { status } = useSession();
   const { setModal } = useContext(ModalContext);
+  const { stage } = useContext(LoadoutContext);
+  const rankable = canRankOnStage(stage);
   const {
     history,
     savedRuns,
@@ -60,10 +65,14 @@ function CompareTab({ currentRun, onAfterLoad }) {
     requestSaved();
   }, [requestSaved]);
 
-  const [subTab, setSubTab] = usePersistedState(
+  const [storedSubTab, setSubTab] = usePersistedState(
     "gakumas-tools.compare.subTab",
     "history",
   );
+  // "onStage" plays the player's loadouts on the open stage, where it can.
+  const subTab =
+    storedSubTab === "onStage" && !rankable ? "history" : storedSubTab;
+  const onStage = subTab === "onStage";
   const [stageFilter, setStageFilter] = usePersistedState(
     "gakumas-tools.compare.stageFilter",
     "all",
@@ -306,157 +315,166 @@ function CompareTab({ currentRun, onAfterLoad }) {
           options={[
             { value: "history", label: t("history") },
             { value: "saved", label: t("saved") },
+            ...(rankable ? [{ value: "onStage", label: t("onStage") }] : []),
           ]}
           onChange={setSubTab}
         />
-        <div className={styles.filters}>
-          <select
-            className={filterCls(stageFilter)}
-            value={stageFilter}
-            onChange={(e) => {
-              setStageFilter(e.target.value);
-              setStageFilterTouched(true);
-            }}
-          >
-            <option value="all">{t("allStages")}</option>
-            {stageOptions.map(([key, label]) => (
-              <option key={key} value={key}>
-                {label}
-              </option>
-            ))}
-          </select>
-          <select
-            className={filterCls(seasonFilter)}
-            value={seasonFilter}
-            onChange={(e) => setSeasonFilter(e.target.value)}
-          >
-            <option value="all">{t("allSeasons")}</option>
-            {seasonOptions.map((s) => (
-              <option key={s} value={String(s)}>
-                {t("season")} {s}
-              </option>
-            ))}
-          </select>
-          <select
-            className={filterCls(idolFilter)}
-            value={idolFilter}
-            onChange={(e) => setIdolFilter(e.target.value)}
-          >
-            <option value="all">{t("allIdols")}</option>
-            {idolOptions.map(([id, name]) => (
-              <option key={id} value={String(id)}>
-                {name}
-              </option>
-            ))}
-          </select>
-        </div>
+        {!onStage && (
+          <div className={styles.filters}>
+            <select
+              className={filterCls(stageFilter)}
+              value={stageFilter}
+              onChange={(e) => {
+                setStageFilter(e.target.value);
+                setStageFilterTouched(true);
+              }}
+            >
+              <option value="all">{t("allStages")}</option>
+              {stageOptions.map(([key, label]) => (
+                <option key={key} value={key}>
+                  {label}
+                </option>
+              ))}
+            </select>
+            <select
+              className={filterCls(seasonFilter)}
+              value={seasonFilter}
+              onChange={(e) => setSeasonFilter(e.target.value)}
+            >
+              <option value="all">{t("allSeasons")}</option>
+              {seasonOptions.map((s) => (
+                <option key={s} value={String(s)}>
+                  {t("season")} {s}
+                </option>
+              ))}
+            </select>
+            <select
+              className={filterCls(idolFilter)}
+              value={idolFilter}
+              onChange={(e) => setIdolFilter(e.target.value)}
+            >
+              <option value="all">{t("allIdols")}</option>
+              {idolOptions.map(([id, name]) => (
+                <option key={id} value={String(id)}>
+                  {name}
+                </option>
+              ))}
+            </select>
+          </div>
+        )}
       </div>
 
-      {(currentRun || visibleRuns.length > 0) && (
-        <AxisRow ticks={ticks} xMin={range.min} xMax={range.max} />
-      )}
-
-      {currentRun && (
-        <CompareRow
-          run={currentRun}
-          xMin={range.min}
-          xMax={range.max}
-          ticks={ticks}
-          current
-          onSave={handleSave}
-        />
-      )}
-
-      {showFifoNote && (
-        <div
-          className={c(
-            styles.fifoNote,
-            history.length >= MAX_HISTORY && styles.fifoNoteWarn
-          )}
-        >
-          {history.length >= MAX_HISTORY
-            ? t("fifoAtLimit", { max: MAX_HISTORY })
-            : t("fifoHint", { count: history.length, max: MAX_HISTORY })}
-        </div>
-      )}
-
-      {subTab === "saved" && status === "unauthenticated" ? (
-        <div className={styles.empty}>{t("signInToView")}</div>
-      ) : subTab === "saved" &&
-        (status === "loading" || savedLoading) ? (
-        <div className={styles.empty}>
-          <Loader size="large" />
-        </div>
-      ) : subTab === "saved" && savedError && !savedRuns.length ? (
-        <div className={styles.empty}>
-          <div>{t("loadFailed")}</div>
-          <button className={styles.clearFiltersLink} onClick={refetchSaved}>
-            {t("retry")}
-          </button>
-        </div>
-      ) : visibleRuns.length === 0 ? (
-        <div className={styles.empty}>
-          {totalRuns > 0 ? (
-            <>
-              <div>
-                {t("allHiddenByFilters", { count: totalRuns })}
-              </div>
-              <button className={styles.clearFiltersLink} onClick={clearFilters}>
-                {t("clearFilters")}
-              </button>
-            </>
-          ) : subTab === "saved" ? (
-            t("emptySaved")
-          ) : (
-            t("emptyHistory")
-          )}
-        </div>
+      {onStage ? (
+        <RankOnStage onAfterLoad={onAfterLoad} />
       ) : (
         <>
-          {visibleRuns.map((run) => (
+          {(currentRun || visibleRuns.length > 0) && (
+            <AxisRow ticks={ticks} xMin={range.min} xMax={range.max} />
+          )}
+
+          {currentRun && (
             <CompareRow
-              key={run.id}
-              run={run}
+              run={currentRun}
               xMin={range.min}
               xMax={range.max}
               ticks={ticks}
-              showTime={subTab === "history"}
-              error={subTab === "saved" ? rowErrors[run.id] : undefined}
-              onLoad={handleLoad}
-              onSave={subTab === "history" ? handleSave : undefined}
-              onRename={subTab === "saved" ? handleRename : undefined}
-              onDelete={
-                subTab === "saved" ? handleDeleteSaved : handleDeleteHistory
-              }
-              shareId={
-                subTab === "saved" ? sharedIds[run._id || run.id] : undefined
-              }
-              onShare={subTab === "saved" ? handleShare : undefined}
-              onUnshare={subTab === "saved" ? handleUnshare : undefined}
-              listed={!!listedIds[sharedIds[run._id || run.id]]}
-              opened={
-                subTab === "saved"
-                  ? openers[sharedIds[run._id || run.id]]
-                  : undefined
-              }
-              onToggleListed={
-                subTab === "saved" &&
-                isListableStageId(run.loadout?.stageId)
-                  ? handleToggleListed
-                  : undefined
-              }
+              current
+              onSave={handleSave}
             />
-          ))}
-          {hasActiveFilters && hiddenCount > 0 && (
-            <div className={styles.hiddenNote}>
-              {t("hiddenByFilters", { count: hiddenCount })}
-              <button
-                className={styles.clearFiltersLink}
-                onClick={clearFilters}
-              >
-                {t("clearFilters")}
+          )}
+
+          {showFifoNote && (
+            <div
+              className={c(
+                styles.fifoNote,
+                history.length >= MAX_HISTORY && styles.fifoNoteWarn
+              )}
+            >
+              {history.length >= MAX_HISTORY
+                ? t("fifoAtLimit", { max: MAX_HISTORY })
+                : t("fifoHint", { count: history.length, max: MAX_HISTORY })}
+            </div>
+          )}
+
+          {subTab === "saved" && status === "unauthenticated" ? (
+            <div className={styles.empty}>{t("signInToView")}</div>
+          ) : subTab === "saved" &&
+            (status === "loading" || savedLoading) ? (
+            <div className={styles.empty}>
+              <Loader size="large" />
+            </div>
+          ) : subTab === "saved" && savedError && !savedRuns.length ? (
+            <div className={styles.empty}>
+              <div>{t("loadFailed")}</div>
+              <button className={styles.clearFiltersLink} onClick={refetchSaved}>
+                {t("retry")}
               </button>
             </div>
+          ) : visibleRuns.length === 0 ? (
+            <div className={styles.empty}>
+              {totalRuns > 0 ? (
+                <>
+                  <div>
+                    {t("allHiddenByFilters", { count: totalRuns })}
+                  </div>
+                  <button className={styles.clearFiltersLink} onClick={clearFilters}>
+                    {t("clearFilters")}
+                  </button>
+                </>
+              ) : subTab === "saved" ? (
+                t("emptySaved")
+              ) : (
+                t("emptyHistory")
+              )}
+            </div>
+          ) : (
+            <>
+              {visibleRuns.map((run) => (
+                <CompareRow
+                  key={run.id}
+                  run={run}
+                  xMin={range.min}
+                  xMax={range.max}
+                  ticks={ticks}
+                  showTime={subTab === "history"}
+                  error={subTab === "saved" ? rowErrors[run.id] : undefined}
+                  onLoad={handleLoad}
+                  onSave={subTab === "history" ? handleSave : undefined}
+                  onRename={subTab === "saved" ? handleRename : undefined}
+                  onDelete={
+                    subTab === "saved" ? handleDeleteSaved : handleDeleteHistory
+                  }
+                  shareId={
+                    subTab === "saved" ? sharedIds[run._id || run.id] : undefined
+                  }
+                  onShare={subTab === "saved" ? handleShare : undefined}
+                  onUnshare={subTab === "saved" ? handleUnshare : undefined}
+                  listed={!!listedIds[sharedIds[run._id || run.id]]}
+                  opened={
+                    subTab === "saved"
+                      ? openers[sharedIds[run._id || run.id]]
+                      : undefined
+                  }
+                  onToggleListed={
+                    subTab === "saved" &&
+                    isListableStageId(run.loadout?.stageId)
+                      ? handleToggleListed
+                      : undefined
+                  }
+                />
+              ))}
+              {hasActiveFilters && hiddenCount > 0 && (
+                <div className={styles.hiddenNote}>
+                  {t("hiddenByFilters", { count: hiddenCount })}
+                  <button
+                    className={styles.clearFiltersLink}
+                    onClick={clearFilters}
+                  >
+                    {t("clearFilters")}
+                  </button>
+                </div>
+              )}
+            </>
           )}
         </>
       )}
