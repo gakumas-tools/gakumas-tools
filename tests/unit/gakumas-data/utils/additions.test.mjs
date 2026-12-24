@@ -44,6 +44,23 @@ test("nothing new changes nothing", () => {
   assert.equal(days, DAYS);
 });
 
+test("preview stages and skipped ids wait for their own day", () => {
+  const rows = {
+    skillCards: [{ id: 3 }, { id: 4 }],
+    pItems: [{ id: 10 }, { id: 11 }],
+    pIdols: [{ id: 6 }],
+    stages: [{ id: 20, preview: false }, { id: 21, preview: true }],
+  };
+  const skip = { skillCards: new Set([4]), pItems: new Set([11]) };
+  const { added } = dateAdditions(DAYS, rows, "2026-12-08", skip);
+  assert.deepEqual(added, {
+    skillCards: [3],
+    pItems: [10],
+    pIdols: [6],
+    stages: [20],
+  });
+});
+
 test("a date before the newest entry is refused", () => {
   assert.throws(() => dateAdditions(DAYS, ROWS, "2026-12-06"));
 });
