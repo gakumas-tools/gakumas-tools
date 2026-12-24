@@ -237,3 +237,20 @@ test("the error page counts where it was shown, and a chunk that failed to load"
     }
   }
 });
+
+test("each weekly simulator event is counted in its week, and nothing else is", async () => {
+  const { featureUseWrite, weeklySimulatorEvent, SIMULATOR_ENTRIES } =
+    await import("../../../../gakumas-tools/utils/featureUse.js");
+  const now = new Date("2026-12-24T00:00:00Z");
+  for (const kind of ["Visitor", "User"]) {
+    for (const entry of SIMULATOR_ENTRIES) {
+      const event = weeklySimulatorEvent(kind, entry);
+      for (const e of [event, `${event}Returning`]) {
+        assert.equal(featureUseWrite(e, now)?.filter._id, `2026-W52:${e}`);
+      }
+    }
+  }
+  assert.equal(weeklySimulatorEvent("Player", "dex"), null);
+  assert.equal(weeklySimulatorEvent("User", "home"), null);
+  assert.equal(featureUseWrite("simulatorWeekUserHome", now), null);
+});
