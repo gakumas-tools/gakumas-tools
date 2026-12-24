@@ -794,7 +794,8 @@
     "unlistFromStage": "从舞台页面移除",
     "listed": "展示中",
     "listFailed": "无法更改展示设置",
-    "reachTitle": "达到目标分数{target}的模拟比例"
+    "reachTitle": "达到目标分数{target}的模拟比例",
+    "onStage": "此关卡"
   },
   "SharedRun": {
     "untitled": "分享的编组",
@@ -1344,5 +1345,14 @@
     "perfectScore": "PERFECT",
     "bonusPercent": "属性加成(%)",
     "note": "按课程画面输入CLEAR和PERFECT（没有PERFECT则留空），达到最后一个目标时课程即结束，即使还有剩余回合。属性加成为培育画面上该属性的%。"
+  },
+  "RankOnStage": {
+    "about": "将你保存的和最近的配置按原样在此关卡各模拟{runs}次，按平均分从高到低排列。载入后可照常完整模拟。",
+    "play": "在此模拟{count}个配置",
+    "again": "再模拟一次",
+    "stop": "停止",
+    "none": "还没有可在此关卡模拟的其他配置：请先模拟或保存一些。",
+    "failed": "模拟失败，请重试。",
+    "from": "来自 {stage}"
   }
 }

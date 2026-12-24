@@ -797,7 +797,8 @@
     "unlistFromStage": "Ocultar de la página de la etapa",
     "listed": "Visible",
     "listFailed": "No se ha podido cambiar dónde se muestra",
-    "reachTitle": "Parte de las simulaciones que alcanzan la puntuación objetivo {target}"
+    "reachTitle": "Parte de las simulaciones que alcanzan la puntuación objetivo {target}",
+    "onStage": "Esta fase"
   },
   "SharedRun": {
     "untitled": "Simulación compartida",
@@ -1347,5 +1348,14 @@
     "perfectScore": "PERFECT",
     "bonusPercent": "Bonus de parámetro (%)",
     "note": "Introduce CLEAR y PERFECT como los muestra la lección (deja PERFECT vacío si no aparece); la lección termina en cuanto alcanza el último, aunque queden turnos. El bonus de parámetro es el % de ese parámetro en la pantalla de producción."
+  },
+  "RankOnStage": {
+    "about": "Tus configuraciones guardadas y recientes, cada una jugada {runs} veces en esta fase tal cual, de mejor a peor media. Carga una para simularla por completo.",
+    "play": "Jugar {count, plural, one {# configuración} other {# configuraciones}} aquí",
+    "again": "Jugar de nuevo",
+    "stop": "Detener",
+    "none": "Aún no tienes otras configuraciones para esta fase: simula o guarda alguna primero.",
+    "failed": "No se pudieron jugar. Inténtalo de nuevo.",
+    "from": "De {stage}"
   }
 }

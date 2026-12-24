@@ -794,7 +794,8 @@
     "unlistFromStage": "스테이지 페이지에서 숨기기",
     "listed": "게시 중",
     "listFailed": "게시 설정을 바꾸지 못했습니다",
-    "reachTitle": "목표 점수 {target}에 도달한 시행의 비율"
+    "reachTitle": "목표 점수 {target}에 도달한 시행의 비율",
+    "onStage": "이 스테이지"
   },
   "SharedRun": {
     "untitled": "공유된 편성",
@@ -1344,5 +1345,14 @@
     "perfectScore": "PERFECT",
     "bonusPercent": "파라미터 보너스(%)",
     "note": "레슨 화면대로 CLEAR와 PERFECT를 입력하세요(PERFECT가 없으면 비워 두세요). 마지막 목표에 도달하면 턴이 남아 있어도 레슨이 끝납니다. 파라미터 보너스는 프로듀스 화면의 해당 파라미터 %입니다."
+  },
+  "RankOnStage": {
+    "about": "저장한 편성과 최근 편성을 그대로 이 스테이지에서 {runs}회씩 돌려 평균이 높은 순으로 보여줍니다. 불러오면 평소처럼 시뮬레이션할 수 있습니다.",
+    "play": "편성 {count}개를 여기서 돌리기",
+    "again": "다시 돌리기",
+    "stop": "중지",
+    "none": "이 스테이지에서 돌릴 다른 편성이 아직 없습니다. 먼저 시뮬레이션하거나 저장하세요.",
+    "failed": "돌리지 못했습니다. 다시 시도하세요.",
+    "from": "{stage}에서"
   }
 }

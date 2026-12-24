@@ -794,7 +794,8 @@
     "unlistFromStage": "Hide from the stage's page",
     "listed": "Listed",
     "listFailed": "Couldn't change where it's shown",
-    "reachTitle": "Share of runs reaching the target score {target}"
+    "reachTitle": "Share of runs reaching the target score {target}",
+    "onStage": "This stage"
   },
   "SharedRun": {
     "untitled": "Shared run",
@@ -1344,5 +1345,14 @@
     "perfectScore": "PERFECT",
     "bonusPercent": "Parameter bonus (%)",
     "note": "Enter CLEAR and PERFECT as the lesson shows them (leave PERFECT empty if it shows none); the lesson ends as soon as it reaches the last one, even with turns left. The parameter bonus is the lesson stat's % from the produce screen."
+  },
+  "RankOnStage": {
+    "about": "Your saved and recent loadouts, each played {runs} times on this stage as it is, best average first. Load one to simulate it fully.",
+    "play": "Play {count, plural, one {# loadout} other {# loadouts}} here",
+    "again": "Play again",
+    "stop": "Stop",
+    "none": "No other loadouts of yours fit this stage yet: run or save some first.",
+    "failed": "Couldn't play them. Try again.",
+    "from": "From {stage}"
   }
 }
