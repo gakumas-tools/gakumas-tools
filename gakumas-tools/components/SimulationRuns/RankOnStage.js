@@ -49,11 +49,12 @@ function RankOnStage({ onAfterLoad }) {
   );
   const others = candidates.length - 1;
 
-  // A result is for the stage it was played on.
+  // A result is for the stage and open loadout it was played with: loading
+  // a row or editing the loadout clears it.
   useEffect(() => {
     abortRef.current?.abort();
     setResult(null);
-  }, [stage]);
+  }, [stage, loadout]);
 
   async function run() {
     countUse("rankOnStageRun");
