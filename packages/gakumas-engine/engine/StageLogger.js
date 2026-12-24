@@ -10,6 +10,7 @@ const LOGGED_BUFFS_FIELDS = [
   S.motivationAdditionBuffs,
   S.goodConditionTurnsBuffs,
   S.goodConditionTurnsAdditionBuffs,
+  S.goodImpressionTurnsAdditionBuffs,
   S.concentrationBuffs,
   S.concentrationAdditionBuffs,
   S.concentrationEffectBuffs,

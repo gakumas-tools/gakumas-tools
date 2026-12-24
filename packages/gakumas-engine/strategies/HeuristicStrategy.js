@@ -509,6 +509,11 @@ export default class HeuristicStrategy extends BaseStrategy {
       state[S.goodImpressionTurns] *
       sc.goodImpressionTurnsMultiplier;
 
+    // Good impression turns addition buffs
+    score +=
+      sumBuffWeight(state[S.goodImpressionTurnsAdditionBuffs], turnsRemaining) *
+      sc.goodImpressionTurnsMultiplier;
+
     // Good condition turns buffs
     score +=
       sumBuffWeight(state[S.goodConditionTurnsBuffs], turnsRemaining) *

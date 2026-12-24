@@ -137,6 +137,22 @@ test("good condition addition applies before the multiplicative buff", () => {
   assert.equal(state[S.goodConditionTurns], 9);
 });
 
+test("good impression addition applies before the multiplicative buff", () => {
+  const engine = createEngine();
+  const state = engine.getInitialState(true);
+
+  engine.executor.executeActions(
+    state,
+    parseActions(
+      "setGoodImpressionTurnsAdditionBuff(1,1); " +
+        "setGoodImpressionTurnsBuff(0.5,3); goodImpressionTurns+=4",
+    ),
+    null,
+  );
+
+  assert.equal(state[S.goodImpressionTurns], 8);
+});
+
 test("selected cards move from deck and discard to the top of deck", () => {
   const engine = createEngine({ skillCardIds: [19, 21, 23] });
   const state = engine.getInitialState(true);

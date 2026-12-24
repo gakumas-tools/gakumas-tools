@@ -19,6 +19,11 @@ const BUFF_TYPES = [
     action: "setGoodImpressionTurnsTimesBuff",
     field: S.goodImpressionTurnsTimesBuffs,
   },
+  // 好印象増加量追加 (未検証: no captured play yet)
+  {
+    action: "setGoodImpressionTurnsAdditionBuff",
+    field: S.goodImpressionTurnsAdditionBuffs,
+  },
   { action: "setMotivationBuff", field: S.motivationBuffs },
   { action: "setMotivationAdditionBuff", field: S.motivationAdditionBuffs },
   { action: "setGoodConditionTurnsBuff", field: S.goodConditionTurnsBuffs },
@@ -141,6 +146,7 @@ export default class BuffManager extends EngineComponent {
     state[S.motivationAdditionBuffs] = [];
     state[S.goodConditionTurnsBuffs] = [];
     state[S.goodConditionTurnsAdditionBuffs] = [];
+    state[S.goodImpressionTurnsAdditionBuffs] = [];
     state[S.concentrationBuffs] = [];
     state[S.concentrationAdditionBuffs] = [];
     state[S.concentrationEffectBuffs] = [];

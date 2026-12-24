@@ -219,6 +219,11 @@ export function resolveScore(state, score, growth, rhsNode, getTurnMultiplier) {
 }
 
 export function resolveGoodImpressionTurns(state, goodImpressionTurns) {
+  // Apply good impression turns addition buffs (未検証: no captured play yet)
+  goodImpressionTurns += state[S.goodImpressionTurnsAdditionBuffs].reduce(
+    (acc, cur) => acc + cur.amount,
+    0,
+  );
   // Apply good impression turns buffs
   goodImpressionTurns *= state[S.goodImpressionTurnsBuffs].reduce(
     (acc, cur) => acc + cur.amount,

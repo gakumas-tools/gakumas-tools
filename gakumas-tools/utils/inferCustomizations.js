@@ -77,6 +77,7 @@ const ICONS = {
   setConcentrationAdditionBuff: "concentration",
   goodImpressionTurns: "goodImpression",
   setGoodImpressionTurnsBuff: "goodImpression",
+  setGoodImpressionTurnsAdditionBuff: "goodImpression",
   setGoodImpressionTurnsEffectBuff: "goodImpression",
   motivation: "motivation",
   motivationMultiplier: "motivation",

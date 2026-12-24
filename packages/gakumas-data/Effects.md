@@ -180,6 +180,7 @@ for example `score+=floor(cumulativeFullPowerCharge*0.6)`.
 | やる気増加量増加                          | `setMotivationBuff(amount, turns?)`                                      |
 | 好調増加量増加                            | `setGoodConditionTurnsBuff(amount, turns?)`                              |
 | 好調増加量追加                            | `setGoodConditionTurnsAdditionBuff(amount, turns?)`                      |
+| 好印象増加量追加（未検証）                            | `setGoodImpressionTurnsAdditionBuff(amount, turns?)`                      |
 | 集中増加量増加                            | `setConcentrationBuff(amount, turns?)`                                   |
 | 集中強化                                  | `setConcentrationEffectBuff(amount, turns?)`                             |
 | 熱気増加量増加                            | `setEnthusiasmBuff(amount, turns?)`                                      |
