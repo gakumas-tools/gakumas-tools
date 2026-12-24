@@ -58,7 +58,7 @@ function InteractiveHand({
   const suggestions = pendingDecision?.suggestions;
   const expectedFor = (cardIndex) =>
     suggestions?.plays.find((play) => play.card === cardIndex)?.mean;
-  const formatScore = (score) => Math.round(score).toLocaleString();
+  const formatScore = (score) => Math.round(score).toLocaleString("en-US");
   const best = suggestions?.best;
   const bestName =
     best &&

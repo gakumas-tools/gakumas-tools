@@ -13,14 +13,14 @@ export default function TargetScoreTable({ targets, ratingByRank }) {
         <>
           <span className={styles.rankName}>{rank}</span>
           <span className={styles.rankRating}>
-            {ratingByRank[rank].toLocaleString()}
+            {ratingByRank[rank].toLocaleString("en-US")}
           </span>
         </>,
         score == null || !Number.isFinite(score) ? (
           <span className={styles.unreachable}>∞</span>
         ) : (
           <span className={score <= 0 ? styles.reached : null}>
-            {score.toLocaleString()}
+            {score.toLocaleString("en-US")}
           </span>
         ),
       ])}

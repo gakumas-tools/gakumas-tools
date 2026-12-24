@@ -80,7 +80,7 @@ function EventPage({ event, board: initialBoard }) {
             <>
               <li>
                 {t("ruleOwnLoadout", {
-                  param: limits.param.toLocaleString(),
+                  param: limits.param.toLocaleString("en-US"),
                   stamina: limits.stamina,
                   bonus: +((event.supportBonus ?? 0) * 100).toFixed(2),
                 })}
@@ -136,7 +136,7 @@ function EventPage({ event, board: initialBoard }) {
         {mine?.score != null && (
           <p>
             {t("yourBest", {
-              score: mine.score.toLocaleString(),
+              score: mine.score.toLocaleString("en-US"),
               rank: mine.rank,
               tries: mine.tries,
             })}

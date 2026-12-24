@@ -211,7 +211,7 @@ export function sumTurnMeta(perTurn) {
 
 export function formatScore(score) {
   if (!score) return "0";
-  if (Math.abs(score) >= 1000) return Math.round(score).toLocaleString();
+  if (Math.abs(score) >= 1000) return Math.round(score).toLocaleString("en-US");
   if (Math.abs(score) >= 10) return score.toFixed(0);
   return score.toFixed(1);
 }

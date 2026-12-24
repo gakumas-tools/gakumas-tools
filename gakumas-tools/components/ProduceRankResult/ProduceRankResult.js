@@ -90,13 +90,13 @@ export default function ProduceRankResult({ rating, rank, ratingByRank }) {
             ratingBeat && styles[`beat${ratingBeat}`]
           )}
         >
-          {shown.toLocaleString()}
+          {shown.toLocaleString("en-US")}
         </span>
         <span className={c(styles.next, !next && styles.nextEmpty)}>
           {next
             ? t("toNextRank", {
                 rank: next.rank,
-                points: next.points.toLocaleString(),
+                points: next.points.toLocaleString("en-US"),
               })
             : "-"}
         </span>

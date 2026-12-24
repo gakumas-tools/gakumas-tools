@@ -54,7 +54,7 @@ export default async function CalculatorGuide({ tool, path, ranks }) {
               headers={[common.rankHeader, common.ratingHeader]}
               rows={ranks.map(([rank, rating]) => [
                 rank,
-                rating.toLocaleString(),
+                rating.toLocaleString("en-US"),
               ])}
             />
           </GuideSection>
