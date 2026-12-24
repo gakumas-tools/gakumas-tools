@@ -87,6 +87,15 @@ test("the simulator opened from a dex page, and run after, are counted", () => {
   }
 });
 
+test("a shared link's run starting on its own is counted apart", () => {
+  assert.ok(FEATURE_EVENTS.includes("sharedAutoRun"));
+  assert.equal(
+    featureUseWrite("sharedAutoRun", new Date("2026-12-24T00:00:00Z")).filter
+      ._id,
+    "2026-W52:sharedAutoRun",
+  );
+});
+
 test("the steps of listing a run on its stage's page are counted", () => {
   for (const event of ["stageListStarted", "stageListSignIn", "stageListed"]) {
     assert.ok(FEATURE_EVENTS.includes(event));

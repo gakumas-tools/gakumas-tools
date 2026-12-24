@@ -97,6 +97,7 @@ export const FEATURE_EVENTS = [
   "manualPlayUndo",
   "dexSimulatorOpened",
   "dexSimulatorRun",
+  "sharedAutoRun",
   "stageListStarted",
   "stageListSignIn",
   "stageListed",
