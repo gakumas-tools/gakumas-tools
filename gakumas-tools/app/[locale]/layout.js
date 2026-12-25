@@ -9,6 +9,7 @@ import Navbar from "@/components/Navbar";
 import PinnedTools from "@/components/PinnedTools";
 import SiteFooter from "@/components/SiteFooter";
 import Tooltips from "@/components/Tooltips";
+import TranslateGuard from "@/components/TranslateGuard";
 import WebVitals from "@/components/WebVitals";
 import { DataContextProvider } from "@/contexts/DataContext";
 import { LoadoutContextProvider } from "@/contexts/LoadoutContext";
@@ -102,6 +103,7 @@ export default async function RootLayout({ params, children }) {
             </WorkspaceContextProvider>
           </NextIntlClientProvider>
         </SessionContextProvider>
+        <TranslateGuard />
         <WebVitals />
       </body>
       <GoogleAnalytics gaId={GA_ID} />
