@@ -45,6 +45,14 @@ WORKDIR /app
 
 ENV NEXT_PUBLIC_GK_IMG_BASE_URL="https://gkimg.ris.moe"
 
+# The commit this image is built from, passed by the deploy workflow
+# (build-args: GIT_COMMIT). Render sets RENDER_GIT_COMMIT only for services
+# it builds from git; this one deploys a prebuilt image, so the server's
+# commit (crash and problem reports, the shared runs' engine version) was
+# empty. Without the argument it stays empty, as before.
+ARG GIT_COMMIT=""
+ENV RENDER_GIT_COMMIT=$GIT_COMMIT
+
 RUN pnpm build
 
 # Production image, copy all the files and run next
@@ -52,6 +60,8 @@ FROM base AS runner
 WORKDIR /app
 
 ENV NODE_ENV=production
+ARG GIT_COMMIT=""
+ENV RENDER_GIT_COMMIT=$GIT_COMMIT
 # Uncomment the following line in case you want to disable telemetry during runtime.
 ENV NEXT_TELEMETRY_DISABLED=1
 
