@@ -19,6 +19,7 @@ const BUFFS_MAP = {
   [S.enthusiasmBuffs]: "enthusiasmBuff",
   [S.enthusiasmBonusBuffs]: "enthusiasmBonus",
   [S.fullPowerChargeBuffs]: "fullPowerChargeBuff",
+  [S.fullPowerChargeAdditionBuffs]: "fullPowerChargeAdditionBuff",
   [S.fullPowerEffectBuffs]: "fullPowerEffectBuff",
   [S.strengthEffectBuffs]: "strengthEffectBuff",
   [S.handDecreases]: "handDecrease",
@@ -31,6 +32,7 @@ const FLAT_BUFFS = {
   [S.goodConditionTurnsAdditionBuffs]: true,
   [S.concentrationAdditionBuffs]: true,
   [S.motivationAdditionBuffs]: true,
+  [S.fullPowerChargeAdditionBuffs]: true,
   [S.handDecreases]: true,
 };
 

@@ -26,6 +26,7 @@ const BUFF_LOG_TYPES = {
   setEnthusiasmBuff: "enthusiasmBuff",
   setEnthusiasmBonus: "enthusiasmBonus",
   setFullPowerChargeBuff: "fullPowerChargeBuff",
+  setFullPowerChargeAdditionBuff: "fullPowerChargeAdditionBuff",
   setFullPowerEffectBuff: "fullPowerEffectBuff",
   setStrengthEffectBuff: "strengthEffectBuff",
   setHandDecrease: "handDecrease",
@@ -37,6 +38,7 @@ const FLAT_BUFF_LOG_TYPES = new Set([
   "setGoodConditionTurnsAdditionBuff",
   "setConcentrationAdditionBuff",
   "setMotivationAdditionBuff",
+  "setFullPowerChargeAdditionBuff",
   "setHandDecrease",
 ]);
 
