@@ -31,21 +31,24 @@ export async function generateMetadataForTool(
   tool,
   locale,
   path,
-  { ownImage = false } = {},
+  { ownImage = false, extraDescription = "" } = {},
 ) {
   const t_meta = await getTranslations({ locale, namespace: "metadata" });
   const t_tools = await getTranslations({ locale, namespace: "tools" });
   // Optional SEO-specific strings; fall back to the UI title/description.
   const messages = await getMessages({ locale });
   const { metaTitle, metaDescription } = messages.tools?.[tool] ?? {};
+  // A page may add a line of its own (/dex/new: the newest day's names).
+  const extra = extraDescription ? `${extraDescription} ` : "";
   return buildMetadata({
     locale,
     path,
     title: `${metaTitle ?? t_tools(`${tool}.title`)} - ${t_meta("title")}`,
     description:
-      metaDescription ??
-      `${t_tools(`${tool}.description`)} - ${t_meta("description")}`,
-    ogDescription: metaDescription ?? t_tools(`${tool}.description`),
+      extra +
+      (metaDescription ??
+        `${t_tools(`${tool}.description`)} - ${t_meta("description")}`),
+    ogDescription: extra + (metaDescription ?? t_tools(`${tool}.description`)),
     twitterCard: "summary_large_image",
     ownImage,
   });
@@ -59,10 +62,14 @@ export async function generateMetadataForReference(entity, slug, locale) {
   const description =
     Descriptions.get(entity)?.replaceAll("\n", " ") ||
     t_page("metaDescription", { name: entity.name, category });
+  // A locale may word the title the way players search ("…の効果" in ja).
+  const titleName = t_page.has("metaTitle")
+    ? t_page("metaTitle", { name: entity.name })
+    : entity.name;
   return buildMetadata({
     locale,
     path: `/dex/reference/${slug}/${entity.id}`,
-    title: `${entity.name} | ${category} - ${t_meta("title")}`,
+    title: `${titleName} | ${category} - ${t_meta("title")}`,
     description,
     ogDescription: description,
     twitterCard: "summary_large_image",
@@ -89,10 +96,12 @@ export async function generateMetadataForPIdol(pIdol, locale) {
       ? t_stagePage("recommendedEffect", { effect: pIdol.recommendedEffect })
       : "",
   });
+  // As for cards: ja titles say "…の性能", the word players search with.
+  const titleName = t.has("metaTitle") ? t("metaTitle", { name }) : name;
   return buildMetadata({
     locale,
     path: pIdolPath(pIdol.id),
-    title: `${name} | ${t("category")} - ${t_meta("title")}`,
+    title: `${titleName} | ${t("category")} - ${t_meta("title")}`,
     description,
     ogDescription: description,
     twitterCard: "summary_large_image",

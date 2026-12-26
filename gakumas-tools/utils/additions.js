@@ -104,3 +104,18 @@ export function additionsSince(days, mark) {
   counts.total = ADDITION_KEYS.reduce((n, k) => n + counts[k], 0);
   return counts;
 }
+
+// The newest day's names, P-idols first, for the /dex/new description: the
+// names players search for on an update day. pIdolName labels a P-idol.
+export function newestNames(days, pIdolName, max = 4) {
+  const day = days[0];
+  if (!day) return [];
+  return [
+    ...day.pIdols.map(pIdolName),
+    ...day.skillCards.map((e) => e.name),
+    ...day.pItems.map((e) => e.name),
+  ]
+    .filter(Boolean)
+    .filter((name, i, all) => all.indexOf(name) == i)
+    .slice(0, max);
+}
