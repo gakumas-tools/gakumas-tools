@@ -1,4 +1,6 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
+import gkImg from "gakumas-images";
+import Image from "@/components/Image";
 import { Link } from "@/i18n/routing";
 import { generateMetadataForTool } from "@/utils/metadata";
 import {
@@ -35,6 +37,14 @@ export default async function SupportCardsPage({ params }) {
               <li key={card.id}>
                 <Link href={supportCardPath(card.id)} className={styles.row}>
                   <span lang="ja" className={styles.name}>
+                    {gkImg(card).icon && (
+                      <Image
+                        src={gkImg(card).icon}
+                        alt=""
+                        width={24}
+                        height={32}
+                      />
+                    )}
                     {card.name}
                   </span>
                   <span className={styles.turns}>

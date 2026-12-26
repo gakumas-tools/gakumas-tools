@@ -1,6 +1,7 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { FaChevronLeft } from "react-icons/fa6";
+import gkImg from "gakumas-images";
 import Image from "@/components/Image";
 import { Link } from "@/i18n/routing";
 import { EntityTypes } from "@/utils/entities";
@@ -42,6 +43,7 @@ export default async function SupportCardPage({ params }) {
   const t_dex = await getTranslations({ locale, namespace: "Dex" });
   const t_stagePage = await getTranslations({ locale, namespace: "StagePage" });
   const { skillCard, pItem } = supportCardBrings(card);
+  const { icon } = gkImg(card);
 
   return (
     <article className={entityStyles.page}>
@@ -51,6 +53,11 @@ export default async function SupportCardPage({ params }) {
       </Link>
 
       <header className={entityStyles.header}>
+        {icon && (
+          <div className={entityStyles.icon}>
+            <Image src={icon} alt="" fill sizes="80px" />
+          </div>
+        )}
         <div className={entityStyles.heading}>
           <h1 lang="ja">{card.name}</h1>
           <div className={entityStyles.tags}>

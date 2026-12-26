@@ -6,6 +6,7 @@ import P_ITEM_ICONS from "./images/pItems/icons/imports.js";
 import P_ITEM_DETAILS from "./images/pItems/details/imports.js";
 import SKILL_CARD_ICONS from "./images/skillCards/icons/imports.js";
 import SKILL_CARD_DETAILS from "./images/skillCards/details/imports.js";
+import SUPPORT_CARD_ICONS from "./images/supportCards/imports.js";
 
 export default function getImages(entity, idolId = 6) {
   switch (entity?._type) {
@@ -35,6 +36,8 @@ export default function getImages(entity, idolId = 6) {
         details: SKILL_CARD_DETAILS[entity.id],
       };
     }
+    case "supportCard":
+      return { icon: SUPPORT_CARD_ICONS[entity.id] };
     default:
       return {};
   }
