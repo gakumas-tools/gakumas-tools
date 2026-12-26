@@ -1354,5 +1354,10 @@
     "none": "No other loadouts of yours fit this stage yet: run or save some first.",
     "failed": "Couldn't play them. Try again.",
     "from": "From {stage}"
+  },
+  "TranslatedNotice": {
+    "translated": "Your browser is translating this page. Gakumas Tools has it in {language}, with the names the game uses.",
+    "open": "Open in {language}",
+    "dismiss": "Dismiss"
   }
 }

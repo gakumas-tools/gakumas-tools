@@ -1354,5 +1354,10 @@
     "none": "还没有可在此关卡模拟的其他配置：请先模拟或保存一些。",
     "failed": "模拟失败，请重试。",
     "from": "来自 {stage}"
+  },
+  "TranslatedNotice": {
+    "translated": "您的浏览器正在翻译此页面。Gakumas Tools 有{language}版本，使用游戏中的名称。",
+    "open": "以{language}打开",
+    "dismiss": "关闭"
   }
 }
