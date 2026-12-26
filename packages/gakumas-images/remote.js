@@ -32,6 +32,8 @@ export default function getImages(entity, idolId = 6) {
         details: `${GK_IMG_BASE_URL}/skill_cards/details/${entity.id}.webp`,
       };
     }
+    case "supportCard":
+      return { icon: `${GK_IMG_BASE_URL}/support_cards/${entity.id}.webp` };
     default:
       return {};
   }

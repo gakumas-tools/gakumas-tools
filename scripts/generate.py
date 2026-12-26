@@ -11,6 +11,7 @@ IMAGE_SIZES = {
     "pItems/icons": 96,
     "skillCards/details": 500,
     "skillCards/icons": 96,
+    "supportCards": 96,
 }
 
 for image_type, size in IMAGE_SIZES.items():
