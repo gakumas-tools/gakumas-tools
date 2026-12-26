@@ -1357,5 +1357,10 @@
     "none": "Aún no tienes otras configuraciones para esta fase: simula o guarda alguna primero.",
     "failed": "No se pudieron jugar. Inténtalo de nuevo.",
     "from": "De {stage}"
+  },
+  "TranslatedNotice": {
+    "translated": "Tu navegador está traduciendo esta página. Gakumas Tools la tiene en {language}, con los nombres que usa el juego.",
+    "open": "Abrir en {language}",
+    "dismiss": "Cerrar"
   }
 }
