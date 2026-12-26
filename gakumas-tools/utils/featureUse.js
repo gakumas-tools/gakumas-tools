@@ -184,6 +184,63 @@ export const SIMULATOR_STAGE_TYPES = [
 const stageEvent = (type) =>
   `simulatorStage${type[0].toUpperCase()}${type.slice(1)}`;
 
+// siteVisitor: browsers that opened any page of the site in the month;
+// siteVisitor<Section>: those that opened a page of that part of the site;
+// siteVisitorLocale<Locale>: those that opened a page in that language. Each
+// with its Returning, so every tool's month-to-month return can be read
+// beside the simulator's.
+// The parts of the site a visit counts under: a path's first segments after
+// the locale, the longest match first; anything else counts as Other.
+const VISIT_SECTIONS = [
+  ["", "Home"],
+  ["simulator", "Simulator"],
+  ["dex/tier-list", "TierList"],
+  ["dex/reference", "DexReference"],
+  ["dex/new", "DexNew"],
+  ["dex", "Dex"],
+  ["hif-top100", "HifTop100"],
+  ["rehearsal", "Rehearsal"],
+  ["memories", "Memories"],
+  ["calculator", "Calculator"],
+  ["lesson-calculator", "Calculator"],
+  ["memory-calculator", "Calculator"],
+  ["produce-rank-calculator", "Calculator"],
+  ["s", "Shared"],
+  ["shared", "Shared"],
+];
+const VISIT_LOCALES = { en: "En", ja: "Ja", "zh-Hans": "ZhHans", ko: "Ko", es: "Es" };
+
+function visitBaseEvents() {
+  return [
+    "siteVisitor",
+    ...new Set([
+      ...VISIT_SECTIONS.map(([, section]) => `siteVisitor${section}`),
+      "siteVisitorOther",
+    ]),
+    ...Object.values(VISIT_LOCALES).map((l) => `siteVisitorLocale${l}`),
+  ];
+}
+
+/** The monthly events for opening `pathname` in `locale`: the site, its
+ * section, and its language. The default locale's paths have no prefix. */
+export function siteVisitEvents(pathname, locale) {
+  const segments = String(pathname || "/")
+    .split("/")
+    .filter(Boolean);
+  if (Object.hasOwn(VISIT_LOCALES, segments[0])) segments.shift();
+  const path = segments.join("/");
+  const match = VISIT_SECTIONS.filter(
+    ([prefix]) =>
+      prefix === ""
+        ? path === ""
+        : path === prefix || path.startsWith(`${prefix}/`),
+  ).sort((a, b) => b[0].length - a[0].length)[0];
+  const events = ["siteVisitor", `siteVisitor${match ? match[1] : "Other"}`];
+  if (Object.hasOwn(VISIT_LOCALES, locale))
+    events.push(`siteVisitorLocale${VISIT_LOCALES[locale]}`);
+  return events;
+}
+
 export const MONTHLY_EVENTS = [
   "simulatorUser",
   "simulatorUserReturning",
@@ -191,6 +248,7 @@ export const MONTHLY_EVENTS = [
     stageEvent(type),
     `${stageEvent(type)}Returning`,
   ]),
+  ...visitBaseEvents().flatMap((event) => [event, `${event}Returning`]),
 ];
 
 /** The monthly event for running the simulator on a stage of `type`

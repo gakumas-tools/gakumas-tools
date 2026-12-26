@@ -8,6 +8,7 @@ import { getMessages, setRequestLocale } from "next-intl/server";
 import Navbar from "@/components/Navbar";
 import PinnedTools from "@/components/PinnedTools";
 import SiteFooter from "@/components/SiteFooter";
+import SiteVisit from "@/components/SiteVisit";
 import Tooltips from "@/components/Tooltips";
 import TranslateGuard from "@/components/TranslateGuard";
 import TranslatedNotice from "@/components/TranslatedNotice";
@@ -103,6 +104,7 @@ export default async function RootLayout({ params, children }) {
                 </MemoryCalculatorContextProvider>
               </DataContextProvider>
             </WorkspaceContextProvider>
+            <SiteVisit />
           </NextIntlClientProvider>
         </SessionContextProvider>
         <TranslateGuard />
