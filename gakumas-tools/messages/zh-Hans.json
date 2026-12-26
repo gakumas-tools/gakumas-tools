@@ -1167,7 +1167,8 @@
     "back": "全部{category}",
     "open": "打开页面",
     "customizations": "自定义",
-    "usedWith": "搭配使用"
+    "usedWith": "搭配使用",
+    "fromSupportCard": "支援卡：{name}"
   },
   "PIdolPage": {
     "category": "P 偶像",
@@ -1359,5 +1360,20 @@
     "translated": "您的浏览器正在翻译此页面。Gakumas Tools 有{language}版本，使用游戏中的名称。",
     "open": "以{language}打开",
     "dismiss": "关闭"
+  },
+  "SupportCardPage": {
+    "back": "所有支援卡",
+    "listNote": "按详情画面显示的内容收录支援卡，等级为读取时的等级。在游戏中读取后陆续添加。",
+    "skillCardSupport": "技能卡支援",
+    "events": "支援事件",
+    "abilities": "支援能力",
+    "readAt": "读取于 Lv{level}，突破 {limitBreak} 次",
+    "metaDescription": "{name}：{rarity} {type}支援卡（{plan}）的事件与能力",
+    "types": {
+      "vocal": "歌唱",
+      "dance": "舞蹈",
+      "visual": "形象",
+      "assist": "辅助"
+    }
   }
 }

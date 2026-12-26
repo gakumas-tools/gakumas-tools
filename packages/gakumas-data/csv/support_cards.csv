@@ -1,0 +1,2 @@
+id,name,rarity,type,plan,skillCardSupport,level,limitBreak,events,abilities,skillCardId,pItemId,capture
+1,ひたむき居残りレッスン,R,visual,free,ビジュアルレッスン/確率小,25,2,ビジュアル上昇+10|Pポイント+10,初期ビジュアル上昇+26|初期Pポイント+20|このサポートカードのスキルカードサポート発生率を61.5%増加|ビジュアル通常レッスン終了時、ビジュアル上昇+5|活動支給・差し入れ選択時、ビジュアル上昇+4|このサポートカードのイベントによるパラメータ上昇を50%増加,,,sc-own2.png

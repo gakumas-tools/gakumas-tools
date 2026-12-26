@@ -1167,7 +1167,8 @@
     "back": "All {category}",
     "open": "Open page",
     "customizations": "Customizations",
-    "usedWith": "Used with"
+    "usedWith": "Used with",
+    "fromSupportCard": "Support card: {name}"
   },
   "PIdolPage": {
     "category": "P-idols",
@@ -1359,5 +1360,20 @@
     "translated": "Your browser is translating this page. Gakumas Tools has it in {language}, with the names the game uses.",
     "open": "Open in {language}",
     "dismiss": "Dismiss"
+  },
+  "SupportCardPage": {
+    "back": "All support cards",
+    "listNote": "Support cards as their detail screen shows them, at the level each was read. More are added as they're read in game.",
+    "skillCardSupport": "Skill card support",
+    "events": "Support events",
+    "abilities": "Support abilities",
+    "readAt": "Read at Lv{level}, limit break {limitBreak}",
+    "metaDescription": "{name}: {rarity} {type} support card ({plan}), its events and abilities as the game shows them",
+    "types": {
+      "vocal": "Vocal",
+      "dance": "Dance",
+      "visual": "Visual",
+      "assist": "Assist"
+    }
   }
 }
