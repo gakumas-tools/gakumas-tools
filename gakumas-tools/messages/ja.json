@@ -1362,5 +1362,10 @@
     "none": "このステージで試せるほかの編成がまだありません。先にシミュレーションか保存をしてください。",
     "failed": "試せませんでした。もう一度お試しください。",
     "from": "{stage}から"
+  },
+  "TranslatedNotice": {
+    "translated": "このページはブラウザで翻訳されています。Gakumas Toolsには{language}版があり、ゲーム内と同じ名前で表示されます。",
+    "open": "{language}で開く",
+    "dismiss": "閉じる"
   }
 }

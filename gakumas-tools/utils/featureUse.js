@@ -21,7 +21,9 @@ export const FEATURE_USE = "featureUse";
 // list; then the times a player met a failure: the site's error page shown,
 // and a simulation that failed (its "simulation failed" message); with the
 // error page, which part of the site it was shown on, and whether the page's
-// code failed to load (a chunk gone after a deploy) rather than failed to run.
+// code failed to load (a chunk gone after a deploy) rather than failed to run;
+// then a page a browser machine-translated, and the note pointing at the page
+// in that language: shown, followed, dismissed.
 // The parts of the site an error page is counted under, by the path's first
 // segment after the locale; anything else counts as Other.
 const ERROR_SECTIONS = {
@@ -158,6 +160,10 @@ export const FEATURE_EVENTS = [
   "simulationFailed",
   ...errorPageSections(),
   "errorPageChunk",
+  "pageTranslated",
+  "translatedNoticeShown",
+  "translatedNoticeClicked",
+  "translatedNoticeDismissed",
   ...weeklySimulatorEvents(),
 ];
 
