@@ -445,6 +445,16 @@ export default class HeuristicStrategy extends BaseStrategy {
         sumBuffWeight(state[S.fullPowerChargeBuffs], turnsRemaining) *
         sc.fullPowerMultiplier;
 
+      // Full power charge addition buffs: a flat bonus on each gain, so worth more than
+      // the same number of a multiplier (unconfirmed weight)
+      score +=
+        sumBuffWeight(state[S.fullPowerChargeAdditionBuffs], turnsRemaining) *
+        0.2 *
+        sc.fullPowerMultiplier;
+
+      // No full power turns: 全力 waits while they last
+      score += state[S.noFullPowerTurns] * -5 * sc.fullPowerMultiplier;
+
       // Full power effect buffs
       score +=
         sumBuffWeight(state[S.fullPowerEffectBuffs], turnsRemaining) *
