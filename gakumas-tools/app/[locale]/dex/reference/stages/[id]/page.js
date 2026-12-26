@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { FaChevronLeft } from "react-icons/fa6";
 import Button from "@/components/Button";
 import Image from "@/components/Image";
+import SharedLoadoutsList from "@/components/SharedLoadouts";
 import SharedRunsList from "@/components/SharedRunsList";
 import StageUsage from "@/components/StageUsage";
 import { Link } from "@/i18n/routing";
@@ -13,7 +14,8 @@ import {
   generateMetadataForStage,
 } from "@/utils/metadata";
 import { connect } from "@/utils/mongodb";
-import { withOpeners } from "@/utils/shareOpens";
+import { listSharedLoadouts, withOpeners } from "@/utils/shareOpens";
+import { LOADOUT_MIN_OPENERS, SHARED_LOADOUT_DAYS } from "@/utils/shareUse";
 import { FROM_DEX } from "@/utils/shareUse";
 import { runPIdolId } from "@/utils/runStats";
 import {
@@ -50,6 +52,17 @@ const serializable = (runs) =>
     ...run,
     createdAt: run.createdAt?.toISOString?.() ?? null,
   }));
+
+// Loadouts from simulator links several people opened lately.
+async function sharedLoadouts(stageId) {
+  try {
+    const { db } = await connect();
+    return await listSharedLoadouts(db, stageId);
+  } catch (e) {
+    console.error(e);
+    return [];
+  }
+}
 
 async function topRuns(stageId) {
   try {
@@ -159,12 +172,14 @@ export default async function StagePage({ params }) {
   const tType = await getTranslations({ locale, namespace: "StageSelectModal" });
   const tDex = await getTranslations({ locale, namespace: "Dex" });
   const tPage = await getTranslations({ locale, namespace: "EntityPage" });
+  const tShared = await getTranslations({ locale, namespace: "SharedLoadouts" });
   const { counts, total } = stageTurns(stage);
   const idolRoad = stage.type == "idolRoad";
-  const [runs, gap, usage] = await Promise.all([
+  const [runs, gap, usage, loadouts] = await Promise.all([
     idolRoad ? topBoards(Number(stage.id)) : topRuns(Number(stage.id)),
     rehearsalGap(Number(stage.id)),
     stageUsage(Number(stage.id)),
+    sharedLoadouts(Number(stage.id)),
   ]);
   // The 応援/トラブル lines stay in the game's own wording in every locale.
   const stageTexts = idolRoad ? IdolRoad.getStageTexts(Number(stage.id)) : [];
@@ -364,6 +379,17 @@ export default async function StagePage({ params }) {
         ) : (
           <SharedRunsList runs={runs} stageId={Number(stage.id)} ranked />
         )}
+      </section>
+
+      <section className={styles.section}>
+        <h2>{tShared("title")}</h2>
+        <SharedLoadoutsList loadouts={loadouts} />
+        <p className={styles.note}>
+          {tShared("about", {
+            days: SHARED_LOADOUT_DAYS,
+            count: LOADOUT_MIN_OPENERS,
+          })}
+        </p>
       </section>
 
       {usage && (

@@ -34,6 +34,7 @@ import LoadoutEditor from "@/components/LoadoutEditor";
 import LoadoutSummary from "@/components/LoadoutHistory/LoadoutSummary";
 import SimulatorResult from "@/components/SimulatorResult";
 import StageSelect from "@/components/StageSelect";
+import { StageSharedLoadouts } from "@/components/SharedLoadouts";
 import StageSharedRuns from "@/components/StageSharedRuns";
 import StrategyPicker from "@/components/StrategyPicker";
 import StagePDrinks from "@/components/StagePDrinks";
@@ -766,6 +767,9 @@ export default function Simulator() {
                 : null
             }
           />
+        </div>
+        <div className={styles.stageSharedRuns} data-export-hide="true">
+          <StageSharedLoadouts stageId={stage.id} />
         </div>
 
         <a

@@ -822,6 +822,16 @@
     "sharedBy": "来自 {name}",
     "shownAs": "将显示为 {name}"
   },
+  "SharedLoadouts": {
+    "title": "玩家正在分享的编成",
+    "empty": "最近没有被足够多玩家打开的此关卡编成链接。",
+    "openers": "{count}名玩家打开过",
+    "openersMore": "{count}名以上玩家打开过",
+    "openSimulator": "在模拟器中打开",
+    "loading": "加载中…",
+    "failed": "无法加载分享的编成。",
+    "about": "此关卡的模拟器链接中，过去{days}天内被{count}名以上不同玩家打开的，按打开人数排序。不显示名字。"
+  },
   "SharedRunsBrowse": {
     "title": "大家的记录",
     "hint": "玩家在舞台页面展示的模拟器记录（从新到旧）。选择舞台后会在同一分数轴上排列；打开即可与自己的记录并排运行。分数是本站对每条记录的模拟结果。",

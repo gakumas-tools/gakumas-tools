@@ -825,6 +825,16 @@
     "sharedBy": "de {name}",
     "shownAs": "Se mostrará como {name}"
   },
+  "SharedLoadouts": {
+    "title": "Formaciones que comparten los jugadores",
+    "empty": "Últimamente ningún enlace de formación para esta etapa lo han abierto suficientes jugadores.",
+    "openers": "{count, plural, one {Abierto por # jugador} other {Abierto por # jugadores}}",
+    "openersMore": "Abierto por {count}+ jugadores",
+    "openSimulator": "Abrir en el simulador",
+    "loading": "Cargando…",
+    "failed": "No se pudieron cargar las formaciones compartidas.",
+    "about": "Enlaces del simulador para esta etapa que {count} o más jugadores distintos abrieron en los últimos {days} días, los más abiertos primero. Se muestran sin nombres."
+  },
   "SharedRunsBrowse": {
     "title": "Simulaciones compartidas",
     "hint": "Simulaciones que los jugadores muestran en sus etapas, de la más reciente a la más antigua. Elige una etapa para ver sus simulaciones en un mismo eje de puntuación; abre una para ejecutarla junto a las tuyas. Las puntuaciones son la propia simulación del sitio de cada una.",
