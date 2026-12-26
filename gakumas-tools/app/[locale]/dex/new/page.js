@@ -5,21 +5,34 @@ import Image from "@/components/Image";
 import StageSummary from "@/components/StageSelect/StageSummary";
 import ADDITIONS from "gakumas-data/json/additions.json";
 import { Link } from "@/i18n/routing";
-import { additionsPage, resolveAdditions } from "@/utils/additions";
+import {
+  additionsPage,
+  newestNames,
+  resolveAdditions,
+} from "@/utils/additions";
 import { EntityTypes, resolveEntityIcon } from "@/utils/entities";
 import { generateMetadataForTool } from "@/utils/metadata";
 import { pIdolPath } from "@/utils/pIdolReference";
 import { referencePath } from "@/utils/referenceEntities";
+import { pIdolLabel } from "@/utils/simulationRun";
 import { stagePath } from "@/utils/stageReference";
 import styles from "./page.module.scss";
 
+const DAYS = resolveAdditions(ADDITIONS);
+
 export async function generateMetadata({ params }) {
   const { locale } = await params;
-
-  return await generateMetadataForTool("whatsNew", locale, "/dex/new");
+  // ja leads with the newest names, which players search on an update day.
+  const t = await getTranslations({ locale, namespace: "WhatsNew" });
+  const names = newestNames(DAYS, (p) => pIdolLabel(p.id));
+  const extraDescription =
+    t.has("metaNewest") && names.length
+      ? t("metaNewest", { names: names.join(t("listSeparator")) })
+      : "";
+  return await generateMetadataForTool("whatsNew", locale, "/dex/new", {
+    extraDescription,
+  });
 }
-
-const DAYS = resolveAdditions(ADDITIONS);
 
 const cardPath = (e) => referencePath(EntityTypes.SKILL_CARD, e.id);
 const itemPath = (e) => referencePath(EntityTypes.P_ITEM, e.id);
@@ -147,7 +160,7 @@ export default async function WhatsNewPage({ params, searchParams }) {
   return (
     <article className={styles.page}>
       <header className={styles.header}>
-        <h1>{t("title")}</h1>
+        <h1>{t.has("heading") ? t("heading") : t("title")}</h1>
         <p>{t("intro")}</p>
       </header>
 

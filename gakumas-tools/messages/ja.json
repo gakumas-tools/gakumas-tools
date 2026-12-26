@@ -80,7 +80,8 @@
     },
     "whatsNew": {
       "title": "新着",
-      "description": "日ごとにサイトへ追加されたスキルカード・Pアイテム・Pアイドル・ステージ"
+      "description": "日ごとにサイトへ追加されたスキルカード・Pアイテム・Pアイドル・ステージ",
+      "metaTitle": "新着カード・Pアイドル一覧（新しいスキルカード・Pアイテム・ステージ）"
     }
   },
   "NavbarMenu": {
@@ -1175,7 +1176,8 @@
     "back": "{category}一覧",
     "open": "ページを開く",
     "customizations": "カスタマイズ",
-    "usedWith": "一緒に使われているもの"
+    "usedWith": "一緒に使われているもの",
+    "metaTitle": "{name}の効果"
   },
   "PIdolPage": {
     "category": "Pアイドル",
@@ -1188,7 +1190,8 @@
     "top100Link": "{idol}のH.I.F上位100人の編成",
     "others": "{idol}のほかのPアイドル",
     "metaDescription": "{name}：{rarity}・{plan}のPアイドル。{effect}。固有スキルカードとPアイテム、アイドルへの道のステージ、ほかのPアイドル。",
-    "mostUsed": "このPアイドルでよく使われているもの"
+    "mostUsed": "このPアイドルでよく使われているもの",
+    "metaTitle": "{name}の性能・スキルカード・Pアイテム"
   },
   "StagePage": {
     "turnsTotal": "{n}ターン",
@@ -1346,7 +1349,9 @@
       "pItems": "Pアイテム{n}件",
       "stages": "ステージ{n}件"
     },
-    "previewsAmong": "（うち{n}件は発表済み・ゲーム未実装）"
+    "previewsAmong": "（うち{n}件は発表済み・ゲーム未実装）",
+    "heading": "新着カード・Pアイドル",
+    "metaNewest": "最新：{names}。"
   },
   "StageLesson": {
     "clearScore": "CLEAR",

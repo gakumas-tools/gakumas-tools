@@ -6,6 +6,7 @@ import {
   additionsMark,
   additionsSince,
   additionsPage,
+  newestNames,
   resolveAdditions,
 } from "../../../../gakumas-tools/utils/additions.js";
 import ADDITIONS from "../../../../packages/gakumas-data/json/additions.json" with { type: "json" };
@@ -116,4 +117,22 @@ test("an entry seen undated isn't counted again once it gets its day", () => {
   const after = [day("2026-12-26", { skillCards: [4, 7] }), day("2026-12-07", { skillCards: [1] })];
   assert.equal(additionsSince(after, mark).skillCards, 1);
   assert.equal(additionsSince(before, mark).total, 0);
+});
+
+test("newestNames lists the newest day's P-idols, then cards and P-items, once each", () => {
+  const card = (id, name) => ({ id, name });
+  const days = [
+    {
+      date: "2026-01-02",
+      pIdols: [{ id: 1 }],
+      skillCards: [card(2, "A"), card(3, "A"), card(4, "B")],
+      pItems: [card(5, "C"), card(6, "D")],
+      stages: [],
+    },
+    { date: "2026-01-01", pIdols: [{ id: 9 }], skillCards: [], pItems: [], stages: [] },
+  ];
+  const label = (p) => `P${p.id}`;
+  assert.deepEqual(newestNames(days, label), ["P1", "A", "B", "C"]);
+  assert.deepEqual(newestNames(days, label, 2), ["P1", "A"]);
+  assert.deepEqual(newestNames([], label), []);
 });
