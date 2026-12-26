@@ -1177,7 +1177,8 @@
     "open": "ページを開く",
     "customizations": "カスタマイズ",
     "usedWith": "一緒に使われているもの",
-    "metaTitle": "{name}の効果"
+    "metaTitle": "{name}の効果",
+    "fromSupportCard": "サポートカード：{name}"
   },
   "PIdolPage": {
     "category": "Pアイドル",
@@ -1372,5 +1373,21 @@
     "translated": "このページはブラウザで翻訳されています。Gakumas Toolsには{language}版があり、ゲーム内と同じ名前で表示されます。",
     "open": "{language}で開く",
     "dismiss": "閉じる"
+  },
+  "SupportCardPage": {
+    "back": "サポートカード一覧",
+    "listNote": "サポートカードを詳細画面のとおりに、読み取ったレベルで載せています。ゲーム内で読み取ったものから順次追加します。",
+    "skillCardSupport": "スキルカードサポート",
+    "events": "サポートイベント",
+    "abilities": "サポートアビリティ",
+    "readAt": "Lv{level}・上限解放{limitBreak}回で読み取り",
+    "metaDescription": "{name}（{rarity}・{type}・{plan}）のサポートイベントとサポートアビリティ",
+    "metaTitle": "{name}の性能",
+    "types": {
+      "vocal": "ボーカル",
+      "dance": "ダンス",
+      "visual": "ビジュアル",
+      "assist": "アシスト"
+    }
   }
 }

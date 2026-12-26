@@ -1167,7 +1167,8 @@
     "back": "{category} 목록",
     "open": "페이지 열기",
     "customizations": "커스터마이즈",
-    "usedWith": "함께 쓰이는 것"
+    "usedWith": "함께 쓰이는 것",
+    "fromSupportCard": "서포트 카드: {name}"
   },
   "PIdolPage": {
     "category": "P아이돌",
@@ -1359,5 +1360,20 @@
     "translated": "브라우저가 이 페이지를 번역하고 있습니다. Gakumas Tools에는 게임과 같은 이름을 쓰는 {language} 페이지가 있습니다.",
     "open": "{language}로 열기",
     "dismiss": "닫기"
+  },
+  "SupportCardPage": {
+    "back": "모든 서포트 카드",
+    "listNote": "서포트 카드를 상세 화면 그대로, 읽은 레벨로 싣습니다. 게임에서 읽는 대로 추가합니다.",
+    "skillCardSupport": "스킬 카드 서포트",
+    "events": "서포트 이벤트",
+    "abilities": "서포트 어빌리티",
+    "readAt": "Lv{level}, 한계 돌파 {limitBreak}회에서 읽음",
+    "metaDescription": "{name}: {rarity} {type} 서포트 카드({plan})의 이벤트와 어빌리티",
+    "types": {
+      "vocal": "보컬",
+      "dance": "댄스",
+      "visual": "비주얼",
+      "assist": "어시스트"
+    }
   }
 }

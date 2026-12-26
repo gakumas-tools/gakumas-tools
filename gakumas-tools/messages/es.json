@@ -1170,7 +1170,8 @@
     "back": "Volver a {category}",
     "open": "Abrir página",
     "customizations": "Personalizaciones",
-    "usedWith": "Se usa con"
+    "usedWith": "Se usa con",
+    "fromSupportCard": "Carta de apoyo: {name}"
   },
   "PIdolPage": {
     "category": "Ídolos P",
@@ -1362,5 +1363,20 @@
     "translated": "Tu navegador está traduciendo esta página. Gakumas Tools la tiene en {language}, con los nombres que usa el juego.",
     "open": "Abrir en {language}",
     "dismiss": "Cerrar"
+  },
+  "SupportCardPage": {
+    "back": "Todas las cartas de apoyo",
+    "listNote": "Cartas de apoyo tal como las muestra su pantalla de detalles, al nivel en que se leyó cada una. Se añaden más a medida que se leen en el juego.",
+    "skillCardSupport": "Apoyo de cartas de habilidad",
+    "events": "Eventos de apoyo",
+    "abilities": "Habilidades de apoyo",
+    "readAt": "Leída a Nv{level}, límite superado {limitBreak}",
+    "metaDescription": "{name}: carta de apoyo {rarity} de {type} ({plan}), sus eventos y habilidades tal como los muestra el juego",
+    "types": {
+      "vocal": "Vocal",
+      "dance": "Baile",
+      "visual": "Visual",
+      "assist": "Asistencia"
+    }
   }
 }

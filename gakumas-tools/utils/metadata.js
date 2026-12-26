@@ -5,6 +5,7 @@ import { SITE_URL, alternateLanguages, localePath } from "@/utils/localeUrls";
 import { pIdolPath } from "@/utils/pIdolReference";
 import { pIdolLabel } from "@/utils/simulationRun";
 import { stagePath, stageTurns } from "@/utils/stageReference";
+import { supportCardPath } from "@/utils/supportCardReference";
 import { formatStageNameText } from "@/utils/stages";
 
 const SITE_NAME = "Gakumas Tools";
@@ -143,6 +144,30 @@ export async function generateMetadataForStage(stage, locale) {
       width: 1200,
       height: 630,
     },
+  });
+}
+
+// A support card's reference page: rarity, type and plan in the description.
+export async function generateMetadataForSupportCard(card, locale) {
+  const t_meta = await getTranslations({ locale, namespace: "metadata" });
+  const t_dex = await getTranslations({ locale, namespace: "Dex" });
+  const t = await getTranslations({ locale, namespace: "SupportCardPage" });
+  const description = t("metaDescription", {
+    name: card.name,
+    rarity: card.rarity,
+    type: t(`types.${card.type}`),
+    plan: t_dex(`plans.${card.plan}`),
+  });
+  const titleName = t.has("metaTitle")
+    ? t("metaTitle", { name: card.name })
+    : card.name;
+  return buildMetadata({
+    locale,
+    path: supportCardPath(card.id),
+    title: `${titleName} | ${t_dex("tabs.support-cards")} - ${t_meta("title")}`,
+    description,
+    ogDescription: description,
+    twitterCard: "summary",
   });
 }
 
