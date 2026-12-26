@@ -35,7 +35,7 @@ export const FULL_POWER_EFFECTS = [
     id: "全力",
   }),
   ...parseEffect(
-    "if:lockStanceTurns==0 & fullPowerCharge>=10 { do:fullPowerCharge-=10; do:setStance(fullPower) }",
+    "if:lockStanceTurns==0 & noFullPowerTurns==0 & fullPowerCharge>=10 { do:fullPowerCharge-=10; do:setStance(fullPower) }",
     { type: "default", id: "全力" },
   ),
 ];
@@ -186,10 +186,12 @@ export const ALL_FIELDS = [
   "stance",
   "prevStance",
   "lockStanceTurns",
+  "noFullPowerTurns",
   "strengthEffectBuffs",
   "handDecreases",
   "fullPowerCharge",
   "fullPowerChargeBuffs",
+  "fullPowerChargeAdditionBuffs",
   "fullPowerEffectBuffs",
   "cumulativeFullPowerCharge",
   "enthusiasm",
@@ -269,6 +271,7 @@ export const BUFF_LIST_FIELDS = [
   S.enthusiasmBuffs,
   S.enthusiasmBonusBuffs,
   S.fullPowerChargeBuffs,
+  S.fullPowerChargeAdditionBuffs,
   S.fullPowerEffectBuffs,
   S.strengthEffectBuffs,
   S.handDecreases,
@@ -332,6 +335,7 @@ export const EOT_DECREMENT_FIELDS = [
   S.goodImpressionTurns,
   S.prideTurns,
   S.lockStanceTurns,
+  S.noFullPowerTurns,
   S.halfCostTurns,
   S.doubleCostTurns,
   S.doubleBuffCostTurns,
@@ -375,6 +379,7 @@ export const DEBUFF_FIELDS = [
   S.uneaseTurns,
   S.poorConditionTurns,
   S.lockStanceTurns,
+  S.noFullPowerTurns,
   S.noCardUseTurns,
 ];
 
@@ -447,6 +452,7 @@ export const LOGGED_FIELDS = [
   S.enthusiasmExtensionTurns,
   S.fullPowerCharge,
   S.lockStanceTurns,
+  S.noFullPowerTurns,
   S.halfCostTurns,
   S.doubleCostTurns,
   S.doubleBuffCostTurns,

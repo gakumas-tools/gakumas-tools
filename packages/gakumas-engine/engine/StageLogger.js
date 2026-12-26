@@ -16,6 +16,7 @@ const LOGGED_BUFFS_FIELDS = [
   S.enthusiasmBuffs,
   S.enthusiasmBonusBuffs,
   S.fullPowerChargeBuffs,
+  S.fullPowerChargeAdditionBuffs,
   S.fullPowerEffectBuffs,
   S.strengthEffectBuffs,
   S.handDecreases,

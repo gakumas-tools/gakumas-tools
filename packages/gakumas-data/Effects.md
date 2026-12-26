@@ -185,6 +185,7 @@ for example `score+=floor(cumulativeFullPowerCharge*0.6)`.
 | 熱気増加量増加                            | `setEnthusiasmBuff(amount, turns?)`                                      |
 | 熱気ボーナス                              | `setEnthusiasmBonus(amount, turns?)`                                     |
 | 全力値増加量増加                          | `setFullPowerChargeBuff(amount, turns?)`                                 |
+| 全力値増加量追加（未検証）                | `setFullPowerChargeAdditionBuff(amount, turns?)`                         |
 | 全力強化                                 | `setFullPowerEffectBuff(amount, turns?)`                                 |
 | 強気強化                                 | `setStrengthEffectBuff(amount, turns?)`                                  |
 | 手札減少（未検証）                               | `setHandDecrease(amount, turns?)`                                        |
@@ -383,6 +384,7 @@ They are also valid as assignment LHS unless marked read-only.
 | 指針                           | `stance`                       |
 | 前の指針                       | `prevStance`                   |
 | 指針固定                       | `lockStanceTurns`              |
+| 全力変更不可                   | `noFullPowerTurns`             |
 | 全力値                         | `fullPowerCharge`              |
 | 累計全力値                     | `cumulativeFullPowerCharge`    |
 | 熱気                           | `enthusiasm`                   |

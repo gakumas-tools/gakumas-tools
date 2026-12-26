@@ -163,3 +163,51 @@ test("selected cards move from deck and discard to the top of deck", () => {
   assert.deepEqual(state[S.discardedCards], []);
   assert.equal(state[S.movedCard], third);
 });
+
+test("full power charge addition applies before the multiplicative buff", () => {
+  const engine = createEngine();
+  const state = engine.getInitialState(true);
+  state[S.phase] = "processCard";
+
+  engine.executor.executeActions(
+    state,
+    parseActions(
+      "setFullPowerChargeAdditionBuff(5,2); setFullPowerChargeBuff(0.5,2); fullPowerCharge+=2",
+    ),
+    null,
+  );
+
+  // (2 + 5) * 1.5 = 10.5, rounded up by the executor
+  assert.equal(state[S.fullPowerCharge], 11);
+});
+
+test("full power charge addition doesn't apply to decreases", () => {
+  const engine = createEngine();
+  const state = engine.getInitialState(true);
+  state[S.fullPowerCharge] = 6;
+  state[S.phase] = "processCard";
+
+  engine.executor.executeActions(
+    state,
+    parseActions("setFullPowerChargeAdditionBuff(5,2); fullPowerCharge-=2"),
+    null,
+  );
+
+  assert.equal(state[S.fullPowerCharge], 4);
+});
+
+test("no full power turns block the switch to full power", () => {
+  const engine = createEngine();
+  const state = engine.getInitialState(true);
+  state[S.stance] = "preservation";
+  state[S.noFullPowerTurns] = 2;
+  state[S.phase] = "processCard";
+
+  engine.executor.executeActions(
+    state,
+    parseActions("setStance(fullPower); setStance(strength)"),
+    null,
+  );
+
+  assert.equal(state[S.stance], "strength");
+});

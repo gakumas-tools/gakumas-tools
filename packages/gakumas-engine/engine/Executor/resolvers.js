@@ -361,6 +361,11 @@ export function resolveEnthusiasm(state, enthusiasm) {
 
 export function resolveFullPowerCharge(state, fullPowerCharge) {
   if (fullPowerCharge > 0) {
+    // Apply full power charge addition buffs (未検証: no captured play yet)
+    fullPowerCharge += state[S.fullPowerChargeAdditionBuffs].reduce(
+      (acc, cur) => acc + cur.amount,
+      0,
+    );
     // Apply full power charge buffs
     fullPowerCharge *= state[S.fullPowerChargeBuffs].reduce(
       (acc, cur) => acc + cur.amount,

@@ -529,7 +529,7 @@ id,name,rarity,upgraded,plan,mode,sourceType,pIdolId,welfare,effects
 530,零れ落ちるメロディ,SSR,FALSE,logic,stage,pIdol,171,FALSE,
 531,零れ落ちるメロディ+,SSR,TRUE,logic,stage,pIdol,171,FALSE,"at:activeCardUsed { moveRandomToHand[active & (deck | discarded)](2); cardUsesRemaining+=1; genki+=2; limit:1 }"
 532,踏み出した輝き,SSR,FALSE,anomaly,stage,pIdol,172,FALSE,
-533,踏み出した輝き+,SSR,TRUE,anomaly,stage,pIdol,172,FALSE,"at:startOfStage { setStance(preservation); genki+=10; limit:1 }"
+533,踏み出した輝き+,SSR,TRUE,anomaly,stage,pIdol,172,FALSE,"at:startOfStage { setStance(preservation); setFullPowerChargeAdditionBuff(5,2); genki+=10; noFullPowerTurns+=2; setScoreDebuff(1,2); at:endOfTurn { holdSelectedUpto[deck | discarded](2); limit:1 }; limit:1 }"
 534,燃え上がる輝き,SSR,FALSE,sense,stage,pIdol,173,FALSE,
 535,燃え上がる輝き+,SSR,TRUE,sense,stage,pIdol,173,FALSE,"at:cardUsed { if:goodConditionTurns>=1 & cardHasEffect(goodConditionTurns) { effectCounter+=1; if:effectCounter%2==1 { addCardToTopOfDeck(950); genki+=1 } } }"
 536,夢中にさせる輝き,SSR,FALSE,logic,stage,pIdol,174,FALSE,
