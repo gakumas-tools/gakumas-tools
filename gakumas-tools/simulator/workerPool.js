@@ -7,6 +7,7 @@ import {
   P_DRINK_PLAN_RUNS,
   WORKER_MESSAGE,
 } from "./constants";
+import { workerEventError } from "../utils/chunkReload";
 import { errorFromWorker } from "../utils/crashReport";
 
 let workers = null;
@@ -65,7 +66,7 @@ function getWorkerPool() {
       const worker = new Worker(new URL("./worker.js", import.meta.url));
       worker.addEventListener("error", (e) => {
         if (workers?.includes(worker)) {
-          terminatePool(e.error || new Error(e.message || "Worker failed"));
+          terminatePool(workerEventError(e));
         }
       });
       return worker;

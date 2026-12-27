@@ -80,6 +80,7 @@ import SimulateButton from "./SimulateButton";
 import SimulatorButtons from "./SimulatorButtons";
 import SimulatorSubTools from "./SimulatorSubTools";
 import styles from "./Simulator.module.scss";
+import { reloadForChunk } from "@/utils/chunkReload";
 import { sendCrashReport } from "@/utils/crashReport";
 
 const LINK_PHASES = ["OP", "MID", "ED"];
@@ -344,6 +345,9 @@ export default function Simulator() {
   function failSimulation(err) {
     console.error(err);
     countUse("simulationFailed");
+    // A worker that couldn't load (a deploy replaced its script) reloads the
+    // page, which keeps the loadout in its URL, rather than reporting a crash.
+    if (reloadForChunk(err)) return;
     // The count says how often; the report says why (its page has the loadout).
     sendCrashReport(err, "Simulation failed");
     setSimulatorData(null);
