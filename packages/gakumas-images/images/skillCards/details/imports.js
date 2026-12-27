@@ -936,6 +936,15 @@ import image_936 from "./936.png";
 import image_937 from "./937.png";
 import image_938 from "./938.png";
 import image_939 from "./939.png";
+import image_946 from "./946.png";
+import image_947 from "./947.png";
+import image_948 from "./948.png";
+import image_949 from "./949.png";
+import image_950 from "./950.png";
+import image_952 from "./952.png";
+import image_953 from "./953.png";
+import image_954 from "./954.png";
+import image_955 from "./955.png";
 
 const IMAGES = {
   '1': image_1,
@@ -1876,6 +1885,15 @@ const IMAGES = {
   '937': image_937,
   '938': image_938,
   '939': image_939,
+  '946': image_946,
+  '947': image_947,
+  '948': image_948,
+  '949': image_949,
+  '950': image_950,
+  '952': image_952,
+  '953': image_953,
+  '954': image_954,
+  '955': image_955,
 };
 
 export default IMAGES;
