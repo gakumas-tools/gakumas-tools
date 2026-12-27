@@ -15,8 +15,10 @@
   :is(button, a) {
     position: relative;
     z-index: 1;
-    flex: 1;
-    min-width: 44px;
+    // Equal widths while they fit, but never narrower than the label: a label that
+    // doesn't fit makes its own segment wider (or the group scroll), never overlap.
+    flex: 1 0 44px;
+    min-width: max-content;
     display: flex;
     justify-content: center;
     align-items: center;
