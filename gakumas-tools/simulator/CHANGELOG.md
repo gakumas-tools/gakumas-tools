@@ -16,6 +16,11 @@ All notable changes to the contest simulator will be documented in this file.
 
 
 
+## 2026-12-26
+
+- Update garakuta road Kotone
+- Update garakuta road Yume
+
 ## 2026-12-21
 
 - Add preview of garakuta road Kotone and Mao

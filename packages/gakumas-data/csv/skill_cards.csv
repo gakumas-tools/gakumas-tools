@@ -944,15 +944,15 @@ id,name,availableCustomizations,rarity,type,plan,unlockPlv,upgraded,unique,sourc
 943,未来に向かうために+,,SSR,active,anomaly,1,TRUE,TRUE,pIdol,172,FALSE,,cost-=3,score+=cumulativeFullPowerCharge*1.2,1,at:startOfTurn { if:isFullPower & countCards[baseId(942) & removed] > 0 { useRandomCardFree[baseId(942)] }; limit:2 }; at:afterCardUsed { if:usedCardBaseId==942 & fullPowerTimes>=2 { target:this { g.scoreTimes+=1 } }; limit:2 }
 944,楽しさをみんなにも！,,SSR,mental,anomaly,1,FALSE,TRUE,pIdol,172,FALSE,,,,,
 945,楽しさをみんなにも！+,,SSR,mental,anomaly,1,TRUE,TRUE,pIdol,172,TRUE,,cost-=2,fullPowerCharge+=1; drawCard; cardUsesRemaining+=1; at:turn { fullPowerCharge+=1; drawCard; limit:1 },1,
-946,叶えた夢は、いまも,,SSR,mental,sense,1,FALSE,TRUE,pIdol,173,FALSE,,,,,
+946,叶えた夢は、いまも,,SSR,mental,sense,1,FALSE,TRUE,pIdol,173,FALSE,if:goodConditionTurns>=20,cost-=4,genki+=7; concentration+=2; perfectConditionTurns+=2; goodConditionTurns+=countCards[baseId(950) & removed],1,at:startOfTurn { if:turnsRemaining<=3 & countCards[baseId(946) & removed] > 0 { useRandomCardFree[baseId(946)]; limit:3 } }
 947,叶えた夢は、いまも+,,SSR,mental,sense,1,TRUE,TRUE,pIdol,173,FALSE,if:goodConditionTurns>=20,cost-=2,genki+=9; concentration+=2; perfectConditionTurns+=2; goodConditionTurns+=countCards[baseId(950) & removed],1,at:startOfTurn { if:turnsRemaining<=3 & countCards[baseId(946) & removed] > 0 { useRandomCardFree[baseId(946)]; limit:3 } }
-948,皆さんを夢中に,,SSR,mental,sense,1,FALSE,TRUE,pIdol,173,FALSE,,,,,
+948,皆さんを夢中に,,SSR,mental,sense,1,FALSE,TRUE,pIdol,173,FALSE,,cost-=12,cardUsesRemaining+=1; at:cardUsed { if:usedCardBaseId==950 { goodConditionTurns+=3; limit:5 } },1,
 949,皆さんを夢中に+,,SSR,mental,sense,1,TRUE,TRUE,pIdol,173,FALSE,,cost-=8,cardUsesRemaining+=1; at:cardUsed { if:usedCardBaseId==950 { goodConditionTurns+=3; limit:5 } },1,
 950,皆さんを夢中に（輝）,,SSR,active,sense,1,FALSE,TRUE,pIdol,173,FALSE,,concentration-=1,genki+=2; cardUsesRemaining+=1; drawCard; if:goodConditionTurns>=10 { score+=1; score+=countCards[baseId(950) & removed]*4 },1,
 951,皆さんを夢中に（輝）+,,SSR,active,sense,1,TRUE,TRUE,pIdol,173,FALSE,,,,,
-952,夢みたいな現実,,SSR,mental,logic,1,FALSE,TRUE,pIdol,174,FALSE,,,,,
+952,夢みたいな現実,,SSR,mental,logic,1,FALSE,TRUE,pIdol,174,FALSE,,cost-=5,motivationMultiplier=1.4; genki+=4; fixedStamina+=1,1,at:everyTurn { if:countCards[baseId(952) & removed] > 0 { effectCounter+=1; if:effectCounter%2==1 & motivation>=12 { useRandomCardFree[baseId(952)]; limit:2 } } }
 953,夢みたいな現実+,,SSR,mental,logic,1,TRUE,TRUE,pIdol,174,FALSE,,cost-=4,motivationMultiplier=1.6; genki+=4; fixedStamina+=2,1,at:everyTurn { if:countCards[baseId(952) & removed] > 0 { effectCounter+=1; if:effectCounter%2==1 & motivation>=12 { useRandomCardFree[baseId(952)]; limit:2 } } }
-954,伝われ～～～っ！,,SSR,mental,logic,1,FALSE,TRUE,pIdol,174,FALSE,,,,,
+954,伝われ～～～っ！,,SSR,mental,logic,1,FALSE,TRUE,pIdol,174,FALSE,,cost-=8,motivation+=1; turnsRemaining+=1; cardUsesRemaining+=1; drawCard,1,
 955,伝われ～～～っ！+,,SSR,mental,logic,1,TRUE,TRUE,pIdol,174,FALSE,,cost-=5,motivation+=2; turnsRemaining+=1; cardUsesRemaining+=1; drawCard,1,
 956,ぜんぶを掴み取って,,SSR,mental,logic,1,FALSE,TRUE,pIdol,175,FALSE,,,,,
 957,ぜんぶを掴み取って+,,SSR,mental,logic,1,TRUE,TRUE,pIdol,175,FALSE,,cost-=3,"motivation+=2; setGoodImpressionTurnsEffectBuff(0.3,1); at:turn { drawCard; limit:1 }",1,at:goodImpressionTurnsIncreased { if:isDirectEffect & goodImpressionTurns>=10 & countCards[baseId(956) & removed] > 0 & effectCounter(turn)==0 { effectCounter(turn)+=1; useRandomCardFree[baseId(956)]; limit:5 } }; at:beforeStartOfTurn { effectCounter(turn)=0 }
