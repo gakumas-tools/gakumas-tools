@@ -73,3 +73,11 @@
     background-color tokens.$duration-slow,
     box-shadow tokens.$duration-slow;
 }
+
+// On a touch screen each segment's tap reaches over the group's own padding,
+// which is as far as its overflow clip lets it (36px for a 28px segment).
+@media (pointer: coarse) {
+  .buttonGroup :is(button, a) {
+    @include mixins.tap-area(-3px 0 -5px);
+  }
+}

@@ -102,6 +102,12 @@ $reveal: calc(var(--i, 0) * 25ms);
 }
 
 @media (hover: none) {
+  // The tap reaches into the gaps around the chips, short of the card slots above.
+  .chip {
+    position: relative;
+    @include mixins.tap-area(-4px -2px -6px);
+  }
+
   .actions:not(.expanded) {
     display: none;
   }

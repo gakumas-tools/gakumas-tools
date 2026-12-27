@@ -42,3 +42,11 @@
   color: tokens.$surface-ink-faint !important;
   cursor: not-allowed;
 }
+
+// On a touch screen a small button still takes a 40px tap.
+@media (pointer: coarse) {
+  .small {
+    position: relative;
+    @include mixins.tap-area(-4px);
+  }
+}
