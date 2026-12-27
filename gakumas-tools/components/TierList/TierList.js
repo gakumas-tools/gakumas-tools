@@ -44,6 +44,7 @@ import { countUse } from "@/utils/countUse";
 import { reportShareUse } from "@/utils/shareUse";
 import { AVAILABLE_RANKS, sortRanks } from "./ranks";
 import styles from "./TierList.module.scss";
+import { replaceUrl } from "@/utils/replaceUrl";
 
 function findContainer(list, pickedById, id) {
   if (list.tiers.includes(id)) return id;
@@ -174,7 +175,7 @@ function TierList({ type }) {
     } else {
       url.searchParams.set("d", encodeList(list));
     }
-    window.history.replaceState(null, "", url);
+    replaceUrl(url);
   }, [list, activeId]);
 
   // Back from signing in to add the list to the community tier list
