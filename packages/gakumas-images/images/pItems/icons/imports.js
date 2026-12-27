@@ -533,6 +533,8 @@ import image_534 from "./534.png";
 import image_535 from "./535.png";
 import image_536 from "./536.png";
 import image_537 from "./537.png";
+import image_540 from "./540.png";
+import image_541 from "./541.png";
 import image_568 from "./568.png";
 import image_572 from "./572.png";
 import image_574 from "./574.png";
@@ -1082,6 +1084,8 @@ const IMAGES = {
   '535': image_535,
   '536': image_536,
   '537': image_537,
+  '540': image_540,
+  '541': image_541,
   '568': image_568,
   '572': image_572,
   '574': image_574,
