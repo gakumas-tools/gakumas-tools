@@ -140,6 +140,7 @@ function LoadoutEditor({ config, idolId }) {
               indications={pItemIndications}
               size="medium"
               produceExam={stage.type == "produceExam"}
+              stage={stage}
             />
           </div>
           <span className={styles.stageTag}>
@@ -161,6 +162,7 @@ function LoadoutEditor({ config, idolId }) {
               groupIndex={i}
               groupCount={loadout.skillCardIdGroups.length}
               idolId={config.idol.idolId || idolId}
+              stage={stage}
               onInsert={insertGroup}
               onMove={moveGroup}
               onDelete={deleteGroup}

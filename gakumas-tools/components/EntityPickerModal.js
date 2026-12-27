@@ -13,6 +13,7 @@ function EntityPickerModal({
   onPick,
   onCustomize,
   filters,
+  sourceTypes,
 }) {
   const { closeModal } = useContext(ModalContext);
   const canCustomize =
@@ -40,6 +41,7 @@ function EntityPickerModal({
         }}
         selectedId={id}
         filters={filters}
+        sourceTypes={sourceTypes}
         progressive
       />
     </Modal>
