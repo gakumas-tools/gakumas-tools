@@ -399,6 +399,16 @@ $chevron-accent: tokens.$chevron-accent;
   }
 }
 
+// A bigger tap area than the box shows, for touch screens (GK-2254). The element needs
+// position: relative (or absolute); $inset is how far the area reaches past each edge.
+@mixin tap-area($inset) {
+  &::before {
+    content: "";
+    position: absolute;
+    inset: $inset;
+  }
+}
+
 @mixin focus-ring-inset {
   &:focus-visible {
     outline-offset: -(tokens.$focus-ring-width);
