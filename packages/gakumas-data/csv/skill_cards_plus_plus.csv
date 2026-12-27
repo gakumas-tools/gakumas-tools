@@ -35,3 +35,4 @@ id,name,availableCustomizations,rarity,type,plan,unlockPlv,upgraded,unique,sourc
 59,リスタート++,,R,mental,logic,1,TRUE,FALSE,produce,,FALSE,,cost-=2,genki+=2; goodImpressionTurns+=4,,
 383,スターライト++,,R,active,anomaly,1,TRUE,FALSE,produce,,FALSE,,cost-=5,setStance(strength); score+=18,,
 179,トキメキ++,,SSR,mental,logic,42,TRUE,TRUE,produce,,FALSE,,cost-=8,goodImpressionTurns+=10; motivation+=7,1,
+29,準備運動++,,R,active,sense,1,TRUE,FALSE,produce,,FALSE,,cost-=3,score+=10; concentration+=3,,
