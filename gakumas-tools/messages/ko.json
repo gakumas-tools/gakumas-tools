@@ -205,7 +205,7 @@
     "categories": {
       "reference": {
         "title": "도감",
-        "description": "스킬 카드・P아이템・P드링크 정보 보기"
+        "description": "스킬 카드・P아이템・P드링크・서포트 카드・스테이지 정보 보기"
       },
       "collection": {
         "title": "컬렉션",

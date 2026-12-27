@@ -205,7 +205,7 @@
     "categories": {
       "reference": {
         "title": "Reference",
-        "description": "Filter and view skill cards, p-items, and p-drinks"
+        "description": "Filter and view skill cards, p-items, p-drinks, support cards, and stages"
       },
       "collection": {
         "title": "Collection",

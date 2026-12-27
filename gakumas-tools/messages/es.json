@@ -208,7 +208,7 @@
     "categories": {
       "reference": {
         "title": "Referencia",
-        "description": "Filtra y consulta cartas de habilidad, objetos P y bebidas P"
+        "description": "Filtra y consulta cartas de habilidad, objetos P, bebidas P, cartas de apoyo y etapas"
       },
       "collection": {
         "title": "Colección",

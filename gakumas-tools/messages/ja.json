@@ -214,7 +214,7 @@
     "categories": {
       "reference": {
         "title": "図鑑",
-        "description": "スキルカード・Pアイテム・Pドリンクの情報を表示する"
+        "description": "スキルカード・Pアイテム・Pドリンク・サポートカード・ステージの情報を表示する"
       },
       "collection": {
         "title": "コレクション",
