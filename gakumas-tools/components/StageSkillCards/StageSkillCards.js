@@ -2,6 +2,7 @@ import { memo, useContext } from "react";
 import EntityIcon from "@/components/EntityIcon";
 import ModalContext from "@/contexts/ModalContext";
 import { EntityTypes } from "@/utils/entities";
+import { pickableInStage, stageSourceTypes } from "@/utils/scenarioEntities";
 import styles from "./StageSkillCards.module.scss";
 import EntityPickerModal from "../EntityPickerModal";
 
@@ -15,6 +16,7 @@ function StageSkillCards({
   idolId,
   size,
   groupIndex = 0,
+  stage,
 }) {
   const { setModal } = useContext(ModalContext);
 
@@ -34,6 +36,8 @@ function StageSkillCards({
                 type={EntityTypes.SKILL_CARD}
                 id={skillCardId}
                 customizations={customizations?.[index]}
+                filters={[{ callback: (e) => pickableInStage(e, stage) }]}
+                sourceTypes={stageSourceTypes(stage)}
                 onPick={(card) =>
                   replaceSkillCardId(groupIndex * 6 + index, card.id)
                 }

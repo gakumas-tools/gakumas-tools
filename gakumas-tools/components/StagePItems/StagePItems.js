@@ -4,6 +4,7 @@ import EntityPickerModal from "@/components/EntityPickerModal";
 import ModalContext from "@/contexts/ModalContext";
 import { EntityTypes } from "@/utils/entities";
 import { pickablePItem } from "@/utils/pItemSlots";
+import { stageSourceTypes } from "@/utils/scenarioEntities";
 import styles from "./StagePItems.module.scss";
 
 function StagePItems({
@@ -13,6 +14,7 @@ function StagePItems({
   indications,
   size,
   produceExam = false,
+  stage,
 }) {
   const { setModal } = useContext(ModalContext);
 
@@ -30,7 +32,10 @@ function StagePItems({
               <EntityPickerModal
                 type={EntityTypes.P_ITEM}
                 onPick={(card) => replacePItemId(index, card.id)}
-                filters={[{ callback: (e) => pickablePItem(e, produceExam) }]}
+                filters={[
+                  { callback: (e) => pickablePItem(e, produceExam, stage) },
+                ]}
+                sourceTypes={stageSourceTypes(stage)}
               />
             )
           }

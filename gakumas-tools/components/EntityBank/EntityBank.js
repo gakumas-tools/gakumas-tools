@@ -19,13 +19,14 @@ import {
   EntityTypes,
   isEntityHidden,
 } from "@/utils/entities";
+import { BASE_SOURCE_TYPES } from "@/utils/scenarioEntities";
 import { usePopOnActivate } from "@/utils/usePop";
 import styles from "./EntityBank.module.scss";
 
 const INITIAL_RENDER_COUNT = 96;
 const NO_FILTERS = [];
 
-function getEntities(type, { filter, plan, idolId }) {
+function getEntities(type, { filter, plan, idolId, sourceTypes }) {
   const Entities = ENTITY_DATA_BY_TYPE[type];
   const compareFn = COMPARE_FN_BY_TYPE[type];
 
@@ -47,7 +48,7 @@ function getEntities(type, { filter, plan, idolId }) {
     rarities: ["N", "R", "SR", "SSR", "L"],
     plans: [plan, "free"],
     modes: ["stage"],
-    sourceTypes: ["default", "produce", "support"],
+    sourceTypes,
     pIdolIds: [null],
   }).sort(compareFn);
 
@@ -76,6 +77,7 @@ function EntityBank({
   filters = NO_FILTERS,
   includeNull = true,
   progressive = false,
+  sourceTypes = BASE_SOURCE_TYPES,
 }) {
   const t = useTranslations("EntityBank");
 
@@ -94,16 +96,19 @@ function EntityBank({
   }, [renderAll]);
 
   const entities = useMemo(() => {
-    let result = getEntities(type, { filter, plan, idolId }).filter(
-      (e) => !isEntityHidden(type, e.id),
-    );
+    let result = getEntities(type, {
+      filter,
+      plan,
+      idolId,
+      sourceTypes,
+    }).filter((e) => !isEntityHidden(type, e.id));
     for (let customFilter of filters) {
       if (!customFilter.label || enabledCustomFilters[customFilter.label]) {
         result = result.filter(customFilter.callback);
       }
     }
     return result;
-  }, [type, filter, plan, idolId, filters, enabledCustomFilters]);
+  }, [type, filter, plan, idolId, sourceTypes, filters, enabledCustomFilters]);
 
   const visibleEntities = renderAll
     ? entities

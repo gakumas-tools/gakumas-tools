@@ -42,6 +42,7 @@ function LoadoutSkillCardGroup({
   onInsert,
   onMove,
   onDelete,
+  stage,
 }) {
   const t = useTranslations("LoadoutSkillCardGroup");
   const { status } = useSession();
@@ -151,6 +152,7 @@ function LoadoutSkillCardGroup({
         indications={indications}
         idolId={idolId}
         groupIndex={groupIndex}
+        stage={stage}
       />
 
       <div className={styles.sub}>

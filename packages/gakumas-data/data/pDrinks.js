@@ -24,10 +24,11 @@ class PDrinks {
     return parsed.one(P_DRINKS_BY_ID[id]);
   }
 
-  static getFiltered({ rarities, plans }) {
+  static getFiltered({ rarities, plans, sourceTypes }) {
     return P_DRINKS.filter((pDrink) => {
       if (rarities && !rarities.includes(pDrink.rarity)) return false;
       if (plans && !plans.includes(pDrink.plan)) return false;
+      if (sourceTypes && !sourceTypes.includes(pDrink.sourceType)) return false;
       return true;
     }).map(parsed.one);
   }

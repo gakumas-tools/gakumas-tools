@@ -14,6 +14,7 @@ const SOURCE_TYPE_VALUES = {
   produce: 0,
   pIdol: 1,
   support: 2,
+  tops: 3,
 };
 
 const PLAN_VALUES = {
