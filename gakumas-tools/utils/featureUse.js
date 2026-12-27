@@ -23,7 +23,8 @@ export const FEATURE_USE = "featureUse";
 // error page, which part of the site it was shown on, and whether the page's
 // code failed to load (a chunk gone after a deploy) rather than failed to run;
 // then a page a browser machine-translated, and the note pointing at the page
-// in that language: shown, followed, dismissed.
+// in that language: shown, followed, dismissed; then the site installed to a
+// home screen (the browser's appinstalled).
 // The parts of the site an error page is counted under, by the path's first
 // segment after the locale; anything else counts as Other.
 const ERROR_SECTIONS = {
@@ -164,6 +165,7 @@ export const FEATURE_EVENTS = [
   "translatedNoticeShown",
   "translatedNoticeClicked",
   "translatedNoticeDismissed",
+  "appInstalled",
   ...weeklySimulatorEvents(),
 ];
 
@@ -188,7 +190,9 @@ const stageEvent = (type) =>
 // siteVisitor<Section>: those that opened a page of that part of the site;
 // siteVisitorLocale<Locale>: those that opened a page in that language. Each
 // with its Returning, so every tool's month-to-month return can be read
-// beside the simulator's.
+// beside the simulator's. siteVisitorInstalled: those that opened it from a
+// home screen, as an installed app (utils/appManifest.js), and its Returning
+// says whether installed players come back.
 // The parts of the site a visit counts under: a path's first segments after
 // the locale, the longest match first; anything else counts as Other.
 const VISIT_SECTIONS = [
@@ -218,6 +222,7 @@ function visitBaseEvents() {
       "siteVisitorOther",
     ]),
     ...Object.values(VISIT_LOCALES).map((l) => `siteVisitorLocale${l}`),
+    "siteVisitorInstalled",
   ];
 }
 
