@@ -133,9 +133,10 @@ export default class TurnManager extends EngineComponent {
   endTurn(state) {
     // Recover stamina if turn ended by player
     if (state[S.cardUsesRemaining] > 0) {
+      const { idol, stage } = this.getConfig(state);
       state[S.stamina] = Math.min(
-        state[S.stamina] + 2,
-        this.getConfig(state).idol.params.stamina
+        state[S.stamina] + (stage.skipStamina ?? 2),
+        idol.params.stamina
       );
       this.engine.effectManager.triggerEffectsForPhase(state, "turnSkipped");
     }
