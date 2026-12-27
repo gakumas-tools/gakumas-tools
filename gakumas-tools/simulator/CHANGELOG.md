@@ -16,6 +16,10 @@ All notable changes to the contest simulator will be documented in this file.
 
 
 
+## 2026-12-27
+
+- Add TOPS センス skill cards, P-items and Pドリンク
+
 ## 2026-12-26
 
 - Update garakuta road Kotone

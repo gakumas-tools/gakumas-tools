@@ -552,3 +552,31 @@ id,name,rarity,upgraded,plan,mode,sourceType,pIdolId,welfare,effects
 630,羽ロボ（黄）,SSR,FALSE,logic,stage,produce,,FALSE,"at:startOfStage { goodImpressionTurns+=6; motivation+=6; limit:1 }"
 635,羽もじゃ（黄）,SSR,FALSE,logic,stage,produce,,FALSE,"at:startOfStage { goodImpressionTurns+=6; motivation+=6; limit:1 }"
 695,羽もじゃ（黄）,SSR,FALSE,anomaly,stage,produce,,FALSE,"at:startOfStage { target:all { g.score+=12 }; limit:1 }"
+696,TOPSライト（紫）,SSR,FALSE,sense,stage,tops,,FALSE,at:cardUsed[966] { if:effectCounter(turn)==0 { effectCounter(turn)+=1; concentration+=2 } }; at:beforeStartOfTurn { effectCounter(turn)=0 }
+697,TOPS用ファイル,SSR,FALSE,sense,stage,tops,,FALSE,at:startOfTurn { fixedStamina+=2; limit:1 }
+698,TOPS公式テキスト,SSR,FALSE,sense,produce,tops,,FALSE,
+699,お守り,SSR,FALSE,sense,produce,tops,,FALSE,
+700,スケジュール帳,SSR,FALSE,sense,stage,tops,,FALSE,at:turnSkipped { at:turn { cardUsesRemaining+=1; limit:1 }; limit:1 }
+701,TOPSの冊子,SSR,FALSE,sense,stage,tops,,FALSE,
+702,ミニホワイトボード,SSR,FALSE,sense,stage,tops,,FALSE,
+703,絵馬,SSR,FALSE,sense,stage,tops,,FALSE,at:startOfTurn { genki+=10; limit:1 }
+704,月替りカレンダー,SSR,FALSE,sense,stage,tops,,FALSE,at:startOfTurn { cardUsesRemaining+=1; limit:1 }
+705,TOPS辞典,SSR,FALSE,sense,stage,tops,,FALSE,at:afterStartOfTurn { drawCard(2); limit:3 }
+706,レッスンの記録,SSR,FALSE,sense,stage,tops,,FALSE,at:cardUsed[active] { effectCounter+=1; if:effectCounter%10==9 & effectCounter(turn)==0 { effectCounter(turn)+=1; cardUsesRemaining+=1 } }; at:beforeStartOfTurn { effectCounter(turn)=0 }
+707,TOPS調査レポ,SSR,FALSE,sense,stage,tops,,FALSE,at:cardUsed[mental] { effectCounter+=1; if:effectCounter%10==9 & effectCounter(turn)==0 { effectCounter(turn)+=1; cardUsesRemaining+=1 } }; at:beforeStartOfTurn { effectCounter(turn)=0 }
+708,TOPS計画表,SSR,FALSE,sense,stage,tops,,FALSE,at:startOfTurn { moveSelectedToTopOfDeck[deck | discarded]; limit:1 }
+709,プロデュース専門書,SSR,FALSE,sense,produce,tops,,FALSE,
+710,ガラスペン,SSR,FALSE,sense,produce,tops,,FALSE,
+711,龍の置物,SSR,FALSE,sense,produce,tops,,FALSE,
+712,はつみ合格祈願,SSR,FALSE,sense,produce,tops,,FALSE,
+713,たこの置物,SSR,FALSE,sense,produce,tops,,FALSE,
+714,たぬきの置物,SSR,FALSE,sense,produce,tops,,FALSE,
+715,TOPS用ファイル（紫）,SSR,FALSE,sense,stage,tops,,FALSE,at:afterStartOfTurn { addCardToDiscarded(966); limit:1 }
+716,TOPS公式テキスト（紫）,SSR,FALSE,sense,stage,tops,,FALSE,
+717,お守り（紫）,SSR,FALSE,sense,stage,tops,,FALSE,at:cardUsed[966] { effectCounter+=1; if:effectCounter%8==7 { target:966 { g.concentration+=1 } } }
+718,絵馬（紫）,SSR,FALSE,sense,stage,tops,,FALSE,at:cardUsed[966] { effectCounter+=1; if:effectCounter%3==2 { concentrationMultiplier=2; score+=1 } }
+719,月替りカレンダー（紫）,SSR,FALSE,sense,stage,tops,,FALSE,
+720,TOPS辞典（紫）,SSR,FALSE,sense,stage,tops,,FALSE,at:cardUsed[966] { effectCounter+=1; if:effectCounter%4==3 & effectCounter(turn)==0 { effectCounter(turn)+=1; goodConditionTurns+=6 } }; at:beforeStartOfTurn { effectCounter(turn)=0 }
+721,プロデュース専門書（紫）,SSR,FALSE,sense,stage,tops,,FALSE,
+722,ガラスペン（紫）,SSR,FALSE,sense,stage,tops,,FALSE,at:cardUsed[966] { effectCounter+=1; if:effectCounter%5==4 { addCardToHand(966) } }
+723,龍の置物（紫）,SSR,FALSE,sense,stage,tops,,FALSE,at:cardUsed[966] { effectCounter+=1; if:effectCounter%5==4 & effectCounter(turn)==0 { effectCounter(turn)+=1; moveSelectedToHand[deck | discarded] } }; at:beforeStartOfTurn { effectCounter(turn)=0 }

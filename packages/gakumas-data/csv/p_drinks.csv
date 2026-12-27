@@ -27,3 +27,9 @@ id,name,rarity,plan,unlockPlv,actions
 26,初星スーパーソーダ,SSR,anomaly,26,setStance(strength2); halfCostTurns+=1
 27,厳選初星チャイ,SSR,anomaly,27,at:startOfTurn { fullPowerCharge+=1 }
 28,初星湯,SSR,anomaly,60,turnsRemaining+=1; fixedStamina-=2; doubleCostTurns+=1
+29,アップルラテ,R,sense,1,addCardToDeck(966); addCardToDeck(966)
+30,ピーチラテ,R,sense,1,
+31,ヘーゼルナッツラテ,SR,sense,1,addCardToDiscarded(966); addCardToDiscarded(966); addCardToDiscarded(966)
+32,アーモンドラテ,SR,sense,1,target:966 & hand { g.concentration+=3 }
+33,キャラメルラテ,SSR,sense,1,target:966 & hand { g.scoreTimes+=1 }
+34,バニララテ,SSR,sense,1,moveSelectedToHand[966 & removed]
