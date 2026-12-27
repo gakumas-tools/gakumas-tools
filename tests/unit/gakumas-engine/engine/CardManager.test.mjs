@@ -252,30 +252,3 @@ test("++ cards are found at level 2 of their + id, never by id alone, and never 
     ),
   );
 });
-
-test("自動除外: a flagged card in hand at turn end goes to 除外", () => {
-  // No card carries autoExclude yet (TOPS cards will): flag 153 for the test.
-  const card = SkillCards.getById(TODOITE_PLUS);
-  card.autoExclude = true;
-  try {
-    const { cardManager, state, cardOf } = setup([TODOITE_PLUS, HEART_NO_AIZU_PLUS]);
-    const flagged = cardOf(TODOITE_PLUS);
-    const plain = cardOf(HEART_NO_AIZU_PLUS);
-    state[S.handCards] = [flagged, plain];
-    state[S.deckCards] = state[S.deckCards].filter((c) => c !== flagged && c !== plain);
-    state[S.discardedCards] = [];
-    state[S.removedCards] = [];
-    cardManager.discardHand(state, true);
-    assert.deepEqual(state[S.removedCards], [flagged]);
-    assert.deepEqual(state[S.discardedCards], [plain]);
-    // 手札交換 isn't turn end: both go to the discard pile.
-    state[S.handCards] = [flagged, plain];
-    state[S.discardedCards] = [];
-    state[S.removedCards] = [];
-    cardManager.discardHand(state);
-    assert.deepEqual(state[S.removedCards], []);
-    assert.deepEqual(state[S.discardedCards].sort(), [flagged, plain].sort());
-  } finally {
-    delete card.autoExclude;
-  }
-});

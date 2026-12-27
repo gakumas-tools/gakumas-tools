@@ -1,5 +1,6 @@
 export * from "./config";
 export * from "./engine";
+export { AUTO_EXCLUDE } from "./engine/CardManager/autoExclude";
 export { default as STRATEGIES } from "./strategies";
 export * from "./constants";
 export {

@@ -6,6 +6,7 @@ import {
 } from "../constants";
 import EngineComponent from "./EngineComponent";
 import { getRand, shuffle } from "../utils";
+import { AUTO_EXCLUDE } from "./CardManager/autoExclude";
 
 export default class TurnManager extends EngineComponent {
   constructor(engine) {
@@ -138,6 +139,11 @@ export default class TurnManager extends EngineComponent {
         this.getConfig(state).idol.params.stamina
       );
       this.engine.effectManager.triggerEffectsForPhase(state, "turnSkipped");
+    }
+
+    // 自動除外 before endOfTurn effects, if that's its order (autoExclude.js)
+    if (AUTO_EXCLUDE.order == "beforeEndOfTurn") {
+      this.engine.cardManager.autoExcludeHand(state);
     }
 
     // Trigger effects

@@ -122,6 +122,10 @@ for (const card of [...SKILL_CARDS, ...PLUS_PLUS_CARDS]) {
   validateEffectField("skillCard", card.id, "cost", card.cost);
   validateEffectField("skillCard", card.id, "actions", card.actions);
   validateEffectField("skillCard", card.id, "effects", card.effects);
+  // autoExclude (自動除外): TRUE, FALSE or empty; rows may leave it off.
+  if (![undefined, "", true, false].includes(card.autoExclude)) {
+    report("skillCard", card.id, "autoExclude", card.autoExclude, ["autoExclude is not TRUE, FALSE or empty."]);
+  }
 }
 
 // --- Customizations (patch sequences, mirroring skill_cards columns) ---

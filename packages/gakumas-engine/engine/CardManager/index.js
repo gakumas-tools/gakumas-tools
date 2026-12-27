@@ -13,8 +13,7 @@ import {
 } from "../../utils";
 import { getTargetRuleCards } from "./targeting";
 import { normalizeEffect } from "../../normalizeEffect";
-
-export const AUTO_EXCLUDE_TRIGGERS_CARD_REMOVED = false;
+import { AUTO_EXCLUDE } from "./autoExclude";
 
 // Debuffs that block every card with one effect (好調効果のスキルカード使用不可
 // and the like). UNVERIFIED: which effect each one blocks is not yet checked
@@ -885,24 +884,56 @@ export default class CardManager extends EngineComponent {
     state[S.cardMap][card] = { ...rest, id: supportBaseId };
   }
 
-  // At turn end, a card marked 自動除外 (TOPS cards; skill_cards.csv
-  // autoExclude) that is still in hand goes to 除外 instead of the discard
-  // pile. Only at turn end: 手札交換 discards it as usual. Whether this
-  // counts as a removal for cardRemoved effects waits on a captured play,
-  // so it stays off (AUTO_EXCLUDE_TRIGGERS_CARD_REMOVED).
-  discardHand(state, endOfTurn = false) {
-    let excluded = false;
+  // Turn end: the hand goes to the discards, but a 自動除外 card goes to 除外
+  // (autoExclude.js). exchangeHand discards a hand at no turn end, so it
+  // keeps every card.
+  discardHand(state, turnEnd = false) {
+    if (turnEnd && AUTO_EXCLUDE.order == "discard") {
+      this.autoExcludeHand(state);
+    }
     while (state[S.handCards].length) {
-      const card = state[S.handCards].pop();
-      if (endOfTurn && skillCardOf(state[S.cardMap][card]).autoExclude) {
-        state[S.removedCards].push(card);
-        excluded = true;
-      } else {
-        state[S.discardedCards].push(card);
+      state[S.discardedCards].push(state[S.handCards].pop());
+    }
+  }
+
+  isAutoExclude(state, card) {
+    return !!skillCardOf(state[S.cardMap][card]).autoExclude;
+  }
+
+  autoExcludeHand(state) {
+    const hand = state[S.handCards];
+    const kept = [];
+    let removed = 0;
+    for (let i = 0; i < hand.length; i++) {
+      if (!this.isAutoExclude(state, hand[i])) {
+        kept.push(hand[i]);
+        continue;
+      }
+      this.revertSupportUpgrade(state, hand[i]);
+      state[S.removedCards].push(hand[i]);
+      this.logger.log(state, "removeCard", skillCardLogEntity(state[S.cardMap][hand[i]]));
+      removed++;
+    }
+    state[S.handCards] = kept;
+    if (AUTO_EXCLUDE.cardRemovedTriggers) {
+      for (let i = 0; i < removed; i++) {
+        this.engine.effectManager.triggerEffectsForPhase(state, "cardRemoved");
       }
     }
-    if (excluded && AUTO_EXCLUDE_TRIGGERS_CARD_REMOVED) {
-      this.engine.effectManager.triggerEffectsForPhase(state, "cardRemoved");
+  }
+
+  // A 自動除外 card made during the run: with growthReachesNewKeys it starts
+  // with the growth of one already in the run (autoExclude.js).
+  inheritKeyGrowth(state, cardIdx) {
+    if (!AUTO_EXCLUDE.growthReachesNewKeys) return;
+    if (!this.isAutoExclude(state, cardIdx)) return;
+    const entry = state[S.cardMap][cardIdx];
+    for (let i = 0; i < cardIdx; i++) {
+      const other = state[S.cardMap][i];
+      if (other.baseId != entry.baseId || !other.growth) continue;
+      if (!this.isAutoExclude(state, i)) continue;
+      state[S.cardMap][cardIdx] = { ...entry, growth: { ...other.growth } };
+      return;
     }
   }
 
@@ -997,6 +1028,7 @@ export default class CardManager extends EngineComponent {
       id: skillCard.id,
       baseId: getBaseId(skillCard),
     });
+    this.inheritKeyGrowth(state, state[S.cardMap].length - 1);
     state[S.deckCards].push(state[S.cardMap].length - 1);
     this.logger.log(state, "addCardToTopOfDeck", {
       type: "skillCard",
@@ -1011,6 +1043,7 @@ export default class CardManager extends EngineComponent {
       id: skillCard.id,
       baseId: getBaseId(skillCard),
     });
+    this.inheritKeyGrowth(state, state[S.cardMap].length - 1);
     const cardIdx = state[S.cardMap].length - 1;
     const insertPos = Math.floor(getRand() * (state[S.deckCards].length + 1));
     state[S.deckCards].splice(insertPos, 0, cardIdx);
@@ -1028,6 +1061,7 @@ export default class CardManager extends EngineComponent {
       id: skillCard.id,
       baseId: getBaseId(skillCard),
     });
+    this.inheritKeyGrowth(state, state[S.cardMap].length - 1);
     state[S.handCards].push(state[S.cardMap].length - 1);
     this.logger.log(state, "addCardToHand", {
       type: "skillCard",
@@ -1042,6 +1076,7 @@ export default class CardManager extends EngineComponent {
       id: skillCard.id,
       baseId: getBaseId(skillCard),
     });
+    this.inheritKeyGrowth(state, state[S.cardMap].length - 1);
     state[S.discardedCards].push(state[S.cardMap].length - 1);
     this.logger.log(state, "addCardToDiscarded", {
       type: "skillCard",
