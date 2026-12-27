@@ -547,6 +547,34 @@ import image_688 from "./688.png";
 import image_692 from "./692.png";
 import image_694 from "./694.png";
 import image_695 from "./695.png";
+import image_696 from "./696.png";
+import image_697 from "./697.png";
+import image_698 from "./698.png";
+import image_699 from "./699.png";
+import image_700 from "./700.png";
+import image_701 from "./701.png";
+import image_702 from "./702.png";
+import image_703 from "./703.png";
+import image_704 from "./704.png";
+import image_705 from "./705.png";
+import image_706 from "./706.png";
+import image_707 from "./707.png";
+import image_708 from "./708.png";
+import image_709 from "./709.png";
+import image_710 from "./710.png";
+import image_711 from "./711.png";
+import image_712 from "./712.png";
+import image_713 from "./713.png";
+import image_714 from "./714.png";
+import image_715 from "./715.png";
+import image_716 from "./716.png";
+import image_717 from "./717.png";
+import image_718 from "./718.png";
+import image_719 from "./719.png";
+import image_720 from "./720.png";
+import image_721 from "./721.png";
+import image_722 from "./722.png";
+import image_723 from "./723.png";
 
 const IMAGES = {
   '1': image_1,
@@ -1098,6 +1126,34 @@ const IMAGES = {
   '692': image_692,
   '694': image_694,
   '695': image_695,
+  '696': image_696,
+  '697': image_697,
+  '698': image_698,
+  '699': image_699,
+  '700': image_700,
+  '701': image_701,
+  '702': image_702,
+  '703': image_703,
+  '704': image_704,
+  '705': image_705,
+  '706': image_706,
+  '707': image_707,
+  '708': image_708,
+  '709': image_709,
+  '710': image_710,
+  '711': image_711,
+  '712': image_712,
+  '713': image_713,
+  '714': image_714,
+  '715': image_715,
+  '716': image_716,
+  '717': image_717,
+  '718': image_718,
+  '719': image_719,
+  '720': image_720,
+  '721': image_721,
+  '722': image_722,
+  '723': image_723,
 };
 
 export default IMAGES;
