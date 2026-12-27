@@ -1,6 +1,7 @@
 import { createSimulation, scoreLoadoutRuns, scorePDrinkOptions } from ".";
 import { suggestPlays } from "@/utils/playSuggestions";
 import { WORKER_MESSAGE } from "./constants";
+import { workerErrorFields } from "@/utils/crashReport";
 
 const simulations = new Map();
 let queue = Promise.resolve();
@@ -56,7 +57,7 @@ addEventListener("message", ({ data }) => {
       postMessage({
         type: WORKER_MESSAGE.ERROR,
         runId: data.runId,
-        message: err?.message || String(err),
+        ...workerErrorFields(err),
       });
     })
   );

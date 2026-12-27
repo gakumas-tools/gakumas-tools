@@ -7,6 +7,7 @@ import {
   P_DRINK_PLAN_RUNS,
   WORKER_MESSAGE,
 } from "./constants";
+import { errorFromWorker } from "../utils/crashReport";
 
 let workers = null;
 let holders = 0;
@@ -134,7 +135,7 @@ function scoreOnWorkers(
             scores[i] = data.scores;
             if (++done === pool.length) resolve(scores.flat());
           } else if (data.type === WORKER_MESSAGE.ERROR) {
-            reject(new Error(data.message));
+            reject(errorFromWorker(data));
           }
         },
         { signal: listeners.signal }
@@ -224,7 +225,7 @@ export function runOnWorkers(
             results.push(data.result);
             if (results.length === pool.length) resolve(results);
           } else if (data.type === WORKER_MESSAGE.ERROR) {
-            fail(new Error(data.message));
+            fail(errorFromWorker(data));
           }
         },
         { signal: listeners.signal }
@@ -326,7 +327,7 @@ export function scoreLoadoutsOnWorkers(
             if (done === total) resolve(scores);
             else sendJob(worker);
           } else if (data.type === WORKER_MESSAGE.ERROR) {
-            reject(new Error(data.message));
+            reject(errorFromWorker(data));
           }
         },
         { signal: listeners.signal }
@@ -372,7 +373,7 @@ export function suggestPlaysOnWorker(
         if (data.type === WORKER_MESSAGE.PLAY_SUGGESTIONS) {
           resolve(data.suggestions);
         } else if (data.type === WORKER_MESSAGE.ERROR) {
-          reject(new Error(data.message));
+          reject(errorFromWorker(data));
         }
       },
       { signal: listeners.signal }
