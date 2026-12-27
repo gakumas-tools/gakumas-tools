@@ -12,11 +12,11 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 
 /** The report to send for `error` on the page at `url` (path and query), or
  * null when there's nothing to say. */
-export function crashReportBody(error, url, locale) {
+export function crashReportBody(error, url, locale, label = "Crash") {
   const name = String(error?.name || "Error");
   const message = String(error?.message || "").trim();
   if (!message && !error?.digest) return null;
-  const text = `Crash: ${name}: ${message || "(no message)"}`.slice(
+  const text = `${label}: ${name}: ${message || "(no message)"}`.slice(
     0,
     MAX_MESSAGE_LENGTH,
   );
@@ -64,14 +64,35 @@ export function shouldSendCrash(text, storage, now = Date.now()) {
   }
 }
 
+/** What a worker posts about `error`, so the page can rebuild it with its
+ * stack (a bare message says what but not where). */
+export function workerErrorFields(error) {
+  return {
+    message: error?.message || String(error),
+    name: error?.name ? String(error.name) : undefined,
+    stack:
+      typeof error?.stack == "string" ? error.stack.slice(0, 4000) : undefined,
+  };
+}
+
+/** The Error a worker's posted fields describe, keeping its name and stack. */
+export function errorFromWorker(data) {
+  const error = new Error(data?.message || "Worker failed");
+  if (data?.name) error.name = data.name;
+  if (data?.stack) error.stack = data.stack;
+  return error;
+}
+
 /** In the browser: sends the crash report for `error`, once a day per
- * message. Never throws. */
-export function sendCrashReport(error) {
+ * message. `label` starts its text ("Crash", or "Simulation failed" when a
+ * run fails without the page crashing). Never throws. */
+export function sendCrashReport(error, label) {
   try {
     const body = crashReportBody(
       error,
       window.location.pathname + window.location.search,
       document.documentElement.lang,
+      label,
     );
     if (!body || !shouldSendCrash(body.text, window.localStorage)) return;
     fetch("/api/problem-report", {

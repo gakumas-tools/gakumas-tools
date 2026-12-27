@@ -4,7 +4,9 @@ import {
   MAX_MESSAGE_LENGTH,
   STACK_LINES,
   crashReportBody,
+  errorFromWorker,
   shouldSendCrash,
+  workerErrorFields,
 } from "../../../../gakumas-tools/utils/crashReport.js";
 import { validateReport } from "../../../../gakumas-tools/utils/problemReports.js";
 
@@ -51,4 +53,23 @@ test("the same crash is sent once a day from a browser; a different one still go
   assert.equal(shouldSendCrash("Crash: B", storage, t + 1000), true);
   assert.equal(shouldSendCrash("Crash: A", storage, t + 24 * 3_600_000 + 1), true);
   assert.equal(shouldSendCrash("Crash: A", null, t), false);
+});
+
+test("a run failure in a worker reaches the report with its name, stack and label", () => {
+  // What worker.js posts, through structured clone, back into an Error on the page.
+  const posted = structuredClone(workerErrorFields(error));
+  const rebuilt = errorFromWorker(posted);
+  assert.equal(rebuilt.name, "TypeError");
+  assert.equal(rebuilt.message, error.message);
+  const body = crashReportBody(rebuilt, "/ja/simulator?stage=221&cards=1-2", "ja", "Simulation failed");
+  assert.equal(body.text, "Simulation failed: TypeError: Cannot read properties of undefined (reading 'id')");
+  assert.equal(body.context.stack[0], "at f0 (https://gktools.ris.moe/_next/static/chunks/0.js:1:0)");
+  assert.equal(validateReport(body).report.crash, true);
+});
+
+test("a worker error that isn't an Error still makes a report", () => {
+  const rebuilt = errorFromWorker(structuredClone(workerErrorFields("boom")));
+  assert.equal(rebuilt.message, "boom");
+  assert.equal(crashReportBody(rebuilt, "/en/simulator", "en", "Simulation failed").text, "Simulation failed: Error: boom");
+  assert.equal(errorFromWorker({}).message, "Worker failed");
 });
