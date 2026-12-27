@@ -536,6 +536,8 @@ id,name,rarity,upgraded,plan,mode,sourceType,pIdolId,welfare,effects
 537,夢中にさせる輝き+,SSR,TRUE,logic,stage,pIdol,174,FALSE,"at:startOfStage { motivation+=1; limit:1 }; at:beforeCardUsed { if:usedCardBaseId==954 { doubleCardEffectCards+=1; limit:1 } }"
 538,トップスターの輝き,SSR,FALSE,logic,stage,pIdol,175,FALSE,
 539,トップスターの輝き+,SSR,TRUE,logic,stage,pIdol,175,FALSE,"at:motivationIncreased { if:isDirectEffect { effectCounter+=1; if:effectCounter%2==1 { fixedStamina+=1; fixedGenki+=3; motivation-=1 } } }"
+540,好き放題アレンジ♪,SSR,FALSE,logic,produce,support,,FALSE,
+541,極秘ミッションメモ,SSR,FALSE,logic,produce,support,,TRUE,
 524,変身ヒーローズ,SR,FALSE,anomaly,produce,support,,FALSE,
 525,協力シューティング,SSR,FALSE,anomaly,produce,support,,TRUE,
 692,花もじゃ（黄）,SSR,FALSE,anomaly,stage,produce,,FALSE,"at:startOfStage { target:all { g.score+=12 }; limit:1 }"
