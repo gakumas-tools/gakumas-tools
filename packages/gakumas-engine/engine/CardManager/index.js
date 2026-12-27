@@ -14,6 +14,8 @@ import {
 import { getTargetRuleCards } from "./targeting";
 import { normalizeEffect } from "../../normalizeEffect";
 
+export const AUTO_EXCLUDE_TRIGGERS_CARD_REMOVED = false;
+
 // Debuffs that block every card with one effect (好調効果のスキルカード使用不可
 // and the like). UNVERIFIED: which effect each one blocks is not yet checked
 // against a capture.
@@ -883,9 +885,24 @@ export default class CardManager extends EngineComponent {
     state[S.cardMap][card] = { ...rest, id: supportBaseId };
   }
 
-  discardHand(state) {
+  // At turn end, a card marked 自動除外 (TOPS cards; skill_cards.csv
+  // autoExclude) that is still in hand goes to 除外 instead of the discard
+  // pile. Only at turn end: 手札交換 discards it as usual. Whether this
+  // counts as a removal for cardRemoved effects waits on a captured play,
+  // so it stays off (AUTO_EXCLUDE_TRIGGERS_CARD_REMOVED).
+  discardHand(state, endOfTurn = false) {
+    let excluded = false;
     while (state[S.handCards].length) {
-      state[S.discardedCards].push(state[S.handCards].pop());
+      const card = state[S.handCards].pop();
+      if (endOfTurn && skillCardOf(state[S.cardMap][card]).autoExclude) {
+        state[S.removedCards].push(card);
+        excluded = true;
+      } else {
+        state[S.discardedCards].push(card);
+      }
+    }
+    if (excluded && AUTO_EXCLUDE_TRIGGERS_CARD_REMOVED) {
+      this.engine.effectManager.triggerEffectsForPhase(state, "cardRemoved");
     }
   }
 

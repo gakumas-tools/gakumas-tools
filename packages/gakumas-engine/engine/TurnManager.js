@@ -176,7 +176,7 @@ export default class TurnManager extends EngineComponent {
     for (const card of state[S.handCards]) {
       this.engine.cardManager.revertSupportUpgrade(state, card);
     }
-    this.engine.cardManager.discardHand(state);
+    this.engine.cardManager.discardHand(state, true);
 
     state[S.turnsElapsed]++;
     state[S.turnsRemaining]--;

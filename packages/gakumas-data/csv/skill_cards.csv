@@ -1,4 +1,4 @@
-id,name,availableCustomizations,rarity,type,plan,unlockPlv,upgraded,unique,sourceType,pIdolId,forceInitialHand,conditions,cost,actions,limit,effects
+id,name,availableCustomizations,rarity,type,plan,unlockPlv,upgraded,unique,sourceType,pIdolId,forceInitialHand,conditions,cost,actions,limit,effects,autoExclude
 1,アピールの基本,,N,active,free,1,FALSE,FALSE,default,,FALSE,,cost-=4,score+=9,,
 2,アピールの基本+,,N,active,free,1,TRUE,FALSE,default,,FALSE,,cost-=3,score+=14,,
 3,ポーズの基本,,N,active,free,1,FALSE,FALSE,default,,FALSE,,cost-=3,score+=2; genki+=2,,
