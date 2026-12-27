@@ -6,6 +6,7 @@ import { pIdolPath } from "@/utils/pIdolReference";
 import { pIdolLabel } from "@/utils/simulationRun";
 import { stagePath, stageTurns } from "@/utils/stageReference";
 import { supportCardPath } from "@/utils/supportCardReference";
+import { shortName } from "@/utils/appManifest";
 import { formatStageNameText } from "@/utils/stages";
 
 const SITE_NAME = "Gakumas Tools";
@@ -278,6 +279,8 @@ function buildMetadata({
     metadataBase: new URL(SITE_URL),
     title,
     description,
+    manifest: `/api/manifest/${locale}`,
+    appleWebApp: { capable: true, title: shortName(title) },
     ...(url && {
       alternates: {
         canonical: url,

@@ -298,3 +298,16 @@ test("a visit counts the site, its part and its language once a month", async ()
   ]);
   assert.equal(MONTHLY_EVENTS.length, new Set(MONTHLY_EVENTS).size);
 });
+
+test("an install counts in its week, a home-screen open in its month", async () => {
+  const { MONTHLY_EVENTS } = await import(
+    "../../../../gakumas-tools/utils/featureUse.js"
+  );
+  assert.ok(FEATURE_EVENTS.includes("appInstalled"));
+  assert.ok(featureUseWrite("appInstalled", new Date()));
+  assert.ok(MONTHLY_EVENTS.includes("siteVisitorInstalled"));
+  assert.ok(MONTHLY_EVENTS.includes("siteVisitorInstalledReturning"));
+  assert.ok(
+    featureUseWrite("siteVisitorInstalled", new Date()).filter._id.includes(":"),
+  );
+});
