@@ -41,8 +41,9 @@ export default async function SupportCardsPage({ params }) {
                       <Image
                         src={gkImg(card).icon}
                         alt=""
-                        width={24}
+                        width={32}
                         height={32}
+                        style={{ objectFit: "cover" }}
                       />
                     )}
                     {card.name}
