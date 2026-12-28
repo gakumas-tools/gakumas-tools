@@ -25,6 +25,7 @@ const PATHS = [
   "/dex/tier-list/p-items",
   "/dex/tier-list/p-drinks",
   "/dex/tier-list/p-idols",
+  "/dex/tier-list/support-cards",
   "/dex/collection/p-idols",
   "/memories",
   "/simulator",

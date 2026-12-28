@@ -11,6 +11,7 @@ const TYPE_BY_SLUG = {
   "p-items": EntityTypes.P_ITEM,
   "p-drinks": EntityTypes.P_DRINK,
   "p-idols": EntityTypes.P_IDOL,
+  "support-cards": EntityTypes.SUPPORT_CARD,
 };
 
 export function generateStaticParams() {

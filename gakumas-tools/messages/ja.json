@@ -48,7 +48,7 @@
     },
     "tierList": {
       "title": "ティア表",
-      "description": "スキルカード・Pアイテム・Pドリンク・Pアイドルのティア表を作成する"
+      "description": "スキルカード・Pアイテム・Pドリンク・Pアイドル・サポートカードのティア表を作成する"
     },
     "memoryCalculator": {
       "title": "メモリー生成確率計算機",

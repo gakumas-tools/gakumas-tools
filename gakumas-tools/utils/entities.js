@@ -6,6 +6,7 @@ import {
   PIdols,
   PItems,
   SkillCards,
+  SupportCards,
 } from "gakumas-data";
 import gkImg from "gakumas-images";
 import {
@@ -13,6 +14,7 @@ import {
   comparePIdols,
   comparePItems,
   compareSkillCards,
+  compareSupportCards,
 } from "@/utils/sort";
 
 export const EntityTypes = {
@@ -20,6 +22,7 @@ export const EntityTypes = {
   SKILL_CARD: "SKILL_CARD",
   P_DRINK: "P_DRINK",
   P_IDOL: "P_IDOL",
+  SUPPORT_CARD: "SUPPORT_CARD",
 };
 
 export const ENTITY_DATA_BY_TYPE = {
@@ -27,6 +30,7 @@ export const ENTITY_DATA_BY_TYPE = {
   [EntityTypes.SKILL_CARD]: SkillCards,
   [EntityTypes.P_DRINK]: PDrinks,
   [EntityTypes.P_IDOL]: PIdols,
+  [EntityTypes.SUPPORT_CARD]: SupportCards,
 };
 
 export const COMPARE_FN_BY_TYPE = {
@@ -34,6 +38,7 @@ export const COMPARE_FN_BY_TYPE = {
   [EntityTypes.SKILL_CARD]: compareSkillCards,
   [EntityTypes.P_DRINK]: comparePDrinks,
   [EntityTypes.P_IDOL]: comparePIdols,
+  [EntityTypes.SUPPORT_CARD]: compareSupportCards,
 };
 
 // First non-upgraded signature skill card per p-idol id; used as a fallback
