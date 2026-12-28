@@ -40,7 +40,7 @@
     },
     "tierList": {
       "title": "티어리스트",
-      "description": "스킬 카드・P아이템・P드링크・P아이돌의 티어리스트 만들기"
+      "description": "스킬 카드・P아이템・P드링크・P아이돌・서포트 카드의 티어리스트 만들기"
     },
     "memoryCalculator": {
       "title": "메모리 생성 확률 계산기",

@@ -40,7 +40,7 @@
     },
     "tierList": {
       "title": "梯队表",
-      "description": "为技能卡、P 道具、P 饮料或 P 偶像创建梯队表"
+      "description": "为技能卡、P 道具、P 饮料、P 偶像或支援卡创建梯队表"
     },
     "memoryCalculator": {
       "title": "回忆计算器",

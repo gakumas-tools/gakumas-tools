@@ -15,6 +15,7 @@ const SLUG_BY_TYPE = {
   [EntityTypes.SKILL_CARD]: "skill-cards",
   [EntityTypes.P_DRINK]: "p-drinks",
   [EntityTypes.P_IDOL]: "p-idols",
+  [EntityTypes.SUPPORT_CARD]: "support-cards",
 };
 
 function TierShareModal({ type, onClose }) {

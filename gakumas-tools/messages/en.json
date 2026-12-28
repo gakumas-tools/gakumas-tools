@@ -40,7 +40,7 @@
     },
     "tierList": {
       "title": "Tier Lists",
-      "description": "Create tier lists of skill cards, p-items, p-drinks, or p-idols"
+      "description": "Create tier lists of skill cards, p-items, p-drinks, p-idols, or support cards"
     },
     "memoryCalculator": {
       "title": "Memory Calculator",
