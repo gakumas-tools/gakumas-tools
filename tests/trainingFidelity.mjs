@@ -180,6 +180,7 @@ const FIXTURES = [
   "produce-exam-sena-hif-r1-yume-to-turn2",
   "produce-exam-ume-hif-r2-daydream-to-turn11",
   "produce-exam-ume-hif-r1-ranked-to-end",
+  "produce-exam-ume-hif-r35-seijo-to-turn4",
 ];
 
 // Captures of a produce exam that has a ProduceExams row replay through
