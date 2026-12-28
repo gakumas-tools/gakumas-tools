@@ -1241,7 +1241,9 @@ export default class CardManager extends EngineComponent {
     const pile = this.findCardPile(state, card);
     if (!pile) return;
     state[S.freeCardUses]++;
+    state[S.autoCardUses]++;
     this.useCard(state, card, pile);
+    state[S.autoCardUses]--;
     state[S.freeCardUses]--;
   }
 

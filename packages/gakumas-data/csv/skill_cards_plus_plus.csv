@@ -39,3 +39,4 @@ id,name,availableCustomizations,rarity,type,plan,unlockPlv,upgraded,unique,sourc
 399,きらきら紙吹雪++,,SR,active,logic,57,TRUE,TRUE,produce,,FALSE,,motivation-=2,score+=genki*1.3; at:turn { drawCard(2); limit:1 },,
 715,成長痛++,,SR,mental,logic,57,TRUE,TRUE,produce,,FALSE,,cost-=4,genki+=3; motivation+=4; goodImpressionTurns+=5; cardUsesRemaining+=1; addCardToDeck(23),,
 291,幸せのおまじない++,,R,mental,logic,46,TRUE,FALSE,produce,,FALSE,,cost-=7,goodImpressionTurns+=9,1,
+778,びしっとキメ顔++,,SSR,active,logic,79,TRUE,TRUE,produce,,FALSE,@usable if:goodImpressionTurns>=10,cost-=5,"setGoodImpressionTurnsEffectBuff(2.7,4); @trigger at:goodImpressionTurnsIncreased { if:isDirectEffect { score+=goodImpressionTurns*1.3 }; ttl:4 }",1,

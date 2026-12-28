@@ -219,6 +219,9 @@ export function resolveScore(state, score, growth, rhsNode, getTurnMultiplier) {
 }
 
 export function resolveGoodImpressionTurns(state, goodImpressionTurns) {
+  // The game rounds a fractional gain up before its buffs multiply it
+  // (consumed 23 × 0.85 = 19.55 → 20, ×1.5 = 30). toFixed drops float noise.
+  goodImpressionTurns = Math.ceil(goodImpressionTurns.toFixed(2));
   // Apply good impression turns buffs
   goodImpressionTurns *= state[S.goodImpressionTurnsBuffs].reduce(
     (acc, cur) => acc + cur.amount,
