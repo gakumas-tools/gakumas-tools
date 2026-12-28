@@ -799,7 +799,7 @@ id,name,availableCustomizations,rarity,type,plan,unlockPlv,upgraded,unique,sourc
 798,いつもあなたの隣で+,,SSR,active,anomaly,1,TRUE,TRUE,pIdol,135,FALSE,,cost-=3,setStance(strength); score+=7; genki+=7,,at:stanceChanged { if:isDirectEffect & isPreservation { target:this { g.score+=7 } }; limit:2 }
 799,あたしがいるよ,,SSR,mental,logic,1,FALSE,TRUE,pIdol,136,FALSE,,cost-=6,genki+=2; motivation+=1; at:startOfTurn { if:genki==0 { genki+=consumedGenki*0.8 }; limit:3 },1,
 800,あたしがいるよ+,,SSR,mental,logic,1,TRUE,TRUE,pIdol,136,FALSE,,cost-=5,genki+=2; motivation+=3; at:startOfTurn { if:genki==0 { genki+=consumedGenki*0.8 }; limit:3 },1,
-801,頭上に注意！,,SSR,mental,logic,1,FALSE,TRUE,support,,FALSE,if:turnsElapsed>=2,cost-=4,"motivation+=3; setMotivationBuff(0.5,3); costReduction+=1",1,
+801,頭上に注意！,,SSR,mental,logic,1,FALSE,TRUE,support,,FALSE,if:turnsElapsed>=2,cost-=2,"motivation+=3; setMotivationBuff(0.5,3); costReduction+=1",1,
 802,頭上に注意！+,"21,39",SSR,mental,logic,1,TRUE,TRUE,support,,FALSE,if:turnsElapsed>=2,cost-=1,"motivation+=3; setMotivationBuff(0.5,3); costReduction+=1",1,
 803,教えてあげる,,SSR,active,anomaly,1,FALSE,TRUE,pIdol,137,FALSE,,cost-=3,"setStance(strength); score+=6; setEnthusiasmBonus(2,2); at:turn { drawCard(2); limit:1 }",,
 804,教えてあげる+,,SSR,active,anomaly,1,TRUE,TRUE,pIdol,137,FALSE,,cost-=0,"setStance(strength); score+=6; setEnthusiasmBonus(2,2); at:turn { drawCard(2); limit:1 }",,
