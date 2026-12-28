@@ -38,3 +38,4 @@ id,name,availableCustomizations,rarity,type,plan,unlockPlv,upgraded,unique,sourc
 29,準備運動++,,R,active,sense,1,TRUE,FALSE,produce,,FALSE,,cost-=3,score+=10; concentration+=3,,
 399,きらきら紙吹雪++,,SR,active,logic,57,TRUE,TRUE,produce,,FALSE,,motivation-=2,score+=genki*1.3; at:turn { drawCard(2); limit:1 },,
 715,成長痛++,,SR,mental,logic,57,TRUE,TRUE,produce,,FALSE,,cost-=4,genki+=3; motivation+=4; goodImpressionTurns+=5; cardUsesRemaining+=1; addCardToDeck(23),,
+291,幸せのおまじない++,,R,mental,logic,46,TRUE,FALSE,produce,,FALSE,,cost-=7,goodImpressionTurns+=9,1,
