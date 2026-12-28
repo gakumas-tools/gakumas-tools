@@ -666,7 +666,7 @@
     "composeHint": "选择合成目标回忆（合成先）后，模拟器会尝试把其中1张技能卡换成1张候补（候補）的所有组合。另一份回忆和P道具会被锁定。自定义过的技能卡不能被替换，素材回忆中自定义过的技能卡也不会成为候补。再次点击所选回忆即可恢复。",
     "composeTarget": "合成目标",
     "composeMemory": "回忆卡 {number}",
-    "composeCandidateHint": "请添加作为素材的回忆中的技能卡（不含自定义）。"
+    "composeCandidateHint": "请为每份可用作素材的回忆，添加游戏中标有「候補」的那1张技能卡（不含自定义）。"
   },
   "SimulatorLoadoutImporterModal": {
     "title": "从截图导入编组",

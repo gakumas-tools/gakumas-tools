@@ -669,7 +669,7 @@
     "composeHint": "Elige la memoria destino (合成先): el simulador prueba cada cambio de una de sus cartas de habilidad por un candidato (候補). La otra memoria y los P-items quedan bloqueados. Una carta personalizada no se puede cambiar, y una carta personalizada de la memoria material no es candidata. Toca de nuevo la memoria elegida para volver.",
     "composeTarget": "Destino",
     "composeMemory": "Memoria {number}",
-    "composeCandidateHint": "Añade las cartas de habilidad de la memoria que usarás como material, sin personalización."
+    "composeCandidateHint": "Por cada memoria que podrías usar como material, añade la única carta de habilidad que el juego marca como 候補, sin personalización."
   },
   "SimulatorLoadoutImporterModal": {
     "title": "Importar formación desde captura",

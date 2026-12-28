@@ -666,7 +666,7 @@
     "composeHint": "Pick the memory to fuse into (合成先): the simulator tries every swap of one of its skill cards for one candidate (候補). The other memory and the P-items are locked. A customized card can't be swapped out, and a customized card in the material memory isn't a candidate. Tap the chosen memory again to go back.",
     "composeTarget": "Fuse into",
     "composeMemory": "Memory {number}",
-    "composeCandidateHint": "Add the skill cards of the memory you'll use as material, without customization."
+    "composeCandidateHint": "For each memory you could use as material, add the one skill card the game marks 候補 on it, without customization."
   },
   "SimulatorLoadoutImporterModal": {
     "title": "Import loadout from screenshot",
