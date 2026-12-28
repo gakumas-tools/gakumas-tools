@@ -202,6 +202,7 @@
       "support-cards": "Support cards",
       "stages": "Stages"
     },
+    "listTitle": "{category} list",
     "categories": {
       "reference": {
         "title": "Reference",

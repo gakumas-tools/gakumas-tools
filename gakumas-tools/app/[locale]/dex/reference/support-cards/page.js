@@ -2,7 +2,10 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import gkImg from "gakumas-images";
 import Image from "@/components/Image";
 import { Link } from "@/i18n/routing";
-import { generateMetadataForTool } from "@/utils/metadata";
+import {
+  dexSectionTitle,
+  generateMetadataForTool,
+} from "@/utils/metadata";
 import {
   groupedSupportCards,
   supportCardPath,
@@ -15,6 +18,9 @@ export async function generateMetadata({ params }) {
     "dex",
     locale,
     "/dex/reference/support-cards",
+    {
+      section: await dexSectionTitle(locale, "support-cards", { list: true }),
+    },
   );
 }
 

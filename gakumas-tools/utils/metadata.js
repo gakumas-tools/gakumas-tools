@@ -33,7 +33,7 @@ export async function generateMetadataForTool(
   tool,
   locale,
   path,
-  { ownImage = false, extraDescription = "" } = {},
+  { ownImage = false, extraDescription = "", section = "" } = {},
 ) {
   const t_meta = await getTranslations({ locale, namespace: "metadata" });
   const t_tools = await getTranslations({ locale, namespace: "tools" });
@@ -45,7 +45,11 @@ export async function generateMetadataForTool(
   return buildMetadata({
     locale,
     path,
-    title: `${metaTitle ?? t_tools(`${tool}.title`)} - ${t_meta("title")}`,
+    // A page under the tool (one tab of it) leads with its own name, the
+    // words players search for: "サポートカード一覧 | P図鑑".
+    title: `${section ? `${section} | ` : ""}${
+      metaTitle ?? t_tools(`${tool}.title`)
+    } - ${t_meta("title")}`,
     description:
       extra +
       (metaDescription ??
@@ -54,6 +58,15 @@ export async function generateMetadataForTool(
     twitterCard: "summary_large_image",
     ownImage,
   });
+}
+
+// The section name for a dex tab slug: its list ("サポートカード一覧") on a
+// reference list, the bare tab name on a tier list. Unknown slugs get "".
+export async function dexSectionTitle(locale, slug, { list = false } = {}) {
+  const t_dex = await getTranslations({ locale, namespace: "Dex" });
+  if (!t_dex.has(`tabs.${slug}`)) return "";
+  const category = t_dex(`tabs.${slug}`);
+  return list ? t_dex("listTitle", { category }) : category;
 }
 
 export async function generateMetadataForReference(entity, slug, locale) {

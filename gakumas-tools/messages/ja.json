@@ -211,6 +211,7 @@
       "support-cards": "サポートカード",
       "stages": "ステージ"
     },
+    "listTitle": "{category}一覧",
     "categories": {
       "reference": {
         "title": "図鑑",
