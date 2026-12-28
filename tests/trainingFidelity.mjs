@@ -876,10 +876,22 @@ function replay(capture, play) {
         placed = true;
       }
     }
+    // scoreBeforeTurnEnd: the score the HUD showed after the play, before
+    // the turn-end effects (好印象 and the like) add theirs. The play may end
+    // the turn itself, so it's read as the turn starts to end.
+    let scoreBeforeTurnEnd;
+    const turnEnd = engine.turnManager.endTurn;
+    if (action.scoreBeforeTurnEnd != null) {
+      engine.turnManager.endTurn = function (s) {
+        scoreBeforeTurnEnd ??= s[S.score];
+        return turnEnd.call(this, s);
+      };
+    }
     assert.ok(engine.isCardUsable(state, card), `turn ${turn}: usable`);
     try {
       state = engine.useCard(state, card);
     } finally {
+      if (action.scoreBeforeTurnEnd != null) delete engine.turnManager.endTurn;
       if (recycle) delete engine.cardManager.recycleDiscards;
       if (action.movedCardIds) {
         delete engine.cardManager.moveToTopOfDeckByTarget;
@@ -889,6 +901,13 @@ function replay(capture, play) {
     }
     assert.ok(!action.nextTurnDraw || placed, `turn ${turn}: the turn ended, for nextTurnDraw`);
     assert.equal(moves, action.movedCardIds?.length ?? 0, `turn ${turn}: random moves to the 山札 top`);
+    if (action.scoreBeforeTurnEnd != null) {
+      assert.equal(
+        scoreBeforeTurnEnd ?? state[S.score],
+        action.scoreBeforeTurnEnd,
+        `turn ${turn} score before turn end (${action.capture})`,
+      );
+    }
 
     assert.equal(holds, action.hold ? heldIds(action.hold).length : 0);
     assert.equal(grows, action.grow ? 1 : 0, `turn ${turn} grow picks`);
