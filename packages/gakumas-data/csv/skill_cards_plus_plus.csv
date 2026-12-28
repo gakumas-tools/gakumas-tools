@@ -40,3 +40,6 @@ id,name,availableCustomizations,rarity,type,plan,unlockPlv,upgraded,unique,sourc
 715,成長痛++,,SR,mental,logic,57,TRUE,TRUE,produce,,FALSE,,cost-=4,genki+=3; motivation+=4; goodImpressionTurns+=5; cardUsesRemaining+=1; addCardToDeck(23),,
 291,幸せのおまじない++,,R,mental,logic,46,TRUE,FALSE,produce,,FALSE,,cost-=7,goodImpressionTurns+=9,1,
 778,びしっとキメ顔++,,SSR,active,logic,79,TRUE,TRUE,produce,,FALSE,@usable if:goodImpressionTurns>=10,cost-=5,"setGoodImpressionTurnsEffectBuff(2.7,4); @trigger at:goodImpressionTurnsIncreased { if:isDirectEffect { score+=goodImpressionTurns*1.3 }; ttl:4 }",1,
+697,がむしゃら++,,R,active,logic,52,TRUE,FALSE,produce,,FALSE,,cost-=1,genki+=2; motivation+=3; if:countCards[!removed & T]>=2 { score+=genki*0.5 },1,
+800,あたしがいるよ++,,SSR,mental,logic,1,TRUE,TRUE,pIdol,136,FALSE,,cost-=3,genki+=2; motivation+=3; at:startOfTurn { if:genki==0 { genki+=consumedGenki*0.8 }; limit:3 },1,
+365,ほかほか焼き芋++,,SSR,mental,logic,1,TRUE,TRUE,support,,FALSE,,cost-=3,genki+=7; motivation+=5; if:genki>=30 { goodImpressionTurns+=4 },1,
