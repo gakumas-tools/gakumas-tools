@@ -386,7 +386,7 @@ id,name,rarity,upgraded,plan,mode,sourceType,pIdolId,welfare,effects
 385,ひろがる未来へ+,SSR,TRUE,sense,stage,pIdol,124,FALSE,at:buffCostConsumed { if:goodConditionTurns>=3 { concentration+=2; goodConditionTurns-=1; at:turn { drawCard(2); limit:1 } } }
 386,みちなるシグナル,SSR,FALSE,logic,stage,pIdol,125,FALSE,at:startOfStage { genki+=7; motivation+=4; fixedStamina-=maxStamina*0.8; limit:1 }; at:buffCostConsumed { fixedStamina+=maxStamina*0.2; setGoodImpressionTurnsEffectBuff(0.1) }
 387,みちなるシグナル+,SSR,TRUE,logic,stage,pIdol,125,FALSE,at:startOfStage { genki+=8; motivation+=5; fixedStamina-=maxStamina*0.8; limit:1 }; at:buffCostConsumed { fixedStamina+=maxStamina*0.2; setGoodImpressionTurnsEffectBuff(0.1) }
-388,はじめてのけんか？,SSR,FALSE,sense,produce,support,,FALSE,
+388,はじめてのけんか？,SR,FALSE,sense,produce,support,,FALSE,
 389,迷子のゆくえ,SSR,FALSE,logic,stage,support,,FALSE,at:startOfTurn { if:isVocalTurn & stamina<=maxStamina*0.5 { motivation+=2; halfCostTurns+=2 }; limit:1 }
 390,最初の鳥,SSR,FALSE,logic,stage,pIdol,126,FALSE,at:turn { if:turnsElapsed%2==1 & genki>=30 { fixedStamina+=1; score+=genki*0.2*countCards[removed & 757] } }
 391,最初の鳥+,SSR,TRUE,logic,stage,pIdol,126,FALSE,at:turn { if:turnsElapsed%2==1 & genki>=30 { fixedStamina+=2; score+=genki*0.25*countCards[removed & 757] } }
