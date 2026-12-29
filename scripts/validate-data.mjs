@@ -22,6 +22,9 @@ import {
   validateEffectAst,
   validatePatchAst,
 } from "gakumas-data/utils/validator";
+import { HIDDEN_CARD_IDS, HIDDEN_ITEM_IDS } from "gakumas-data/utils/hidden";
+
+const HIDDEN = { skillCard: HIDDEN_CARD_IDS, pItem: HIDDEN_ITEM_IDS };
 
 const CSV_DIR = resolve(
   dirname(fileURLToPath(import.meta.url)),
@@ -330,6 +333,24 @@ validateUpgradedNames("pItem", P_ITEMS);
     if (seen.has(key)) errors.push(`${key} is listed twice.`);
     seen.add(key);
     report("preview", key, "id", row.id, errors);
+  }
+}
+
+// descriptions.csv: every skill card, P-item and P-drink the site shows has
+// the game's text, so a release that adds a row without it fails here.
+// Hidden previews wait for their text; AWAITING_SCREEN names rows whose
+// detail screen hasn't been read yet.
+{
+  const AWAITING_SCREEN = new Set(["skillCard:833"]);
+  const have = new Set(readCsv("descriptions.csv").map((r) => `${r.type}:${r.id}`));
+  const previews = new Set(PREVIEWS.map((r) => `${r.type}:${r.id}`));
+  for (const [type, rows] of [["skillCard", SKILL_CARDS], ["pItem", P_ITEMS], ["pDrink", P_DRINKS]]) {
+    for (const row of rows) {
+      const key = `${type}:${row.id}`;
+      if (have.has(key) || AWAITING_SCREEN.has(key)) continue;
+      if (previews.has(key) && HIDDEN[type]?.has(Number(row.id))) continue;
+      report("description", key, "id", row.id, ["Has no descriptions.csv row."]);
+    }
   }
 }
 
