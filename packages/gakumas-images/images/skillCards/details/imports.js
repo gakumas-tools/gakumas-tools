@@ -755,6 +755,7 @@ import image_754 from "./754.png";
 import image_755 from "./755.png";
 import image_756 from "./756.png";
 import image_757 from "./757.png";
+import image_758 from "./758.png";
 import image_759 from "./759.png";
 import image_760 from "./760.png";
 import image_761 from "./761.png";
@@ -1727,6 +1728,7 @@ const IMAGES = {
   '755': image_755,
   '756': image_756,
   '757': image_757,
+  '758': image_758,
   '759': image_759,
   '760': image_760,
   '761': image_761,
