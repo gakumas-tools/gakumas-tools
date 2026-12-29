@@ -943,6 +943,7 @@ import image_947 from "./947.png";
 import image_948 from "./948.png";
 import image_949 from "./949.png";
 import image_950 from "./950.png";
+import image_951 from "./951.png";
 import image_952 from "./952.png";
 import image_953 from "./953.png";
 import image_954 from "./954.png";
@@ -1914,6 +1915,7 @@ const IMAGES = {
   '948': image_948,
   '949': image_949,
   '950': image_950,
+  '951': image_951,
   '952': image_952,
   '953': image_953,
   '954': image_954,
