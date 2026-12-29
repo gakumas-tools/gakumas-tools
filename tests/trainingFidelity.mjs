@@ -26,6 +26,7 @@ import {
 } from "./ingameFixtures.mjs";
 
 const FIXTURES = [
+  "produce-exam-mao-hif-r1-477-to-turn7",
   "training-lesson-perfect-stop",
   "training-exam-impression",
   "training-exam-motivation",

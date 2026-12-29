@@ -632,8 +632,10 @@ export default class CardManager extends EngineComponent {
 
     // Growth a card makes as this one is used (第一印象) reaches the copy in
     // the deck, not this play: an H.I.F R1 replay plays アンダンテ+ with
-    // 羽もじゃ（黄）'s +12 only, then 第一印象 grows it. Other growth
-    // (P-items, stages) still reaches this play, as before.
+    // 羽もじゃ（黄）'s +12 only, then 第一印象 grows it. A P-item's growth
+    // waits too: ボクの一部+'s スコア+10 to スターライト+ is left out of
+    // that play (有村麻央 H.I.F ラウンド1, turn 7). Stage growth still
+    // reaches this play, as before.
     const outerInPlay = this.inPlay;
     this.inPlay = { card, entry: state[S.cardMap][card], cardGrown: false };
     // A support card's at:cardUsed effects fire after the active/mental
@@ -797,12 +799,16 @@ export default class CardManager extends EngineComponent {
   }
 
   // While a card is being used, growth reaching it is kept apart for its
-  // play: a card's growth (from a skill card's effect) is left out of it.
+  // play: a card's or a P-item's growth is left out of it.
   growInPlay(state, card, actions) {
     const inPlay = this.inPlay;
     if (!inPlay || inPlay.card !== card) return;
     const type = state[S.triggeredEffect]?.source?.type;
-    if (type === "skillCard" || type === "skillCardEffect") {
+    if (
+      type === "skillCard" ||
+      type === "skillCardEffect" ||
+      type === "pItem"
+    ) {
       inPlay.cardGrown = true;
       return;
     }

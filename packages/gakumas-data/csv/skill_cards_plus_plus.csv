@@ -46,3 +46,4 @@ id,name,availableCustomizations,rarity,type,plan,unlockPlv,upgraded,unique,sourc
 295,スポットライト++,,SR,mental,sense,49,TRUE,FALSE,produce,,FALSE,,stamina-=3,genki+=9; goodConditionTurns+=7; at:turn { drawCard(2); limit:1 }; at:turn { drawCard; limit:1; delay:1 },,
 145,成就++,,SSR,active,sense,41,TRUE,TRUE,produce,,FALSE,,cost-=9,goodConditionTurns+=7; at:turn { score+=44; limit:1 },1,
 547,セッティング++,,R,mental,anomaly,47,TRUE,TRUE,produce,,FALSE,if:fullPowerCharge>=5,cost-=0,fullPowerCharge+=5; at:turn { target:hand { g.score+=8 }; limit:1 }; genki+=3,1,
+774,エンターテイナー++,"27,2",SSR,active,anomaly,77,TRUE,TRUE,produce,,FALSE,,stamina-=5,setStance(strength); score+=15,,at:stanceChanged { if:isDirectEffect & stanceChangedByDirectEffectTimes%3==2 { target:this { g.scoreTimes+=1; g.typedCost+=1 } }; limit:3 }
