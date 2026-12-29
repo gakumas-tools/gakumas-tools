@@ -181,6 +181,7 @@ const FIXTURES = [
   "produce-exam-ume-hif-r2-daydream-to-turn11",
   "produce-exam-ume-hif-r1-ranked-to-end",
   "produce-exam-ume-hif-r35-ranked-to-turn6",
+  "produce-exam-ume-hif-r35-ranked-to-turn7",
   "produce-exam-china-hif-r1-ranked-to-turn9",
   "produce-exam-ume-hif-r35-seijo-to-turn4",
 ];
