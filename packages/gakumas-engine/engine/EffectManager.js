@@ -1,9 +1,16 @@
-import { PItems } from "gakumas-data";
+import { PItems, SkillCards } from "gakumas-data";
 import { DEFAULT_EFFECTS, S } from "../constants";
 import EngineComponent from "./EngineComponent";
 import { isPIdolPItemEffect } from "./BuffManager";
 import { shallowCopy, skillCardLogEntity, skillCardOf } from "../utils";
 import { normalizeEffect } from "../normalizeEffect";
+
+// An effect a support card's play registered (夏夜に咲く思い出+).
+export function isSupportCardEffect(effect) {
+  const source = effect.source;
+  if (source?.type !== "skillCardEffect") return false;
+  return SkillCards.getById(source.id)?.sourceType === "support";
+}
 
 function anyHasConditions(effects) {
   for (let i = 0; i < effects.length; i++) {
@@ -146,6 +153,7 @@ export default class EffectManager extends EngineComponent {
     phase,
     conditionState,
     registeredBefore = state[S.effects].length,
+    only = null,
   ) {
     if (!this.registeredPhases.has(phase)) return;
 
@@ -154,7 +162,7 @@ export default class EffectManager extends EngineComponent {
     const effectList = state[S.effects];
     let anyMatch = false;
     for (let i = 0; i < registeredBefore; i++) {
-      if (effectList[i].phase === phase) {
+      if (effectList[i].phase === phase && (!only || only(effectList[i]))) {
         anyMatch = true;
         break;
       }
@@ -176,6 +184,7 @@ export default class EffectManager extends EngineComponent {
     for (let i = 0; i < registeredBefore; i++) {
       const effect = effectList[i];
       if (effect.phase !== phase) continue;
+      if (only && !only(effect)) continue;
       // Phase target filter: at:phase[rule] — fires only when the source
       // card (state.usedCard) matches the target rule.
       if (effect.filter) {
