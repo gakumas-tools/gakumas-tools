@@ -44,3 +44,4 @@ id,name,availableCustomizations,rarity,type,plan,unlockPlv,upgraded,unique,sourc
 800,あたしがいるよ++,,SSR,mental,logic,1,TRUE,TRUE,pIdol,136,FALSE,,cost-=3,genki+=2; motivation+=3; at:startOfTurn { if:genki==0 { genki+=consumedGenki*0.8 }; limit:3 },1,
 365,ほかほか焼き芋++,,SSR,mental,logic,1,TRUE,TRUE,support,,FALSE,,cost-=3,genki+=7; motivation+=5; if:genki>=30 { goodImpressionTurns+=4 },1,
 295,スポットライト++,,SR,mental,sense,49,TRUE,FALSE,produce,,FALSE,,stamina-=3,genki+=9; goodConditionTurns+=7; at:turn { drawCard(2); limit:1 }; at:turn { drawCard; limit:1; delay:1 },,
+145,成就++,,SSR,active,sense,41,TRUE,TRUE,produce,,FALSE,,cost-=9,goodConditionTurns+=7; at:turn { score+=44; limit:1 },1,
