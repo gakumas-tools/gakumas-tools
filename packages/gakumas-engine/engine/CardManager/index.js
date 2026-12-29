@@ -108,7 +108,7 @@ const customizedCardProfiles = new WeakMap();
 
 function getCardProfile({ id, level, c11n }) {
   // A ++ card shares its + card's id, so it gets a key of its own.
-  const key = level == 2 ? `${id}++` : id;
+  const key = level >= 2 ? `${id}+${level}` : id;
   let byId = plainCardProfiles;
   if (c11n) {
     byId = customizedCardProfiles.get(c11n);
@@ -341,7 +341,7 @@ export default class CardManager extends EngineComponent {
           baseId: getBaseId(SkillCards.getAtLevel(id, level)),
         };
         // A ++ card in the loadout: only an in-game replay supplies one.
-        if (level == 2) card.level = 2;
+        if (level >= 2) card.level = level;
         if (customizations && Object.keys(customizations).length) {
           card.c11n = customizations;
         }
@@ -876,7 +876,7 @@ export default class CardManager extends EngineComponent {
   upgradeToPlusPlus(state, card) {
     const orig = state[S.cardMap][card];
     if (!orig.supportUpgraded || orig.upgradedInStage) return false;
-    if (orig.level == 2 || !SkillCards.getPlusPlus(orig.id)) return false;
+    if (orig.level >= 2 || !SkillCards.getPlusPlus(orig.id)) return false;
     // A レッスン中強化 is the card's own: it stays after use.
     const { supportBaseId, ...rest } = orig;
     state[S.cardMap][card] = { ...rest, level: 2, upgradedInStage: true };
@@ -896,7 +896,7 @@ export default class CardManager extends EngineComponent {
       if (!this.isUpgradable(state, card)) return false;
       next = { id: orig.id + 1 };
     } else {
-      if (orig.level == 2 || !SkillCards.getPlusPlus(orig.id)) return false;
+      if (orig.level >= 2 || !SkillCards.getPlusPlus(orig.id)) return false;
       next = { level: 2 };
     }
     state[S.cardMap][card] = {

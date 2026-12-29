@@ -33,6 +33,7 @@ const readCsv = (name) =>
 const CUSTOMIZATIONS = readCsv("customizations.csv");
 const SKILL_CARDS = readCsv("skill_cards.csv");
 const PLUS_PLUS_CARDS = readCsv("skill_cards_plus_plus.csv");
+const PLUS_3_CARDS = readCsv("skill_cards_plus_3.csv");
 const P_ITEMS = readCsv("p_items.csv");
 const STAGES = readCsv("stages.csv");
 const P_DRINKS = readCsv("p_drinks.csv");
@@ -117,7 +118,7 @@ function lintLevelForm(src) {
 // --- Skill cards ---
 // `actions`: immediate actions played when the card is used.
 // `effects`: triggered effects (at:phase) registered when the card enters play.
-for (const card of [...SKILL_CARDS, ...PLUS_PLUS_CARDS]) {
+for (const card of [...SKILL_CARDS, ...PLUS_PLUS_CARDS, ...PLUS_3_CARDS]) {
   validateEffectField("skillCard", card.id, "conditions", card.conditions);
   validateEffectField("skillCard", card.id, "cost", card.cost);
   validateEffectField("skillCard", card.id, "actions", card.actions);
@@ -179,17 +180,20 @@ validateUpgradedNames("skillCard", SKILL_CARDS);
 // "+", and no + card has two ++ rows ---
 {
   const byId = new Map(SKILL_CARDS.map((r) => [String(r.id), r]));
+  // +++ rows (skill_cards_plus_3.csv) the same, with two more "+".
+  for (const [rows, extra, mark] of [[PLUS_PLUS_CARDS, "+", "++"], [PLUS_3_CARDS, "++", "+++"]]) {
   const seen = new Set();
-  for (const record of PLUS_PLUS_CARDS) {
+  for (const record of rows) {
     const id = String(record.id);
     const plus = byId.get(id);
     const errors = [];
-    if (seen.has(id)) errors.push(`Id #${id} has more than one ++ row.`);
+    if (seen.has(id)) errors.push(`Id #${id} has more than one ${mark} row.`);
     seen.add(id);
     if (!plus) errors.push(`Id #${id} is not a skill_cards.csv row.`);
     else if (String(plus.upgraded).toUpperCase() !== "TRUE") errors.push(`Id #${id} is not an upgraded (+) row.`);
-    else if (record.name !== `${plus.name}+`) errors.push(`Name should be ${JSON.stringify(`${plus.name}+`)} (from #${plus.id}).`);
+    else if (record.name !== `${plus.name}${extra}`) errors.push(`Name should be ${JSON.stringify(`${plus.name}${extra}`)} (from #${plus.id}).`);
     if (errors.length) report("skillCard", record.id, "name", record.name, errors);
+  }
   }
 }
 validateUpgradedNames("pItem", P_ITEMS);

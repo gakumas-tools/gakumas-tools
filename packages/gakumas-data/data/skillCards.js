@@ -1,5 +1,6 @@
 import SKILL_CARDS from "../csv/skill_cards.csv";
 import PLUS_PLUS_CARDS from "../csv/skill_cards_plus_plus.csv";
+import PLUS_3_CARDS from "../csv/skill_cards_plus_3.csv";
 import { getSkillCardContestPower } from "../utils/contestPower";
 import { deserializeEffectSequence } from "../utils/effects";
 import { lazyParse } from "../utils/lazyParse";
@@ -32,21 +33,31 @@ const parsed = lazyParse(SKILL_CARDS, (skillCard) => {
 // it is found by (id, level 2), never by id alone: getById never returns one,
 // and getAll/getFiltered never list them, so card pickers, images and the
 // classifiers don't see them.
-PLUS_PLUS_CARDS.forEach((skillCard) => {
-  skillCard._type = "skillCard";
-  skillCard.availableCustomizations = [];
-  skillCard.limit = skillCard.limit || null;
-  skillCard.pIdolId = skillCard.pIdolId || null;
-  skillCard.upgradeLevel = 2;
-  skillCard.contestPower = getSkillCardContestPower(skillCard);
-});
+// +++ cards (skill_cards_plus_3.csv) are the same, one level higher: found
+// by (id, level 3). The game shows them in a TOPS deck (red ＋3 badge, a
+// cost and score of their own, no カスタマイズ).
+[
+  [PLUS_PLUS_CARDS, 2],
+  [PLUS_3_CARDS, 3],
+].forEach(([cards, level]) =>
+  cards.forEach((skillCard) => {
+    skillCard._type = "skillCard";
+    skillCard.availableCustomizations = [];
+    skillCard.limit = skillCard.limit || null;
+    skillCard.pIdolId = skillCard.pIdolId || null;
+    skillCard.upgradeLevel = level;
+    skillCard.contestPower = getSkillCardContestPower(skillCard);
+  }),
+);
 
-const parsedPlusPlus = lazyParse(PLUS_PLUS_CARDS, (skillCard) => {
+function parseLevelCard(skillCard) {
   skillCard.conditions = deserializeEffectSequence(skillCard.conditions);
   skillCard.cost = deserializeEffectSequence(skillCard.cost);
   skillCard.actions = deserializeEffectSequence(skillCard.actions);
   skillCard.effects = deserializeEffectSequence(skillCard.effects);
-});
+}
+const parsedPlusPlus = lazyParse(PLUS_PLUS_CARDS, parseLevelCard);
+const parsedPlus3 = lazyParse(PLUS_3_CARDS, parseLevelCard);
 
 const SKILL_CARDS_BY_ID = SKILL_CARDS.reduce((acc, cur) => {
   acc[cur.id] = cur;
@@ -55,6 +66,11 @@ const SKILL_CARDS_BY_ID = SKILL_CARDS.reduce((acc, cur) => {
 
 // Keyed by the + card's id, which is the ++ row's own id.
 const PLUS_PLUS_BY_PLUS_ID = PLUS_PLUS_CARDS.reduce((acc, cur) => {
+  acc[cur.id] = cur;
+  return acc;
+}, Object.create(null));
+
+const PLUS_3_BY_PLUS_ID = PLUS_3_CARDS.reduce((acc, cur) => {
   acc[cur.id] = cur;
   return acc;
 }, Object.create(null));
@@ -76,6 +92,7 @@ class SkillCards {
   // which would hand it the index as the level.
   static getAtLevel(id, level) {
     if (level == 2) return SkillCards.getPlusPlus(id);
+    if (level == 3) return SkillCards.getPlus3(id);
     return SkillCards.getById(id);
   }
 
@@ -83,6 +100,12 @@ class SkillCards {
   static getPlusPlus(id) {
     const skillCard = PLUS_PLUS_BY_PLUS_ID[id];
     return skillCard ? parsedPlusPlus.one(skillCard) : null;
+  }
+
+  // The +++ card of this + card, if the game has shown one.
+  static getPlus3(id) {
+    const skillCard = PLUS_3_BY_PLUS_ID[id];
+    return skillCard ? parsedPlus3.one(skillCard) : null;
   }
 
   static getFiltered({

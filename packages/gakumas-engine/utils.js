@@ -147,9 +147,10 @@ export function getBaseId(entity) {
 
 // How the engine names a skill card: a card instance in state[S.cardMap], a
 // log entry's { type: "skillCard", id, level } or a hand log's { id, c,
-// level }. id is the card's own id (base or +). level 2 marks a ++ card,
-// which has no id of its own: the + card with this id raised one more level
-// (スキルカードサポート, only inside a stage). No level: the card the id names.
+// level }. id is the card's own id (base or +). level 2 marks a ++ card and
+// level 3 a +++ card, which have no id of their own: the + card with this id
+// raised one or two more levels (スキルカードサポート inside a stage, or a
+// TOPS deck). No level: the card the id names.
 
 // The skill card a card instance (or any { id, level }) is.
 export function skillCardOf(card) {
@@ -158,15 +159,15 @@ export function skillCardOf(card) {
 
 // A log entry's entity for a card instance.
 export function skillCardLogEntity(card, type = "skillCard") {
-  return card.level == 2
-    ? { type, id: card.id, level: 2 }
+  return card.level >= 2
+    ? { type, id: card.id, level: card.level }
     : { type, id: card.id };
 }
 
 // A hand log's card ({ id, c, level }) for a card instance.
 export function handLogCard(card) {
   const logged = { id: card.id, c: card.c11n };
-  if (card.level == 2) logged.level = 2;
+  if (card.level >= 2) logged.level = card.level;
   return logged;
 }
 
@@ -174,16 +175,21 @@ export function handLogCard(card) {
 // the id names matches, never a ++ card raised from it. That is how it worked
 // when ++ cards had ids of their own; the game hasn't shown either way.
 export function hasCardId(card, id) {
-  return card.level != 2 && card.id == id;
+  return !(card.level >= 2) && card.id == id;
 }
 
 // The id an id check reads for a card (usedCardId, movedCardId): none for a
 // ++ card, as above.
 export function cardIdOf(card) {
-  return card.level == 2 ? null : card.id;
+  return card.level >= 2 ? null : card.id;
 }
 
 // Whether two { id, level } name the same card (a missing level is no level).
 export function isSameSkillCard(a, b) {
-  return a.id == b.id && (a.level == 2) == (b.level == 2);
+  return a.id == b.id && levelOf(a) == levelOf(b);
+}
+
+// A card's level past +: 2 for ++, 3 for +++, 0 for the card its id names.
+export function levelOf(card) {
+  return card.level == 2 || card.level == 3 ? card.level : 0;
 }
