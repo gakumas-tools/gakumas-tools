@@ -1,5 +1,5 @@
 import { Customizations, SkillCards } from "gakumas-data";
-import { CARD_PILES, COST_FIELDS, S } from "../../constants";
+import { CARD_PILES, COST_FIELDS, GROWABLE_FIELDS, S } from "../../constants";
 import EngineComponent from "../EngineComponent";
 import { isSupportCardEffect } from "../EffectManager";
 import {
@@ -765,8 +765,25 @@ export default class CardManager extends EngineComponent {
 
   // Card manipulation
 
-  grow(state, cards, actions) {
+  // A growth that raises a parameter leaves a card without that parameter
+  // alone (花もじゃ（黄）: パラメータ上昇効果を持たないスキルカードには影響しない):
+  // 憧れのはじまり+'s 元気+5 to mental cards skips セッティング+, which has no
+  // 元気, so it carries none into its ++ (手毬 H.I.F ラウンド2, turns 6 and 7).
+  growthFor(state, card, actions) {
+    return actions.filter((action) => {
+      if (action.type !== "assignment" || !action.lhs.startsWith("g.")) {
+        return true;
+      }
+      const field = action.lhs.slice(2);
+      if (!GROWABLE_FIELDS.includes(S[field])) return true;
+      return this.getCardEffects(state, card).has(field);
+    });
+  }
+
+  grow(state, cards, allActions) {
     for (let i = 0; i < cards.length; i++) {
+      const actions = this.growthFor(state, cards[i], allActions);
+      if (actions.length === 0) continue;
       // Replace the entry + growth with fresh objects before mutating so
       // a parent state that shares the entry via shallow clone is not
       // affected (cardMap entries are shallow-cloned in cloneValue).
