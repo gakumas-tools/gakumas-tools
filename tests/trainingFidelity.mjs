@@ -507,6 +507,28 @@ function holdAsCaptured(hold, onHold) {
   };
 }
 
+// useFree: { selectedIds }, the cards a 使用準備 played (高みへ羽ばたく一番星:
+// 「…」を使用準備), picked by id from the piles the engine offers.
+function useFreeAsCaptured(useFree, onUse) {
+  return {
+    pickCardsToUseFree(state, cards, num = 1) {
+      assert.ok(useFree, "used a card the capture didn't");
+      const ids = useFree.selectedIds;
+      assert.ok(ids.length <= num, `used ${ids.length} of ${num}`);
+      const choices = [];
+      for (const id of ids) {
+        const open = cards
+          .map((c, i) => i)
+          .filter((i) => !choices.includes(i) && isFixtureCard(state[S.cardMap][cards[i]], id));
+        assert.ok(open.length > 0, `no ${id} to use`);
+        choices.push(open[0]);
+      }
+      onUse();
+      return choices;
+    },
+  };
+}
+
 // grow.selectedIds: the cards a pick grows (恩に報いる一番星: 「…」を成長 for
 // each card the player chose, up to 2), by id, in the order the ログ lists
 // them. The pick can come at a turn's start, so it is answered on the action
@@ -644,10 +666,13 @@ function replay(capture, play) {
     }
     let grows = 0;
     const onGrow = () => grows++;
+    let freeUses = 0;
+    const onUseFree = () => freeUses++;
     if (action.skip) {
       engine.strategy = {
         ...holdAsCaptured(undefined, () => {}),
         ...growAsCaptured(action.grow, onGrow),
+        ...useFreeAsCaptured(action.useFree, onUseFree),
         ...toTopAsCaptured(undefined, () => {}),
         ...toHandAsCaptured(undefined, () => {}),
       };
@@ -660,6 +685,7 @@ function replay(capture, play) {
       state = engine.endTurn(state);
       assert.equal(state[S.turnsElapsed], action.turnsElapsed ?? turn);
       assert.equal(grows, action.grow ? 1 : 0, `turn ${turn} grow picks`);
+      assert.equal(freeUses, action.useFree ? 1 : 0, `turn ${turn} 使用準備 picks`);
       for (const [field, value] of Object.entries(action.expected)) {
         assert.equal(state[S[field]], value, `turn ${turn} ${field} (skip)`);
       }
@@ -763,6 +789,7 @@ function replay(capture, play) {
         heldCard = held;
       }),
       ...growAsCaptured(action.grow, onGrow),
+      ...useFreeAsCaptured(action.useFree, onUseFree),
       ...toTopAsCaptured(action.toTop, () => toTops++),
       ...toHandAsCaptured(action.toHand, () => toHands++),
     };
@@ -915,6 +942,7 @@ function replay(capture, play) {
 
     assert.equal(holds, action.hold ? heldIds(action.hold).length : 0);
     assert.equal(grows, action.grow ? 1 : 0, `turn ${turn} grow picks`);
+    assert.equal(freeUses, action.useFree ? 1 : 0, `turn ${turn} 使用準備 picks`);
     assert.equal(toTops, action.toTop ? 1 : 0, `turn ${turn} picks to the 山札 top`);
     assert.equal(toHands, action.toHand ? 1 : 0, `turn ${turn} picks to the hand`);
     assert.equal(state[S.turnsElapsed], action.turnsElapsed ?? turn, `action ${turn} turnsElapsed`);
