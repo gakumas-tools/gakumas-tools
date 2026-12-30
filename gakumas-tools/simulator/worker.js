@@ -1,3 +1,4 @@
+import "@/utils/installPolyfills";
 import { createSimulation, scoreLoadoutRuns, scorePDrinkOptions } from ".";
 import { suggestPlays } from "@/utils/playSuggestions";
 import { WORKER_MESSAGE } from "./constants";
