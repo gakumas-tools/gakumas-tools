@@ -158,6 +158,7 @@ const FIXTURES = [
   "produce-exam-lilja-hif-r1-to-turn2-play8",
   "produce-exam-temari-hif-r1-i632-to-turn5-play2",
   "produce-exam-temari-hif-r1-motibe-to-turn6",
+  "produce-exam-temari-hif-r1-ranked-to-turn4-play3",
   "produce-exam-temari-hif-r2-i632-to-turn4-play2",
   "produce-exam-temari-hif-r2-ranked-to-turn8-play2",
   "produce-exam-temari-hif-r2-growth-to-turn8",
@@ -610,6 +611,42 @@ function toHandAsCaptured(toHand, onMove) {
   return movedAsCaptured("pickCardsToMoveToHand", "the hand", toHand, onMove);
 }
 
+// removedFrom: the pile each random 除外 of the action takes its card from
+// (止められない想い: ランダムな山札か捨札の眠気を除外に移動; the ログ names it,
+// 「眠気」を山札から1枚除外に移動), in order: "deck", "discard" or "hand".
+// The engine's random pick is answered with a copy from that pile. Returns
+// the undo, which also checks every captured removal happened.
+const REMOVE_PILES = { deck: S.deckCards, discard: S.discardedCards, hand: S.handCards };
+function removeAsCaptured(engine, removedFrom, turn) {
+  if (!removedFrom) return () => {};
+  const manager = engine.cardManager;
+  const remove = manager.removeCardByTarget;
+  let removes = 0;
+  manager.removeCardByTarget = function (s, targetRule) {
+    const name = removedFrom[removes++];
+    const pile = REMOVE_PILES[name];
+    assert.ok(pile, `turn ${turn}: random 除外 ${removes} not captured (${name})`);
+    const strategy = engine.strategy;
+    const had = Object.hasOwn(strategy, "pickRandomCard");
+    const pick = strategy.pickRandomCard;
+    strategy.pickRandomCard = (st, cards) => {
+      const at = cards.findIndex((c) => st[pile].includes(c));
+      assert.ok(at >= 0, `turn ${turn}: nothing to 除外 from the ${name}`);
+      return at;
+    };
+    try {
+      return remove.call(this, s, targetRule);
+    } finally {
+      if (had) strategy.pickRandomCard = pick;
+      else delete strategy.pickRandomCard;
+    }
+  };
+  return () => {
+    delete manager.removeCardByTarget;
+    assert.equal(removes, removedFrom.length, `turn ${turn}: random 除外 from a pile`);
+  };
+}
+
 function replay(capture, play) {
   const engine = createEngine(capture, play);
   const initialState = engine.getInitialState();
@@ -672,6 +709,7 @@ function replay(capture, play) {
     const onGrow = () => grows++;
     let freeUses = 0;
     const onUseFree = () => freeUses++;
+    const unremove = removeAsCaptured(engine, action.removedFrom, turn);
     if (action.skip) {
       engine.strategy = {
         ...holdAsCaptured(undefined, () => {}),
@@ -687,6 +725,7 @@ function replay(capture, play) {
         engine.effectManager.triggerEffects(state, pDrink.actions);
       }
       state = engine.endTurn(state);
+      unremove();
       assert.equal(state[S.turnsElapsed], action.turnsElapsed ?? turn);
       assert.equal(grows, action.grow ? 1 : 0, `turn ${turn} grow picks`);
       assert.equal(freeUses, action.useFree ? 1 : 0, `turn ${turn} 使用準備 picks`);
@@ -934,6 +973,7 @@ function replay(capture, play) {
       }
       if (discardHand) delete engine.cardManager.discardHand;
     }
+    unremove();
     assert.ok(!action.nextTurnDraw || placed, `turn ${turn}: the turn ended, for nextTurnDraw`);
     assert.equal(moves, action.movedCardIds?.length ?? 0, `turn ${turn}: random moves to the 山札 top`);
     if (action.scoreBeforeTurnEnd != null) {
