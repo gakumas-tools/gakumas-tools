@@ -145,6 +145,7 @@ const FIXTURES = [
   "produce-exam-kotone-hif-r1-to-turn1-play3",
   "produce-exam-lilja-hif-r2-to-turn1-play3",
   "produce-exam-lilja-hif-r2-to-turn2-play1",
+  "produce-exam-lilja-hif-r2-to-turn6",
   "produce-exam-saki-gr-hif-r1-to-turn2",
   "produce-exam-saki-gr-hif-r1-to-turn3-play1",
   "produce-exam-sena-hif-r1-ranked-to-turn6-play2",
@@ -190,6 +191,8 @@ const FIXTURES = [
   "produce-exam-ume-hif-r35-ranked-to-turn7",
   "produce-exam-china-hif-r1-ranked-to-turn9",
   "produce-exam-ume-hif-r35-seijo-to-turn4",
+  "produce-exam-lilja-hif-r1-l10-to-turn4",
+  "produce-exam-lilja-hif-r2-l11-to-turn4",
 ];
 
 // Captures of a produce exam that has a ProduceExams row replay through
