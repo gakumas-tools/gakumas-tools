@@ -157,6 +157,7 @@ const FIXTURES = [
   "produce-exam-lilja-hif-r1-to-turn2-play8",
   "produce-exam-temari-hif-r1-i632-to-turn5-play2",
   "produce-exam-temari-hif-r1-motibe-to-turn6",
+  "produce-exam-temari-hif-r1-ranked-to-turn4-play3",
   "produce-exam-temari-hif-r2-i632-to-turn4-play2",
   "produce-exam-temari-hif-r2-ranked-to-turn8-play2",
   "produce-exam-temari-hif-r2-growth-to-turn8",

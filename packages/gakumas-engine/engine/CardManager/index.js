@@ -16,6 +16,7 @@ import { getTargetRuleCards } from "./targeting";
 import { normalizeEffect } from "../../normalizeEffect";
 
 const notSupportCardEffect = (effect) => !isSupportCardEffect(effect);
+const TYPED_CARD_USED = { active: "activeCardUsed", mental: "mentalCardUsed" };
 
 // Debuffs that block every card with one effect (好調効果のスキルカード使用不可
 // and the like). UNVERIFIED: which effect each one blocks is not yet checked
@@ -636,34 +637,25 @@ export default class CardManager extends EngineComponent {
     // (P-items, stages) still reaches this play, as before.
     const outerInPlay = this.inPlay;
     this.inPlay = { card, entry: state[S.cardMap][card], cardGrown: false };
-    // A support card's at:cardUsed effects fire after the active/mental
-    // ones: an H.I.F R1 replay (佑芽) scores 至高のエンタメ+ before
-    // 夏夜に咲く思い出+ though 夏夜 was played first.
+    // A card's at:cardUsed and at:cardUsed[active|mental] effects fire as one,
+    // in the order they were registered: an H.I.F R1 replay (手毬) raises
+    // 好印象 with ファンシーチャーム+ (mental) before 輝くキミへ+ scores on
+    // turn 4, though 輝くキミへ+ was played later. A support card's effects
+    // fire after the rest: an H.I.F R1 replay (佑芽) scores 至高のエンタメ+
+    // before 夏夜に咲く思い出+ though 夏夜 was played first.
     const effectManager = this.engine.effectManager;
     const registered = state[S.effects].length;
+    const typedPhase = TYPED_CARD_USED[skillCard.type];
     effectManager.triggerEffectsForPhase(
       state,
-      "cardUsed",
+      typedPhase ? ["cardUsed", typedPhase] : "cardUsed",
       conditionState,
       registered,
       notSupportCardEffect,
     );
-    if (skillCard.type == "active") {
-      effectManager.triggerEffectsForPhase(
-        state,
-        "activeCardUsed",
-        conditionState,
-      );
-    } else if (skillCard.type == "mental") {
-      effectManager.triggerEffectsForPhase(
-        state,
-        "mentalCardUsed",
-        conditionState,
-      );
-    }
     effectManager.triggerEffectsForPhase(
       state,
-      "cardUsed",
+      typedPhase ? ["cardUsed", typedPhase] : "cardUsed",
       conditionState,
       registered,
       isSupportCardEffect,

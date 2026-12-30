@@ -155,14 +155,22 @@ export default class EffectManager extends EngineComponent {
     registeredBefore = state[S.effects].length,
     only = null,
   ) {
-    if (!this.registeredPhases.has(phase)) return;
+    // phase may list several phases that fire as one, in registration order.
+    const phases = Array.isArray(phase) ? phase : null;
+    if (phases) {
+      if (!phases.some((p) => this.registeredPhases.has(p))) return;
+      phase = phases[0];
+    } else if (!this.registeredPhases.has(phase)) return;
+    const inPhase = phases
+      ? (effect) => phases.includes(effect.phase)
+      : (effect) => effect.phase === phase;
 
     // Fast path: no active effect matches this phase — skip the phase
     // save/restore dance and the effectsByGroup allocation entirely.
     const effectList = state[S.effects];
     let anyMatch = false;
     for (let i = 0; i < registeredBefore; i++) {
-      if (effectList[i].phase === phase && (!only || only(effectList[i]))) {
+      if (inPhase(effectList[i]) && (!only || only(effectList[i]))) {
         anyMatch = true;
         break;
       }
@@ -183,7 +191,7 @@ export default class EffectManager extends EngineComponent {
     let grouped = false;
     for (let i = 0; i < registeredBefore; i++) {
       const effect = effectList[i];
-      if (effect.phase !== phase) continue;
+      if (!inPhase(effect)) continue;
       if (only && !only(effect)) continue;
       // Phase target filter: at:phase[rule] — fires only when the source
       // card (state.usedCard) matches the target rule.
