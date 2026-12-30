@@ -145,6 +145,7 @@ const FIXTURES = [
   "produce-exam-kotone-hif-r1-to-turn1-play3",
   "produce-exam-lilja-hif-r2-to-turn1-play3",
   "produce-exam-lilja-hif-r2-to-turn2-play1",
+  "produce-exam-lilja-hif-r2-to-turn6",
   "produce-exam-saki-gr-hif-r1-to-turn2",
   "produce-exam-saki-gr-hif-r1-to-turn3-play1",
   "produce-exam-sena-hif-r1-ranked-to-turn6-play2",
