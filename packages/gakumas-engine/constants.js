@@ -452,6 +452,7 @@ export const LOGGED_FIELDS = [
   S.enthusiasmExtensionTurns,
   S.fullPowerCharge,
   S.lockStanceTurns,
+  S.lockFullPowerTurns,
   S.halfCostTurns,
   S.doubleCostTurns,
   S.doubleBuffCostTurns,
