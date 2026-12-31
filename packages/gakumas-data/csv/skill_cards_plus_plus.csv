@@ -50,3 +50,5 @@ id,name,availableCustomizations,rarity,type,plan,unlockPlv,upgraded,unique,sourc
 780,羽ばたけ！++,"28,35",SSR,active,anomaly,80,TRUE,TRUE,produce,,FALSE,if:cumulativeFullPowerCharge>=5,fullPowerCharge-=4,holdThisCard; at:turn { fullPowerCharge+=4; limit:1 }; if:isFullPower { score+=8; score+=8; score+=8; score+=8; score+=8 },,at:afterCardUsed { if:usedCardBaseId==779 & isFullPower { target:this { g.score+=6 } } }
 155,テレビ出演++,,SSR,mental,free,5,TRUE,TRUE,produce,,FALSE,,cost-=1,genki+=8; halfCostTurns+=5,1,
 99,アイドル宣言++,,SR,mental,free,23,TRUE,TRUE,produce,,FALSE,,cost-=0,cardUsesRemaining+=1; drawCard(2); halfCostTurns+=2,1,
+297,止められない想い++,,SR,mental,logic,48,TRUE,TRUE,produce,,FALSE,,stamina-=3,motivation+=4; goodImpressionTurns+=5; cardUsesRemaining+=1,1,
+585,夏夜に咲く思い出++,,SSR,active,free,1,TRUE,TRUE,support,,FALSE,,cost-=3,removeRandom[trouble & (deck | discarded)]; cardUsesRemaining+=1; at:cardUsed { effectCounter+=1; if:effectCounter%5==4 { score+=4 } },1,
