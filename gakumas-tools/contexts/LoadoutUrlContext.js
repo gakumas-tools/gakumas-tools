@@ -9,6 +9,7 @@ import {
   loadoutsToSearchParams,
   loadoutToSearchParams,
 } from "gakumas-loadout";
+import { replaceUrl } from "@/utils/replaceUrl";
 
 const LoadoutUrlContext = createContext();
 
@@ -27,7 +28,7 @@ export function LoadoutUrlContextProvider({ children }) {
     const url = new URL(window.location);
 
     if (loadout.stageId == "custom" || !knownStageId(loadout.stageId)) {
-      window.history.replaceState(null, "", url.pathname);
+      replaceUrl(url.pathname);
       return;
     }
     const stage = getStage(loadout.stageId, loadout.customStage);
@@ -38,7 +39,7 @@ export function LoadoutUrlContextProvider({ children }) {
       url.search = loadoutToSearchParams(loadout).toString();
     }
 
-    window.history.replaceState(null, "", url);
+    replaceUrl(url);
   }, []);
 
   const value = useMemo(

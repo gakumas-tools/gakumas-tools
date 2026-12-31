@@ -36,7 +36,7 @@ import styles from "./LoadoutExplorerModal.module.scss";
 const STRATEGY = "HeuristicStrategy";
 const BUDGET_SECONDS = 30;
 
-const signed = (n) => `${n > 0 ? "+" : n < 0 ? "−" : ""}${Math.abs(Math.round(n)).toLocaleString()}`;
+const signed = (n) => `${n > 0 ? "+" : n < 0 ? "−" : ""}${Math.abs(Math.round(n)).toLocaleString("en-US")}`;
 
 // The id and カスタム in a slot of the loadout ("c<group>.<index>" or "i<index>").
 function slotContent(loadout, slot) {
@@ -383,7 +383,7 @@ function LoadoutExplorerModal() {
             )}
             {current && (
               <p className={styles.hint}>
-                {t("currentMean", { score: Math.round(current.mean).toLocaleString(), runs: result.runs })}
+                {t("currentMean", { score: Math.round(current.mean).toLocaleString("en-US"), runs: result.runs })}
               </p>
             )}
             {rows.map((row, k) => (

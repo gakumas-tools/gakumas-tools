@@ -16,11 +16,28 @@ All notable changes to the contest simulator will be documented in this file.
 
 
 
+## 2026-12-28
+
+- Update garakuta road Yume: 皆さんを夢中に（輝）+
+
+## 2026-12-27
+
+- Add TOPS センス skill cards, P-items and Pドリンク
+
+## 2026-12-26
+
+- Update garakuta road Kotone
+- Update garakuta road Yume
+
 ## 2026-12-21
 
 - Add preview of garakuta road Kotone and Mao
 - Add preview of garakuta road yume
 - Add preview of garakuta road sayaka
+
+## 2026-12-15
+
+- Update kaisou lullaby Misuzu
 
 ## 2026-12-14
 

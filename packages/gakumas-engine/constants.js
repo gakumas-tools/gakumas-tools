@@ -235,6 +235,7 @@ export const ALL_FIELDS = [
   // Special
   "nullifySelect",
   "freeCardUses",
+  "autoCardUses",
   "paidCardUses",
   "unfreshPhase",
   "buffCostConsumed",

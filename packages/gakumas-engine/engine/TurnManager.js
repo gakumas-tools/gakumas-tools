@@ -5,7 +5,16 @@ import {
   S,
 } from "../constants";
 import EngineComponent from "./EngineComponent";
-import { getRand, shuffle } from "../utils";
+import { getRand, shallowCopy, shuffle } from "../utils";
+
+// A skill card's own at:startOfTurn effects (its 再演) come after the other
+// turn-start effects and the turn's draw: a H.I.F replay (佑芽) shows
+// 破竹の勢い+, then センブリソーダ's draw, then 叶えた夢は、いまも+'s 再演.
+// Their conditions are still read as the turn starts: 星南's 光り輝く道しるべ+
+// 再演 fires on the turn 頂点の輝き+ adds, though turnsRemaining is 2 by then.
+const isCardOwnEffect = (effect) =>
+  effect.source?.type === "skillCard" && effect.source.primary === true;
+const notCardOwnEffect = (effect) => !isCardOwnEffect(effect);
 
 export default class TurnManager extends EngineComponent {
   constructor(engine) {
@@ -94,7 +103,15 @@ export default class TurnManager extends EngineComponent {
       state,
       "beforeStartOfTurn"
     );
-    this.engine.effectManager.triggerEffectsForPhase(state, "startOfTurn");
+    const effectsBeforeStartOfTurn = state[S.effects].length;
+    const startOfTurnConditions = shallowCopy(state);
+    this.engine.effectManager.triggerEffectsForPhase(
+      state,
+      "startOfTurn",
+      null,
+      effectsBeforeStartOfTurn,
+      notCardOwnEffect,
+    );
 
     // Draw cards
     const cardsToDraw = Math.max(
@@ -122,6 +139,13 @@ export default class TurnManager extends EngineComponent {
     this.engine.effectManager.triggerEffectsForPhase(state, "afterStartOfTurn");
     this.engine.effectManager.triggerEffectsForPhase(
       state,
+      "startOfTurn",
+      startOfTurnConditions,
+      effectsBeforeStartOfTurn,
+      isCardOwnEffect,
+    );
+    this.engine.effectManager.triggerEffectsForPhase(
+      state,
       "turn",
       null,
       effectsBeforeTurnStart
@@ -133,9 +157,10 @@ export default class TurnManager extends EngineComponent {
   endTurn(state) {
     // Recover stamina if turn ended by player
     if (state[S.cardUsesRemaining] > 0) {
+      const { idol, stage } = this.getConfig(state);
       state[S.stamina] = Math.min(
-        state[S.stamina] + 2,
-        this.getConfig(state).idol.params.stamina
+        state[S.stamina] + (stage.skipStamina ?? 2),
+        idol.params.stamina
       );
       this.engine.effectManager.triggerEffectsForPhase(state, "turnSkipped");
     }

@@ -1,0 +1,3 @@
+id,name,availableCustomizations,rarity,type,plan,unlockPlv,upgraded,unique,sourceType,pIdolId,forceInitialHand,conditions,cost,actions,limit,effects
+35,ハイタッチ+++,,R,active,sense,13,TRUE,FALSE,produce,,FALSE,,cost-=2,concentrationMultiplier=2; score+=24,1,
+37,トークタイム+++,,R,active,sense,14,TRUE,FALSE,produce,,FALSE,if:goodConditionTurns>=1,cost-=6,score+=50,1,

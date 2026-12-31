@@ -167,6 +167,7 @@ export default class Executor extends EngineComponent {
 
   executeActions(state, actions, card) {
     const growth = state[S.cardMap][card]?.growth;
+    let seenGrowth = growth;
     // Pre-list values of the end-of-turn-decrement fields for the
     // fresh-buff bookkeeping at the bottom.
     const eotPrev = new Array(EOT_DECREMENT_FIELDS.length);
@@ -225,6 +226,18 @@ export default class Executor extends EngineComponent {
         const prevGoodImpressionTurns = state[S.goodImpressionTurns];
 
         this.executeAction(state, actions[i], growth);
+
+        // A 回数 growth the card gets during its own play reaches the score
+        // that follows in that play (エンターテイナー++'s own 指針 change
+        // is its 9th 直接効果 one, and its score hits 4 times: 有村麻央
+        // H.I.F ラウンド1, turn 6). Other growth (総合芸術's パラメータ) waits
+        // for the next play (【応用6】成長効果).
+        const grown = card !== undefined && state[S.cardMap][card]?.growth;
+        if (grown && grown !== seenGrowth) {
+          const key = G["g.scoreTimes"];
+          state[S.scoreTimes] += (grown[key] || 0) - (seenGrowth?.[key] || 0);
+          seenGrowth = grown;
+        }
 
         // Apply scoreTimes to the first score action we see, then consume
         // it. `state[S.scoreTimes]` is seeded from g.scoreTimes above but

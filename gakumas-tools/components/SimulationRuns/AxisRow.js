@@ -2,7 +2,7 @@ import { memo, useEffect, useRef, useState } from "react";
 import { tickLabelStep } from "@/utils/simulationRun";
 import styles from "./SimulationRuns.module.scss";
 
-const compact = new Intl.NumberFormat(undefined, {
+const compact = new Intl.NumberFormat("en-US", {
   notation: "compact",
   maximumFractionDigits: 1,
 });

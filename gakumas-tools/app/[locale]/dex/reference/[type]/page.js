@@ -2,7 +2,10 @@ import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import EntityReference from "@/components/EntityReference";
 import { routing } from "@/i18n/routing";
-import { generateMetadataForTool } from "@/utils/metadata";
+import {
+  dexSectionTitle,
+  generateMetadataForTool,
+} from "@/utils/metadata";
 import { REFERENCE_SLUGS, referenceType } from "@/utils/referenceEntities";
 
 export function generateStaticParams() {
@@ -18,6 +21,7 @@ export async function generateMetadata({ params }) {
     "dex",
     locale,
     `/dex/reference/${type}`,
+    { section: await dexSectionTitle(locale, type, { list: true }) },
   );
 }
 

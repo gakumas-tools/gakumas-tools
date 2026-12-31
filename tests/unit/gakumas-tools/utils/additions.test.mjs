@@ -3,7 +3,10 @@ import assert from "node:assert/strict";
 import { HIDDEN_CARD_IDS, SkillCards } from "gakumas-data";
 import {
   ADDITIONS_PER_PAGE,
+  additionsMark,
+  additionsSince,
   additionsPage,
+  newestNames,
   resolveAdditions,
 } from "../../../../gakumas-tools/utils/additions.js";
 import ADDITIONS from "../../../../packages/gakumas-data/json/additions.json" with { type: "json" };
@@ -55,4 +58,81 @@ test("pages hold ADDITIONS_PER_PAGE days and clamp the page asked", () => {
   assert.equal(additionsPage(days, 99).page, 2);
   assert.equal(additionsPage(days, NaN).page, 1);
   assert.equal(additionsPage([], 1).pages, 1);
+});
+
+const day = (date, ids = {}) => ({
+  date,
+  pIdols: (ids.pIdols || []).map((id) => ({ id })),
+  skillCards: (ids.skillCards || []).map((id) => ({ id })),
+  pItems: (ids.pItems || []).map((id) => ({ id })),
+  stages: (ids.stages || []).map((id) => ({ id })),
+});
+
+test("the mark is the newest day and what's still undated", () => {
+  const days = [
+    day(null, { skillCards: [5] }),
+    day("2026-12-07", { skillCards: [1] }),
+    day("2026-12-03", { stages: [2] }),
+  ];
+  assert.deepEqual(additionsMark(days), {
+    date: "2026-12-07",
+    seen: ["skillCards:5"],
+  });
+});
+
+test("a first visit counts nothing", () => {
+  assert.equal(additionsSince([day("2026-12-07", { pItems: [1] })], null), null);
+});
+
+test("counts days after the mark and new undated entries", () => {
+  const days = [
+    day(null, { skillCards: [9], pItems: [8] }),
+    day("2026-12-20", { pIdols: [3], skillCards: [4, 5], stages: [6] }),
+    day("2026-12-07", { skillCards: [1] }),
+  ];
+  const counts = additionsSince(days, { date: "2026-12-07", seen: [] });
+  assert.deepEqual(counts, {
+    pIdols: 1,
+    skillCards: 3,
+    pItems: 1,
+    stages: 1,
+    previews: 0,
+    total: 6,
+  });
+});
+
+test("counts how many of the new entries are announced previews", () => {
+  const days = [
+    { ...day(null), skillCards: [{ id: 9, preview: true }], pIdols: [{ id: 2, preview: true }] },
+    day("2026-12-20", { skillCards: [4] }),
+  ];
+  const counts = additionsSince(days, { date: "2026-12-07", seen: ["pIdols:2"] });
+  assert.equal(counts.total, 2);
+  assert.equal(counts.previews, 1);
+});
+
+test("an entry seen undated isn't counted again once it gets its day", () => {
+  const before = [day(null, { skillCards: [4] }), day("2026-12-07", { skillCards: [1] })];
+  const mark = additionsMark(before);
+  const after = [day("2026-12-26", { skillCards: [4, 7] }), day("2026-12-07", { skillCards: [1] })];
+  assert.equal(additionsSince(after, mark).skillCards, 1);
+  assert.equal(additionsSince(before, mark).total, 0);
+});
+
+test("newestNames lists the newest day's P-idols, then cards and P-items, once each", () => {
+  const card = (id, name) => ({ id, name });
+  const days = [
+    {
+      date: "2026-01-02",
+      pIdols: [{ id: 1 }],
+      skillCards: [card(2, "A"), card(3, "A"), card(4, "B")],
+      pItems: [card(5, "C"), card(6, "D")],
+      stages: [],
+    },
+    { date: "2026-01-01", pIdols: [{ id: 9 }], skillCards: [], pItems: [], stages: [] },
+  ];
+  const label = (p) => `P${p.id}`;
+  assert.deepEqual(newestNames(days, label), ["P1", "A", "B", "C"]);
+  assert.deepEqual(newestNames(days, label, 2), ["P1", "A"]);
+  assert.deepEqual(newestNames([], label), []);
 });

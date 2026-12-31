@@ -58,7 +58,7 @@ function OptimizeLabel({ feedback }) {
   if (feedback) {
     text =
       feedback.kind == "gain"
-        ? t("optimizeGain", { gain: feedback.gain.toLocaleString() })
+        ? t("optimizeGain", { gain: feedback.gain.toLocaleString("en-US") })
         : t(feedback.kind == "optimal" ? "optimizeAlready" : "optimizeFailed");
   }
 

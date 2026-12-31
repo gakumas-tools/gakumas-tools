@@ -13,6 +13,18 @@
   list-style: none;
 }
 
+// The What's-new note, at the hub's width; empty when there's nothing new.
+.note {
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: tokens.$space-3 tokens.$space-3 0;
+
+  &:empty {
+    display: none;
+  }
+}
+
 .hub > li {
   display: flex;
 }

@@ -7,7 +7,7 @@ import { aggregateLists, decodeList, encodeList } from "./tierList";
 // aggregateLists and never shows whose list is whose.
 
 export const COMMUNITY_TIER_LISTS = "communityTierLists";
-export const TIER_LIST_TYPES = ["SKILL_CARD", "P_ITEM", "P_DRINK", "P_IDOL"];
+export const TIER_LIST_TYPES = ["SKILL_CARD", "P_ITEM", "P_DRINK", "P_IDOL", "SUPPORT_CARD"];
 
 // Fewer lists than this and the view would show one or two players' own
 // lists, so it shows only how many there are.

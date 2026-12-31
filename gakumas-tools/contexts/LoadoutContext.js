@@ -57,7 +57,15 @@ export function LoadoutContextProvider({ children }) {
   );
   const [supportBonus, setSupportBonus] = useState(initialLoadout.supportBonus);
   const [params, setParams] = useState(initialLoadout.params);
-  const [pItemIds, setPItemIds] = useState(initialLoadout.pItemIds);
+  // Fitted to the stage's slots from the start, so a link with fewer slots
+  // (an older link: 3 P-items) isn't rewritten after it opens, which would
+  // count as the visitor changing it.
+  const [pItemIds, setPItemIds] = useState(() =>
+    fitPItemSlots(
+      initialLoadout.pItemIds,
+      isProduceExamStageId(initialLoadout.stageId),
+    ),
+  );
   // Held only in produce exams; kept while another stage is picked so going
   // back to the exam restores them, but never passed to other stages.
   const [pDrinkIds, setPDrinkIds] = useState(() =>

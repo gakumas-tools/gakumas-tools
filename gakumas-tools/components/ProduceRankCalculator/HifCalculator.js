@@ -93,8 +93,8 @@ function HifCalculator() {
     scoreMode === "total" ? t("hifTotalScore") : t("hifRound1Score");
   const derivedLabel =
     scoreMode === "total"
-      ? t("hifDerivedRound1", { value: round1Score.toLocaleString() })
-      : t("hifDerivedTotal", { value: totalScore.toLocaleString() });
+      ? t("hifDerivedRound1", { value: round1Score.toLocaleString("en-US") })
+      : t("hifDerivedTotal", { value: totalScore.toLocaleString("en-US") });
 
   return (
     <div className={shared.stack}>

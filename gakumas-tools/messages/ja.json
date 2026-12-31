@@ -48,7 +48,7 @@
     },
     "tierList": {
       "title": "ティア表",
-      "description": "スキルカード・Pアイテム・Pドリンク・Pアイドルのティア表を作成する"
+      "description": "スキルカード・Pアイテム・Pドリンク・Pアイドル・サポートカードのティア表を作成する"
     },
     "memoryCalculator": {
       "title": "メモリー生成確率計算機",
@@ -80,7 +80,8 @@
     },
     "whatsNew": {
       "title": "新着",
-      "description": "日ごとにサイトへ追加されたスキルカード・Pアイテム・Pアイドル・ステージ"
+      "description": "日ごとにサイトへ追加されたスキルカード・Pアイテム・Pアイドル・ステージ",
+      "metaTitle": "新着カード・Pアイドル一覧（新しいスキルカード・Pアイテム・ステージ）"
     }
   },
   "NavbarMenu": {
@@ -210,10 +211,11 @@
       "support-cards": "サポートカード",
       "stages": "ステージ"
     },
+    "listTitle": "{category}一覧",
     "categories": {
       "reference": {
         "title": "図鑑",
-        "description": "スキルカード・Pアイテム・Pドリンクの情報を表示する"
+        "description": "スキルカード・Pアイテム・Pドリンク・サポートカード・ステージの情報を表示する"
       },
       "collection": {
         "title": "コレクション",
@@ -331,7 +333,7 @@
     "apply": "適用"
   },
   "MemoryCalculator": {
-    "note": "※表示される確率はあくまで全メモリーが同確立で生成されるとして求められた推測値であり、実際の確率とは異なる可能性があります。",
+    "note": "※表示される確率はあくまで全メモリーが同確率で生成されるとして求められた推測値であり、実際の確率とは異なる可能性があります。",
     "target": "欲しい組み合わせ",
     "acquired": "取得スキルカード",
     "acquiredInfo": "各カードの強化前後を含めてください",
@@ -539,7 +541,7 @@
     "lessonNote": "レッスンのターン数を設定してください。ターンをタップするとレッスン全体のタイプが変わります。"
   },
   "StageCheers": {
-    "label": "応援（ゲーム内の表示どおり）",
+    "label": "応援/トラブル（ゲーム内の表示どおり）",
     "examNote": "この試験を記録したときの応援です。応援はプロデュースごとに変わるので、試験のターン表示にある応援を入力してください。",
     "none": "応援なし",
     "turn": "{turn}ターン目",
@@ -674,7 +676,7 @@
     "composeHint": "合成先のメモリーを選ぶと、そのメモリーのスキルカード1枚を候補の1枚と入れ替える組み合わせをすべて試します。ほかのメモリーとPアイテムはロックされます。カスタムしたスキルカードは入れ替えられず、合成に使用するメモリーのカスタムしたスキルカードは候補になりません。選んだ合成先をもう一度タップすると元に戻ります。",
     "composeTarget": "合成先",
     "composeMemory": "メモリー{number}",
-    "composeCandidateHint": "合成に使用するメモリーのスキルカードを、カスタムなしで追加してください。"
+    "composeCandidateHint": "合成に使用できるメモリーごとに、ゲームで「候補」と表示されるスキルカード1枚を、カスタムなしで追加してください。"
   },
   "SimulatorLoadoutImporterModal": {
     "title": "スクリーンショットから編成を読み込み",
@@ -802,7 +804,8 @@
     "unlistFromStage": "ステージのページから外す",
     "listed": "掲載中",
     "listFailed": "掲載の変更に失敗しました",
-    "reachTitle": "目標スコア{target}に到達した試行の割合"
+    "reachTitle": "目標スコア{target}に到達した試行の割合",
+    "onStage": "このステージ"
   },
   "SharedRun": {
     "untitled": "共有された編成",
@@ -928,10 +931,10 @@
     "motivation": "やる気",
     "prideTurns": "プライド",
     "cumulativeFullPowerCharge": "累計全力値",
-    "strengthTimes": "強気回数",
-    "preservationTimes": "温存回数",
-    "fullPowerTimes": "全力回数",
-    "stanceChangedTimes": "指針変更回数",
+    "strengthTimes": "強気になった回数",
+    "preservationTimes": "温存になった回数",
+    "fullPowerTimes": "全力になった回数",
+    "stanceChangedTimes": "指針を変更した回数",
     "stance": "指針",
     "none": "無し",
     "preservation": "温存 1",
@@ -968,10 +971,10 @@
     "uneaseTurns": "不安",
     "timidity": "弱気",
     "metamorphosis": "メタモルフォーゼ",
-    "metamorphosisPreparation": "メタモルフォーゼ(支度)",
-    "metamorphosisPerformance": "メタモルフォーゼ(披露)",
-    "scoreBuff": "スコア上昇量増加",
-    "scoreDebuff": "スコア上昇量減少",
+    "metamorphosisPreparation": "メタモルフォーゼ（支度）",
+    "metamorphosisPerformance": "メタモルフォーゼ（披露）",
+    "scoreBuff": "パラメータ上昇量増加",
+    "scoreDebuff": "パラメータ上昇量減少",
     "goodImpressionTurnsBuff": "好印象増加量増加",
     "goodImpressionTurnsEffectBuff": "好印象強化",
     "goodImpressionTurnsTimesBuff": "好印象追加発動",
@@ -1174,7 +1177,9 @@
     "back": "{category}一覧",
     "open": "ページを開く",
     "customizations": "カスタマイズ",
-    "usedWith": "一緒に使われているもの"
+    "usedWith": "一緒に使われているもの",
+    "metaTitle": "{name}の効果",
+    "fromSupportCard": "サポートカード：{name}"
   },
   "PIdolPage": {
     "category": "Pアイドル",
@@ -1187,7 +1192,8 @@
     "top100Link": "{idol}のH.I.F上位100人の編成",
     "others": "{idol}のほかのPアイドル",
     "metaDescription": "{name}：{rarity}・{plan}のPアイドル。{effect}。固有スキルカードとPアイテム、アイドルへの道のステージ、ほかのPアイドル。",
-    "mostUsed": "このPアイドルでよく使われているもの"
+    "mostUsed": "このPアイドルでよく使われているもの",
+    "metaTitle": "{name}の性能・スキルカード・Pアイテム"
   },
   "StagePage": {
     "turnsTotal": "{n}ターン",
@@ -1209,7 +1215,7 @@
     "seeBoard": "このPアイドルのランをすべて見る",
     "noRuns": "このステージの共有ランはまだありません。シミュレーターで開いて、あなたのランを共有してみましょう。",
     "rehearsalGap": "過去{days}日間に{sources}人のプレイヤーが共有したリハーサル{count}件。シミュレーターの平均と実際のゲームとの差（中央値）：{gap}",
-    "stageTexts": "応援・トラブル",
+    "stageTexts": "応援/トラブル",
     "recommendedEffect": "おすすめ効果：{effect, select, goodConditionTurns {好調} concentration {集中} goodImpressionTurns {好印象} motivation {やる気} strength {強気} fullPower {全力} other {{effect}}}",
     "turnN": "{n}ターン目",
     "support": "応援",
@@ -1223,7 +1229,7 @@
   },
   "IdolRoadStageLines": {
     "contestTitle": "このステージのPアイテム",
-    "title": "このPアイドルの応援・トラブル（{effect, select, goodConditionTurns {好調} concentration {集中} goodImpressionTurns {好印象} motivation {やる気} strength {強気} fullPower {全力} other {{effect}}}）",
+    "title": "このPアイドルの応援/トラブル（{effect, select, goodConditionTurns {好調} concentration {集中} goodImpressionTurns {好印象} motivation {やる気} strength {強気} fullPower {全力} other {{effect}}}）",
     "turnN": "{n}ターン目",
     "support": "応援",
     "trouble": "トラブル",
@@ -1334,12 +1340,55 @@
     "older": "前の日",
     "pageOf": "{page} / {pages} ページ",
     "pages": "ページ",
-    "firstDay": "サイトのデータ履歴が始まった時点でゲームにあったものは、最初の日にまとめています。"
+    "firstDay": "サイトのデータ履歴が始まった時点でゲームにあったものは、最初の日にまとめています。",
+    "sinceLastVisit": "前回の訪問以降の新着：{list}",
+    "listSeparator": "、",
+    "see": "新着を見る",
+    "dismiss": "閉じる",
+    "count": {
+      "pIdols": "Pアイドル{n}件",
+      "skillCards": "スキルカード{n}件",
+      "pItems": "Pアイテム{n}件",
+      "stages": "ステージ{n}件"
+    },
+    "previewsAmong": "（うち{n}件は発表済み・ゲーム未実装）",
+    "heading": "新着カード・Pアイドル",
+    "metaNewest": "最新：{names}。"
   },
   "StageLesson": {
     "clearScore": "CLEAR",
     "perfectScore": "PERFECT",
     "bonusPercent": "パラメータボーナス(%)",
     "note": "レッスン画面のとおりにCLEARとPERFECTを入力してください（PERFECTがなければ空欄）。最後の目標に届くと、ターンが残っていてもレッスンは終わります。パラメータボーナスはプロデュース画面のそのパラメータの%です。"
+  },
+  "RankOnStage": {
+    "about": "保存した編成と最近の編成を、そのままこのステージで{runs}回ずつ試し、平均の高い順に並べます。読み込むと通常どおりシミュレーションできます。",
+    "play": "{count}個の編成をここで試す",
+    "again": "もう一度試す",
+    "stop": "中止",
+    "none": "このステージで試せるほかの編成がまだありません。先にシミュレーションか保存をしてください。",
+    "failed": "試せませんでした。もう一度お試しください。",
+    "from": "{stage}から"
+  },
+  "TranslatedNotice": {
+    "translated": "このページはブラウザで翻訳されています。Gakumas Toolsには{language}版があり、ゲーム内と同じ名前で表示されます。",
+    "open": "{language}で開く",
+    "dismiss": "閉じる"
+  },
+  "SupportCardPage": {
+    "back": "サポートカード一覧",
+    "listNote": "サポートカードを詳細画面のとおりに、読み取ったレベルで載せています。ゲーム内で読み取ったものから順次追加します。",
+    "skillCardSupport": "スキルカードサポート",
+    "events": "サポートイベント",
+    "abilities": "サポートアビリティ",
+    "readAt": "Lv{level}・上限解放{limitBreak}回で読み取り",
+    "metaDescription": "{name}（{rarity}・{type}・{plan}）のサポートイベントとサポートアビリティ",
+    "metaTitle": "{name}の性能",
+    "types": {
+      "vocal": "ボーカル",
+      "dance": "ダンス",
+      "visual": "ビジュアル",
+      "assist": "アシスト"
+    }
   }
 }

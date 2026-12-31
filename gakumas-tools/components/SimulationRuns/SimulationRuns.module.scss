@@ -125,6 +125,32 @@
   text-align: center;
 }
 
+.rankIntro {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: tokens.$space-2;
+  margin: tokens.$space-1 0 tokens.$space-2;
+  padding: tokens.$space-3;
+  border-radius: tokens.$radius-md;
+  background-color: tokens.$fill-subtle;
+  color: tokens.$surface-ink-muted;
+  font-size: tokens.$text-xs;
+  text-align: center;
+}
+
+.rankProgress {
+  display: flex;
+  align-items: center;
+  gap: tokens.$space-2;
+  width: 100%;
+
+  > :first-child {
+    flex: 1;
+  }
+}
+
 .fifoNoteWarn {
   background-color: tokens.$warning-tint;
   color: tokens.$warning-ink;

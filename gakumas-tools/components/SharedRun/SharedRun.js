@@ -141,7 +141,7 @@ function SharedRun({ run: shared, ownRun = false }) {
             {STATS.filter((key) => stats[key] != null).map((key) => (
               <div key={key}>
                 <dt>{t(key)}</dt>
-                <dd>{Math.round(stats[key]).toLocaleString()}</dd>
+                <dd>{Math.round(stats[key]).toLocaleString("en-US")}</dd>
               </div>
             ))}
           </dl>

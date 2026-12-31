@@ -1,5 +1,6 @@
 import path from "path";
-import { readFileSync } from "fs";
+import { readdirSync, readFileSync } from "fs";
+import { createHash } from "crypto";
 import { createRequire } from "module";
 import createNextIntlPlugin from "next-intl/plugin";
 
@@ -25,6 +26,34 @@ const isDev = process.env.NODE_ENV !== "production";
 const SIMULATOR_UPDATED =
   readFileSync(new URL("./simulator/CHANGELOG.md", import.meta.url), "utf8")
     .match(/^## (\d{4}-\d{2}-\d{2})/m)?.[1] ?? "";
+
+// gk-img serves each image under its plain path for 5 days (max-age=432000),
+// so a replaced image kept its old art in Cloudflare and in browsers until
+// that ran out (91 per-idol icons, gk-img#58). Every gk-img URL carries this
+// hash of the source PNGs (names and bytes), which moves whenever an image is
+// added or replaced, so the new files are fetched fresh.
+function hashImages(dir) {
+  const hash = createHash("sha1");
+  const walk = (d) => {
+    for (const entry of readdirSync(d, { withFileTypes: true }).sort((a, b) =>
+      a.name < b.name ? -1 : a.name > b.name ? 1 : 0,
+    )) {
+      const full = path.join(d, entry.name);
+      if (entry.isDirectory()) walk(full);
+      else if (entry.name.endsWith(".png")) {
+        hash.update(path.relative(dir, full));
+        hash.update(readFileSync(full));
+      }
+    }
+  };
+  walk(dir);
+  return hash.digest("hex").slice(0, 10);
+}
+const GK_IMG_VERSION = gkImgBaseUrl
+  ? hashImages(
+      path.dirname(require.resolve("gakumas-images/package.json")) + "/images",
+    )
+  : "";
 
 const GOOGLE_ANALYTICS = [
   "https://*.googletagmanager.com",
@@ -155,7 +184,7 @@ const nextConfig = {
     // 4x CPU: first paint 2.0 s -> 0.95 s on a local build of the simulator).
     inlineCss: true,
   },
-  env: { SIMULATOR_UPDATED },
+  env: { SIMULATOR_UPDATED, NEXT_PUBLIC_GK_IMG_VERSION: GK_IMG_VERSION },
   output: "standalone",
   // Fonts read at runtime by the opengraph-image routes (utils/og.js).
   outputFileTracingIncludes: {

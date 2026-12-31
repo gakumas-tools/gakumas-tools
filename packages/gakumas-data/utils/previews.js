@@ -9,3 +9,4 @@ const ids = (type) =>
 export const PREVIEW_CARD_IDS = ids("skillCard");
 export const PREVIEW_ITEM_IDS = ids("pItem");
 export const PREVIEW_P_IDOL_IDS = ids("pIdol");
+export const PREVIEW_SUPPORT_CARD_IDS = ids("supportCard");

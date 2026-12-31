@@ -52,7 +52,7 @@ function MiniBoxPlot({ stats, xMin, xMax, highlight, ticks, target, reach }) {
   const q3X = pct(stats.q3);
   const maxX = pct(stats.max);
 
-  const fmt = (v) => Math.round(v).toLocaleString();
+  const fmt = (v) => Math.round(v).toLocaleString("en-US");
 
   const tooltip =
     tipOpen && tipPos && typeof document !== "undefined" ? (

@@ -5,6 +5,8 @@ import { SITE_URL, alternateLanguages, localePath } from "@/utils/localeUrls";
 import { pIdolPath } from "@/utils/pIdolReference";
 import { pIdolLabel } from "@/utils/simulationRun";
 import { stagePath, stageTurns } from "@/utils/stageReference";
+import { supportCardPath } from "@/utils/supportCardReference";
+import { shortName } from "@/utils/appManifest";
 import { formatStageNameText } from "@/utils/stages";
 
 const SITE_NAME = "Gakumas Tools";
@@ -31,24 +33,40 @@ export async function generateMetadataForTool(
   tool,
   locale,
   path,
-  { ownImage = false } = {},
+  { ownImage = false, extraDescription = "", section = "" } = {},
 ) {
   const t_meta = await getTranslations({ locale, namespace: "metadata" });
   const t_tools = await getTranslations({ locale, namespace: "tools" });
   // Optional SEO-specific strings; fall back to the UI title/description.
   const messages = await getMessages({ locale });
   const { metaTitle, metaDescription } = messages.tools?.[tool] ?? {};
+  // A page may add a line of its own (/dex/new: the newest day's names).
+  const extra = extraDescription ? `${extraDescription} ` : "";
   return buildMetadata({
     locale,
     path,
-    title: `${metaTitle ?? t_tools(`${tool}.title`)} - ${t_meta("title")}`,
+    // A page under the tool (one tab of it) leads with its own name, the
+    // words players search for: "サポートカード一覧 | P図鑑".
+    title: `${section ? `${section} | ` : ""}${
+      metaTitle ?? t_tools(`${tool}.title`)
+    } - ${t_meta("title")}`,
     description:
-      metaDescription ??
-      `${t_tools(`${tool}.description`)} - ${t_meta("description")}`,
-    ogDescription: metaDescription ?? t_tools(`${tool}.description`),
+      extra +
+      (metaDescription ??
+        `${t_tools(`${tool}.description`)} - ${t_meta("description")}`),
+    ogDescription: extra + (metaDescription ?? t_tools(`${tool}.description`)),
     twitterCard: "summary_large_image",
     ownImage,
   });
+}
+
+// The section name for a dex tab slug: its list ("サポートカード一覧") on a
+// reference list, the bare tab name on a tier list. Unknown slugs get "".
+export async function dexSectionTitle(locale, slug, { list = false } = {}) {
+  const t_dex = await getTranslations({ locale, namespace: "Dex" });
+  if (!t_dex.has(`tabs.${slug}`)) return "";
+  const category = t_dex(`tabs.${slug}`);
+  return list ? t_dex("listTitle", { category }) : category;
 }
 
 export async function generateMetadataForReference(entity, slug, locale) {
@@ -59,10 +77,14 @@ export async function generateMetadataForReference(entity, slug, locale) {
   const description =
     Descriptions.get(entity)?.replaceAll("\n", " ") ||
     t_page("metaDescription", { name: entity.name, category });
+  // A locale may word the title the way players search ("…の効果" in ja).
+  const titleName = t_page.has("metaTitle")
+    ? t_page("metaTitle", { name: entity.name })
+    : entity.name;
   return buildMetadata({
     locale,
     path: `/dex/reference/${slug}/${entity.id}`,
-    title: `${entity.name} | ${category} - ${t_meta("title")}`,
+    title: `${titleName} | ${category} - ${t_meta("title")}`,
     description,
     ogDescription: description,
     twitterCard: "summary_large_image",
@@ -89,10 +111,12 @@ export async function generateMetadataForPIdol(pIdol, locale) {
       ? t_stagePage("recommendedEffect", { effect: pIdol.recommendedEffect })
       : "",
   });
+  // As for cards: ja titles say "…の性能", the word players search with.
+  const titleName = t.has("metaTitle") ? t("metaTitle", { name }) : name;
   return buildMetadata({
     locale,
     path: pIdolPath(pIdol.id),
-    title: `${name} | ${t("category")} - ${t_meta("title")}`,
+    title: `${titleName} | ${t("category")} - ${t_meta("title")}`,
     description,
     ogDescription: description,
     twitterCard: "summary_large_image",
@@ -134,6 +158,30 @@ export async function generateMetadataForStage(stage, locale) {
       width: 1200,
       height: 630,
     },
+  });
+}
+
+// A support card's reference page: rarity, type and plan in the description.
+export async function generateMetadataForSupportCard(card, locale) {
+  const t_meta = await getTranslations({ locale, namespace: "metadata" });
+  const t_dex = await getTranslations({ locale, namespace: "Dex" });
+  const t = await getTranslations({ locale, namespace: "SupportCardPage" });
+  const description = t("metaDescription", {
+    name: card.name,
+    rarity: card.rarity,
+    type: t(`types.${card.type}`),
+    plan: t_dex(`plans.${card.plan}`),
+  });
+  const titleName = t.has("metaTitle")
+    ? t("metaTitle", { name: card.name })
+    : card.name;
+  return buildMetadata({
+    locale,
+    path: supportCardPath(card.id),
+    title: `${titleName} | ${t_dex("tabs.support-cards")} - ${t_meta("title")}`,
+    description,
+    ogDescription: description,
+    twitterCard: "summary",
   });
 }
 
@@ -244,6 +292,8 @@ function buildMetadata({
     metadataBase: new URL(SITE_URL),
     title,
     description,
+    manifest: `/api/manifest/${locale}`,
+    appleWebApp: { capable: true, title: shortName(title) },
     ...(url && {
       alternates: {
         canonical: url,

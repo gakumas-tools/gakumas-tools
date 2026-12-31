@@ -1,9 +1,16 @@
-import { PItems } from "gakumas-data";
+import { PItems, SkillCards } from "gakumas-data";
 import { DEFAULT_EFFECTS, S } from "../constants";
 import EngineComponent from "./EngineComponent";
 import { isPIdolPItemEffect } from "./BuffManager";
 import { shallowCopy, skillCardLogEntity, skillCardOf } from "../utils";
 import { normalizeEffect } from "../normalizeEffect";
+
+// An effect a support card's play registered (夏夜に咲く思い出+).
+export function isSupportCardEffect(effect) {
+  const source = effect.source;
+  if (source?.type !== "skillCardEffect") return false;
+  return SkillCards.getById(source.id)?.sourceType === "support";
+}
 
 function anyHasConditions(effects) {
   for (let i = 0; i < effects.length; i++) {
@@ -146,15 +153,24 @@ export default class EffectManager extends EngineComponent {
     phase,
     conditionState,
     registeredBefore = state[S.effects].length,
+    only = null,
   ) {
-    if (!this.registeredPhases.has(phase)) return;
+    // phase may list several phases that fire as one, in registration order.
+    const phases = Array.isArray(phase) ? phase : null;
+    if (phases) {
+      if (!phases.some((p) => this.registeredPhases.has(p))) return;
+      phase = phases[0];
+    } else if (!this.registeredPhases.has(phase)) return;
+    const inPhase = phases
+      ? (effect) => phases.includes(effect.phase)
+      : (effect) => effect.phase === phase;
 
     // Fast path: no active effect matches this phase — skip the phase
     // save/restore dance and the effectsByGroup allocation entirely.
     const effectList = state[S.effects];
     let anyMatch = false;
     for (let i = 0; i < registeredBefore; i++) {
-      if (effectList[i].phase === phase) {
+      if (inPhase(effectList[i]) && (!only || only(effectList[i]))) {
         anyMatch = true;
         break;
       }
@@ -175,7 +191,8 @@ export default class EffectManager extends EngineComponent {
     let grouped = false;
     for (let i = 0; i < registeredBefore; i++) {
       const effect = effectList[i];
-      if (effect.phase !== phase) continue;
+      if (!inPhase(effect)) continue;
+      if (only && !only(effect)) continue;
       // Phase target filter: at:phase[rule] — fires only when the source
       // card (state.usedCard) matches the target rule.
       if (effect.filter) {

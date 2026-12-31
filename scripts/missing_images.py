@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """List released entries that have no image yet: skill cards, P-items and P-drinks without an
-icon or details PNG, and p-idols without a portrait. Released means neither the entry nor, for a
+icon or details PNG, support cards without an icon, and p-idols without a portrait. Released means neither the entry nor, for a
 + row, its base is in hidden.js's HIDDEN_ lists (previews have no images until their Update).
 Run from the gakumas-tools checkout root. Exits 1 when anything is missing.
 
@@ -19,6 +19,7 @@ TYPES = [
     ("p_items.csv", "pItems", True, "HIDDEN_ITEM_IDS"),
     ("p_drinks.csv", "pDrinks", True, None),
     ("p_idols.csv", "pIdols", False, "HIDDEN_P_IDOL_IDS"),
+    ("support_cards.csv", "supportCards", False, None),
 ]
 
 
@@ -59,13 +60,17 @@ def main():
             if id_ < since or id_ in skip or (name.endswith("+") and by_name.get(name[:-1]) in skip):
                 continue
             if not details:
-                if not has(base, id_):
+                if has(base, id_):
+                    pass
+                elif folder == "pIdols":
                     portraits.append(str(id_))
+                else:
+                    entries.append(f"{folder} {id_} {name}: no icon")
                 continue
             kinds = [k for k in ("icons", "details") if not has(os.path.join(base, k), id_)]
             if kinds:
                 entries.append(f"{folder} {id_} {name}: no {' or '.join(kinds)}")
-    print("\n".join(entries) if entries else "every released card, item and drink has its images")
+    print("\n".join(entries) if entries else "every released card, item, drink and support card has its images")
     if portraits:
         print(f"p-idol portraits missing: {', '.join(portraits)}")
     if entries or portraits:
