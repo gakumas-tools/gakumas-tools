@@ -5,6 +5,7 @@ import { examPaths } from "@/utils/examReference";
 import { pIdolPaths } from "@/utils/pIdolReference";
 import { referencePaths } from "@/utils/referenceEntities";
 import { stagePaths } from "@/utils/stageReference";
+import { supportCardPaths } from "@/utils/supportCardReference";
 
 const PATHS = [
   "/",
@@ -18,11 +19,13 @@ const PATHS = [
   "/dex/reference/skill-cards",
   "/dex/reference/p-items",
   "/dex/reference/p-drinks",
+  "/dex/reference/support-cards",
   "/dex/reference/stages",
   "/dex/tier-list/skill-cards",
   "/dex/tier-list/p-items",
   "/dex/tier-list/p-drinks",
   "/dex/tier-list/p-idols",
+  "/dex/tier-list/support-cards",
   "/dex/collection/p-idols",
   "/memories",
   "/simulator",
@@ -38,6 +41,7 @@ export default function sitemap() {
     ...(EVENTS_RELEASED ? EVENTS : []).map((event) => `/events/${event.id}`),
     ...referencePaths(),
     ...pIdolPaths(),
+    ...supportCardPaths(),
     ...stagePaths(),
     ...examPaths(),
   ].flatMap((path) =>

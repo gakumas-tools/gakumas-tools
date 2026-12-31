@@ -26,6 +26,7 @@ import {
 } from "./ingameFixtures.mjs";
 
 const FIXTURES = [
+  "produce-exam-mao-hif-r1-477-to-turn7",
   "training-lesson-perfect-stop",
   "training-exam-impression",
   "training-exam-motivation",
@@ -113,6 +114,9 @@ const FIXTURES = [
   "produce-exam-kanae-g1868-midterm-exam10",
   "produce-exam-kanae-g1868-final-exam11",
   "produce-exam-kanae-g1877-final-exam15",
+  "produce-exam-saki-g2286-tops-s1-exam16",
+  "produce-exam-saki-g2300-tops3-skip-exam16",
+  "produce-exam-saki-g2300-tops3-plus3-to-turn4",
   "produce-exam-misuzu-g1729-midterm-exam13",
   "produce-exam-sumika-g1367-midterm-exam12",
   "produce-exam-saki-hif-r2-ranked-to-turn2",
@@ -141,8 +145,11 @@ const FIXTURES = [
   "produce-exam-kotone-hif-r1-to-turn1-play3",
   "produce-exam-lilja-hif-r2-to-turn1-play3",
   "produce-exam-lilja-hif-r2-to-turn2-play1",
+  "produce-exam-lilja-hif-r2-to-turn6",
   "produce-exam-saki-gr-hif-r1-to-turn2",
   "produce-exam-saki-gr-hif-r1-to-turn3-play1",
+  "produce-exam-sena-hif-r1-ranked-to-turn6-play2",
+  "produce-exam-sena-hif-r1-ranked-to-turn10",
   "produce-exam-saki-gr-hif-r2-to-turn2-play1",
   "produce-exam-lilja-hif-r1-to-turn2-play5",
   "produce-exam-saki-wf-hif-r2-to-turn3-play3",
@@ -152,7 +159,11 @@ const FIXTURES = [
   "produce-exam-lilja-hif-r1-to-turn2-play8",
   "produce-exam-temari-hif-r1-i632-to-turn5-play2",
   "produce-exam-temari-hif-r1-motibe-to-turn6",
+  "produce-exam-temari-hif-r1-ranked-to-turn4-play3",
   "produce-exam-temari-hif-r2-i632-to-turn4-play2",
+  "produce-exam-temari-hif-r2-ranked-to-turn8-play2",
+  "produce-exam-temari-hif-r2-growth-to-turn8",
+  "produce-exam-temari-hif-r2-habataki-to-turn8",
   "produce-exam-saki-hif-r1-i634-to-turn2-play1",
   "produce-exam-saki-hif-r2-i634-to-turn1-play1",
   "produce-exam-saki-hif-r1-i694-to-turn4",
@@ -165,9 +176,24 @@ const FIXTURES = [
   "produce-exam-saki-hif-r2-i635-to-turn1",
   "produce-exam-misuzu-hif-r2-i695-to-turn2-play1",
   "produce-exam-misuzu-hif-r1-i695-to-turn2-play3",
+  "produce-exam-misuzu-hif-r1-i695-to-turn2-play2",
+  "produce-exam-kotone-hif-r1-exam-start",
+  "produce-exam-kotone-hif-r2-exam-start",
+  "produce-exam-lilja-hif-r1-exam-start",
+  "produce-exam-tsubame-hif-r2-ranked-to-turn7",
+  "produce-exam-ume-hif-r2-daydream-to-turn13",
   "produce-exam-saki-hif-r1-lip-to-turn7",
   "produce-exam-saki-hif-r1-lip-to-turn9",
   "produce-exam-sena-hif-r1-yume-to-turn2",
+  "produce-exam-ume-hif-r2-daydream-to-turn11",
+  "produce-exam-ume-hif-r1-ranked-to-end",
+  "produce-exam-ume-hif-r35-ranked-to-turn6",
+  "produce-exam-ume-hif-r35-ranked-to-turn7",
+  "produce-exam-china-hif-r1-ranked-to-turn9",
+  "produce-exam-ume-hif-r35-seijo-to-turn4",
+  "produce-exam-lilja-hif-r1-l10-to-turn4",
+  "produce-exam-lilja-hif-r2-l11-to-turn4",
+  "produce-exam-temari-hif-r2-19607",
 ];
 
 // Captures of a produce exam that has a ProduceExams row replay through
@@ -491,6 +517,28 @@ function holdAsCaptured(hold, onHold) {
   };
 }
 
+// useFree: { selectedIds }, the cards a 使用準備 played (高みへ羽ばたく一番星:
+// 「…」を使用準備), picked by id from the piles the engine offers.
+function useFreeAsCaptured(useFree, onUse) {
+  return {
+    pickCardsToUseFree(state, cards, num = 1) {
+      assert.ok(useFree, "used a card the capture didn't");
+      const ids = useFree.selectedIds;
+      assert.ok(ids.length <= num, `used ${ids.length} of ${num}`);
+      const choices = [];
+      for (const id of ids) {
+        const open = cards
+          .map((c, i) => i)
+          .filter((i) => !choices.includes(i) && isFixtureCard(state[S.cardMap][cards[i]], id));
+        assert.ok(open.length > 0, `no ${id} to use`);
+        choices.push(open[0]);
+      }
+      onUse();
+      return choices;
+    },
+  };
+}
+
 // grow.selectedIds: the cards a pick grows (恩に報いる一番星: 「…」を成長 for
 // each card the player chose, up to 2), by id, in the order the ログ lists
 // them. The pick can come at a turn's start, so it is answered on the action
@@ -568,6 +616,42 @@ function toHandAsCaptured(toHand, onMove) {
   return movedAsCaptured("pickCardsToMoveToHand", "the hand", toHand, onMove);
 }
 
+// removedFrom: the pile each random 除外 of the action takes its card from
+// (止められない想い: ランダムな山札か捨札の眠気を除外に移動; the ログ names it,
+// 「眠気」を山札から1枚除外に移動), in order: "deck", "discard" or "hand".
+// The engine's random pick is answered with a copy from that pile. Returns
+// the undo, which also checks every captured removal happened.
+const REMOVE_PILES = { deck: S.deckCards, discard: S.discardedCards, hand: S.handCards };
+function removeAsCaptured(engine, removedFrom, turn) {
+  if (!removedFrom) return () => {};
+  const manager = engine.cardManager;
+  const remove = manager.removeCardByTarget;
+  let removes = 0;
+  manager.removeCardByTarget = function (s, targetRule) {
+    const name = removedFrom[removes++];
+    const pile = REMOVE_PILES[name];
+    assert.ok(pile, `turn ${turn}: random 除外 ${removes} not captured (${name})`);
+    const strategy = engine.strategy;
+    const had = Object.hasOwn(strategy, "pickRandomCard");
+    const pick = strategy.pickRandomCard;
+    strategy.pickRandomCard = (st, cards) => {
+      const at = cards.findIndex((c) => st[pile].includes(c));
+      assert.ok(at >= 0, `turn ${turn}: nothing to 除外 from the ${name}`);
+      return at;
+    };
+    try {
+      return remove.call(this, s, targetRule);
+    } finally {
+      if (had) strategy.pickRandomCard = pick;
+      else delete strategy.pickRandomCard;
+    }
+  };
+  return () => {
+    delete manager.removeCardByTarget;
+    assert.equal(removes, removedFrom.length, `turn ${turn}: random 除外 from a pile`);
+  };
+}
+
 function replay(capture, play) {
   const engine = createEngine(capture, play);
   const initialState = engine.getInitialState();
@@ -628,10 +712,14 @@ function replay(capture, play) {
     }
     let grows = 0;
     const onGrow = () => grows++;
+    let freeUses = 0;
+    const onUseFree = () => freeUses++;
+    const unremove = removeAsCaptured(engine, action.removedFrom, turn);
     if (action.skip) {
       engine.strategy = {
         ...holdAsCaptured(undefined, () => {}),
         ...growAsCaptured(action.grow, onGrow),
+        ...useFreeAsCaptured(action.useFree, onUseFree),
         ...toTopAsCaptured(undefined, () => {}),
         ...toHandAsCaptured(undefined, () => {}),
       };
@@ -642,8 +730,10 @@ function replay(capture, play) {
         engine.effectManager.triggerEffects(state, pDrink.actions);
       }
       state = engine.endTurn(state);
+      unremove();
       assert.equal(state[S.turnsElapsed], action.turnsElapsed ?? turn);
       assert.equal(grows, action.grow ? 1 : 0, `turn ${turn} grow picks`);
+      assert.equal(freeUses, action.useFree ? 1 : 0, `turn ${turn} 使用準備 picks`);
       for (const [field, value] of Object.entries(action.expected)) {
         assert.equal(state[S[field]], value, `turn ${turn} ${field} (skip)`);
       }
@@ -747,6 +837,7 @@ function replay(capture, play) {
         heldCard = held;
       }),
       ...growAsCaptured(action.grow, onGrow),
+      ...useFreeAsCaptured(action.useFree, onUseFree),
       ...toTopAsCaptured(action.toTop, () => toTops++),
       ...toHandAsCaptured(action.toHand, () => toHands++),
     };
@@ -864,10 +955,22 @@ function replay(capture, play) {
         placed = true;
       }
     }
+    // scoreBeforeTurnEnd: the score the HUD showed after the play, before
+    // the turn-end effects (好印象 and the like) add theirs. The play may end
+    // the turn itself, so it's read as the turn starts to end.
+    let scoreBeforeTurnEnd;
+    const turnEnd = engine.turnManager.endTurn;
+    if (action.scoreBeforeTurnEnd != null) {
+      engine.turnManager.endTurn = function (s) {
+        scoreBeforeTurnEnd ??= s[S.score];
+        return turnEnd.call(this, s);
+      };
+    }
     assert.ok(engine.isCardUsable(state, card), `turn ${turn}: usable`);
     try {
       state = engine.useCard(state, card);
     } finally {
+      if (action.scoreBeforeTurnEnd != null) delete engine.turnManager.endTurn;
       if (recycle) delete engine.cardManager.recycleDiscards;
       if (action.movedCardIds) {
         delete engine.cardManager.moveToTopOfDeckByTarget;
@@ -875,11 +978,20 @@ function replay(capture, play) {
       }
       if (discardHand) delete engine.cardManager.discardHand;
     }
+    unremove();
     assert.ok(!action.nextTurnDraw || placed, `turn ${turn}: the turn ended, for nextTurnDraw`);
     assert.equal(moves, action.movedCardIds?.length ?? 0, `turn ${turn}: random moves to the 山札 top`);
+    if (action.scoreBeforeTurnEnd != null) {
+      assert.equal(
+        scoreBeforeTurnEnd ?? state[S.score],
+        action.scoreBeforeTurnEnd,
+        `turn ${turn} score before turn end (${action.capture})`,
+      );
+    }
 
     assert.equal(holds, action.hold ? heldIds(action.hold).length : 0);
     assert.equal(grows, action.grow ? 1 : 0, `turn ${turn} grow picks`);
+    assert.equal(freeUses, action.useFree ? 1 : 0, `turn ${turn} 使用準備 picks`);
     assert.equal(toTops, action.toTop ? 1 : 0, `turn ${turn} picks to the 山札 top`);
     assert.equal(toHands, action.toHand ? 1 : 0, `turn ${turn} picks to the hand`);
     assert.equal(state[S.turnsElapsed], action.turnsElapsed ?? turn, `action ${turn} turnsElapsed`);

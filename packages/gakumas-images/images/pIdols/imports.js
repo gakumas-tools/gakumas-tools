@@ -165,6 +165,9 @@ import image_167 from "./167.png";
 import image_168 from "./168.png";
 import image_169 from "./169.png";
 import image_170 from "./170.png";
+import image_171 from "./171.png";
+import image_173 from "./173.png";
+import image_174 from "./174.png";
 
 const IMAGES = {
   '1': image_1,
@@ -334,6 +337,9 @@ const IMAGES = {
   '168': image_168,
   '169': image_169,
   '170': image_170,
+  '171': image_171,
+  '173': image_173,
+  '174': image_174,
 };
 
 export default IMAGES;

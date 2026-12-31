@@ -49,6 +49,7 @@ function DexCategoryLayoutInner({
           options={options}
           selected={currentTab}
           onChange={handleTabChange}
+          wrap
         />
       </div>
     </div>

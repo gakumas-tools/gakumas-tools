@@ -55,6 +55,10 @@ function EntityIcon({
           fill
           sizes="64px"
           draggable={false}
+          // Card 1's icon is a portrait; the rest are square tiles.
+          style={
+            entity._type === "supportCard" ? { objectFit: "cover" } : undefined
+          }
         />
         {showTier && type == EntityTypes.SKILL_CARD && (
           <TierIndicator skillCard={entity} />

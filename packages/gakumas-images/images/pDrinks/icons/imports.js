@@ -26,6 +26,12 @@ import image_25 from "./25.png";
 import image_26 from "./26.png";
 import image_27 from "./27.png";
 import image_28 from "./28.png";
+import image_29 from "./29.png";
+import image_30 from "./30.png";
+import image_31 from "./31.png";
+import image_32 from "./32.png";
+import image_33 from "./33.png";
+import image_34 from "./34.png";
 
 const IMAGES = {
   '1': image_1,
@@ -56,6 +62,12 @@ const IMAGES = {
   '26': image_26,
   '27': image_27,
   '28': image_28,
+  '29': image_29,
+  '30': image_30,
+  '31': image_31,
+  '32': image_32,
+  '33': image_33,
+  '34': image_34,
 };
 
 export default IMAGES;

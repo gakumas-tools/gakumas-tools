@@ -48,7 +48,7 @@
     },
     "tierList": {
       "title": "ティア表",
-      "description": "スキルカード・Pアイテム・Pドリンク・Pアイドルのティア表を作成する"
+      "description": "スキルカード・Pアイテム・Pドリンク・Pアイドル・サポートカードのティア表を作成する"
     },
     "memoryCalculator": {
       "title": "メモリー生成確率計算機",
@@ -80,7 +80,8 @@
     },
     "whatsNew": {
       "title": "新着",
-      "description": "日ごとにサイトへ追加されたスキルカード・Pアイテム・Pアイドル・ステージ"
+      "description": "日ごとにサイトへ追加されたスキルカード・Pアイテム・Pアイドル・ステージ",
+      "metaTitle": "新着カード・Pアイドル一覧（新しいスキルカード・Pアイテム・ステージ）"
     }
   },
   "NavbarMenu": {
@@ -210,10 +211,11 @@
       "support-cards": "サポートカード",
       "stages": "ステージ"
     },
+    "listTitle": "{category}一覧",
     "categories": {
       "reference": {
         "title": "図鑑",
-        "description": "スキルカード・Pアイテム・Pドリンクの情報を表示する"
+        "description": "スキルカード・Pアイテム・Pドリンク・サポートカード・ステージの情報を表示する"
       },
       "collection": {
         "title": "コレクション",
@@ -674,7 +676,7 @@
     "composeHint": "合成先のメモリーを選ぶと、そのメモリーのスキルカード1枚を候補の1枚と入れ替える組み合わせをすべて試します。ほかのメモリーとPアイテムはロックされます。カスタムしたスキルカードは入れ替えられず、合成に使用するメモリーのカスタムしたスキルカードは候補になりません。選んだ合成先をもう一度タップすると元に戻ります。",
     "composeTarget": "合成先",
     "composeMemory": "メモリー{number}",
-    "composeCandidateHint": "合成に使用するメモリーのスキルカードを、カスタムなしで追加してください。"
+    "composeCandidateHint": "合成に使用できるメモリーごとに、ゲームで「候補」と表示されるスキルカード1枚を、カスタムなしで追加してください。"
   },
   "SimulatorLoadoutImporterModal": {
     "title": "スクリーンショットから編成を読み込み",
@@ -703,6 +705,7 @@
     "copy": "コピー",
     "copied": "コピーしました",
     "copyThisLink": "このリンクをコピーしてください:",
+    "creditMe": "この編成がステージのページに載ったとき、シェアした人として名前を表示する（{name}）",
     "resultTitle": "この結果を共有",
     "resultHelp": "この編成とスコアを誰でも開けるリンクにして、比較タブに保存します。",
     "signInToShareResult": "結果のリンクを作ってステージの「みんなのラン」に載せるには、ログインが必要です。",
@@ -802,7 +805,8 @@
     "unlistFromStage": "ステージのページから外す",
     "listed": "掲載中",
     "listFailed": "掲載の変更に失敗しました",
-    "reachTitle": "目標スコア{target}に到達した試行の割合"
+    "reachTitle": "目標スコア{target}に到達した試行の割合",
+    "onStage": "このステージ"
   },
   "SharedRun": {
     "untitled": "共有された編成",
@@ -834,10 +838,12 @@
     "empty": "最近、このステージで十分な人数に開かれた編成リンクはありません。",
     "openers": "{count}人が開きました",
     "openersMore": "{count}人以上が開きました",
+    "sharedBy": "{name}さんがシェア",
+    "sharedByPlayer": "プレイヤーがシェア",
     "openSimulator": "シミュレーターで開く",
     "loading": "読み込み中…",
     "failed": "シェアされた編成を読み込めませんでした。",
-    "about": "このステージのシミュレーターリンクのうち、過去{days}日間に{count}人以上が開いたものを、開いた人数順に表示しています。名前は表示されません。"
+    "about": "このステージのシミュレーターリンクのうち、過去{days}日間に{count}人以上が開いたものを、開いた人数順に表示しています。ログインしてリンクを作り、名前の表示を選んだプレイヤーの名前が表示されます。"
   },
   "SharedRunsBrowse": {
     "title": "みんなのラン",
@@ -1184,7 +1190,9 @@
     "back": "{category}一覧",
     "open": "ページを開く",
     "customizations": "カスタマイズ",
-    "usedWith": "一緒に使われているもの"
+    "usedWith": "一緒に使われているもの",
+    "metaTitle": "{name}の効果",
+    "fromSupportCard": "サポートカード：{name}"
   },
   "PIdolPage": {
     "category": "Pアイドル",
@@ -1197,7 +1205,8 @@
     "top100Link": "{idol}のH.I.F上位100人の編成",
     "others": "{idol}のほかのPアイドル",
     "metaDescription": "{name}：{rarity}・{plan}のPアイドル。{effect}。固有スキルカードとPアイテム、アイドルへの道のステージ、ほかのPアイドル。",
-    "mostUsed": "このPアイドルでよく使われているもの"
+    "mostUsed": "このPアイドルでよく使われているもの",
+    "metaTitle": "{name}の性能・スキルカード・Pアイテム"
   },
   "StagePage": {
     "turnsTotal": "{n}ターン",
@@ -1355,12 +1364,44 @@
       "pItems": "Pアイテム{n}件",
       "stages": "ステージ{n}件"
     },
-    "previewsAmong": "（うち{n}件は発表済み・ゲーム未実装）"
+    "previewsAmong": "（うち{n}件は発表済み・ゲーム未実装）",
+    "heading": "新着カード・Pアイドル",
+    "metaNewest": "最新：{names}。"
   },
   "StageLesson": {
     "clearScore": "CLEAR",
     "perfectScore": "PERFECT",
     "bonusPercent": "パラメータボーナス(%)",
     "note": "レッスン画面のとおりにCLEARとPERFECTを入力してください（PERFECTがなければ空欄）。最後の目標に届くと、ターンが残っていてもレッスンは終わります。パラメータボーナスはプロデュース画面のそのパラメータの%です。"
+  },
+  "RankOnStage": {
+    "about": "保存した編成と最近の編成を、そのままこのステージで{runs}回ずつ試し、平均の高い順に並べます。読み込むと通常どおりシミュレーションできます。",
+    "play": "{count}個の編成をここで試す",
+    "again": "もう一度試す",
+    "stop": "中止",
+    "none": "このステージで試せるほかの編成がまだありません。先にシミュレーションか保存をしてください。",
+    "failed": "試せませんでした。もう一度お試しください。",
+    "from": "{stage}から"
+  },
+  "TranslatedNotice": {
+    "translated": "このページはブラウザで翻訳されています。Gakumas Toolsには{language}版があり、ゲーム内と同じ名前で表示されます。",
+    "open": "{language}で開く",
+    "dismiss": "閉じる"
+  },
+  "SupportCardPage": {
+    "back": "サポートカード一覧",
+    "listNote": "サポートカードを詳細画面のとおりに、読み取ったレベルで載せています。ゲーム内で読み取ったものから順次追加します。",
+    "skillCardSupport": "スキルカードサポート",
+    "events": "サポートイベント",
+    "abilities": "サポートアビリティ",
+    "readAt": "Lv{level}・上限解放{limitBreak}回で読み取り",
+    "metaDescription": "{name}（{rarity}・{type}・{plan}）のサポートイベントとサポートアビリティ",
+    "metaTitle": "{name}の性能",
+    "types": {
+      "vocal": "ボーカル",
+      "dance": "ダンス",
+      "visual": "ビジュアル",
+      "assist": "アシスト"
+    }
   }
 }

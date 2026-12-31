@@ -40,7 +40,7 @@
     },
     "tierList": {
       "title": "梯队表",
-      "description": "为技能卡、P 道具、P 饮料或 P 偶像创建梯队表"
+      "description": "为技能卡、P 道具、P 饮料、P 偶像或支援卡创建梯队表"
     },
     "memoryCalculator": {
       "title": "回忆计算器",
@@ -202,10 +202,11 @@
       "support-cards": "支援卡",
       "stages": "舞台"
     },
+    "listTitle": "{category}一览",
     "categories": {
       "reference": {
         "title": "图鉴",
-        "description": "查看技能卡、P 道具与 P 饮料信息"
+        "description": "查看技能卡、P 道具、P 饮料、支援卡与舞台信息"
       },
       "collection": {
         "title": "收集册",
@@ -666,7 +667,7 @@
     "composeHint": "选择合成目标回忆（合成先）后，模拟器会尝试把其中1张技能卡换成1张候补（候補）的所有组合。另一份回忆和P道具会被锁定。自定义过的技能卡不能被替换，素材回忆中自定义过的技能卡也不会成为候补。再次点击所选回忆即可恢复。",
     "composeTarget": "合成目标",
     "composeMemory": "回忆卡 {number}",
-    "composeCandidateHint": "请添加作为素材的回忆中的技能卡（不含自定义）。"
+    "composeCandidateHint": "请为每份可用作素材的回忆，添加游戏中标有「候補」的那1张技能卡（不含自定义）。"
   },
   "SimulatorLoadoutImporterModal": {
     "title": "从截图导入编组",
@@ -695,6 +696,7 @@
     "copy": "复制",
     "copied": "已复制",
     "copyThisLink": "请复制此链接：",
+    "creditMe": "此编成展示在关卡页面时，以分享者身份显示我的名字（{name}）",
     "resultTitle": "分享此结果",
     "resultHelp": "将此编成及其分数生成任何人都能打开的链接，并保存到比较页。",
     "signInToShareResult": "要生成结果链接并展示在舞台的“大家的记录”中，需要登录。",
@@ -794,7 +796,8 @@
     "unlistFromStage": "从舞台页面移除",
     "listed": "展示中",
     "listFailed": "无法更改展示设置",
-    "reachTitle": "达到目标分数{target}的模拟比例"
+    "reachTitle": "达到目标分数{target}的模拟比例",
+    "onStage": "此关卡"
   },
   "SharedRun": {
     "untitled": "分享的编组",
@@ -826,10 +829,12 @@
     "empty": "最近没有被足够多玩家打开的此关卡编成链接。",
     "openers": "{count}名玩家打开过",
     "openersMore": "{count}名以上玩家打开过",
+    "sharedBy": "由 {name} 分享",
+    "sharedByPlayer": "由一名玩家分享",
     "openSimulator": "在模拟器中打开",
     "loading": "加载中…",
     "failed": "无法加载分享的编成。",
-    "about": "此关卡的模拟器链接中，过去{days}天内被{count}名以上不同玩家打开的，按打开人数排序。不显示名字。"
+    "about": "此关卡的模拟器链接中，过去{days}天内被{count}名以上不同玩家打开的，按打开人数排序。若创建并分享链接的玩家已登录并选择署名，会显示其名字。"
   },
   "SharedRunsBrowse": {
     "title": "大家的记录",
@@ -1176,7 +1181,8 @@
     "back": "全部{category}",
     "open": "打开页面",
     "customizations": "自定义",
-    "usedWith": "搭配使用"
+    "usedWith": "搭配使用",
+    "fromSupportCard": "支援卡：{name}"
   },
   "PIdolPage": {
     "category": "P 偶像",
@@ -1354,5 +1360,34 @@
     "perfectScore": "PERFECT",
     "bonusPercent": "属性加成(%)",
     "note": "按课程画面输入CLEAR和PERFECT（没有PERFECT则留空），达到最后一个目标时课程即结束，即使还有剩余回合。属性加成为培育画面上该属性的%。"
+  },
+  "RankOnStage": {
+    "about": "将你保存的和最近的配置按原样在此关卡各模拟{runs}次，按平均分从高到低排列。载入后可照常完整模拟。",
+    "play": "在此模拟{count}个配置",
+    "again": "再模拟一次",
+    "stop": "停止",
+    "none": "还没有可在此关卡模拟的其他配置：请先模拟或保存一些。",
+    "failed": "模拟失败，请重试。",
+    "from": "来自 {stage}"
+  },
+  "TranslatedNotice": {
+    "translated": "您的浏览器正在翻译此页面。Gakumas Tools 有{language}版本，使用游戏中的名称。",
+    "open": "以{language}打开",
+    "dismiss": "关闭"
+  },
+  "SupportCardPage": {
+    "back": "所有支援卡",
+    "listNote": "按详情画面显示的内容收录支援卡，等级为读取时的等级。在游戏中读取后陆续添加。",
+    "skillCardSupport": "技能卡支援",
+    "events": "支援事件",
+    "abilities": "支援能力",
+    "readAt": "读取于 Lv{level}，突破 {limitBreak} 次",
+    "metaDescription": "{name}：{rarity} {type}支援卡（{plan}）的事件与能力",
+    "types": {
+      "vocal": "歌唱",
+      "dance": "舞蹈",
+      "visual": "形象",
+      "assist": "辅助"
+    }
   }
 }

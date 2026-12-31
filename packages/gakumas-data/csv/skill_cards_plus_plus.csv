@@ -35,3 +35,18 @@ id,name,availableCustomizations,rarity,type,plan,unlockPlv,upgraded,unique,sourc
 59,リスタート++,,R,mental,logic,1,TRUE,FALSE,produce,,FALSE,,cost-=2,genki+=2; goodImpressionTurns+=4,,
 383,スターライト++,,R,active,anomaly,1,TRUE,FALSE,produce,,FALSE,,cost-=5,setStance(strength); score+=18,,
 179,トキメキ++,,SSR,mental,logic,42,TRUE,TRUE,produce,,FALSE,,cost-=8,goodImpressionTurns+=10; motivation+=7,1,
+29,準備運動++,,R,active,sense,1,TRUE,FALSE,produce,,FALSE,,cost-=3,score+=10; concentration+=3,,
+399,きらきら紙吹雪++,,SR,active,logic,57,TRUE,TRUE,produce,,FALSE,,motivation-=2,score+=genki*1.3; at:turn { drawCard(2); limit:1 },,
+715,成長痛++,,SR,mental,logic,57,TRUE,TRUE,produce,,FALSE,,cost-=4,genki+=3; motivation+=4; goodImpressionTurns+=5; cardUsesRemaining+=1; addCardToDeck(23),,
+291,幸せのおまじない++,,R,mental,logic,46,TRUE,FALSE,produce,,FALSE,,cost-=7,goodImpressionTurns+=9,1,
+778,びしっとキメ顔++,,SSR,active,logic,79,TRUE,TRUE,produce,,FALSE,@usable if:goodImpressionTurns>=10,cost-=5,"setGoodImpressionTurnsEffectBuff(2.7,4); @trigger at:goodImpressionTurnsIncreased { if:isDirectEffect { score+=goodImpressionTurns*1.3 }; ttl:4 }",1,
+697,がむしゃら++,,R,active,logic,52,TRUE,FALSE,produce,,FALSE,,cost-=1,genki+=2; motivation+=3; if:countCards[!removed & T]>=2 { score+=genki*0.5 },1,
+800,あたしがいるよ++,,SSR,mental,logic,1,TRUE,TRUE,pIdol,136,FALSE,,cost-=3,genki+=2; motivation+=3; at:startOfTurn { if:genki==0 { genki+=consumedGenki*0.8 }; limit:3 },1,
+365,ほかほか焼き芋++,,SSR,mental,logic,1,TRUE,TRUE,support,,FALSE,,cost-=3,genki+=7; motivation+=5; if:genki>=30 { goodImpressionTurns+=4 },1,
+295,スポットライト++,,SR,mental,sense,49,TRUE,FALSE,produce,,FALSE,,stamina-=3,genki+=9; goodConditionTurns+=7; at:turn { drawCard(2); limit:1 }; at:turn { drawCard; limit:1; delay:1 },,
+145,成就++,,SSR,active,sense,41,TRUE,TRUE,produce,,FALSE,,cost-=9,goodConditionTurns+=7; at:turn { score+=44; limit:1 },1,
+547,セッティング++,,R,mental,anomaly,47,TRUE,TRUE,produce,,FALSE,if:fullPowerCharge>=5,cost-=0,fullPowerCharge+=5; at:turn { target:hand { g.score+=8 }; limit:1 }; genki+=3,1,
+774,エンターテイナー++,"27,2",SSR,active,anomaly,77,TRUE,TRUE,produce,,FALSE,,stamina-=5,setStance(strength); score+=15,,at:stanceChanged { if:isDirectEffect & stanceChangedByDirectEffectTimes%3==2 { target:this { g.scoreTimes+=1; g.typedCost+=1 } }; limit:3 }
+780,羽ばたけ！++,"28,35",SSR,active,anomaly,80,TRUE,TRUE,produce,,FALSE,if:cumulativeFullPowerCharge>=5,fullPowerCharge-=4,holdThisCard; at:turn { fullPowerCharge+=4; limit:1 }; if:isFullPower { score+=8; score+=8; score+=8; score+=8; score+=8 },,at:afterCardUsed { if:usedCardBaseId==779 & isFullPower { target:this { g.score+=6 } } }
+155,テレビ出演++,,SSR,mental,free,5,TRUE,TRUE,produce,,FALSE,,cost-=1,genki+=8; halfCostTurns+=5,1,
+99,アイドル宣言++,,SR,mental,free,23,TRUE,TRUE,produce,,FALSE,,cost-=0,cardUsesRemaining+=1; drawCard(2); halfCostTurns+=2,1,

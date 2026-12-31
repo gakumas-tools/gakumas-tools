@@ -40,7 +40,7 @@
     },
     "tierList": {
       "title": "티어리스트",
-      "description": "스킬 카드・P아이템・P드링크・P아이돌의 티어리스트 만들기"
+      "description": "스킬 카드・P아이템・P드링크・P아이돌・서포트 카드의 티어리스트 만들기"
     },
     "memoryCalculator": {
       "title": "메모리 생성 확률 계산기",
@@ -202,10 +202,11 @@
       "support-cards": "서포트 카드",
       "stages": "스테이지"
     },
+    "listTitle": "{category} 목록",
     "categories": {
       "reference": {
         "title": "도감",
-        "description": "스킬 카드・P아이템・P드링크 정보 보기"
+        "description": "스킬 카드・P아이템・P드링크・서포트 카드・스테이지 정보 보기"
       },
       "collection": {
         "title": "컬렉션",
@@ -666,7 +667,7 @@
     "composeHint": "합성할 메모리(合成先)를 고르면, 그 메모리의 스킬 카드 1장을 후보(候補) 1장과 바꾸는 모든 경우를 시험합니다. 다른 메모리와 P아이템은 잠깁니다. 커스텀한 스킬 카드는 바꿀 수 없고, 재료 메모리의 커스텀한 스킬 카드는 후보가 되지 않습니다. 고른 메모리를 다시 탭하면 원래대로 돌아갑니다.",
     "composeTarget": "합성할 메모리",
     "composeMemory": "메모리 {number}",
-    "composeCandidateHint": "재료로 쓸 메모리의 스킬 카드를 커스텀 없이 추가하세요."
+    "composeCandidateHint": "재료로 쓸 수 있는 메모리마다 게임에서 「候補」로 표시되는 스킬 카드 1장을 커스텀 없이 추가하세요."
   },
   "SimulatorLoadoutImporterModal": {
     "title": "스크린샷에서 편성 불러오기",
@@ -695,6 +696,7 @@
     "copy": "복사",
     "copied": "복사했습니다",
     "copyThisLink": "이 링크를 복사하세요:",
+    "creditMe": "이 편성이 스테이지 페이지에 게시되면 공유한 사람으로 내 이름 표시 ({name})",
     "resultTitle": "이 결과 공유",
     "resultHelp": "이 편성과 점수를 누구나 열 수 있는 링크로 만들고, 비교 탭에 저장합니다.",
     "signInToShareResult": "결과 링크를 만들고 스테이지의 「모두의 런」에 게시하려면 로그인이 필요합니다.",
@@ -794,7 +796,8 @@
     "unlistFromStage": "스테이지 페이지에서 숨기기",
     "listed": "게시 중",
     "listFailed": "게시 설정을 바꾸지 못했습니다",
-    "reachTitle": "목표 점수 {target}에 도달한 시행의 비율"
+    "reachTitle": "목표 점수 {target}에 도달한 시행의 비율",
+    "onStage": "이 스테이지"
   },
   "SharedRun": {
     "untitled": "공유된 편성",
@@ -826,10 +829,12 @@
     "empty": "최근 이 스테이지에서 충분한 플레이어가 연 편성 링크가 없습니다.",
     "openers": "{count}명이 열었습니다",
     "openersMore": "{count}명 이상이 열었습니다",
+    "sharedBy": "{name} 님이 공유",
+    "sharedByPlayer": "플레이어가 공유",
     "openSimulator": "시뮬레이터에서 열기",
     "loading": "불러오는 중…",
     "failed": "공유된 편성을 불러오지 못했습니다.",
-    "about": "이 스테이지의 시뮬레이터 링크 중 최근 {days}일 동안 {count}명 이상이 연 것을 연 사람이 많은 순으로 표시합니다. 이름은 표시되지 않습니다."
+    "about": "이 스테이지의 시뮬레이터 링크 중 최근 {days}일 동안 {count}명 이상이 연 것을 연 사람이 많은 순으로 표시합니다. 로그인해서 링크를 만들고 이름 표시를 선택한 플레이어의 이름이 표시됩니다."
   },
   "SharedRunsBrowse": {
     "title": "모두의 런",
@@ -1176,7 +1181,8 @@
     "back": "{category} 목록",
     "open": "페이지 열기",
     "customizations": "커스터마이즈",
-    "usedWith": "함께 쓰이는 것"
+    "usedWith": "함께 쓰이는 것",
+    "fromSupportCard": "서포트 카드: {name}"
   },
   "PIdolPage": {
     "category": "P아이돌",
@@ -1354,5 +1360,34 @@
     "perfectScore": "PERFECT",
     "bonusPercent": "파라미터 보너스(%)",
     "note": "레슨 화면대로 CLEAR와 PERFECT를 입력하세요(PERFECT가 없으면 비워 두세요). 마지막 목표에 도달하면 턴이 남아 있어도 레슨이 끝납니다. 파라미터 보너스는 프로듀스 화면의 해당 파라미터 %입니다."
+  },
+  "RankOnStage": {
+    "about": "저장한 편성과 최근 편성을 그대로 이 스테이지에서 {runs}회씩 돌려 평균이 높은 순으로 보여줍니다. 불러오면 평소처럼 시뮬레이션할 수 있습니다.",
+    "play": "편성 {count}개를 여기서 돌리기",
+    "again": "다시 돌리기",
+    "stop": "중지",
+    "none": "이 스테이지에서 돌릴 다른 편성이 아직 없습니다. 먼저 시뮬레이션하거나 저장하세요.",
+    "failed": "돌리지 못했습니다. 다시 시도하세요.",
+    "from": "{stage}에서"
+  },
+  "TranslatedNotice": {
+    "translated": "브라우저가 이 페이지를 번역하고 있습니다. Gakumas Tools에는 게임과 같은 이름을 쓰는 {language} 페이지가 있습니다.",
+    "open": "{language}로 열기",
+    "dismiss": "닫기"
+  },
+  "SupportCardPage": {
+    "back": "모든 서포트 카드",
+    "listNote": "서포트 카드를 상세 화면 그대로, 읽은 레벨로 싣습니다. 게임에서 읽는 대로 추가합니다.",
+    "skillCardSupport": "스킬 카드 서포트",
+    "events": "서포트 이벤트",
+    "abilities": "서포트 어빌리티",
+    "readAt": "Lv{level}, 한계 돌파 {limitBreak}회에서 읽음",
+    "metaDescription": "{name}: {rarity} {type} 서포트 카드({plan})의 이벤트와 어빌리티",
+    "types": {
+      "vocal": "보컬",
+      "dance": "댄스",
+      "visual": "비주얼",
+      "assist": "어시스트"
+    }
   }
 }

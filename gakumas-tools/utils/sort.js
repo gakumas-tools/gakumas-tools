@@ -14,6 +14,7 @@ const SOURCE_TYPE_VALUES = {
   produce: 0,
   pIdol: 1,
   support: 2,
+  tops: 3,
 };
 
 const PLAN_VALUES = {
@@ -139,4 +140,18 @@ export function compareUnfilteredMemories(a, b) {
   } else {
     return b.contestPower - a.contestPower;
   }
+}
+
+// Support cards: by type (vocal, dance, visual, assist), then rarest first,
+// then newest, as the support card reference list shows them.
+const SUPPORT_TYPE_VALUES = { vocal: 0, dance: 1, visual: 2, assist: 3 };
+const SUPPORT_RARITY_VALUES = { SSR: 0, SR: 1, R: 2 };
+
+export function compareSupportCards(a, b) {
+  return (
+    (SUPPORT_TYPE_VALUES[a.type] ?? 9) - (SUPPORT_TYPE_VALUES[b.type] ?? 9) ||
+    (SUPPORT_RARITY_VALUES[a.rarity] ?? 9) -
+      (SUPPORT_RARITY_VALUES[b.rarity] ?? 9) ||
+    b.id - a.id
+  );
 }

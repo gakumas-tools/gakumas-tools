@@ -35,6 +35,13 @@
   font-size: tokens.$text-sm;
 }
 
+.by {
+  margin: 0;
+  color: tokens.$surface-ink-muted;
+  font-size: tokens.$text-sm;
+  overflow-wrap: anywhere;
+}
+
 .open {
   color: tokens.$link;
   font-size: tokens.$text-sm;

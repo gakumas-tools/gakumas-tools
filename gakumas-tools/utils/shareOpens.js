@@ -125,7 +125,8 @@ export const SHARED_LOADOUTS_MAX = 10;
 /**
  * The simulator links for `stageId` that LOADOUT_MIN_OPENERS or more people
  * opened, opened in the last SHARED_LOADOUT_DAYS, most openers first:
- * [{ query, openers, openersMore }], query being the link's content params.
+ * [{ query, sharedBy, openers, openersMore }], query being the link's content
+ * params and sharedBy the name of the player credited for it, or null.
  * Empty if they can't be read.
  */
 export async function listSharedLoadouts(
@@ -138,8 +139,9 @@ export async function listSharedLoadouts(
       .collection(SHARE_OPENS)
       .aggregate(sharedLoadoutsPipeline(stageId, now, limit))
       .toArray();
-    return docs.map(({ loadoutQuery, openers }) => ({
+    return docs.map(({ loadoutQuery, openers, sharedBy }) => ({
       query: loadoutQuery,
+      sharedBy: typeof sharedBy == "string" && sharedBy ? sharedBy : null,
       openers: Math.min(openers, MAX_IP_HASHES),
       openersMore: openers >= MAX_IP_HASHES,
     }));
@@ -162,7 +164,6 @@ export function sharedLoadoutsPipeline(stageId, now, limit) {
     },
     {
       $project: {
-        _id: 0,
         loadoutQuery: 1,
         lastAt: 1,
         openers: { $size: { $ifNull: ["$ipHashes", []] } },
@@ -171,7 +172,24 @@ export function sharedLoadoutsPipeline(stageId, now, limit) {
     { $match: { openers: { $gte: LOADOUT_MIN_OPENERS } } },
     { $sort: { openers: -1, lastAt: -1 } },
     { $limit: limit },
-    { $project: { loadoutQuery: 1, openers: 1 } },
+    // The signed-in player who made the link, if they asked to be credited
+    // (setShareCredit keeps it under the same key).
+    {
+      $lookup: {
+        from: "shareCredits",
+        localField: "_id",
+        foreignField: "_id",
+        as: "credit",
+      },
+    },
+    {
+      $project: {
+        _id: 0,
+        loadoutQuery: 1,
+        openers: 1,
+        sharedBy: { $arrayElemAt: ["$credit.name", 0] },
+      },
+    },
   ];
 }
 

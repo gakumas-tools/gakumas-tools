@@ -15,6 +15,7 @@ import { getReferencePIdol, pIdolPath } from "@/utils/pIdolReference";
 import { getReferenceEntity, referenceType } from "@/utils/referenceEntities";
 import { listRecentRuns } from "@/utils/sharedRuns";
 import { pIdolLabel } from "@/utils/simulationRun";
+import { supportCardPath, supportCardsBringing } from "@/utils/supportCardReference";
 import styles from "./page.module.scss";
 
 export async function generateMetadata({ params }) {
@@ -71,6 +72,7 @@ export default async function EntityPage({ params }) {
     Customizations.getById,
   );
   const entityType = referenceType(type);
+  const supportCards = supportCardsBringing(entityType, entity.id);
   const usage =
     entityType == EntityTypes.SKILL_CARD || entityType == EntityTypes.P_ITEM
       ? await usageOf(entityType, entity.id)
@@ -111,6 +113,15 @@ export default async function EntityPage({ params }) {
                 {pIdolLabel(ownerPIdol.id)}
               </Link>
             )}
+            {supportCards.map((card) => (
+              <Link
+                key={card.id}
+                className={styles.tag}
+                href={supportCardPath(card.id)}
+              >
+                {t("fromSupportCard", { name: card.name })}
+              </Link>
+            ))}
             {entity.unlockPlv > 1 && (
               <span className={styles.tag}>
                 {t_dex("unlockPlv", { n: entity.unlockPlv })}

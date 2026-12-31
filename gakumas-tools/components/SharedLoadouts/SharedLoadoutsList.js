@@ -17,9 +17,10 @@ function parse(query) {
 }
 
 // Loadouts from simulator links several people opened lately, most openers
-// first ([{ query, openers, openersMore }], listSharedLoadouts): each shows
-// its P-items and cards and opens in the simulator. No names: a link isn't
-// anyone's to credit.
+// first ([{ query, sharedBy, openers, openersMore }], listSharedLoadouts):
+// each shows who shared it, its P-items and cards, and opens in the
+// simulator. sharedBy is the signed-in player who made and shared the link
+// and asked to be named (setShareCredit); otherwise it's "a player".
 function SharedLoadoutsList({ loadouts }) {
   const t = useTranslations("SharedLoadouts");
   const rows = useMemo(
@@ -32,7 +33,7 @@ function SharedLoadoutsList({ loadouts }) {
   if (!rows.length) return <p className={styles.note}>{t("empty")}</p>;
   return (
     <ol className={styles.list}>
-      {rows.map(({ query, openers, openersMore, loadout }, i) => (
+      {rows.map(({ query, sharedBy, openers, openersMore, loadout }, i) => (
         <li key={query} className={styles.row}>
           <div className={styles.head}>
             <span className={styles.rank}>{i + 1}</span>
@@ -49,6 +50,9 @@ function SharedLoadoutsList({ loadouts }) {
               {t("openSimulator")}
             </Link>
           </div>
+          <p className={styles.by}>
+            {sharedBy ? t("sharedBy", { name: sharedBy }) : t("sharedByPlayer")}
+          </p>
           <LoadoutSummary loadout={loadout} showStage={false} />
         </li>
       ))}

@@ -21,7 +21,10 @@ export const FEATURE_USE = "featureUse";
 // list; then the times a player met a failure: the site's error page shown,
 // and a simulation that failed (its "simulation failed" message); with the
 // error page, which part of the site it was shown on, and whether the page's
-// code failed to load (a chunk gone after a deploy) rather than failed to run.
+// code failed to load (a chunk gone after a deploy) rather than failed to run;
+// then a page a browser machine-translated, and the note pointing at the page
+// in that language: shown, followed, dismissed; then the site installed to a
+// home screen (the browser's appinstalled).
 // The parts of the site an error page is counted under, by the path's first
 // segment after the locale; anything else counts as Other.
 const ERROR_SECTIONS = {
@@ -43,6 +46,37 @@ const LOCALES = ["en", "ja", "zh-Hans", "ko", "es"];
 function errorPageSections() {
   return [...new Set([...Object.values(ERROR_SECTIONS), "Other"])].map(
     (section) => `errorPage${section}`,
+  );
+}
+
+// How a browser first came to the simulator, kept once in this browser:
+// a shared link, a P-idol's or stage's page (from=dex), or neither. A browser
+// that had already run the simulator before this was counted is "earlier".
+export const SIMULATOR_ENTRIES = ["shared", "dex", "plain", "earlier"];
+
+// Counted once a week per browser (utils/countUse.js countWeekly), split by
+// how the browser first came (SIMULATOR_ENTRIES): Visitor when it opens the
+// simulator, User when it runs it, each with Returning when the browser was
+// counted the week before too. So a week's Returning over the last week's
+// count is how many came back, by how they first came.
+export const WEEKLY_SIMULATOR_KINDS = ["Visitor", "User"];
+
+const capital = (s) => s[0].toUpperCase() + s.slice(1);
+
+/** The weekly event for `kind` ("Visitor", "User") and a browser's first
+ * entry ("shared" → "simulatorWeekVisitorShared"), or null for unknown. */
+export function weeklySimulatorEvent(kind, entry) {
+  if (!WEEKLY_SIMULATOR_KINDS.includes(kind)) return null;
+  if (!SIMULATOR_ENTRIES.includes(entry)) return null;
+  return `simulatorWeek${kind}${capital(entry)}`;
+}
+
+function weeklySimulatorEvents() {
+  return WEEKLY_SIMULATOR_KINDS.flatMap((kind) =>
+    SIMULATOR_ENTRIES.flatMap((entry) => {
+      const event = weeklySimulatorEvent(kind, entry);
+      return [event, `${event}Returning`];
+    }),
   );
 }
 
@@ -92,6 +126,9 @@ export const FEATURE_EVENTS = [
   "explorerApplied",
   "explorerMemoryCandidates",
   "explorerPlanCandidates",
+  "rankOnStageOpened",
+  "rankOnStageRun",
+  "rankOnStageLoaded",
   "manualPlayStarted",
   "manualSuggestionsShown",
   "manualPlayUndo",
@@ -125,6 +162,12 @@ export const FEATURE_EVENTS = [
   "simulationFailed",
   ...errorPageSections(),
   "errorPageChunk",
+  "pageTranslated",
+  "translatedNoticeShown",
+  "translatedNoticeClicked",
+  "translatedNoticeDismissed",
+  "appInstalled",
+  ...weeklySimulatorEvents(),
 ];
 
 // Counted once a month per browser (utils/countUse.js countMonthly), so each
@@ -144,6 +187,66 @@ export const SIMULATOR_STAGE_TYPES = [
 const stageEvent = (type) =>
   `simulatorStage${type[0].toUpperCase()}${type.slice(1)}`;
 
+// siteVisitor: browsers that opened any page of the site in the month;
+// siteVisitor<Section>: those that opened a page of that part of the site;
+// siteVisitorLocale<Locale>: those that opened a page in that language. Each
+// with its Returning, so every tool's month-to-month return can be read
+// beside the simulator's. siteVisitorInstalled: those that opened it from a
+// home screen, as an installed app (utils/appManifest.js), and its Returning
+// says whether installed players come back.
+// The parts of the site a visit counts under: a path's first segments after
+// the locale, the longest match first; anything else counts as Other.
+const VISIT_SECTIONS = [
+  ["", "Home"],
+  ["simulator", "Simulator"],
+  ["dex/tier-list", "TierList"],
+  ["dex/reference", "DexReference"],
+  ["dex/new", "DexNew"],
+  ["dex", "Dex"],
+  ["hif-top100", "HifTop100"],
+  ["rehearsal", "Rehearsal"],
+  ["memories", "Memories"],
+  ["calculator", "Calculator"],
+  ["lesson-calculator", "Calculator"],
+  ["memory-calculator", "Calculator"],
+  ["produce-rank-calculator", "Calculator"],
+  ["s", "Shared"],
+  ["shared", "Shared"],
+];
+const VISIT_LOCALES = { en: "En", ja: "Ja", "zh-Hans": "ZhHans", ko: "Ko", es: "Es" };
+
+function visitBaseEvents() {
+  return [
+    "siteVisitor",
+    ...new Set([
+      ...VISIT_SECTIONS.map(([, section]) => `siteVisitor${section}`),
+      "siteVisitorOther",
+    ]),
+    ...Object.values(VISIT_LOCALES).map((l) => `siteVisitorLocale${l}`),
+    "siteVisitorInstalled",
+  ];
+}
+
+/** The monthly events for opening `pathname` in `locale`: the site, its
+ * section, and its language. The default locale's paths have no prefix. */
+export function siteVisitEvents(pathname, locale) {
+  const segments = String(pathname || "/")
+    .split("/")
+    .filter(Boolean);
+  if (Object.hasOwn(VISIT_LOCALES, segments[0])) segments.shift();
+  const path = segments.join("/");
+  const match = VISIT_SECTIONS.filter(
+    ([prefix]) =>
+      prefix === ""
+        ? path === ""
+        : path === prefix || path.startsWith(`${prefix}/`),
+  ).sort((a, b) => b[0].length - a[0].length)[0];
+  const events = ["siteVisitor", `siteVisitor${match ? match[1] : "Other"}`];
+  if (Object.hasOwn(VISIT_LOCALES, locale))
+    events.push(`siteVisitorLocale${VISIT_LOCALES[locale]}`);
+  return events;
+}
+
 export const MONTHLY_EVENTS = [
   "simulatorUser",
   "simulatorUserReturning",
@@ -151,6 +254,7 @@ export const MONTHLY_EVENTS = [
     stageEvent(type),
     `${stageEvent(type)}Returning`,
   ]),
+  ...visitBaseEvents().flatMap((event) => [event, `${event}Returning`]),
 ];
 
 /** The monthly event for running the simulator on a stage of `type`

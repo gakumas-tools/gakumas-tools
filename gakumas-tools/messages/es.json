@@ -40,7 +40,7 @@
     },
     "tierList": {
       "title": "Tier lists",
-      "description": "Crea tier lists de cartas de habilidad, objetos P, bebidas P o ídolos P"
+      "description": "Crea tier lists de cartas de habilidad, objetos P, bebidas P, ídolos P o cartas de apoyo"
     },
     "memoryCalculator": {
       "title": "Calculadora de memorias",
@@ -202,13 +202,14 @@
       "support-cards": "Cartas de apoyo",
       "stages": "Etapas"
     },
+    "listTitle": "Lista de {category}",
     "tabShort": {
       "skill-cards": "Cartas"
     },
     "categories": {
       "reference": {
         "title": "Referencia",
-        "description": "Filtra y consulta cartas de habilidad, objetos P y bebidas P"
+        "description": "Filtra y consulta cartas de habilidad, objetos P, bebidas P, cartas de apoyo y etapas"
       },
       "collection": {
         "title": "Colección",
@@ -669,7 +670,7 @@
     "composeHint": "Elige la memoria destino (合成先): el simulador prueba cada cambio de una de sus cartas de habilidad por un candidato (候補). La otra memoria y los P-items quedan bloqueados. Una carta personalizada no se puede cambiar, y una carta personalizada de la memoria material no es candidata. Toca de nuevo la memoria elegida para volver.",
     "composeTarget": "Destino",
     "composeMemory": "Memoria {number}",
-    "composeCandidateHint": "Añade las cartas de habilidad de la memoria que usarás como material, sin personalización."
+    "composeCandidateHint": "Por cada memoria que podrías usar como material, añade la única carta de habilidad que el juego marca como 候補, sin personalización."
   },
   "SimulatorLoadoutImporterModal": {
     "title": "Importar formación desde captura",
@@ -698,6 +699,7 @@
     "copy": "Copiar",
     "copied": "Copiado",
     "copyThisLink": "Copia este enlace:",
+    "creditMe": "Si esta formación aparece en su etapa, mostrar mi nombre como quien la compartió ({name})",
     "resultTitle": "Compartir este resultado",
     "resultHelp": "Crea un enlace a esta configuración y sus puntuaciones que cualquiera puede abrir, y la guarda en Comparar.",
     "signInToShareResult": "Para crear un enlace con las puntuaciones y mostrarlo en las simulaciones compartidas de la etapa, inicia sesión.",
@@ -797,7 +799,8 @@
     "unlistFromStage": "Ocultar de la página de la etapa",
     "listed": "Visible",
     "listFailed": "No se ha podido cambiar dónde se muestra",
-    "reachTitle": "Parte de las simulaciones que alcanzan la puntuación objetivo {target}"
+    "reachTitle": "Parte de las simulaciones que alcanzan la puntuación objetivo {target}",
+    "onStage": "Esta fase"
   },
   "SharedRun": {
     "untitled": "Simulación compartida",
@@ -829,10 +832,12 @@
     "empty": "Últimamente ningún enlace de formación para esta etapa lo han abierto suficientes jugadores.",
     "openers": "{count, plural, one {Abierto por # jugador} other {Abierto por # jugadores}}",
     "openersMore": "Abierto por {count}+ jugadores",
+    "sharedBy": "Compartido por {name}",
+    "sharedByPlayer": "Compartido por un jugador",
     "openSimulator": "Abrir en el simulador",
     "loading": "Cargando…",
     "failed": "No se pudieron cargar las formaciones compartidas.",
-    "about": "Enlaces del simulador para esta etapa que {count} o más jugadores distintos abrieron en los últimos {days} días, los más abiertos primero. Se muestran sin nombres."
+    "about": "Enlaces del simulador para esta etapa que {count} o más jugadores distintos abrieron en los últimos {days} días, los más abiertos primero. Cada enlace muestra el nombre del jugador con sesión iniciada que lo creó y compartió, si eligió mostrarlo."
   },
   "SharedRunsBrowse": {
     "title": "Simulaciones compartidas",
@@ -1179,7 +1184,8 @@
     "back": "Volver a {category}",
     "open": "Abrir página",
     "customizations": "Personalizaciones",
-    "usedWith": "Se usa con"
+    "usedWith": "Se usa con",
+    "fromSupportCard": "Carta de apoyo: {name}"
   },
   "PIdolPage": {
     "category": "Ídolos P",
@@ -1357,5 +1363,34 @@
     "perfectScore": "PERFECT",
     "bonusPercent": "Bonus de parámetro (%)",
     "note": "Introduce CLEAR y PERFECT como los muestra la lección (deja PERFECT vacío si no aparece); la lección termina en cuanto alcanza el último, aunque queden turnos. El bonus de parámetro es el % de ese parámetro en la pantalla de producción."
+  },
+  "RankOnStage": {
+    "about": "Tus configuraciones guardadas y recientes, cada una jugada {runs} veces en esta fase tal cual, de mejor a peor media. Carga una para simularla por completo.",
+    "play": "Jugar {count, plural, one {# configuración} other {# configuraciones}} aquí",
+    "again": "Jugar de nuevo",
+    "stop": "Detener",
+    "none": "Aún no tienes otras configuraciones para esta fase: simula o guarda alguna primero.",
+    "failed": "No se pudieron jugar. Inténtalo de nuevo.",
+    "from": "De {stage}"
+  },
+  "TranslatedNotice": {
+    "translated": "Tu navegador está traduciendo esta página. Gakumas Tools la tiene en {language}, con los nombres que usa el juego.",
+    "open": "Abrir en {language}",
+    "dismiss": "Cerrar"
+  },
+  "SupportCardPage": {
+    "back": "Todas las cartas de apoyo",
+    "listNote": "Cartas de apoyo tal como las muestra su pantalla de detalles, al nivel en que se leyó cada una. Se añaden más a medida que se leen en el juego.",
+    "skillCardSupport": "Apoyo de cartas de habilidad",
+    "events": "Eventos de apoyo",
+    "abilities": "Habilidades de apoyo",
+    "readAt": "Leída a Nv{level}, límite superado {limitBreak}",
+    "metaDescription": "{name}: carta de apoyo {rarity} de {type} ({plan}), sus eventos y habilidades tal como los muestra el juego",
+    "types": {
+      "vocal": "Vocal",
+      "dance": "Baile",
+      "visual": "Visual",
+      "assist": "Asistencia"
+    }
   }
 }

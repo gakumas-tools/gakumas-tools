@@ -40,7 +40,7 @@
     },
     "tierList": {
       "title": "Tier Lists",
-      "description": "Create tier lists of skill cards, p-items, p-drinks, or p-idols"
+      "description": "Create tier lists of skill cards, p-items, p-drinks, p-idols, or support cards"
     },
     "memoryCalculator": {
       "title": "Memory Calculator",
@@ -202,10 +202,11 @@
       "support-cards": "Support cards",
       "stages": "Stages"
     },
+    "listTitle": "{category} list",
     "categories": {
       "reference": {
         "title": "Reference",
-        "description": "Filter and view skill cards, p-items, and p-drinks"
+        "description": "Filter and view skill cards, p-items, p-drinks, support cards, and stages"
       },
       "collection": {
         "title": "Collection",
@@ -666,7 +667,7 @@
     "composeHint": "Pick the memory to fuse into (合成先): the simulator tries every swap of one of its skill cards for one candidate (候補). The other memory and the P-items are locked. A customized card can't be swapped out, and a customized card in the material memory isn't a candidate. Tap the chosen memory again to go back.",
     "composeTarget": "Fuse into",
     "composeMemory": "Memory {number}",
-    "composeCandidateHint": "Add the skill cards of the memory you'll use as material, without customization."
+    "composeCandidateHint": "For each memory you could use as material, add the one skill card the game marks 候補 on it, without customization."
   },
   "SimulatorLoadoutImporterModal": {
     "title": "Import loadout from screenshot",
@@ -695,6 +696,7 @@
     "copy": "Copy",
     "copied": "Copied",
     "copyThisLink": "Copy this link:",
+    "creditMe": "If players list this loadout on its stage, name me as its sharer ({name})",
     "resultTitle": "Share this result",
     "resultHelp": "Makes a link to this loadout and its scores that anyone can open, and keeps it in Compare.",
     "signInToShareResult": "Sign in to make a link with the scores and list it on the stage's shared runs.",
@@ -794,7 +796,8 @@
     "unlistFromStage": "Hide from the stage's page",
     "listed": "Listed",
     "listFailed": "Couldn't change where it's shown",
-    "reachTitle": "Share of runs reaching the target score {target}"
+    "reachTitle": "Share of runs reaching the target score {target}",
+    "onStage": "This stage"
   },
   "SharedRun": {
     "untitled": "Shared run",
@@ -826,10 +829,12 @@
     "empty": "No loadout links for this stage have been opened by enough players lately.",
     "openers": "{count, plural, one {Opened by # player} other {Opened by # players}}",
     "openersMore": "Opened by {count}+ players",
+    "sharedBy": "Shared by {name}",
+    "sharedByPlayer": "Shared by a player",
     "openSimulator": "Open in simulator",
     "loading": "Loading…",
     "failed": "Couldn't load the shared loadouts.",
-    "about": "Simulator links for this stage that {count} or more different players opened in the last {days} days, most opened first. Links are listed without names."
+    "about": "Simulator links for this stage that {count} or more different players opened in the last {days} days, most opened first. A link shows the name of the signed-in player who made and shared it, if they chose to be named."
   },
   "SharedRunsBrowse": {
     "title": "Shared runs",
@@ -1176,7 +1181,8 @@
     "back": "All {category}",
     "open": "Open page",
     "customizations": "Customizations",
-    "usedWith": "Used with"
+    "usedWith": "Used with",
+    "fromSupportCard": "Support card: {name}"
   },
   "PIdolPage": {
     "category": "P-idols",
@@ -1354,5 +1360,34 @@
     "perfectScore": "PERFECT",
     "bonusPercent": "Parameter bonus (%)",
     "note": "Enter CLEAR and PERFECT as the lesson shows them (leave PERFECT empty if it shows none); the lesson ends as soon as it reaches the last one, even with turns left. The parameter bonus is the lesson stat's % from the produce screen."
+  },
+  "RankOnStage": {
+    "about": "Your saved and recent loadouts, each played {runs} times on this stage as it is, best average first. Load one to simulate it fully.",
+    "play": "Play {count, plural, one {# loadout} other {# loadouts}} here",
+    "again": "Play again",
+    "stop": "Stop",
+    "none": "No other loadouts of yours fit this stage yet: run or save some first.",
+    "failed": "Couldn't play them. Try again.",
+    "from": "From {stage}"
+  },
+  "TranslatedNotice": {
+    "translated": "Your browser is translating this page. Gakumas Tools has it in {language}, with the names the game uses.",
+    "open": "Open in {language}",
+    "dismiss": "Dismiss"
+  },
+  "SupportCardPage": {
+    "back": "All support cards",
+    "listNote": "Support cards as their detail screen shows them, at the level each was read. More are added as they're read in game.",
+    "skillCardSupport": "Skill card support",
+    "events": "Support events",
+    "abilities": "Support abilities",
+    "readAt": "Read at Lv{level}, limit break {limitBreak}",
+    "metaDescription": "{name}: {rarity} {type} support card ({plan}), its events and abilities as the game shows them",
+    "types": {
+      "vocal": "Vocal",
+      "dance": "Dance",
+      "visual": "Visual",
+      "assist": "Assist"
+    }
   }
 }

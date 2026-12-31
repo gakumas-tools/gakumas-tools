@@ -8,6 +8,7 @@ import LoadoutContext, {
 } from "@/contexts/LoadoutContext";
 import ModalContext from "@/contexts/ModalContext";
 import { EntityTypes } from "@/utils/entities";
+import { pickableInStage, stageSourceTypes } from "@/utils/scenarioEntities";
 import styles from "./StagePDrinks.module.scss";
 
 // The P-drinks held going into a produce exam, each with the turn it is
@@ -36,6 +37,10 @@ function StagePDrinks({ plannedTurns }) {
                     <EntityPickerModal
                       type={EntityTypes.P_DRINK}
                       onPick={(drink) => replacePDrinkId(index, drink.id)}
+                      filters={[
+                        { callback: (e) => pickableInStage(e, stage) },
+                      ]}
+                      sourceTypes={stageSourceTypes(stage)}
                     />,
                   )
                 }
