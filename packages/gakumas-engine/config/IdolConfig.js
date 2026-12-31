@@ -29,11 +29,13 @@ export default class IdolConfig {
     let k = 0;
     for (let i = 0; i < skillCardIdGroups.length; i++) {
       for (let j = 0; j < skillCardIdGroups[i].length; j++) {
-        // An entry is a card id, or { id, level: 2 } for a ++ card (only an
-        // in-game replay has one: the game shows ++ cards only mid-stage).
+        // An entry is a card id, or { id, level } for a ++ (2) or +++ (3)
+        // card (only an in-game replay has one: the game shows them only
+        // mid-stage or in a TOPS deck).
         const entry = skillCardIdGroups[i][j];
         const id = entry?.id ?? entry;
-        const level = entry?.level == 2 ? 2 : undefined;
+        const level =
+          entry?.level == 2 || entry?.level == 3 ? entry.level : undefined;
         if (id) {
           let customizations = customizationGroups?.[i]?.[j];
           if (customizations) {
@@ -140,7 +142,7 @@ export default class IdolConfig {
   getDedupedCards(cards) {
     const sortedCards = cards.sort(
       (a, b) =>
-        (b.level == 2) - (a.level == 2) ||
+        (b.level || 0) - (a.level || 0) ||
         b.id +
           (b.customizations ? this.countCustomizations(b.customizations) : 0) -
           a.id -
@@ -158,7 +160,7 @@ export default class IdolConfig {
         // was its own.
         if (
           dedupedCards.some(
-            (d) => d.level != 2 && [baseId, baseId + 1].includes(d.id),
+            (d) => !(d.level >= 2) && [baseId, baseId + 1].includes(d.id),
           )
         ) {
           dupeIndices.push(sortedCards[i].index);

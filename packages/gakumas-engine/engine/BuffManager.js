@@ -58,8 +58,13 @@ export default class BuffManager extends EngineComponent {
         state[S.stance].startsWith("pre") || state[S.stance] === "leisure",
       isStrength: (state) => state[S.stance].startsWith("str"),
       isFullPower: (state) => state[S.stance] === "fullPower",
+      // A card the game uses on its own (useRandomCardFree, e.g. a 再演
+      // card from the removed pile at the start of a turn) is not a direct
+      // effect: in game びしっとキメ顔's if:isDirectEffect score doesn't
+      // fire on the 好印象 it gives.
       isDirectEffect: (state) =>
-        state[S.parentPhase] === "processCard" ||
+        !state[S.autoCardUses] &&
+        (state[S.parentPhase] === "processCard" ||
         state[S.parentPhase] === "processCost" ||
         state[S.parentPhase] === "cardMovedToHand" ||
         state[S.parentPhase] === "cardMovedToHeld" ||
@@ -67,7 +72,7 @@ export default class BuffManager extends EngineComponent {
           state[S.triggeredEffect]?.source?.type === "skillCardEffect") ||
         (state[S.phase] == "stanceChanged" &&
           state[S.prevStance] != "fullPower" &&
-          state[S.stance] == "fullPower"),
+          state[S.stance] == "fullPower")),
       stanceChangedTimes: (state) =>
         state[S.strengthTimes] +
         state[S.preservationTimes] +
@@ -198,6 +203,7 @@ export default class BuffManager extends EngineComponent {
     // Other
     state[S.nullifySelect] = 0;
     state[S.freeCardUses] = 0;
+    state[S.autoCardUses] = 0;
     state[S.paidCardUses] = 0;
     state[S.scoreTimes] = 0;
     state[S.buffCostConsumed] = false;
@@ -246,6 +252,10 @@ export default class BuffManager extends EngineComponent {
         state[S.freshBuffs] &= ~bit;
       } else if (state[field]) {
         state[field]--;
+        // 好印象's turn-end decrease counts as 消費 in game, like a cost.
+        if (field === S.goodImpressionTurns) {
+          state[S.consumedGoodImpressionTurns]++;
+        }
       }
     }
 

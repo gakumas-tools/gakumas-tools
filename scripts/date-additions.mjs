@@ -8,6 +8,8 @@
  *
  * Run it on a release's data branch after its rows are in, and commit the
  * file with them. Prints what it added; changes nothing when all are dated.
+ * Rows still in previews.csv or hidden.js, and stages marked preview, are
+ * left for their own release day.
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -19,6 +21,11 @@ import {
   formatAdditions,
   jstDate,
 } from "gakumas-data/utils/additions";
+import {
+  HIDDEN_CARD_IDS,
+  HIDDEN_ITEM_IDS,
+  HIDDEN_P_IDOL_IDS,
+} from "gakumas-data/utils/hidden";
 
 const DATA = resolve(
   dirname(fileURLToPath(import.meta.url)),
@@ -37,10 +44,21 @@ const rows = Object.fromEntries(
     parseCsvRecords(readFileSync(resolve(DATA, "csv", file), "utf8")),
   ]),
 );
+const previews = parseCsvRecords(
+  readFileSync(resolve(DATA, "csv/previews.csv"), "utf8"),
+);
+const previewIds = (type) =>
+  previews.filter((row) => row.type === type).map((row) => row.id);
+const skip = {
+  skillCards: new Set([...previewIds("skillCard"), ...HIDDEN_CARD_IDS]),
+  pItems: new Set([...previewIds("pItem"), ...HIDDEN_ITEM_IDS]),
+  pIdols: new Set([...previewIds("pIdol"), ...HIDDEN_P_IDOL_IDS]),
+};
 const { days, added } = dateAdditions(
   JSON.parse(readFileSync(FILE, "utf8")),
   rows,
   date,
+  skip,
 );
 if (!added) {
   console.log("Every row is dated already.");

@@ -199,6 +199,7 @@ const styles = {
   },
   costChip: {
     alignItems: "center",
+    fontFamily: `Inter, ${TEXT_FONT_FAMILY}, ${FONT_FAMILY}`,
     gap: 6,
     height: COST_HEIGHT,
     padding: "0 11px",

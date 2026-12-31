@@ -22,6 +22,9 @@ import {
   validateEffectAst,
   validatePatchAst,
 } from "gakumas-data/utils/validator";
+import { HIDDEN_CARD_IDS, HIDDEN_ITEM_IDS } from "gakumas-data/utils/hidden";
+
+const HIDDEN = { skillCard: HIDDEN_CARD_IDS, pItem: HIDDEN_ITEM_IDS };
 
 const CSV_DIR = resolve(
   dirname(fileURLToPath(import.meta.url)),
@@ -33,6 +36,7 @@ const readCsv = (name) =>
 const CUSTOMIZATIONS = readCsv("customizations.csv");
 const SKILL_CARDS = readCsv("skill_cards.csv");
 const PLUS_PLUS_CARDS = readCsv("skill_cards_plus_plus.csv");
+const PLUS_3_CARDS = readCsv("skill_cards_plus_3.csv");
 const P_ITEMS = readCsv("p_items.csv");
 const STAGES = readCsv("stages.csv");
 const P_DRINKS = readCsv("p_drinks.csv");
@@ -45,6 +49,7 @@ const IDOLS = readCsv("idols.csv");
 const PRODUCE_EXAMS = readCsv("produce_exams.csv");
 const PREVIEWS = readCsv("previews.csv");
 const P_IDOLS = readCsv("p_idols.csv");
+const SUPPORT_CARDS = readCsv("support_cards.csv");
 
 let totalErrors = 0;
 
@@ -116,7 +121,7 @@ function lintLevelForm(src) {
 // --- Skill cards ---
 // `actions`: immediate actions played when the card is used.
 // `effects`: triggered effects (at:phase) registered when the card enters play.
-for (const card of [...SKILL_CARDS, ...PLUS_PLUS_CARDS]) {
+for (const card of [...SKILL_CARDS, ...PLUS_PLUS_CARDS, ...PLUS_3_CARDS]) {
   validateEffectField("skillCard", card.id, "conditions", card.conditions);
   validateEffectField("skillCard", card.id, "cost", card.cost);
   validateEffectField("skillCard", card.id, "actions", card.actions);
@@ -178,17 +183,20 @@ validateUpgradedNames("skillCard", SKILL_CARDS);
 // "+", and no + card has two ++ rows ---
 {
   const byId = new Map(SKILL_CARDS.map((r) => [String(r.id), r]));
+  // +++ rows (skill_cards_plus_3.csv) the same, with two more "+".
+  for (const [rows, extra, mark] of [[PLUS_PLUS_CARDS, "+", "++"], [PLUS_3_CARDS, "++", "+++"]]) {
   const seen = new Set();
-  for (const record of PLUS_PLUS_CARDS) {
+  for (const record of rows) {
     const id = String(record.id);
     const plus = byId.get(id);
     const errors = [];
-    if (seen.has(id)) errors.push(`Id #${id} has more than one ++ row.`);
+    if (seen.has(id)) errors.push(`Id #${id} has more than one ${mark} row.`);
     seen.add(id);
     if (!plus) errors.push(`Id #${id} is not a skill_cards.csv row.`);
     else if (String(plus.upgraded).toUpperCase() !== "TRUE") errors.push(`Id #${id} is not an upgraded (+) row.`);
-    else if (record.name !== `${plus.name}+`) errors.push(`Name should be ${JSON.stringify(`${plus.name}+`)} (from #${plus.id}).`);
+    else if (record.name !== `${plus.name}${extra}`) errors.push(`Name should be ${JSON.stringify(`${plus.name}${extra}`)} (from #${plus.id}).`);
     if (errors.length) report("skillCard", record.id, "name", record.name, errors);
+  }
   }
 }
 validateUpgradedNames("pItem", P_ITEMS);
@@ -271,6 +279,41 @@ validateUpgradedNames("pItem", P_ITEMS);
   }
 }
 
+// support_cards.csv: a support card as its detail screen shows it, read at one
+// level (level, limitBreak). Events and abilities are the screen's lines,
+// "|"-joined; what an event brings is a row of ours; capture names the screen.
+{
+  const RARITY = new Set(["R", "SR", "SSR"]);
+  const TYPE = new Set(["vocal", "dance", "visual", "assist"]);
+  const PLAN = new Set(["free", "sense", "logic", "anomaly"]);
+  const cards = new Set(SKILL_CARDS.map((r) => String(r.id)));
+  const items = new Set(P_ITEMS.map((r) => String(r.id)));
+  const lines = (v) => String(v ?? "").split("|").map((l) => l.trim());
+  const seen = new Set();
+  for (const row of SUPPORT_CARDS) {
+    const id = String(row.id);
+    const errors = [];
+    if (!/^[1-9]\d*$/.test(id)) errors.push(`Id "${id}" is not a whole number.`);
+    if (seen.has(id)) errors.push(`Id ${id} has two rows.`);
+    seen.add(id);
+    if (!String(row.name ?? "").trim()) errors.push("No name.");
+    if (!RARITY.has(row.rarity)) errors.push(`Rarity "${row.rarity}" is not R, SR or SSR.`);
+    if (!TYPE.has(row.type)) errors.push(`Type "${row.type}" is not vocal, dance, visual or assist.`);
+    if (!PLAN.has(row.plan)) errors.push(`Plan "${row.plan}" is not free, sense, logic or anomaly.`);
+    if (!/^[1-9]\d*$/.test(String(row.level))) errors.push(`Level "${row.level}" is not a whole number.`);
+    if (!/^[0-4]$/.test(String(row.limitBreak))) errors.push(`limitBreak "${row.limitBreak}" is not 0 to 4.`);
+    const events = lines(row.events);
+    if (!events.length || events.some((l) => !l)) errors.push("Events are not one or more \"|\"-joined lines.");
+    const abilities = lines(row.abilities);
+    if (!abilities.length || abilities.length > 6 || abilities.some((l) => !l)) errors.push("Abilities are not 1 to 6 \"|\"-joined lines.");
+    if (row.skillCardId && !cards.has(String(row.skillCardId))) errors.push(`skillCardId ${row.skillCardId} is not a skill_cards.csv row.`);
+    if (row.pItemId && !items.has(String(row.pItemId))) errors.push(`pItemId ${row.pItemId} is not a p_items.csv row.`);
+    if (row.skillCardId && row.pItemId) errors.push("Brings both a skill card and a P-item.");
+    if (!/^[^/\s]+\.(png|jpe?g|webp)$/i.test(String(row.capture ?? ""))) errors.push("Capture is not a bare screen file name.");
+    report("supportCard", id, "id", row.id, errors);
+  }
+}
+
 // previews.csv: cards, P-items and P-idols shipped before the game showed
 // them (a stream or お知らせ), marked on the site as not yet confirmed in game.
 // Each names a row that exists, once.
@@ -279,16 +322,35 @@ validateUpgradedNames("pItem", P_ITEMS);
     skillCard: new Set(SKILL_CARDS.map((r) => String(r.id))),
     pItem: new Set(P_ITEMS.map((r) => String(r.id))),
     pIdol: new Set(P_IDOLS.map((r) => String(r.id))),
+    supportCard: new Set(SUPPORT_CARDS.map((r) => String(r.id))),
   };
   const seen = new Set();
   for (const row of PREVIEWS) {
     const key = `${row.type}:${row.id}`;
     const errors = [];
-    if (!rows[row.type]) errors.push(`Type "${row.type}" is not skillCard, pItem or pIdol.`);
+    if (!rows[row.type]) errors.push(`Type "${row.type}" is not skillCard, pItem, pIdol or supportCard.`);
     else if (!rows[row.type].has(String(row.id))) errors.push(`${row.type} #${row.id} is not a row.`);
     if (seen.has(key)) errors.push(`${key} is listed twice.`);
     seen.add(key);
     report("preview", key, "id", row.id, errors);
+  }
+}
+
+// descriptions.csv: every skill card, P-item and P-drink the site shows has
+// the game's text, so a release that adds a row without it fails here.
+// Hidden previews wait for their text; AWAITING_SCREEN names rows whose
+// detail screen hasn't been read yet.
+{
+  const AWAITING_SCREEN = new Set(["skillCard:833"]);
+  const have = new Set(readCsv("descriptions.csv").map((r) => `${r.type}:${r.id}`));
+  const previews = new Set(PREVIEWS.map((r) => `${r.type}:${r.id}`));
+  for (const [type, rows] of [["skillCard", SKILL_CARDS], ["pItem", P_ITEMS], ["pDrink", P_DRINKS]]) {
+    for (const row of rows) {
+      const key = `${type}:${row.id}`;
+      if (have.has(key) || AWAITING_SCREEN.has(key)) continue;
+      if (previews.has(key) && HIDDEN[type]?.has(Number(row.id))) continue;
+      report("description", key, "id", row.id, ["Has no descriptions.csv row."]);
+    }
   }
 }
 

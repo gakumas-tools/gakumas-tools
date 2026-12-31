@@ -1,7 +1,10 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/routing";
 import { examPath, referenceExams } from "@/utils/examReference";
-import { generateMetadataForTool } from "@/utils/metadata";
+import {
+  dexSectionTitle,
+  generateMetadataForTool,
+} from "@/utils/metadata";
 import { groupedStages, stagePath, stageTurns } from "@/utils/stageReference";
 import { formatStageName } from "@/utils/stages";
 import CriteriaBar from "./CriteriaBar";
@@ -13,6 +16,7 @@ export async function generateMetadata({ params }) {
     "dex",
     locale,
     "/dex/reference/stages",
+    { section: await dexSectionTitle(locale, "stages", { list: true }) },
   );
 }
 

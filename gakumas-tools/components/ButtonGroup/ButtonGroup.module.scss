@@ -15,8 +15,10 @@
   :is(button, a) {
     position: relative;
     z-index: 1;
-    flex: 1;
-    min-width: 44px;
+    // Equal widths while they fit, but never narrower than the label: a label that
+    // doesn't fit makes its own segment wider (or the group scroll), never overlap.
+    flex: 1 0 44px;
+    min-width: max-content;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -46,13 +48,11 @@
     }
   }
 
+  // Segments already never shrink below their label, so a wrapped row breaks where
+  // a label wouldn't fit and keeps equal widths on each line.
   &.wrap {
     flex-wrap: wrap;
     row-gap: 2px;
-
-    :is(button, a) {
-      flex: 1 0 auto;
-    }
   }
 
   &:not(.measured) .selected {
@@ -72,4 +72,12 @@
     right tokens.$duration-slow tokens.$ease-glide,
     background-color tokens.$duration-slow,
     box-shadow tokens.$duration-slow;
+}
+
+// On a touch screen each segment's tap reaches over the group's own padding,
+// which is as far as its overflow clip lets it (36px for a 28px segment).
+@media (pointer: coarse) {
+  .buttonGroup :is(button, a) {
+    @include mixins.tap-area(-3px 0 -5px);
+  }
 }

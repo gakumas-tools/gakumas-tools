@@ -1,6 +1,7 @@
 import { Customizations, SkillCards } from "gakumas-data";
-import { CARD_PILES, COST_FIELDS, S } from "../../constants";
+import { CARD_PILES, COST_FIELDS, GROWABLE_FIELDS, S } from "../../constants";
 import EngineComponent from "../EngineComponent";
+import { isSupportCardEffect } from "../EffectManager";
 import {
   cardIdOf,
   getBaseId,
@@ -13,6 +14,9 @@ import {
 } from "../../utils";
 import { getTargetRuleCards } from "./targeting";
 import { normalizeEffect } from "../../normalizeEffect";
+
+const notSupportCardEffect = (effect) => !isSupportCardEffect(effect);
+const TYPED_CARD_USED = { active: "activeCardUsed", mental: "mentalCardUsed" };
 
 // Debuffs that block every card with one effect (好調効果のスキルカード使用不可
 // and the like). UNVERIFIED: which effect each one blocks is not yet checked
@@ -105,7 +109,7 @@ const customizedCardProfiles = new WeakMap();
 
 function getCardProfile({ id, level, c11n }) {
   // A ++ card shares its + card's id, so it gets a key of its own.
-  const key = level == 2 ? `${id}++` : id;
+  const key = level >= 2 ? `${id}+${level}` : id;
   let byId = plainCardProfiles;
   if (c11n) {
     byId = customizedCardProfiles.get(c11n);
@@ -338,7 +342,7 @@ export default class CardManager extends EngineComponent {
           baseId: getBaseId(SkillCards.getAtLevel(id, level)),
         };
         // A ++ card in the loadout: only an in-game replay supplies one.
-        if (level == 2) card.level = 2;
+        if (level >= 2) card.level = level;
         if (customizations && Object.keys(customizations).length) {
           card.c11n = customizations;
         }
@@ -629,28 +633,35 @@ export default class CardManager extends EngineComponent {
 
     // Growth a card makes as this one is used (第一印象) reaches the copy in
     // the deck, not this play: an H.I.F R1 replay plays アンダンテ+ with
-    // 羽もじゃ（黄）'s +12 only, then 第一印象 grows it. Other growth
-    // (P-items, stages) still reaches this play, as before.
+    // 羽もじゃ（黄）'s +12 only, then 第一印象 grows it. A P-item's growth
+    // waits too: ボクの一部+'s スコア+10 to スターライト+ is left out of
+    // that play (有村麻央 H.I.F ラウンド1, turn 7). Stage growth still
+    // reaches this play, as before.
     const outerInPlay = this.inPlay;
     this.inPlay = { card, entry: state[S.cardMap][card], cardGrown: false };
-    this.engine.effectManager.triggerEffectsForPhase(
+    // A card's at:cardUsed and at:cardUsed[active|mental] effects fire as one,
+    // in the order they were registered: an H.I.F R1 replay (手毬) raises
+    // 好印象 with ファンシーチャーム+ (mental) before 輝くキミへ+ scores on
+    // turn 4, though 輝くキミへ+ was played later. A support card's effects
+    // fire after the rest: an H.I.F R1 replay (佑芽) scores 至高のエンタメ+
+    // before 夏夜に咲く思い出+ though 夏夜 was played first.
+    const effectManager = this.engine.effectManager;
+    const registered = state[S.effects].length;
+    const typedPhase = TYPED_CARD_USED[skillCard.type];
+    effectManager.triggerEffectsForPhase(
       state,
-      "cardUsed",
+      typedPhase ? ["cardUsed", typedPhase] : "cardUsed",
       conditionState,
+      registered,
+      notSupportCardEffect,
     );
-    if (skillCard.type == "active") {
-      this.engine.effectManager.triggerEffectsForPhase(
-        state,
-        "activeCardUsed",
-        conditionState,
-      );
-    } else if (skillCard.type == "mental") {
-      this.engine.effectManager.triggerEffectsForPhase(
-        state,
-        "mentalCardUsed",
-        conditionState,
-      );
-    }
+    effectManager.triggerEffectsForPhase(
+      state,
+      typedPhase ? ["cardUsed", typedPhase] : "cardUsed",
+      conditionState,
+      registered,
+      isSupportCardEffect,
+    );
 
     const inPlay = this.inPlay;
     this.inPlay = outerInPlay;
@@ -748,8 +759,25 @@ export default class CardManager extends EngineComponent {
 
   // Card manipulation
 
-  grow(state, cards, actions) {
+  // A growth that raises a parameter leaves a card without that parameter
+  // alone (花もじゃ（黄）: パラメータ上昇効果を持たないスキルカードには影響しない):
+  // 憧れのはじまり+'s 元気+5 to mental cards skips セッティング+, which has no
+  // 元気, so it carries none into its ++ (手毬 H.I.F ラウンド2, turns 6 and 7).
+  growthFor(state, card, actions) {
+    return actions.filter((action) => {
+      if (action.type !== "assignment" || !action.lhs.startsWith("g.")) {
+        return true;
+      }
+      const field = action.lhs.slice(2);
+      if (!GROWABLE_FIELDS.includes(S[field])) return true;
+      return this.getCardEffects(state, card).has(field);
+    });
+  }
+
+  grow(state, cards, allActions) {
     for (let i = 0; i < cards.length; i++) {
+      const actions = this.growthFor(state, cards[i], allActions);
+      if (actions.length === 0) continue;
       // Replace the entry + growth with fresh objects before mutating so
       // a parent state that shares the entry via shallow clone is not
       // affected (cardMap entries are shallow-cloned in cloneValue).
@@ -763,12 +791,16 @@ export default class CardManager extends EngineComponent {
   }
 
   // While a card is being used, growth reaching it is kept apart for its
-  // play: a card's growth (from a skill card's effect) is left out of it.
+  // play: a card's or a P-item's growth is left out of it.
   growInPlay(state, card, actions) {
     const inPlay = this.inPlay;
     if (!inPlay || inPlay.card !== card) return;
     const type = state[S.triggeredEffect]?.source?.type;
-    if (type === "skillCard" || type === "skillCardEffect") {
+    if (
+      type === "skillCard" ||
+      type === "skillCardEffect" ||
+      type === "pItem"
+    ) {
       inPlay.cardGrown = true;
       return;
     }
@@ -842,7 +874,7 @@ export default class CardManager extends EngineComponent {
   upgradeToPlusPlus(state, card) {
     const orig = state[S.cardMap][card];
     if (!orig.supportUpgraded || orig.upgradedInStage) return false;
-    if (orig.level == 2 || !SkillCards.getPlusPlus(orig.id)) return false;
+    if (orig.level >= 2 || !SkillCards.getPlusPlus(orig.id)) return false;
     // A レッスン中強化 is the card's own: it stays after use.
     const { supportBaseId, ...rest } = orig;
     state[S.cardMap][card] = { ...rest, level: 2, upgradedInStage: true };
@@ -862,7 +894,7 @@ export default class CardManager extends EngineComponent {
       if (!this.isUpgradable(state, card)) return false;
       next = { id: orig.id + 1 };
     } else {
-      if (orig.level == 2 || !SkillCards.getPlusPlus(orig.id)) return false;
+      if (orig.level >= 2 || !SkillCards.getPlusPlus(orig.id)) return false;
       next = { level: 2 };
     }
     state[S.cardMap][card] = {
@@ -1241,7 +1273,9 @@ export default class CardManager extends EngineComponent {
     const pile = this.findCardPile(state, card);
     if (!pile) return;
     state[S.freeCardUses]++;
+    state[S.autoCardUses]++;
     this.useCard(state, card, pile);
+    state[S.autoCardUses]--;
     state[S.freeCardUses]--;
   }
 

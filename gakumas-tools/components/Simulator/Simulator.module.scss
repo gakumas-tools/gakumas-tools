@@ -118,9 +118,11 @@
   }
 }
 
-// Strategy and runs share one row, on a phone too.
+// Strategy and runs share one row while the slider keeps room to drag; on a
+// narrow phone the runs go to their own line under the strategy.
 .simControls {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: tokens.$space-2;
 }
@@ -142,7 +144,7 @@
   display: flex;
   align-items: center;
   gap: tokens.$space-2;
-  flex: 1;
+  flex: 1 1 260px;
   min-width: 0;
 
   label {

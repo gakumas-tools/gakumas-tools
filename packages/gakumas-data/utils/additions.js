@@ -17,13 +17,23 @@ export function jstDate(now = new Date()) {
 // Every base row (not an upgraded card or P-item) whose id no entry lists
 // yet goes under `date`: into that day's entry if it's the newest, else a
 // new one in front. Entries already there are left as they are.
+// Rows not out in the game yet wait for their own release day: a stage
+// marked preview, and any id in `skip` (the preview and hidden ids).
 // rows: { skillCards: [{ id, upgraded }], ... } as parseCsvRecords reads them.
-export function dateAdditions(days, rows, date) {
+// skip: { skillCards: Set of ids, ... }, each optional.
+export function dateAdditions(days, rows, date, skip = {}) {
   const added = {};
   for (const key of Object.keys(ADDITION_FILES)) {
     const listed = new Set(days.flatMap((day) => day[key] || []));
+    const skipped = skip[key] || new Set();
     added[key] = (rows[key] || [])
-      .filter((row) => !row.upgraded && !listed.has(row.id))
+      .filter(
+        (row) =>
+          !row.upgraded &&
+          !row.preview &&
+          !listed.has(row.id) &&
+          !skipped.has(row.id),
+      )
       .map((row) => row.id);
   }
   if (!Object.values(added).some((ids) => ids.length)) {

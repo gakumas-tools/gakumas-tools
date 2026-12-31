@@ -131,7 +131,7 @@ function DistributionPlot({ label, data, bucketSize, color, highlight }) {
         ctx.lineTo(x, bottom);
         ctx.stroke();
 
-        const text = `${score.toLocaleString()} · P${percentile.toFixed(1)}`;
+        const text = `${score.toLocaleString("en-US")} · P${percentile.toFixed(1)}`;
         ctx.font = LABEL_FONT;
         const boxW = ctx.measureText(text).width + LABEL_PAD_X * 2;
         const boxH = LABEL_FONT_SIZE + LABEL_PAD_Y * 2;

@@ -21,7 +21,7 @@ import styles from "./RehearsalComparison.module.scss";
 const STAGES = Array.from({ length: NUM_STAGES }, (_, i) => i);
 const SLOTS = Array.from({ length: NUM_SLOTS }, (_, i) => i);
 
-const compact = new Intl.NumberFormat(undefined, {
+const compact = new Intl.NumberFormat("en-US", {
   notation: "compact",
   maximumFractionDigits: 1,
 });

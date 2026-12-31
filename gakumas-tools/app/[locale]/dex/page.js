@@ -6,6 +6,7 @@ import {
   FaRankingStar,
   FaTableList,
 } from "react-icons/fa6";
+import WhatsNewNote from "@/components/WhatsNewNote";
 import { Link } from "@/i18n/routing";
 import { generateMetadataForTool } from "@/utils/metadata";
 import styles from "./page.module.scss";
@@ -50,22 +51,27 @@ export default async function DexHubPage({ params }) {
   const t = await getTranslations({ locale, namespace: "Dex" });
 
   return (
-    <ul className={styles.hub}>
-      {CATEGORIES.map(({ key, href, icon }) => (
-        <li key={key}>
-          <Link href={href} className={styles.card}>
-            <span className={styles.icon}>{icon}</span>
-            <div className={styles.text}>
-              <span className={styles.title}>
-                {t(`categories.${key}.title`)}
-              </span>
-              <span className={styles.description}>
-                {t(`categories.${key}.description`)}
-              </span>
-            </div>
-          </Link>
-        </li>
-      ))}
-    </ul>
+    <>
+      <div className={styles.note}>
+        <WhatsNewNote />
+      </div>
+      <ul className={styles.hub}>
+        {CATEGORIES.map(({ key, href, icon }) => (
+          <li key={key}>
+            <Link href={href} className={styles.card}>
+              <span className={styles.icon}>{icon}</span>
+              <div className={styles.text}>
+                <span className={styles.title}>
+                  {t(`categories.${key}.title`)}
+                </span>
+                <span className={styles.description}>
+                  {t(`categories.${key}.description`)}
+                </span>
+              </div>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </>
   );
 }

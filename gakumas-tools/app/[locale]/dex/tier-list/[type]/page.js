@@ -3,7 +3,10 @@ import { notFound } from "next/navigation";
 import TierList from "@/components/TierList";
 import { routing } from "@/i18n/routing";
 import { EntityTypes } from "@/utils/entities";
-import { generateMetadataForTool } from "@/utils/metadata";
+import {
+  dexSectionTitle,
+  generateMetadataForTool,
+} from "@/utils/metadata";
 import { recordShareOpen } from "@/utils/recordShareOpen";
 
 const TYPE_BY_SLUG = {
@@ -11,6 +14,7 @@ const TYPE_BY_SLUG = {
   "p-items": EntityTypes.P_ITEM,
   "p-drinks": EntityTypes.P_DRINK,
   "p-idols": EntityTypes.P_IDOL,
+  "support-cards": EntityTypes.SUPPORT_CARD,
 };
 
 export function generateStaticParams() {
@@ -27,6 +31,7 @@ export async function generateMetadata({ params, searchParams }) {
     "tierList",
     locale,
     `/dex/tier-list/${type}`,
+    { section: entityType ? await dexSectionTitle(locale, type) : "" },
   );
 
   if (entityType) {

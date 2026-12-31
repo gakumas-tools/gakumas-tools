@@ -131,7 +131,7 @@ function EventPlay({ event, loadout, sendLoadout = false, onEntered }) {
       {played && (
         <div className={styles.result}>
           <p className={styles.score}>
-            {t("yourScore", { score: played.score.toLocaleString() })}
+            {t("yourScore", { score: played.score.toLocaleString("en-US") })}
           </p>
           {open &&
             !entered &&
@@ -147,10 +147,10 @@ function EventPlay({ event, loadout, sendLoadout = false, onEntered }) {
           {entered && (
             <p>
               {entered.improved
-                ? t("enteredBest", { score: entered.score.toLocaleString() })
+                ? t("enteredBest", { score: entered.score.toLocaleString("en-US") })
                 : t("enteredNotBest", {
-                    score: entered.score.toLocaleString(),
-                    best: entered.best.toLocaleString(),
+                    score: entered.score.toLocaleString("en-US"),
+                    best: entered.best.toLocaleString("en-US"),
                   })}
             </p>
           )}

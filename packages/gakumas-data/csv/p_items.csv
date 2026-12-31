@@ -386,7 +386,7 @@ id,name,rarity,upgraded,plan,mode,sourceType,pIdolId,welfare,effects
 385,ひろがる未来へ+,SSR,TRUE,sense,stage,pIdol,124,FALSE,at:buffCostConsumed { if:goodConditionTurns>=3 { concentration+=2; goodConditionTurns-=1; at:turn { drawCard(2); limit:1 } } }
 386,みちなるシグナル,SSR,FALSE,logic,stage,pIdol,125,FALSE,at:startOfStage { genki+=7; motivation+=4; fixedStamina-=maxStamina*0.8; limit:1 }; at:buffCostConsumed { fixedStamina+=maxStamina*0.2; setGoodImpressionTurnsEffectBuff(0.1) }
 387,みちなるシグナル+,SSR,TRUE,logic,stage,pIdol,125,FALSE,at:startOfStage { genki+=8; motivation+=5; fixedStamina-=maxStamina*0.8; limit:1 }; at:buffCostConsumed { fixedStamina+=maxStamina*0.2; setGoodImpressionTurnsEffectBuff(0.1) }
-388,はじめてのけんか？,SSR,FALSE,sense,produce,support,,FALSE,
+388,はじめてのけんか？,SR,FALSE,sense,produce,support,,FALSE,
 389,迷子のゆくえ,SSR,FALSE,logic,stage,support,,FALSE,at:startOfTurn { if:isVocalTurn & stamina<=maxStamina*0.5 { motivation+=2; halfCostTurns+=2 }; limit:1 }
 390,最初の鳥,SSR,FALSE,logic,stage,pIdol,126,FALSE,at:turn { if:turnsElapsed%2==1 & genki>=30 { fixedStamina+=1; score+=genki*0.2*countCards[removed & 757] } }
 391,最初の鳥+,SSR,TRUE,logic,stage,pIdol,126,FALSE,at:turn { if:turnsElapsed%2==1 & genki>=30 { fixedStamina+=2; score+=genki*0.25*countCards[removed & 757] } }
@@ -526,10 +526,18 @@ id,name,rarity,upgraded,plan,mode,sourceType,pIdolId,welfare,effects
 527,飛翔の標+,SSR,TRUE,sense,stage,pIdol,169,FALSE,"at:afterStartOfTurn { if:turnsRemaining<=3 { score+=9; fixedStamina-=1 }; limit:3 }"
 528,幸せの標,SSR,FALSE,sense,stage,pIdol,170,FALSE,"at:startOfTurn { if:concentration>=8 { concentration+=7; fixedStamina-=1 }; limit:1 }"
 529,幸せの標+,SSR,TRUE,sense,stage,pIdol,170,FALSE,"at:startOfTurn { if:concentration>=8 { concentration+=9; fixedStamina-=1 }; limit:1 }"
-530,零れ落ちるメロディ,SSR,FALSE,logic,stage,pIdol,171,FALSE,
+530,零れ落ちるメロディ,SSR,FALSE,logic,stage,pIdol,171,FALSE,at:activeCardUsed { moveRandomToHand[active & (deck | discarded)](2); cardUsesRemaining+=1; fixedStamina-=1; limit:1 }
 531,零れ落ちるメロディ+,SSR,TRUE,logic,stage,pIdol,171,FALSE,"at:activeCardUsed { moveRandomToHand[active & (deck | discarded)](2); cardUsesRemaining+=1; genki+=2; limit:1 }"
 532,踏み出した輝き,SSR,FALSE,anomaly,stage,pIdol,172,FALSE,
 533,踏み出した輝き+,SSR,TRUE,anomaly,stage,pIdol,172,FALSE,"at:startOfStage { setStance(preservation); genki+=10; limit:1 }"
+534,燃え上がる輝き,SSR,FALSE,sense,stage,pIdol,173,FALSE,at:cardUsed { if:goodConditionTurns>=1 & cardHasEffect(goodConditionTurns) { effectCounter+=1; if:effectCounter%2==1 { addCardToTopOfDeck(950) } } }
+535,燃え上がる輝き+,SSR,TRUE,sense,stage,pIdol,173,FALSE,"at:cardUsed { if:goodConditionTurns>=1 & cardHasEffect(goodConditionTurns) { effectCounter+=1; if:effectCounter%2==1 { addCardToTopOfDeck(950); genki+=1 } } }"
+536,夢中にさせる輝き,SSR,FALSE,logic,stage,pIdol,174,FALSE,at:startOfStage { fixedStamina-=1; limit:1 }; at:beforeCardUsed { if:usedCardBaseId==954 { doubleCardEffectCards+=1; limit:1 } }
+537,夢中にさせる輝き+,SSR,TRUE,logic,stage,pIdol,174,FALSE,"at:startOfStage { motivation+=1; limit:1 }; at:beforeCardUsed { if:usedCardBaseId==954 { doubleCardEffectCards+=1; limit:1 } }"
+538,トップスターの輝き,SSR,FALSE,logic,stage,pIdol,175,FALSE,
+539,トップスターの輝き+,SSR,TRUE,logic,stage,pIdol,175,FALSE,"at:motivationIncreased { if:isDirectEffect { effectCounter+=1; if:effectCounter%2==1 { fixedStamina+=1; fixedGenki+=3; motivation-=1 } } }"
+540,好き放題アレンジ♪,SSR,FALSE,logic,produce,support,,FALSE,
+541,極秘ミッションメモ,SSR,FALSE,logic,produce,support,,TRUE,
 524,変身ヒーローズ,SR,FALSE,anomaly,produce,support,,FALSE,
 525,協力シューティング,SSR,FALSE,anomaly,produce,support,,TRUE,
 692,花もじゃ（黄）,SSR,FALSE,anomaly,stage,produce,,FALSE,"at:startOfStage { target:all { g.score+=12 }; limit:1 }"
@@ -538,9 +546,38 @@ id,name,rarity,upgraded,plan,mode,sourceType,pIdolId,welfare,effects
 628,花ロボ（黄）,SSR,FALSE,logic,stage,produce,,FALSE,"at:startOfStage { goodImpressionTurns+=3; motivation+=3; limit:1 }; at:startOfStage { goodImpressionTurns+=3; motivation+=3; limit:1 }"
 688,花ロボ（黄）,SSR,FALSE,anomaly,stage,produce,,FALSE,"at:startOfStage { target:all { g.score+=6 }; limit:1 }; at:startOfStage { target:all { g.score+=6 }; limit:1 }"
 632,花もじゃ（黄）,SSR,FALSE,logic,stage,produce,,FALSE,"at:startOfStage { goodImpressionTurns+=6; motivation+=6; limit:1 }"
+633,リボンもじゃ（黄）,SSR,FALSE,logic,stage,produce,,FALSE,"at:startOfStage { goodImpressionTurns+=6; motivation+=6; limit:1 }"
 634,メダルもじゃ（黄）,SSR,FALSE,logic,stage,produce,,FALSE,"at:startOfStage { goodImpressionTurns+=6; motivation+=6; limit:1 }"
 694,メダルもじゃ（黄）,SSR,FALSE,anomaly,stage,produce,,FALSE,"at:startOfStage { target:all { g.score+=12 }; limit:1 }"
 574,メダルもじゃ（黄）,SSR,FALSE,sense,stage,produce,,FALSE,"at:startOfStage { concentration+=6; goodConditionTurns+=6; limit:1 }"
 630,羽ロボ（黄）,SSR,FALSE,logic,stage,produce,,FALSE,"at:startOfStage { goodImpressionTurns+=6; motivation+=6; limit:1 }"
 635,羽もじゃ（黄）,SSR,FALSE,logic,stage,produce,,FALSE,"at:startOfStage { goodImpressionTurns+=6; motivation+=6; limit:1 }"
 695,羽もじゃ（黄）,SSR,FALSE,anomaly,stage,produce,,FALSE,"at:startOfStage { target:all { g.score+=12 }; limit:1 }"
+696,TOPSライト（紫）,SR,FALSE,sense,stage,tops,,FALSE,at:cardUsed[966] { if:effectCounter(turn)==0 { effectCounter(turn)+=1; concentration+=2 } }; at:beforeStartOfTurn { effectCounter(turn)=0 }
+697,TOPS用ファイル,SR,FALSE,sense,stage,tops,,FALSE,at:startOfTurn { fixedStamina+=2; limit:1 }
+698,TOPS公式テキスト,SR,FALSE,sense,produce,tops,,FALSE,
+699,お守り,SR,FALSE,sense,produce,tops,,FALSE,
+700,スケジュール帳,SR,FALSE,sense,stage,tops,,FALSE,at:turnSkipped { at:turn { cardUsesRemaining+=1; limit:1 }; limit:1 }
+701,TOPSの冊子,SR,FALSE,sense,stage,tops,,FALSE,
+702,ミニホワイトボード,SR,FALSE,sense,stage,tops,,FALSE,
+703,絵馬,SR,FALSE,sense,stage,tops,,FALSE,at:startOfTurn { genki+=10; limit:1 }
+704,月替りカレンダー,SR,FALSE,sense,stage,tops,,FALSE,at:startOfTurn { cardUsesRemaining+=1; limit:1 }
+705,TOPS辞典,SR,FALSE,sense,stage,tops,,FALSE,at:afterStartOfTurn { drawCard(2); limit:3 }
+706,レッスンの記録,SR,FALSE,sense,stage,tops,,FALSE,at:cardUsed[active] { effectCounter+=1; if:effectCounter%10==9 & effectCounter(turn)==0 { effectCounter(turn)+=1; cardUsesRemaining+=1 } }; at:beforeStartOfTurn { effectCounter(turn)=0 }
+707,TOPS調査レポ,SR,FALSE,sense,stage,tops,,FALSE,at:cardUsed[mental] { effectCounter+=1; if:effectCounter%10==9 & effectCounter(turn)==0 { effectCounter(turn)+=1; cardUsesRemaining+=1 } }; at:beforeStartOfTurn { effectCounter(turn)=0 }
+708,TOPS計画表,SR,FALSE,sense,stage,tops,,FALSE,at:startOfTurn { moveSelectedToTopOfDeck[deck | discarded]; limit:1 }
+709,プロデュース専門書,SR,FALSE,sense,produce,tops,,FALSE,
+710,ガラスペン,SR,FALSE,sense,produce,tops,,FALSE,
+711,龍の置物,SR,FALSE,sense,produce,tops,,FALSE,
+712,はつみ合格祈願,SR,FALSE,sense,produce,tops,,FALSE,
+713,たこの置物,SR,FALSE,sense,produce,tops,,FALSE,
+714,たぬきの置物,SR,FALSE,sense,produce,tops,,FALSE,
+715,TOPS用ファイル（紫）,SR,FALSE,sense,stage,tops,,FALSE,at:afterStartOfTurn { addCardToDiscarded(966); limit:1 }
+716,TOPS公式テキスト（紫）,SR,FALSE,sense,stage,tops,,FALSE,
+717,お守り（紫）,SR,FALSE,sense,stage,tops,,FALSE,at:cardUsed[966] { effectCounter+=1; if:effectCounter%8==7 { target:966 { g.concentration+=1 } } }
+718,絵馬（紫）,SR,FALSE,sense,stage,tops,,FALSE,at:cardUsed[966] { effectCounter+=1; if:effectCounter%3==2 { concentrationMultiplier=2; score+=1 } }
+719,月替りカレンダー（紫）,SR,FALSE,sense,stage,tops,,FALSE,
+720,TOPS辞典（紫）,SR,FALSE,sense,stage,tops,,FALSE,at:cardUsed[966] { effectCounter+=1; if:effectCounter%4==3 & effectCounter(turn)==0 { effectCounter(turn)+=1; goodConditionTurns+=6 } }; at:beforeStartOfTurn { effectCounter(turn)=0 }
+721,プロデュース専門書（紫）,SR,FALSE,sense,stage,tops,,FALSE,
+722,ガラスペン（紫）,SR,FALSE,sense,stage,tops,,FALSE,at:cardUsed[966] { effectCounter+=1; if:effectCounter%5==4 { addCardToHand(966) } }
+723,龍の置物（紫）,SR,FALSE,sense,stage,tops,,FALSE,at:cardUsed[966] { effectCounter+=1; if:effectCounter%5==4 & effectCounter(turn)==0 { effectCounter(turn)+=1; moveSelectedToHand[deck | discarded] } }; at:beforeStartOfTurn { effectCounter(turn)=0 }

@@ -35,15 +35,15 @@ function EventBoard({ board, showLoadouts = false }) {
         ),
         rescoredFrom != null || rescoreError ? (
           <div className={styles.boardLoadout}>
-            <span>{score.toLocaleString()}</span>
+            <span>{score.toLocaleString("en-US")}</span>
             <span className={rescoreError ? styles.error : styles.hint}>
               {rescoreError
                 ? t("rescoreError")
-                : t("rescoredFrom", { score: rescoredFrom.toLocaleString() })}
+                : t("rescoredFrom", { score: rescoredFrom.toLocaleString("en-US") })}
             </span>
           </div>
         ) : (
-          score.toLocaleString()
+          score.toLocaleString("en-US")
         ),
       ])}
     />

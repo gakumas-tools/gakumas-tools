@@ -1,6 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
+  CRASHES_PER_DAY,
+  CRASHES_TOTAL_PER_DAY,
   MAX_TEXT_LENGTH,
   PROBLEM_REPORTS,
   REPORT_INTERVAL_MS,
@@ -11,7 +13,7 @@ import {
   waitFor,
 } from "../../../../gakumas-tools/utils/problemReports.js";
 
-// Just enough of a MongoDB collection: find on equal fields and createdAt $gte, insertOne.
+// Just enough of a MongoDB collection: find on equal fields, $ne and createdAt $gte, insertOne.
 function fakeDb() {
   const docs = [];
   return {
@@ -22,7 +24,11 @@ function fakeDb() {
         find(filter) {
           const found = docs.filter((doc) =>
             Object.entries(filter).every(([key, want]) =>
-              key == "createdAt" ? doc.createdAt >= want.$gte : doc[key] === want,
+              key == "createdAt"
+                ? doc.createdAt >= want.$gte
+                : want && typeof want == "object" && "$ne" in want
+                  ? doc[key] !== want.$ne
+                  : doc[key] === want,
             ),
           );
           return { toArray: async () => found };
@@ -114,4 +120,43 @@ test("signed-out reports stop for the day at the cap; signed-in ones still go th
   assert.ok((await submitReport(db, user, body, { ipHash: "new" }, now)).id);
   const tomorrow = new Date(now.getTime() + 24 * 3_600_000 + 1);
   assert.ok((await submitReport(db, null, body, { ipHash: "new" }, tomorrow)).id);
+});
+
+const crash = {
+  text: "Crash: TypeError: Cannot read properties of undefined (reading 'id')",
+  url: "/ja/simulator?stage=221",
+  locale: "ja",
+  crash: true,
+  context: { stack: ["at a (https://gktools.ris.moe/_next/static/chunks/1.js:1:2)"] },
+};
+
+test("a crash report is kept marked as one; a feedback report can't claim other values", () => {
+  assert.equal(validateReport(crash).report.crash, true);
+  assert.equal("crash" in validateReport({ ...body, crash: "yes" }).report, false);
+});
+
+test("crash reports have their own caps and never hold up a player's feedback", async () => {
+  const db = fakeDb();
+  const now = new Date("2026-12-24T12:00:00Z");
+  for (let i = 0; i < CRASHES_PER_DAY; i++) {
+    assert.ok((await submitReport(db, null, crash, { ipHash: "a" }, now)).id);
+  }
+  assert.equal((await submitReport(db, null, crash, { ipHash: "a" }, now)).status, 429);
+  // Feedback right after a crash goes through, and its five minutes don't hold crashes.
+  assert.ok((await submitReport(db, null, body, { ipHash: "a" }, now)).id);
+  assert.ok((await submitReport(db, user, crash, {}, now)).id);
+  assert.ok((await submitReport(db, user, body, {}, now)).id);
+  assert.equal(db.docs.filter((doc) => doc.crash).length, CRASHES_PER_DAY + 1);
+});
+
+test("crash reports stop for the day at their total, and don't use the signed-out feedback cap", async () => {
+  const db = fakeDb();
+  const now = new Date("2026-12-24T12:00:00Z");
+  for (let i = 0; i < CRASHES_TOTAL_PER_DAY; i++) {
+    assert.ok((await submitReport(db, null, crash, { ipHash: `ip${i}` }, now)).id);
+  }
+  assert.equal((await submitReport(db, user, crash, {}, now)).status, 429);
+  for (let i = 0; i < SIGNED_OUT_PER_DAY; i++) {
+    assert.ok((await submitReport(db, null, body, { ipHash: `ip${i}` }, now)).id);
+  }
 });

@@ -4,6 +4,11 @@
 // can be credited; anyone else's is kept with only a hash of their address.
 // Either way, one every few minutes and ten a day, and signed-out reports
 // share a daily cap, so spam stays small.
+//
+// The error page also sends one by itself when a page crashes (crash: true),
+// with the error's message and first stack lines, so crashes players don't
+// report can still be found. Those have their own small caps and never count
+// against a player's feedback.
 
 export const PROBLEM_REPORTS = "problemReports";
 export const MAX_TEXT_LENGTH = 2000;
@@ -12,6 +17,8 @@ export const MAX_CONTEXT_BYTES = 30_000;
 export const REPORT_INTERVAL_MS = 5 * 60 * 1000;
 export const REPORTS_PER_DAY = 10;
 export const SIGNED_OUT_PER_DAY = 100;
+export const CRASHES_PER_DAY = 3;
+export const CRASHES_TOTAL_PER_DAY = 50;
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 const isPlainObject = (value) =>
@@ -47,7 +54,9 @@ export function validateReport(body) {
     }
     context = body.context;
   }
-  return { report: { text, url, locale, context } };
+  const report = { text, url, locale, context };
+  if (body.crash === true) report.crash = true;
+  return { report };
 }
 
 /**
@@ -86,9 +95,27 @@ export async function submitReport(db, user, body, extra = {}, now = new Date())
   const sender = signedIn
     ? { userId: user.id }
     : { userId: null, ipHash: extra.ipHash };
+  // Feedback and crash reports are limited apart, so a crash never stops the
+  // player from telling us about it.
+  const kind = report.crash ? { crash: true } : { crash: { $ne: true } };
   const mine = await collection
-    .find({ ...sender, createdAt: since }, { projection: { createdAt: 1 } })
+    .find(
+      { ...sender, ...kind, createdAt: since },
+      { projection: { createdAt: 1 } },
+    )
     .toArray();
+  if (report.crash) {
+    const all = await collection
+      .find({ crash: true, createdAt: since }, { projection: { createdAt: 1 } })
+      .toArray();
+    if (
+      mine.length >= CRASHES_PER_DAY ||
+      all.length >= CRASHES_TOTAL_PER_DAY
+    ) {
+      return { error: "Too many reports", status: 429, wait: null };
+    }
+    return insert(collection, report, signedIn, user, extra, now);
+  }
   const wait = waitFor(
     mine.map((doc) => doc.createdAt.getTime()),
     now.getTime(),
@@ -96,12 +123,19 @@ export async function submitReport(db, user, body, extra = {}, now = new Date())
   if (wait > 0) return { error: "Too many reports", status: 429, wait };
   if (!signedIn) {
     const signedOut = await collection
-      .find({ userId: null, createdAt: since }, { projection: { createdAt: 1 } })
+      .find(
+        { userId: null, crash: { $ne: true }, createdAt: since },
+        { projection: { createdAt: 1 } },
+      )
       .toArray();
     if (signedOut.length >= SIGNED_OUT_PER_DAY) {
       return { error: "Too many reports", status: 429, wait: null };
     }
   }
+  return insert(collection, report, signedIn, user, extra, now);
+}
+
+async function insert(collection, report, signedIn, user, extra, now) {
   const { insertedId } = await collection.insertOne({
     ...report,
     userId: signedIn ? user.id : null,

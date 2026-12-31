@@ -195,7 +195,7 @@ function StageSharedRuns({
           </span>
         </span>
         <span className={styles.score}>
-          {Math.round(yourMedian).toLocaleString()}
+          {Math.round(yourMedian).toLocaleString("en-US")}
         </span>
       </div>
       {!yourListing && (
@@ -308,7 +308,7 @@ function StageSharedRuns({
                   </span>
                 </span>
                 <span className={styles.score}>
-                  {median == null ? "—" : Math.round(median).toLocaleString()}
+                  {median == null ? "—" : Math.round(median).toLocaleString("en-US")}
                 </span>
               </Link>
             </li>
