@@ -581,3 +581,5 @@ id,name,rarity,upgraded,plan,mode,sourceType,pIdolId,welfare,effects
 721,プロデュース専門書（紫）,SR,FALSE,sense,stage,tops,,FALSE,
 722,ガラスペン（紫）,SR,FALSE,sense,stage,tops,,FALSE,at:cardUsed[966] { effectCounter+=1; if:effectCounter%5==4 { addCardToHand(966) } }
 723,龍の置物（紫）,SR,FALSE,sense,stage,tops,,FALSE,at:cardUsed[966] { effectCounter+=1; if:effectCounter%5==4 & effectCounter(turn)==0 { effectCounter(turn)+=1; moveSelectedToHand[deck | discarded] } }; at:beforeStartOfTurn { effectCounter(turn)=0 }
+724,ぴったり手土産,SSR,FALSE,logic,produce,support,,FALSE,
+725,じっくり材料調達,SR,FALSE,logic,produce,support,,FALSE,
