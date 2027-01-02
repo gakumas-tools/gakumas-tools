@@ -576,6 +576,8 @@ import image_720 from "./720.png";
 import image_721 from "./721.png";
 import image_722 from "./722.png";
 import image_723 from "./723.png";
+import image_724 from "./724.png";
+import image_725 from "./725.png";
 
 const IMAGES = {
   '1': image_1,
@@ -1156,6 +1158,8 @@ const IMAGES = {
   '721': image_721,
   '722': image_722,
   '723': image_723,
+  '724': image_724,
+  '725': image_725,
 };
 
 export default IMAGES;

@@ -20,6 +20,7 @@ All notable changes to the contest simulator will be documented in this file.
 ## 2027-01-02
 
 - Add kaisou lullaby support P-items
+- Add kaisou lullaby support P-item images
 
 ## 2026-12-28
 
