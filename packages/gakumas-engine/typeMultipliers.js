@@ -97,7 +97,11 @@ export function calculateTypeMultipliers(
       } else if (param > 900) {
         multiplier = param * 2.5 + 450;
       } else if (param > 0) {
-        multiplier = param * 3;
+        // The game's curve sits just above param × 3: where param × 3 × its
+        // criterion is a whole number the % comes out 1 higher (read on the
+        // contest formation panel, season 58, ver 3.7: 535, 585, 580 and 760
+        // at +0.30%, and 655 at +18.96%).
+        multiplier = param * 3 * (1 + 1e-9);
       }
     }
 

@@ -37,3 +37,21 @@ test("season 55 bonus shrinks for each param below 900 × its criterion", () => 
   // (2026-11-05, predicted before reading the game)
   assert.deepEqual(percents(3, [100, 100, 100]), [127, 158, 146]);
 });
+
+// Season 58 stages 2 and 3 (criteria Vo 20% / Da 45% / Vi 35%), ver 3.7.3,
+// read on the contest formation panel on 2026-12-27.
+const S58 = { type: "contest", season: 58, criteria: { vocal: 0.2, dance: 0.45, visual: 0.35 } };
+function percents58(params, bonus) {
+  const [vocal, dance, visual] = params;
+  const m = calculateTypeMultipliers({ vocal, dance, visual }, S58, bonus);
+  return [m.vocal, m.dance, m.visual].map((x) => Math.round(x * 100));
+}
+
+test("season 58: a whole-number param × 3 × criterion rounds 1 higher", () => {
+  assert.deepEqual(percents58([886, 743, 1247], 0.003), [634, 1108, 1353]);
+  assert.deepEqual(percents58([535, 760, 1645], 0.003), [424, 1131, 1667]);
+  assert.deepEqual(percents58([585, 580, 1175], 0.003), [454, 887, 1290]);
+  assert.deepEqual(percents58([910, 747, 511], 0.003), [647, 1113, 639]);
+  assert.deepEqual(percents58([671, 876, 728], 0.003), [505, 1287, 868]);
+  assert.deepEqual(percents58([655, 3273, 3297], 0.1896), [588, 3473, 2734]);
+});
