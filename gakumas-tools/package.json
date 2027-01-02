@@ -22,7 +22,7 @@
     "gakumas-images": "workspace:*",
     "gakumas-loadout": "workspace:*",
     "html2canvas": "^1.4.1",
-    "mongodb": "^7.2.0",
+    "mongodb": "^7.9.1",
     "next": "^16.4.6",
     "next-auth": "^4.24.15",
     "next-intl": "^4.9.1",
