@@ -696,6 +696,7 @@
     "copy": "复制",
     "copied": "已复制",
     "copyThisLink": "请复制此链接：",
+    "creditMe": "此编成展示在关卡页面时，以分享者身份显示我的名字（{name}）",
     "resultTitle": "分享此结果",
     "resultHelp": "将此编成及其分数生成任何人都能打开的链接，并保存到比较页。",
     "signInToShareResult": "要生成结果链接并展示在舞台的“大家的记录”中，需要登录。",
@@ -822,6 +823,18 @@
     "usedByMore": "{count}人以上使用过",
     "sharedBy": "来自 {name}",
     "shownAs": "将显示为 {name}"
+  },
+  "SharedLoadouts": {
+    "title": "玩家正在分享的编成",
+    "empty": "最近没有被足够多玩家打开的此关卡编成链接。",
+    "openers": "{count}名玩家打开过",
+    "openersMore": "{count}名以上玩家打开过",
+    "sharedBy": "由 {name} 分享",
+    "sharedByPlayer": "由一名玩家分享",
+    "openSimulator": "在模拟器中打开",
+    "loading": "加载中…",
+    "failed": "无法加载分享的编成。",
+    "about": "此关卡的模拟器链接中，过去{days}天内被{count}名以上不同玩家打开的，按打开人数排序。若创建并分享链接的玩家已登录并选择署名，会显示其名字。"
   },
   "SharedRunsBrowse": {
     "title": "大家的记录",

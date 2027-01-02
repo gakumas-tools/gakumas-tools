@@ -705,6 +705,7 @@
     "copy": "コピー",
     "copied": "コピーしました",
     "copyThisLink": "このリンクをコピーしてください:",
+    "creditMe": "この編成がステージのページに載ったとき、シェアした人として名前を表示する（{name}）",
     "resultTitle": "この結果を共有",
     "resultHelp": "この編成とスコアを誰でも開けるリンクにして、比較タブに保存します。",
     "signInToShareResult": "結果のリンクを作ってステージの「みんなのラン」に載せるには、ログインが必要です。",
@@ -831,6 +832,18 @@
     "usedByMore": "{count}人以上が使いました",
     "sharedBy": "{name}さん",
     "shownAs": "{name}さんとして表示されます"
+  },
+  "SharedLoadouts": {
+    "title": "みんながシェアしている編成",
+    "empty": "最近、このステージで十分な人数に開かれた編成リンクはありません。",
+    "openers": "{count}人が開きました",
+    "openersMore": "{count}人以上が開きました",
+    "sharedBy": "{name}さんがシェア",
+    "sharedByPlayer": "プレイヤーがシェア",
+    "openSimulator": "シミュレーターで開く",
+    "loading": "読み込み中…",
+    "failed": "シェアされた編成を読み込めませんでした。",
+    "about": "このステージのシミュレーターリンクのうち、過去{days}日間に{count}人以上が開いたものを、開いた人数順に表示しています。ログインしてリンクを作り、名前の表示を選んだプレイヤーの名前が表示されます。"
   },
   "SharedRunsBrowse": {
     "title": "みんなのラン",

@@ -696,6 +696,7 @@
     "copy": "Copy",
     "copied": "Copied",
     "copyThisLink": "Copy this link:",
+    "creditMe": "If players list this loadout on its stage, name me as its sharer ({name})",
     "resultTitle": "Share this result",
     "resultHelp": "Makes a link to this loadout and its scores that anyone can open, and keeps it in Compare.",
     "signInToShareResult": "Sign in to make a link with the scores and list it on the stage's shared runs.",
@@ -822,6 +823,18 @@
     "usedByMore": "Used by {count}+ players",
     "sharedBy": "by {name}",
     "shownAs": "Shown as {name}"
+  },
+  "SharedLoadouts": {
+    "title": "Loadouts players are sharing",
+    "empty": "No loadout links for this stage have been opened by enough players lately.",
+    "openers": "{count, plural, one {Opened by # player} other {Opened by # players}}",
+    "openersMore": "Opened by {count}+ players",
+    "sharedBy": "Shared by {name}",
+    "sharedByPlayer": "Shared by a player",
+    "openSimulator": "Open in simulator",
+    "loading": "Loading…",
+    "failed": "Couldn't load the shared loadouts.",
+    "about": "Simulator links for this stage that {count} or more different players opened in the last {days} days, most opened first. A link shows the name of the signed-in player who made and shared it, if they chose to be named."
   },
   "SharedRunsBrowse": {
     "title": "Shared runs",

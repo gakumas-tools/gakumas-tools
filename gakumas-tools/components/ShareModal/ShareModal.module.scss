@@ -63,6 +63,11 @@
   @include mixins.no-focus-zoom;
 }
 
+.credit {
+  margin-bottom: tokens.$space-3;
+  font-size: tokens.$text-sm;
+}
+
 .urlRow .copyBtn {
   flex-shrink: 0;
   min-height: tokens.$field-height;

@@ -699,6 +699,7 @@
     "copy": "Copiar",
     "copied": "Copiado",
     "copyThisLink": "Copia este enlace:",
+    "creditMe": "Si esta formación aparece en su etapa, mostrar mi nombre como quien la compartió ({name})",
     "resultTitle": "Compartir este resultado",
     "resultHelp": "Crea un enlace a esta configuración y sus puntuaciones que cualquiera puede abrir, y la guarda en Comparar.",
     "signInToShareResult": "Para crear un enlace con las puntuaciones y mostrarlo en las simulaciones compartidas de la etapa, inicia sesión.",
@@ -825,6 +826,18 @@
     "usedByMore": "Usada por {count} o más jugadores",
     "sharedBy": "de {name}",
     "shownAs": "Se mostrará como {name}"
+  },
+  "SharedLoadouts": {
+    "title": "Formaciones que comparten los jugadores",
+    "empty": "Últimamente ningún enlace de formación para esta etapa lo han abierto suficientes jugadores.",
+    "openers": "{count, plural, one {Abierto por # jugador} other {Abierto por # jugadores}}",
+    "openersMore": "Abierto por {count}+ jugadores",
+    "sharedBy": "Compartido por {name}",
+    "sharedByPlayer": "Compartido por un jugador",
+    "openSimulator": "Abrir en el simulador",
+    "loading": "Cargando…",
+    "failed": "No se pudieron cargar las formaciones compartidas.",
+    "about": "Enlaces del simulador para esta etapa que {count} o más jugadores distintos abrieron en los últimos {days} días, los más abiertos primero. Cada enlace muestra el nombre del jugador con sesión iniciada que lo creó y compartió, si eligió mostrarlo."
   },
   "SharedRunsBrowse": {
     "title": "Simulaciones compartidas",

@@ -135,6 +135,7 @@ export const FEATURE_EVENTS = [
   "dexSimulatorOpened",
   "dexSimulatorRun",
   "sharedAutoRun",
+  "sharedLoadoutOpened",
   "stageListStarted",
   "stageListSignIn",
   "stageListed",

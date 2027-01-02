@@ -5,6 +5,14 @@ const sent = new Set();
 // A link the site makes itself (a P-idol's page opening the simulator) carries
 // from=dex: it isn't someone's shared link, so it isn't counted or noted.
 export const FROM_DEX = "dex";
+// A link from the list of loadouts players are sharing: opening it from there
+// isn't counted either, so a listed loadout doesn't climb by being listed.
+export const FROM_SHARED_LOADOUTS = "loadouts";
+// A simulator link's loadout is listed on its stage once this many different
+// people have opened it (its first opener is often its maker), while it was
+// opened in the last SHARED_LOADOUT_DAYS.
+export const LOADOUT_MIN_OPENERS = 3;
+export const SHARED_LOADOUT_DAYS = 14;
 
 export function reportShareUse(kind, query) {
   if (!query) return;

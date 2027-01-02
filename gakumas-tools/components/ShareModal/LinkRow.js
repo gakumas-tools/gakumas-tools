@@ -15,8 +15,8 @@ export function tweet(url) {
   );
 }
 
-// A read-only link with its Copy button.
-export default function LinkRow({ url }) {
+// A read-only link with its Copy button; onCopy runs after each copy.
+export default function LinkRow({ url, onCopy }) {
   const t = useTranslations("ShareModal");
   const [copied, setCopied] = useState(false);
   const timerRef = useRef(null);
@@ -26,13 +26,14 @@ export default function LinkRow({ url }) {
     try {
       await navigator.clipboard.writeText(url);
       countUse("shareLinkCopied");
+      onCopy?.();
       setCopied(true);
       clearTimeout(timerRef.current);
       timerRef.current = setTimeout(() => setCopied(false), 2000);
     } catch {
       window.prompt(t("copyThisLink"), url);
     }
-  }, [url, t]);
+  }, [url, t, onCopy]);
 
   return (
     <div className={styles.urlRow}>

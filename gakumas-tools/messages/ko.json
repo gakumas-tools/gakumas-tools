@@ -696,6 +696,7 @@
     "copy": "복사",
     "copied": "복사했습니다",
     "copyThisLink": "이 링크를 복사하세요:",
+    "creditMe": "이 편성이 스테이지 페이지에 게시되면 공유한 사람으로 내 이름 표시 ({name})",
     "resultTitle": "이 결과 공유",
     "resultHelp": "이 편성과 점수를 누구나 열 수 있는 링크로 만들고, 비교 탭에 저장합니다.",
     "signInToShareResult": "결과 링크를 만들고 스테이지의 「모두의 런」에 게시하려면 로그인이 필요합니다.",
@@ -822,6 +823,18 @@
     "usedByMore": "{count}명 이상이 사용했어요",
     "sharedBy": "{name}님",
     "shownAs": "{name}(으)로 표시됩니다"
+  },
+  "SharedLoadouts": {
+    "title": "플레이어들이 공유 중인 편성",
+    "empty": "최근 이 스테이지에서 충분한 플레이어가 연 편성 링크가 없습니다.",
+    "openers": "{count}명이 열었습니다",
+    "openersMore": "{count}명 이상이 열었습니다",
+    "sharedBy": "{name} 님이 공유",
+    "sharedByPlayer": "플레이어가 공유",
+    "openSimulator": "시뮬레이터에서 열기",
+    "loading": "불러오는 중…",
+    "failed": "공유된 편성을 불러오지 못했습니다.",
+    "about": "이 스테이지의 시뮬레이터 링크 중 최근 {days}일 동안 {count}명 이상이 연 것을 연 사람이 많은 순으로 표시합니다. 로그인해서 링크를 만들고 이름 표시를 선택한 플레이어의 이름이 표시됩니다."
   },
   "SharedRunsBrowse": {
     "title": "모두의 런",
